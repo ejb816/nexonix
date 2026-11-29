@@ -1,0 +1,46 @@
+The Scala target's operator precedence table is a definition: scalatarget.Precedence, read by the engine's expression renderer (GitHub #11)
+
+OWNING ISSUE: GitHub #11 (open; stays open). Nothing on the tracker was touched.
+
+WHY. After 0865957 the next leaf on the Scala side is the expression renderer: `render` (about 35 lines),
+`scalaParenthesized` (8), `bracketBlock` (12) and two private tables in DracoGenerator. A definition in main cannot read a
+private value of the engine in mods, so the table the renderer decides its parentheses by has to cross first — the order
+the drake side took (`draketarget.Fixity` at f80584d, `gendrake.ExpressionOf` at cafb359). MEASURED: `scalaPrecedence`
+has 14 rows over six levels, every operator grouping left, differing from drake's Fixity in ranks and associativity, and
+four reads, all inside DracoGenerator. Dev accepted "Accepted, build it".
+
+WHAT.
+- New trio `draco.scalatarget.Precedence`: the globals `levels` (the fourteen operators with the level Scala gives each,
+  as pairs: `* / %` 9, `+ - ++` 8, `< <= > >=` 6, `== !=` 5, `&&` 4, `||` 3) and `table`, their map. No record type:
+  every Scala operator here groups left, so a level is the whole content. Authored in drake with its `uses` record, JSON
+  `DrakeCLI parse`, Scala `GeneratorCLI generate`; listed by ScalaTarget. The simple name was checked unique across main,
+  mods and the test resources before it was proposed (§6, after TypeFormOf).
+- DracoGenerator.scala: `scalaPrecedence` is `draco.scalatarget.Precedence.table`, lazily; renderer logic untouched.
+- The §6 generation order was followed (Precedence generated and compiled, then ScalaTarget, then the engine); both
+  generated files are stable on the recompiled engine. `DrakeCLI check` reads drift 0.
+- `scalatarget.PrecedenceTest` (4), the 97th suite: the fourteen rows; the contrast with drake's Fixity (the same
+  operators but for the arrow, `++` with `+`, the orderings above the equalities); ten minimal-pair spellings from the
+  live generator; an operator outside the table still refused. DraconTest's pinned ScalaTarget member list gains
+  Precedence.
+- No other definition, JSON or generated Scala changes; no new grep line.
+
+NOT BUILT. The symbol table `scalaSymbols` (six declared names, each a function from rendered arguments to text — a
+different shape, a design question of its own), `bracketBlock`, and the renderer itself.
+
+DIRECT RUN. Overlay of the 0865957 classes with current main, mods and test resources on the loader roots: 1342 tests /
+98 suites including discovery, zero failed, canceled, ignored, pending or aborted, green on its first run. Headlines that
+move, by the one corpus type: parse scope 135 + 73 with 0 held back, surface losses 0 across 208 types, domain and draco
+aspect probes 135, GenDrake 133 of 133, 101 records, Definition 208 surfaces from 560 sections, Element 1218 (1471
+lines), Expression 749 (557 trees, 192 leaves), Slot 1206 (99 arrows), TypeForm and Scala TypeForm 2357 (548 trees, 1809
+leaves), type leaves 1809, host text 21 of 3380 in the 11 named seams, Refusal 208 definitions with 0 refused.
+Unchanged: rule 24, actor 15, 4 codec sections, Formal 36 (33 lists, 7 bounded), example gate 48 / 0, scenario 23 clean,
+the forest 1 of 2, the PON pair 42 and 7 as suspended, the rete finding categorical. The tree afterwards held the
+intended changes only.
+
+DEV'S GATE: 1342 tests on 2026-11-29, zero failed, canceled, ignored or pending, green on its first run; every headline
+matching the direct run. The baseline is 1342 tests / 97 suites.
+
+This record also folds 0865957 (the Scala type-form renderer; pushed 2412cce..0865957, 21 files) into the shared
+documents. Journal: current through chapter 142; uncovered is what follows Dev's third "Journal first", of November 15.
+
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>

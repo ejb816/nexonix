@@ -1,0 +1,8 @@
+type Precedence
+  globals
+    fix levels [(Text, Int)] [("*", 9), ("/", 9), ("%", 9), ("+", 8), ("-", 8), ("++", 8), ("<", 6), ("<=", 6), (">", 6), (">=", 6), ("==", 5), ("!=", 5), ("&&", 4), ("||", 3)]
+    fix table {Text, Int} levels.toMap
+uses [
+  draco drake Text
+]
+domain draco scalatarget ScalaTarget

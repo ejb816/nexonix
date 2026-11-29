@@ -176,8 +176,11 @@ run passed 1318 tests / 96 suites including discovery and my full gate passed 13
 accepted the next point: the Scala type-form renderer as the definition draco.genscala.TypeSpellingOf, deriving the new
 draco.scalatarget.Spelling, read by the engine's scalaType (record git-record-2026-11-29-0943); I accepted a rename from
 genscala.TypeFormOf after the first direct run found the simple name ambiguous. Its second direct run passed 1333 tests / 97 suites
-including discovery and my full gate passed 1333 tests on November 29, the baseline 1333 tests / 96 suites. Check `git log` and the
-handoff for whether its commit and its push happened; if not, settle that with me first.
+including discovery and my full gate passed 1333 tests on November 29, the baseline 1333 tests / 96 suites. I committed it as 0865957 and
+pushed it (2412cce..0865957). I then accepted the next point: the Scala operator precedence table as the definition
+draco.scalatarget.Precedence, read by the engine's expression renderer (record git-record-2026-11-29-1033). Its direct run passed
+1342 tests / 98 suites including discovery and my full gate passed 1342 tests on November 29, the baseline 1342 tests / 97 suites.
+Check `git log` and the handoff for whether its commit and its push happened; if not, settle that with me first.
 
 WHEN DEVELOPMENT RESUMES: bring ONE recommendation — a design point behind the assembly, or another of the 22 open issues — with its owning
 issue named and its remaining scope checked against the tree, for accept-or-correct. Touch nothing on the tracker before I decide. A docs point already

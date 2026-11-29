@@ -18,6 +18,9 @@ the block below.
 
 ## [Unreleased]
 
+- The Scala target's operator precedence table is a definition (GitHub #11): `scalatarget.Precedence` carries the
+  fourteen infix operators with the level Scala gives each, and the engine's expression renderer reads it in place of
+  its private table. No generated file changes. `scalatarget.PrecedenceTest` adds four tests.
 - The Scala target's type-form renderer is a definition (GitHub #11): `genscala.TypeSpellingOf`, the first member of the
   GenScala transform domain, spells a type form for Scala (`Seq[T]`, `Map[K, V]`, `mutable.Buffer[T]`, `F[A, B]`,
   `A => B`, `Unit`, a leaf as authored but for `draco.drake.Text`), deriving the new `scalatarget.Spelling`; the

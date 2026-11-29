@@ -217,14 +217,10 @@ object DracoGenerator extends App {
     * operator's FIRST character, as the language defines it, every one grouping left:
     * `* / %` above `+ -` and `++` (which Scala ranks with `+`, where drake ranks it
     * below), above the comparisons, above `== !=`, above `&&`, above `||`. This is the
-    * ScalaTarget's table, not drake's: the same tree is parenthesized per target. */
-  private lazy val scalaPrecedence: Map[String, Int] = Map(
-    "*" -> 9, "/" -> 9, "%" -> 9,
-    "+" -> 8, "-" -> 8, "++" -> 8,
-    "<" -> 6, "<=" -> 6, ">" -> 6, ">=" -> 6,
-    "==" -> 5, "!=" -> 5,
-    "&&" -> 4,
-    "||" -> 3)
+    * ScalaTarget's table, not drake's: the same tree is parenthesized per target. Since
+    * 2026-11-29 it is the definition `scalatarget.Precedence` (GitHub #11), as drake's is
+    * `draketarget.Fixity`; this engine reads it, lazily, because the object extends App. */
+  private lazy val scalaPrecedence: Map[String, Int] = draco.scalatarget.Precedence.table
 
   /** Whether the node `child`, operand `index` of `count` under `parent`, needs a pair in
     * SCALA: under an infix parent, a looser child, or an equally tight one that is not the

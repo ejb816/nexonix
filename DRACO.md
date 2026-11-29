@@ -65,8 +65,13 @@ new corpus data quietly adding to a known tail. See GitHub #62 for the enforced 
 suite does not mean nothing regressed.
 
 **The baselines, originating at `87a2bb9` (2026-08-31).** The last verified full-suite baseline is
+**1342 tests / 97 suites**, verified by Dev on 2026-11-29 for the Scala target's precedence table as a definition (record
+`git-record-2026-11-29-1033`): `scalatarget.Precedence` carries the fourteen infix operators with Scala's level for each and the engine's
+expression renderer reads it, every generated file unchanged; nine tests added (PrecedenceTest's four, the 97th suite, and the five per-type
+gates of the one new corpus type); parse scope 135 + 73, surface losses 0 across 208 types, 135 aspect sections, GenDrake 133 of 133, no new
+grep line; its direct run 1342 / 98 including discovery, green on its first run. First full Dev gate green. Before it:
 **1333 tests / 96 suites**, verified by Dev on 2026-11-29 for the definition-backed Scala type-form renderer (record
-`git-record-2026-11-29-0943`): `genscala.TypeSpellingOf` spells a type form for Scala, deriving the new `scalatarget.Spelling`, and the engine's
+`git-record-2026-11-29-0943`, committed as 0865957, pushed): `genscala.TypeSpellingOf` spells a type form for Scala, deriving the new `scalatarget.Spelling`, and the engine's
 `scalaType` delegates to it, every generated file unchanged; fifteen tests added (TypeSpellingOfTest's five, the 96th suite, and the five per-type
 gates of each of the two new corpus types); parse scope 134 + 73, surface losses 0 across 207 types, 134 aspect sections, GenDrake 132 of 132, the
 `Scala TypeForm over` line read by the gate grep's `TypeForm over`; its direct run 1333 / 97 including discovery, green on its second run (the
@@ -787,7 +792,7 @@ one at the end) and `gendrake.DefinitionOf` composes the six section transforms 
 the four rendering dependencies DracoAspectOf receives, through `definitionText`. `Drake.emit` is its
 three guards (a duplicate or malformed payload field, a discriminator — refused before anything
 renders) and that one call; what stays hand-written on the drake side is the guards and the
-renderers the transforms call back into (GitHub #11). Drake output only, as above (the Scala side began on 2026-11-29: `genscala.TypeSpellingOf`, deriving `scalatarget.Spelling`, spells a type form for Scala and the engine's `scalaType` delegates to it). The first RENDERER crossed on
+renderers the transforms call back into (GitHub #11). Drake output only, as above (the Scala side began on 2026-11-29: `genscala.TypeSpellingOf`, deriving `scalatarget.Spelling`, spells a type form for Scala and the engine's `scalaType` delegates to it; the Scala operator precedence table is `scalatarget.Precedence` since the same day). The first RENDERER crossed on
 2026-11-11: `gendrake.TypeFormOf` maps a type form (a name leaf or one of the nine tree nodes) onto drake's spelling,
 recursively, deriving `draketarget.Surface`; the emitter's `drakeType` delegates to it, and `TypeForm.neutral` stays
 as the text of a tree for every other reader. The operator fixity table the parser and the expression renderer read is
@@ -1448,7 +1453,8 @@ claims against the code rather than treating a historical audit as permanent val
   After it: the value-tree refusal as the definition `gendrake.ValueRefusalOf` (record `git-record-2026-11-14-2202`; committed by Dev as 980de86 on 2026-11-14 after the gate of 1305 green, pushed).
   After it: the formals check as the core definition `draco.FormalsRefusalOf` (record `git-record-2026-11-15-0916`; committed by Dev as 8d06c4e on 2026-11-15 after the gate of 1317 green, pushed, journal chapters 140–142 in the same commit).
   After it: the Scala generator's string-era brace rewrite removed (record `git-record-2026-11-29-0910`; committed by Dev as 2412cce on 2026-11-29 after the gate of 1318 green, pushed).
-  After it: the Scala type-form renderer as the definition `genscala.TypeSpellingOf` (record `git-record-2026-11-29-0943`; direct run 1333 green, Dev's gate of 1333 green on 2026-11-29, commit pending).
+  After it: the Scala type-form renderer as the definition `genscala.TypeSpellingOf` (record `git-record-2026-11-29-0943`; committed by Dev as 0865957 on 2026-11-29 after the gate of 1333 green, pushed).
+  After it: the Scala precedence table as the definition `scalatarget.Precedence` (record `git-record-2026-11-29-1033`; direct run 1342 green, Dev's gate of 1342 green on 2026-11-29, commit pending).
   Before it, 2026-11-10 after the single type-form renderer (record `git-record-2026-11-10-1714`, committed by Dev as e8dbd11 after his gate of 1200 green, pushed): the emitter's string-era type
   respelling removed, sentient Path authored `Primal([Waypoint])`, `TypeLeafTest` asserting every type leaf is a name, #11 open.
   Before it, the same day, after the definition-backed assembly of the drake surface (record `git-record-2026-11-10-1527`):
@@ -2941,5 +2947,19 @@ ONE DIFFERENCE: a node that is none of the nine yields the empty text where the 
 the test. Two corpus types added: parse scope 134 + 73, surface losses 0 across 207 types, 134 aspect sections, GenDrake 132
 of 132; the new `Scala TypeForm over` line is read by the gate grep's existing `TypeForm over`. Second direct run: 1333 tests /
 97 suites including discovery, zero failed, canceled, ignored, pending or aborted; the tree afterwards held the intended
-changes only. Dev's first full gate on 2026-11-29: 1333 tests, zero failed, canceled, ignored or pending, every headline matching the direct run, the new `Scala TypeForm over` line as expected, green on its first run; the baseline is 1333 / 96. Next on this thread, none accepted. The journal is current through chapter 142. EgoActor and
+changes only. Dev's first full gate on 2026-11-29: 1333 tests, zero failed, canceled, ignored or pending, every headline matching the direct run, the new `Scala TypeForm over` line as expected, green on its first run; the baseline is 1333 / 96. Committed by Dev as 0865957 and pushed the same day (2412cce..0865957, 21 files). Next on this thread, none accepted. The journal is current through chapter 142. EgoActor and
 scripts/inspect-type.scala observed only; activation and .dcon deferred; PON suspended.
+
+**The Scala target's operator precedence table is a definition (2026-11-29, Claude Code; GitHub #11, the issue open).** The
+next related point after 0865957, in the order the drake side took (Fixity before ExpressionOf). MEASURED: the Scala expression
+renderer is `render`, `scalaParenthesized`, `bracketBlock` and two private tables; `scalaPrecedence` has 14 rows over six
+levels, every operator grouping left, with four reads, all in DracoGenerator. Dev accepted "Accepted, build it". BUILT:
+`scalatarget.Precedence` — the globals `levels` (the fourteen operators with Scala's level for each) and `table`, their map; no
+record type, a level being the whole content — listed by ScalaTarget; the engine's `scalaPrecedence` reads `Precedence.table`,
+renderer logic untouched. The simple name was checked unique before it was proposed (§6). The §6 generation order followed,
+the generated files stable; `DrakeCLI check` reads drift 0. `scalatarget.PrecedenceTest` (4) is the 97th suite. One corpus
+type added: parse scope 135 + 73, surface losses 0 across 208 types, 135 aspect sections, GenDrake 133 of 133; no new grep
+line. NOT BUILT: the symbol table `scalaSymbols`, `bracketBlock`, the renderer. Direct run: 1342 tests / 98 suites including
+discovery, zero failed, canceled, ignored, pending or aborted, green on its first run; the tree afterwards held the intended
+changes only. Dev's first full gate on 2026-11-29: 1342 tests, zero failed, canceled, ignored or pending, every headline matching the direct run, green on its first run; the baseline is 1342 / 97. Next on this thread, none accepted. The journal is current through chapter 142. EgoActor
+and scripts/inspect-type.scala observed only; activation and .dcon deferred; PON suspended.

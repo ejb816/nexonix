@@ -4,4 +4,5 @@ domain draco scalatarget ScalaTarget
     CirceCodecs
     HostBindings
     Spelling
+    Precedence
   ]

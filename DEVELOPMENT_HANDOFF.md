@@ -10,7 +10,29 @@ and November 4 checkpoints below, which stay as written as the history of this h
 kept as written. Git records, commits and journal chapters retain their historical evidence. No
 destination session has been launched or messaged, and no private agent memory is required.
 
-## Current checkpoint — the Scala type-form renderer as a definition (Claude Code, November 29, 2026; direct run 1333 / 97; Dev's gate 1333 green; commit pending)
+## Current checkpoint — the Scala precedence table as a definition (Claude Code, November 29, 2026; direct run 1342 / 98; Dev's gate 1342 green; commit pending)
+
+Same session. HEAD 0865957, pushed (Dev's paste: 2412cce..0865957, 21 files), Dev's gate 1333 tests on it; the baseline is
+1333 / 96. Dev accepted ("Accepted, build it") the next related point under GitHub #11 (open; stays open). Record
+`git-record-2026-11-29-1033`, which also folds 0865957.
+
+- **Built.** `draco.scalatarget.Precedence` (one new trio, listed by ScalaTarget): the fourteen infix operators with
+  Scala's level for each, as `levels` and `table`. The engine's `scalaPrecedence` reads it; renderer logic untouched.
+  `scalatarget.PrecedenceTest` (4) is the 97th suite; DraconTest's pinned member list gains Precedence.
+- **Evidence.** `DrakeCLI check` drift 0; generated files stable. Direct run: 1342 tests / 98 suites including discovery,
+  green on its first run. Headlines that move: parse scope 135 + 73, losses 0 across 208 types, aspect sections 135,
+  GenDrake 133 of 133, 101 records, Definition 208 surfaces from 560 sections, Element 1218 (1471 lines), Expression 749
+  (557 trees, 192 leaves), Slot 1206 (99 arrows), TypeForm and Scala TypeForm 2357 (548 trees, 1809 leaves), type leaves
+  1809, host text 21 of 3380, Refusal 208 definitions with 0 refused. No new grep line. Dev's gate: 1342 tests on November 29,
+  zero failed, canceled, ignored or pending, every headline matching the direct run, green on its first run; the baseline
+  is **1342 tests / 97 suites**.
+- **In the tree, uncommitted.** The Precedence trio, the ScalaTarget trio, DracoGenerator.scala, PrecedenceTest,
+  DraconTest; CHANGELOG.md, DRACO.md, this file, the resume prompt, the record.
+- **Next on this thread, none accepted.** What the Scala expression renderer still holds privately: the symbol table
+  `scalaSymbols` (six declared names, each a function from rendered arguments to text), `bracketBlock`, the renderer.
+- **Journal.** Current through chapter 142; uncovered is what follows Dev's third "Journal first", of November 15.
+
+## Previous checkpoint — the Scala type-form renderer as a definition (Claude Code, November 29, 2026; committed 0865957, pushed)
 
 Same session. HEAD 2412cce, pushed (Dev's paste: 8d06c4e..2412cce, 7 files), Dev's gate 1318 tests on it; the baseline is
 1318 / 95. Dev accepted ("Accepted, build it") the next related point under GitHub #11 (open; stays open), then a rename
@@ -30,7 +52,7 @@ Same session. HEAD 2412cce, pushed (Dev's paste: 8d06c4e..2412cce, 7 files), Dev
   207 definitions with 0 refused; new line `Scala TypeForm over the corpus`, read by the grep's `TypeForm over`. Dev's gate:
   1333 tests on November 29, zero failed, canceled, ignored or pending, every headline matching the direct run, green on
   its first run; the baseline is **1333 tests / 96 suites**.
-- **In the tree, uncommitted.** The Spelling and TypeSpellingOf trios, the ScalaTarget and GenScala trios,
+- **Committed as 0865957, pushed (2412cce..0865957, 21 files).** The Spelling and TypeSpellingOf trios, the ScalaTarget and GenScala trios,
   DracoGenerator.scala, TypeSpellingOfTest, DraconTest; CHANGELOG.md, DRACO.md, README.md, this file, the resume prompt, the
   record.
 - **Next on this thread, none accepted.** The Scala side's next leaf is to be measured after the commit. The larger
