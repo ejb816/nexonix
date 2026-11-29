@@ -10,7 +10,30 @@ and November 4 checkpoints below, which stay as written as the history of this h
 kept as written. Git records, commits and journal chapters retain their historical evidence. No
 destination session has been launched or messaged, and no private agent memory is required.
 
-## Current checkpoint — the formals check as a core definition (Claude Code, November 15, 2026; direct run 1317 / 96; Dev's gate 1317 green; commit pending)
+## Current checkpoint — the Scala generator's brace rewrite removed (Claude Code, November 29, 2026; direct run 1318 / 96; Dev's gate 1318 green; commit pending)
+
+Same session, resumed two weeks on. HEAD 8d06c4e, pushed (Dev's paste: 980de86..8d06c4e, 27 files), Dev's gate 1317 tests on
+it; the baseline is 1317 / 95. Dev accepted ("Accepted, build it") the next related point under GitHub #11 (open; stays
+open). Record `git-record-2026-11-29-0910`, which also folds 8d06c4e.
+
+- **Where #11 stands.** The drake emit side is finished. Hand-written still: the drake parser and the Scala side
+  (DracoGenerator; `draco.genscala` has no members).
+- **Built.** `DracoGenerator.scalaTypeExpression` loses its string-era rewrite of brace type text and its comma splitter; a
+  type leaf is spelled as authored but for `draco.drake.Text`. TypeLeafTest +1 (no braced type leaf in the test resources;
+  the Scala target's leaf and tree spellings). No definition, JSON or generated Scala change.
+- **Evidence.** 1925 type leaves measured across main, mods and test resources, none braced. Direct run: 1318 tests / 96
+  suites including discovery, green on its first run, every headline unchanged from the 1317 baseline. Dev's gate:
+  1318 tests on November 29, zero failed, canceled, ignored or pending, every headline unchanged, green on its first
+  run; the baseline is **1318 tests / 95 suites**.
+- **In the tree, uncommitted.** DracoGenerator.scala, TypeLeafTest.scala, CHANGELOG.md, DRACO.md, this file, the resume
+  prompt, the record.
+- **Next on this thread, none accepted.** `genscala.TypeFormOf`, the Scala type-form renderer as a definition; its design
+  question is what a Scala-side transform derives (`draketarget.Surface` has no `scalatarget` counterpart).
+- **Direct-run note.** The session scratchpad was cleared between November 15 and 29; the overlay classpath is rebuilt
+  from `target/streams/test/dependencyClasspath/_global/streams/export` and the Coursier cache.
+- **Journal.** Current through chapter 142; uncovered is what follows Dev's third "Journal first", of November 15.
+
+## Previous checkpoint — the formals check as a core definition (Claude Code, November 15, 2026; committed 8d06c4e, pushed)
 
 Same session. HEAD 980de86, pushed (Dev's paste: 101ea48..980de86, 18 files), Dev's gate 1305 tests on it; the baseline is
 1305 / 94. Dev accepted ("Accepted, build it") the next related point under GitHub #11 (open; stays open). Record
@@ -29,7 +52,7 @@ Same session. HEAD 980de86, pushed (Dev's paste: 101ea48..980de86, 18 files), De
   trees, 1778 leaves), type leaves 1778, host text 21 of 3190, Refusal 205 definitions with 0 refused. No new grep line.
   Dev's gate: 1317 tests on November 15, zero failed, canceled, ignored or pending, every headline matching the direct run,
   green on its first run; the baseline is **1317 tests / 95 suites**.
-- **In the tree, uncommitted.** The FormalsRefusalOf trio, the ElementRefusalOf and Draco trios, Drake.scala,
+- **Committed as 8d06c4e, pushed (980de86..8d06c4e, 27 files).** The FormalsRefusalOf trio, the ElementRefusalOf and Draco trios, Drake.scala,
   DracoGenerator.scala, the deleted MethodTypeParameters.scala, three test suites; chapters 140–142, their extract and audit, the
   introduction; CHANGELOG.md, DRACO.md, README.md, this file, the resume prompt, the record.
 - **Next on this thread, none accepted.** No refusal or renderer of the drake surface is hand-written; what the emit side

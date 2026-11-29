@@ -168,8 +168,11 @@ discovery and my full gate passed 1305 tests on November 14, the baseline 1305 t
 pushed it (101ea48..980de86). I then accepted the next point: the formals check as the core definition draco.FormalsRefusalOf, read
 by the emitter (through ElementRefusalOf), the parser and the Scala generator, the hand-written MethodTypeParameters removed (record
 git-record-2026-11-15-0916). Its direct run passed 1317 tests / 96 suites including discovery
-and my full gate passed 1317 tests on November 15, the baseline 1317 tests / 95 suites. Check `git log` and the handoff for
-whether its commit and its push happened; if not, settle that with me first.
+and my full gate passed 1317 tests on November 15, the baseline 1317 tests / 95 suites. I committed it as 8d06c4e and
+pushed it (980de86..8d06c4e). I then accepted the next point, the first on the Scala side: the Scala generator's string-era rewrite
+of brace type text removed, a type leaf spelled as authored but for draco.drake.Text (record git-record-2026-11-29-0910). Its direct
+run passed 1318 tests / 96 suites including discovery and my full gate passed 1318 tests on November 29, the baseline 1318 tests /
+95 suites. Check `git log` and the handoff for whether its commit and its push happened; if not, settle that with me first.
 
 WHEN DEVELOPMENT RESUMES: bring ONE recommendation — a design point behind the assembly, or another of the 22 open issues — with its owning
 issue named and its remaining scope checked against the tree, for accept-or-correct. Touch nothing on the tracker before I decide. A docs point already

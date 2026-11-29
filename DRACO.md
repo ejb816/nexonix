@@ -65,8 +65,12 @@ new corpus data quietly adding to a known tail. See GitHub #62 for the enforced 
 suite does not mean nothing regressed.
 
 **The baselines, originating at `87a2bb9` (2026-08-31).** The last verified full-suite baseline is
+**1318 tests / 95 suites**, verified by Dev on 2026-11-29 for the removal of the Scala generator's string-era brace rewrite (record
+`git-record-2026-11-29-0910`): `DracoGenerator.scalaTypeExpression` spells a type leaf as authored but for `draco.drake.Text`, no definition or
+generated file changed; one test added (TypeLeafTest), no suite or corpus type, every headline unchanged; its direct run 1318 / 96 including
+discovery, green on its first run. First full Dev gate green. Before it:
 **1317 tests / 95 suites**, verified by Dev on 2026-11-15 for the formals check as a core definition (record
-`git-record-2026-11-15-0916`): `draco.FormalsRefusalOf` returns the reasons a method's formals are invalid, read by `gendrake.ElementRefusalOf`,
+`git-record-2026-11-15-0916`, committed as 8d06c4e, pushed): `draco.FormalsRefusalOf` returns the reasons a method's formals are invalid, read by `gendrake.ElementRefusalOf`,
 the parser and the Scala generator, the hand-written `MethodTypeParameters` deleted, every surface byte-identical; twelve tests added
 (FormalsRefusalOfTest's seven, the 95th suite, and the five per-type gates of the one new corpus type); parse scope 132 + 73, surface losses 0
 across 205 types, 132 aspect sections, GenDrake 130 of 130, no new grep line; its direct run 1317 / 96 including discovery, green on its second
@@ -680,8 +684,8 @@ Completeness rule, `DomainBuilder` and the inspection scripts reference.
 engine — renamed from `Generator` on 2026-09-08 so the definition-backed `draco.Generator(T)`
 can own the name) normalizes at the entry
 with `TypeLoader.rooted` (absent derivation means derives-`DracoType`) and `targetTypes`
-(every value type takes the target's spelling here — a type-form tree through `targetType`, a
-neutral `{K,V}` string through the `Map[K,V]` rewrite — the *only* place a Scala type spelling
+(every value type takes the target's spelling here, through `targetType` — a type-form tree by `scalaType`, a
+name leaf as authored but for the one `draco.drake.Text` row; the string-era `{K,V}` rewrite was removed on 2026-11-29 — the *only* place a Scala type spelling
 is produced; a TypeName's parameters are spelled at each render site instead, because identity
 is not rewritten in place). It then dispatches six ways: two-or-more role aspects → composed;
 rule; actor; domain; object-only; plain type.
@@ -1436,7 +1440,8 @@ claims against the code rather than treating a historical audit as permanent val
   After it: the block-value refusal as data, in `gendrake.ElementRefusalOf` (record `git-record-2026-11-14-2137`; committed by Dev as 6e475be on 2026-11-14 after the gate of 1292 green, pushed).
   After it: Dracon's `keys` and `compact`, the inspections the value-tree refusal needs (record `git-record-2026-11-14-2149`; committed by Dev as 101ea48 on 2026-11-14 after the gate of 1293 green, pushed).
   After it: the value-tree refusal as the definition `gendrake.ValueRefusalOf` (record `git-record-2026-11-14-2202`; committed by Dev as 980de86 on 2026-11-14 after the gate of 1305 green, pushed).
-  After it: the formals check as the core definition `draco.FormalsRefusalOf` (record `git-record-2026-11-15-0916`; direct run 1317 green, Dev's gate of 1317 green on 2026-11-15, commit pending).
+  After it: the formals check as the core definition `draco.FormalsRefusalOf` (record `git-record-2026-11-15-0916`; committed by Dev as 8d06c4e on 2026-11-15 after the gate of 1317 green, pushed, journal chapters 140–142 in the same commit).
+  After it: the Scala generator's string-era brace rewrite removed (record `git-record-2026-11-29-0910`; direct run 1318 green, Dev's gate of 1318 green on 2026-11-29, commit pending).
   Before it, 2026-11-10 after the single type-form renderer (record `git-record-2026-11-10-1714`, committed by Dev as e8dbd11 after his gate of 1200 green, pushed): the emitter's string-era type
   respelling removed, sentient Path authored `Primal([Waypoint])`, `TypeLeafTest` asserting every type leaf is a name, #11 open.
   Before it, the same day, after the definition-backed assembly of the drake surface (record `git-record-2026-11-10-1527`):
@@ -2889,9 +2894,24 @@ one-leaf bound). FormalsRefusalOfTest (7) is the 95th suite; two existing tests 
 132 + 73, surface losses 0 across 205 types, 132 aspect sections, GenDrake 130 of 130; no new grep line. Direct run: 1317 tests /
 96 suites including discovery, zero failed, canceled, ignored, pending or aborted, on its second run (the first failed 8, all the
 increment's own: an authored redundant pair of parentheses the parser dissolves, and the new corpus test's guessed lower bounds);
-the tree afterwards held the intended changes only. Dev's first full gate on 2026-11-15: 1317 tests, zero failed, canceled, ignored or pending, every headline matching the direct run, green on its first run; the baseline is 1317 / 95. Next on this thread, none accepted. THE JOURNAL was brought current
+the tree afterwards held the intended changes only. Dev's first full gate on 2026-11-15: 1317 tests, zero failed, canceled, ignored or pending, every headline matching the direct run, green on its first run; the baseline is 1317 / 95. Committed by Dev as 8d06c4e and pushed the same day (980de86..8d06c4e, 27 files), the journal chapters in the same commit. Next on this thread, none accepted. THE JOURNAL was brought current
 through chapter 142 before the gate, Dev answering the gate question with "Journal first": chapters 140–142 cover the session from
 the open turn of chapter 139 through this increment's direct run, from its original record — 31 records, 15 completed exchanges,
 the answer itself the open turn, one compaction boundary with originals on both sides, every record matched on uuid, timestamp and
 text hash — with one extract and audit under `draco-dev-journal/sources/` (`claude-2026-11-14-to-15-session-2-continued`); the
 markers advance to chapter 142, each chapter's Status read against this file and README. EgoActor and scripts/inspect-type.scala observed only; activation and .dcon deferred; PON suspended.
+
+**The Scala generator's string-era brace rewrite is removed (2026-11-29, Claude Code; GitHub #11, the issue open).** The next
+related point after 8d06c4e, and the first on the Scala side: with the drake emit side finished, what stays hand-written under
+#11 is the drake parser and DracoGenerator (`draco.genscala` has no members). MEASURED: `scalaTypeExpression` rewrote a type
+written as text — `{T}` to `Set[T]`, `{K, V}` to `Map[K, V]`, `mut {T}` to `mutable.Set[T]` — about 40 lines and a private
+`splitTypeArguments`, from before type-form trees; of 1925 type leaves across main, mods and the test resources none carries a
+brace, and a tree reaches `scalaType`, which names `Set` and `Map` itself. Dev accepted "Accepted, build it". BUILT: both
+removed; `scalaTypeExpression` is the one row the target owns (`draco.drake.Text` to `String`) and the identity; three stale
+comments beside it corrected. TypeLeafTest +1: no type leaf in the test resources carries a brace, and the Scala target's leaf
+and tree spellings. No definition, JSON or generated Scala change; no suite, corpus type or grep line added. NOT BUILT:
+`genscala.TypeFormOf`, the renderer as a definition, whose own design question is what a Scala-side transform derives. Direct
+run: 1318 tests / 96 suites including discovery, zero failed, canceled, ignored, pending or aborted, green on its first run,
+every headline unchanged; the tree afterwards held the intended changes only. Dev's first full gate on 2026-11-29: 1318 tests, zero failed, canceled, ignored or pending, every headline unchanged, green on its first run; the baseline is 1318 / 95. Next on this thread, none
+accepted. The journal is current through chapter 142. EgoActor and scripts/inspect-type.scala observed only; activation and
+.dcon deferred; PON suspended.

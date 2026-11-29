@@ -320,7 +320,7 @@ object DracoGenerator extends App {
     * and the first suite run after this table was added failed eleven tests on exactly
     * that — DRACO.md's first rule, which names companions but binds the engine too. */
   /** THE SEAM for a value type (2026-09-16): a `valueType` is a `Json` like a `value` —
-    * a string is the type's authored text, a tree (none yet) the type forms — and this
+    * a string leaf is a name, a tree a type form (every structured type since 2026-09-17) — and this
     * is where it takes the target's spelling, once, at the generate entry. Everything
     * downstream reads `.valueType.text` (TypeForm). */
   def targetType (valueType: Json) : Json =
@@ -331,7 +331,7 @@ object DracoGenerator extends App {
   /** The ScalaTarget spelling of a type-form TREE: `F[A, B]` for every application
     * (`Seq[T]` / `Set[T]` / `Map[K, V]` for the bracket nodes), `(A, B)` a tuple,
     * `S => T` an arrow with a Morphic left operand parenthesized, `p <: b` a bound; a
-    * string leaf is host text and goes through scalaTypeExpression as before. */
+    * string leaf is a name and goes through scalaTypeExpression, which owns the one Text row. */
   private def scalaType (form: Json) : String = TypeForm.node(form) match {
     case None                          => scalaTypeExpression(form.text)
     case Some(("->", Vector(s, t)))    =>
@@ -2161,85 +2161,22 @@ object DracoGenerator extends App {
 
   // --- Target type expressions ---
   //
-  // The corpus states a type in draco's OWN notation; the Scala spelling is produced
-  // here and nowhere else. This is the half of VALUE-TYPES that belongs to the target:
-  // nothing upstream of `generate` knows that a brace pair means a map, and nothing
-  // downstream of it sees a brace.
+  // The corpus states a type in draco's OWN notation — a type-form TREE whose string leaves
+  // are names (TypeLeafTest asserts it over main, mods and the test resources) — and the
+  // Scala spelling is produced here and nowhere else: `scalaType` spells a tree, naming
+  // `Seq`, `Set` and `Map` for the bracket nodes, and `scalaTypeExpression` spells a leaf.
   //
-  // It is the inverse of the direction the pipeline used to run. The JSON carried
-  // Scala's own type syntax and the drake emitter converted AWAY from it
-  // (Drake.typeExpression: Seq[T] -> [T]), which put the host's spelling in the
-  // normative corpus and made every other target pay to undo it. The corpus is
-  // converting the other way one constructor at a time — the brace family first —
-  // so for now a valueType is a MIXTURE: brace forms are neutral and everything
-  // else (Seq[T], A => B, plain names) is still Scala-shaped and passes through.
+  // Until 2026-11-29 the leaf path also carried the STRING-ERA rewrite of the brace family
+  // (`{T}` to `Set[T]`, `{K, V}` to `Map[K, V]`, `mut {T}` to `mutable.Set[T]`), from the
+  // weeks before type-form trees (2026-09-17) when a value type was text. No type leaf
+  // carries a brace any more, so the rewrite and its comma splitter were removed (GitHub
+  // #11), as the drake emitter's string-era respelling was on 2026-11-10.
 
-  /** Split a type expression on top-level commas ([ ], ( ), { } nest). */
-  private def splitTypeArguments (s: String) : Seq[String] = {
-    val args    = Seq.newBuilder[String]
-    val current = new StringBuilder
-    var depth   = 0
-    s.foreach {
-      case c @ ('[' | '(' | '{') => depth += 1; current.append(c)
-      case c @ (']' | ')' | '}') => depth -= 1; current.append(c)
-      case ',' if depth == 0     => args += current.result().trim; current.clear()
-      case c                     => current.append(c)
-    }
-    val last = current.result().trim
-    if (last.nonEmpty) args += last
-    args.result()
-  }
-
-  /** Neutral type expression -> Scala type expression.
-    *
-    * THE BRACE FAMILY, which drake spells the same way (drake.dlt VALUE-TYPES):
-    * `{T}` a set, `{K, V}` a map — a map being a set of pairs is why the two share
-    * a bracket rather than each getting their own — and `mut {T}` the mutable set.
-    * So Scala's `scala.collection.immutable.Map` is named in exactly one place in
-    * the pipeline, which is the point of the exercise.
-    *
-    * Braces are rewritten IN PLACE rather than by splitting the whole expression
-    * apart and reassembling it: a brace can sit anywhere a type can (under an arrow,
-    * inside a tuple, as a type argument), and rebuilding the parts around it would
-    * renormalize their spacing for no reason. Everything outside a brace group is
-    * copied character for character, so a brace-free expression — every valueType in
-    * the corpus at the time this landed — comes back identical. */
-  private def scalaTypeExpression (valueType: String) : String = {
-    // Match the owned identity, never an unqualified name in another domain.
-    // Text's definition is a descriptor; its values use the target's native text.
-    if (valueType == "draco.drake.Text") return "String"
-    if (!valueType.contains('{')) return valueType
-    val out = new StringBuilder
-    var i   = 0
-    while (i < valueType.length) {
-      if (valueType(i) != '{') { out.append(valueType(i)); i += 1 }
-      else {
-        var depth = 0
-        var j     = i
-        var end   = -1
-        while (end < 0 && j < valueType.length) {
-          valueType(j) match {
-            case '[' | '(' | '{' => depth += 1
-            case ']' | ')' | '}' => depth -= 1; if (depth == 0) end = j
-            case _               =>
-          }
-          j += 1
-        }
-        // Unbalanced braces are not a type expression at all — leave the text alone
-        // rather than guess at a repair.
-        if (end < 0) { out.append(valueType(i)); i += 1 }
-        else {
-          val members = splitTypeArguments(valueType.substring(i + 1, end)).map(scalaTypeExpression)
-          val isMut   = i >= 4 && valueType.startsWith("mut ", i - 4)
-          if (isMut) out.delete(out.length - 4, out.length)
-          val head    = if (isMut) "mutable.Set" else if (members.size == 1) "Set" else "Map"
-          out.append(s"$head[${members.mkString(", ")}]")
-          i = end + 1
-        }
-      }
-    }
-    out.result()
-  }
+  /** A type LEAF in the Scala target's spelling: a name as authored, but for the one row the
+    * target owns. Match the owned identity, never an unqualified name in another domain:
+    * Text's definition is a descriptor; its values use the target's native text. */
+  private def scalaTypeExpression (valueType: String) : String =
+    if (valueType == "draco.drake.Text") "String" else valueType
 
   private def targetParameter (p: Parameter) : Parameter =
     Parameter(p.name, targetType(p.valueType), p.value, _now = p.now)
@@ -2446,8 +2383,8 @@ object DracoGenerator extends App {
   private def generateSpelled (_typeDefinitions: Seq[TypeDefinition]) : String = {
     // Same two entry-boundary normalizations as the single-type overload. Applying
     // `targetTypes` here as well as there double-applies it on the size-1 path below,
-    // which is harmless: a translated expression carries no brace, so the second pass
-    // is the identity.
+    // which is harmless: a translated type is a string leaf that is not the Text identity,
+    // so the second pass is the identity.
     val typeDefinitions = _typeDefinitions.map(TypeLoader.rooted).map(targetTypes)
     if (typeDefinitions.isEmpty) return ""
     if (typeDefinitions.size == 1) return generate(typeDefinitions.head)

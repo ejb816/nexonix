@@ -1,0 +1,46 @@
+The Scala generator's string-era brace rewrite is removed: a type leaf is spelled as authored, but for the Text row (GitHub #11)
+
+OWNING ISSUE: GitHub #11 (open; stays open). Nothing on the tracker was touched.
+
+WHY. With 8d06c4e the emit side of the drake surface is finished: no renderer or refusal is hand-written. What remains
+hand-written under #11 is the drake parser and the Scala side (DracoGenerator; `draco.genscala` has no members). The Scala
+side starts where the drake side did, at the type-form renderer, and in the same order: the string-era respelling first
+(e8dbd11 for the drake emitter), the renderer as a definition after. `scalaTypeExpression` rewrote a type written as TEXT —
+`{T}` to `Set[T]`, `{K, V}` to `Map[K, V]`, `mut {T}` to `mutable.Set[T]` — about 40 lines and a private comma splitter,
+from the weeks before type-form trees (2026-09-17). MEASURED before recommending: 1925 type leaves across main, mods and
+the test resources, none carrying a brace; a tree reaches `scalaType`, which names `Set` and `Map` itself. The rewrite had
+no input left. Dev accepted "Accepted, build it".
+
+WHAT.
+- DracoGenerator.scala: the brace rewrite and `splitTypeArguments` are removed; `scalaTypeExpression` is the one row the
+  target owns (`draco.drake.Text` to `String`) and the identity. The section comment says what the leaf path is and when
+  the rewrite left; three stale comments beside it are corrected (a tree "none yet"; a string leaf as "host text"; the
+  double application of `targetTypes` argued from braces). 15 lines in, 78 out.
+- TypeLeafTest +1: no type leaf in the test resources carries a brace (the main and mods walk does not cover them, and
+  they are not held to names: Natural's `Primal[Int]` and TupleFact's `(Int,Int,Int)` are host-spelled, without a
+  surface, and pass through as the identity); and the Scala target's leaf and tree spellings — Text to String, a name as
+  authored, `{K, V}` and `{T}+` as trees to `Map[K, V]` and `mutable.Set[T]`.
+- No definition, JSON or generated Scala changes; no new suite, corpus type or grep line.
+
+NOT BUILT. `genscala.TypeFormOf`, the Scala type-form renderer as a definition — the next point, with a design question of
+its own (what a Scala-side transform derives: `draketarget.Surface` has no `scalatarget` counterpart). The three
+host-spelled leaves in the two test resources are untouched.
+
+DIRECT RUN. The engine and the one changed suite compiled with scalac into an overlay of the 8d06c4e classes with current
+main, mods and test resources on the loader roots (the overlay rebuilt from the build outputs, the session scratchpad
+having been cleared): 1318 tests / 96 suites including discovery, zero failed, canceled, ignored, pending or aborted,
+green on its first run. No existing test fed a brace string to the generator. Every headline unchanged from the 1317
+baseline: parse scope 132 + 73 with 0 held back, surface losses 0 across 205 types, domain and draco aspect probes 132,
+GenDrake 130 of 130, rule 24, actor 15, 98 records, 4 codec sections, Definition 205 surfaces from 551 sections, Element
+1203 (1456 lines), Expression 736 (546 trees, 190 leaves), Slot 1189 (93 arrows), TypeForm 2316 (538 trees, 1778 leaves),
+type leaves 1778, host text 21 of 3190 in the 11 named seams, Formal 36 (33 lists, 7 bounded), Refusal 205 definitions
+with 0 refused, example gate 48 / 0, scenario 23 clean, the forest 1 of 2, the PON pair 42 and 7 as suspended, the rete
+finding categorical. The tree afterwards held the intended changes only.
+
+DEV'S GATE: 1318 tests on 2026-11-29, zero failed, canceled, ignored or pending, green on its first run; every headline
+matching the direct run. The baseline is 1318 tests / 95 suites.
+
+This record also folds 8d06c4e (the formals check; pushed 980de86..8d06c4e, 27 files) into the shared documents.
+Journal: current through chapter 142; uncovered is what follows Dev's third "Journal first", of November 15.
+
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
