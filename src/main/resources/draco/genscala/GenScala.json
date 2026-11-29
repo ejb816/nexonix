@@ -34,6 +34,9 @@
         "genscala"
       ]
     },
+    "elementTypeNames": [
+      "TypeSpellingOf"
+    ],
     "source": {
       "name": "TypeDefinition",
       "namePackage": [

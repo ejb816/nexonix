@@ -18,6 +18,11 @@ the block below.
 
 ## [Unreleased]
 
+- The Scala target's type-form renderer is a definition (GitHub #11): `genscala.TypeSpellingOf`, the first member of the
+  GenScala transform domain, spells a type form for Scala (`Seq[T]`, `Map[K, V]`, `mutable.Buffer[T]`, `F[A, B]`,
+  `A => B`, `Unit`, a leaf as authored but for `draco.drake.Text`), deriving the new `scalatarget.Spelling`; the
+  engine's `scalaType` delegates to it. A node that is no type form yields the empty text where the engine raised.
+  Every generated file is unchanged. `genscala.TypeSpellingOfTest` adds five tests.
 - The Scala generator's string-era rewrite of brace type text is removed (GitHub #11): `{T}`, `{K, V}` and `mut {T}`
   written as text were respelled `Set[T]`, `Map[K, V]` and `mutable.Set[T]`; a type is a type-form tree since
   2026-09-17 and no type leaf carries a brace, so a leaf is spelled as authored but for `draco.drake.Text`. No

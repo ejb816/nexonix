@@ -3,3 +3,6 @@ domain draco genscala GenScala
   super draco generator Generator
   source draco TypeDefinition
   target draco scalatarget ScalaTarget
+  types [
+    TypeSpellingOf
+  ]

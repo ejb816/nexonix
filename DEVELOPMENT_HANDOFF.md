@@ -10,7 +10,35 @@ and November 4 checkpoints below, which stay as written as the history of this h
 kept as written. Git records, commits and journal chapters retain their historical evidence. No
 destination session has been launched or messaged, and no private agent memory is required.
 
-## Current checkpoint — the Scala generator's brace rewrite removed (Claude Code, November 29, 2026; direct run 1318 / 96; Dev's gate 1318 green; commit pending)
+## Current checkpoint — the Scala type-form renderer as a definition (Claude Code, November 29, 2026; direct run 1333 / 97; Dev's gate 1333 green; commit pending)
+
+Same session. HEAD 2412cce, pushed (Dev's paste: 8d06c4e..2412cce, 7 files), Dev's gate 1318 tests on it; the baseline is
+1318 / 95. Dev accepted ("Accepted, build it") the next related point under GitHub #11 (open; stays open), then a rename
+("Accepted, rename it"). Record `git-record-2026-11-29-0943`, which also folds 2412cce.
+
+- **Built.** `draco.scalatarget.Spelling` (the Scala target's text, as `draketarget.Surface` is drake's) and
+  `draco.genscala.TypeSpellingOf` (a type form in Scala's spelling), GenScala's first member. The engine's `scalaType` is
+  one call to it; `scalaTypeExpression` is removed. `genscala.TypeSpellingOfTest` (5) is the 96th suite.
+- **The name.** First built as `genscala.TypeFormOf`; the first direct run failed 12 of 1333, the simple name ambiguous
+  with `gendrake.TypeFormOf` under unique lookup. Renamed on Dev's acceptance; no committed file touched. DRACO.md §6
+  carries the rule: a new definition's simple name must be unique across the ontology.
+- **Difference.** A node that is no type form yields the empty text where the engine raised.
+- **Evidence.** `DrakeCLI check` drift 0; generated files stable. Second direct run: 1333 tests / 97 suites including
+  discovery, green. Headlines that move: parse scope 134 + 73, losses 0 across 207 types, aspect sections 134, GenDrake 132
+  of 132, 100 records, Definition 207 surfaces from 557 sections, Element 1216 (1469 lines), Expression 747 (556 trees, 191
+  leaves), Slot 1204 (99 arrows), TypeForm 2350 (545 trees, 1805 leaves), type leaves 1805, host text 21 of 3351, Refusal
+  207 definitions with 0 refused; new line `Scala TypeForm over the corpus`, read by the grep's `TypeForm over`. Dev's gate:
+  1333 tests on November 29, zero failed, canceled, ignored or pending, every headline matching the direct run, green on
+  its first run; the baseline is **1333 tests / 96 suites**.
+- **In the tree, uncommitted.** The Spelling and TypeSpellingOf trios, the ScalaTarget and GenScala trios,
+  DracoGenerator.scala, TypeSpellingOfTest, DraconTest; CHANGELOG.md, DRACO.md, README.md, this file, the resume prompt, the
+  record.
+- **Next on this thread, none accepted.** The Scala side's next leaf is to be measured after the commit. The larger
+  question behind the rename — whether Scala transforms mirror drake names, which needs own-package precedence in the
+  resolver — was raised and not reopened.
+- **Journal.** Current through chapter 142; uncovered is what follows Dev's third "Journal first", of November 15.
+
+## Previous checkpoint — the Scala generator's brace rewrite removed (Claude Code, November 29, 2026; committed 2412cce, pushed)
 
 Same session, resumed two weeks on. HEAD 8d06c4e, pushed (Dev's paste: 980de86..8d06c4e, 27 files), Dev's gate 1317 tests on
 it; the baseline is 1317 / 95. Dev accepted ("Accepted, build it") the next related point under GitHub #11 (open; stays
@@ -25,7 +53,7 @@ open). Record `git-record-2026-11-29-0910`, which also folds 8d06c4e.
   suites including discovery, green on its first run, every headline unchanged from the 1317 baseline. Dev's gate:
   1318 tests on November 29, zero failed, canceled, ignored or pending, every headline unchanged, green on its first
   run; the baseline is **1318 tests / 95 suites**.
-- **In the tree, uncommitted.** DracoGenerator.scala, TypeLeafTest.scala, CHANGELOG.md, DRACO.md, this file, the resume
+- **Committed as 2412cce, pushed (8d06c4e..2412cce, 7 files).** DracoGenerator.scala, TypeLeafTest.scala, CHANGELOG.md, DRACO.md, this file, the resume
   prompt, the record.
 - **Next on this thread, none accepted.** `genscala.TypeFormOf`, the Scala type-form renderer as a definition; its design
   question is what a Scala-side transform derives (`draketarget.Surface` has no `scalatarget` counterpart).

@@ -1,0 +1,61 @@
+The Scala target's type-form renderer is a definition: genscala.TypeSpellingOf, deriving scalatarget.Spelling, read by the engine's scalaType (GitHub #11)
+
+OWNING ISSUE: GitHub #11 (open; stays open). Nothing on the tracker was touched.
+
+WHY. After 2412cce the Scala type-form renderer was a leaf with nothing string-era left in it: `scalaType` in
+DracoGenerator, 22 lines over the nine node kinds, recursive, with three callers inside the engine (`targetType`, the
+foreign-derivation branch of `typeExtends`, the type-parameter spelling through `targetType`). It is the Scala-side
+counterpart of `gendrake.TypeFormOf` (270ca7d) and the first thing `draco.genscala` can hold. The design question was what
+a Scala-side transform derives: `draketarget.Surface` is the wrong target, `generator.Emission` already means one whole
+emitted definition, and `draco.scalatarget` held only CirceCodecs and HostBindings. Dev accepted "Accepted, build it" on a
+new `scalatarget.Spelling` and a transform deriving it.
+
+WHAT.
+- New trio `draco.scalatarget.Spelling`: `Primal(Text)` with factory `par value Text`, as `draketarget.Surface` is;
+  listed by ScalaTarget.
+- New trio `draco.genscala.TypeSpellingOf`: factory `par form Dracon`, deriving Spelling; the nine nodes as the engine
+  spelled them — `S => T` with an arrow source parenthesized, `(A, B)` and `Unit` for the empty tuple, `Seq[T]`, `Set[T]` /
+  `Map[K, V]`, `mutable.Buffer[T]`, `mutable.Set[T]` / `mutable.Map[K, V]`, `F[A, B]` with the head as authored, the two
+  bounds — and a leaf as authored but for the one row the target owns (`draco.drake.Text` to `String`). Existing
+  vocabulary only. Authored in drake with its `uses` record, JSON `DrakeCLI parse`, Scala `GeneratorCLI generate`; listed
+  by GenScala, its first member.
+- DracoGenerator.scala: `scalaType` is one call to the definition; `scalaTypeExpression` is removed; `targetType` routes
+  a leaf and a tree alike through it, the empty type still Null.
+- The §6 generation order was followed (Spelling generated and compiled, then TypeSpellingOf, then the two domain
+  objects, then the engine); the four generated files are stable on the recompiled engine. `DrakeCLI check` reads drift 0.
+- `genscala.TypeSpellingOfTest` (5), the 96th suite: the nine nodes and the leaf row; the arrow's grouping; the form
+  read once and lazily, with Spelling; the live generator spelling through the definition; every type form of the main
+  and mods corpus against a reference kept in the test, the hand-written match as it stood at 2412cce (2350 forms, 545
+  trees, 1805 leaves, 0 differing). DraconTest's pinned ScalaTarget member list gains Spelling.
+
+THE NAME. Recommended and first built as `genscala.TypeFormOf`. THE FIRST DIRECT RUN FAILED 12 of 1333 on one cause, not
+measured before the recommendation: a second definition of that simple name made every bare `TypeFormOf` in a body
+ambiguous — name resolution looks a bare name up across the whole ontology with no own-package precedence (2026-10-20) —
+so seven loading and resolution tests failed on "Ambiguous type 'TypeFormOf': draco.gendrake.TypeFormOf,
+draco.genscala.TypeFormOf" and five DracoGenTest gates on the gendrake files that call it bare. The CLIs had been run
+before the full run; the two-stage loader had not (§6, the sentient Distance trap again). Dev accepted the rename
+("Accepted, rename it") to `genscala.TypeSpellingOf`: nothing committed is touched. REJECTED: keeping the name and
+spelling `draco.gendrake.TypeFormOf` in full in six committed gendrake surfaces, a cost that returns with every Scala
+renderer mirroring a drake name. Not reopened: own-package precedence in the resolver.
+
+DIFFERENCE. A node that is none of the nine yields the empty text where the hand-written match raised; drake's renderer
+made the same trade. No existing test depended on the raise.
+
+DIRECT RUN (second, after the rename). Overlay of the 2412cce classes with current main, mods and test resources on the
+loader roots: 1333 tests / 97 suites including discovery, zero failed, canceled, ignored, pending or aborted. Headlines
+that move, by the two corpus types: parse scope 134 + 73 with 0 held back, surface losses 0 across 207 types, domain and
+draco aspect probes 134, GenDrake 132 of 132, 100 records, Definition 207 surfaces from 557 sections, Element 1216 (1469
+lines), Expression 747 (556 trees, 191 leaves), Slot 1204 (99 arrows), TypeForm 2350 (545 trees, 1805 leaves), type
+leaves 1805, host text 21 of 3351 in the 11 named seams, Refusal 207 definitions with 0 refused; and the new line `Scala
+TypeForm over the corpus: 2350 type forms spelled in 207 definitions (545 trees, 1805 leaves), 0 differing`, which the
+gate grep's `TypeForm over` already reads. Unchanged: rule 24, actor 15, 4 codec sections, Formal 36 (33 lists, 7
+bounded), example gate 48 / 0, scenario 23 clean, the forest 1 of 2, the PON pair 42 and 7 as suspended, the rete finding
+categorical. The tree afterwards held the intended changes only.
+
+DEV'S GATE: 1333 tests on 2026-11-29, zero failed, canceled, ignored or pending, green on its first run; every headline
+matching the direct run, the new `Scala TypeForm over` line as expected. The baseline is 1333 tests / 96 suites.
+
+This record also folds 2412cce (the brace rewrite removed; pushed 8d06c4e..2412cce) into the shared documents.
+Journal: current through chapter 142; uncovered is what follows Dev's third "Journal first", of November 15.
+
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>

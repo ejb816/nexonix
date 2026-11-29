@@ -3,4 +3,5 @@ domain draco scalatarget ScalaTarget
   types [
     CirceCodecs
     HostBindings
+    Spelling
   ]

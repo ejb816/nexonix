@@ -26,7 +26,8 @@
     },
     "elementTypeNames": [
       "CirceCodecs",
-      "HostBindings"
+      "HostBindings",
+      "Spelling"
     ]
   }
 }

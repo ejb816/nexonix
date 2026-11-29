@@ -172,7 +172,12 @@ and my full gate passed 1317 tests on November 15, the baseline 1317 tests / 95 
 pushed it (980de86..8d06c4e). I then accepted the next point, the first on the Scala side: the Scala generator's string-era rewrite
 of brace type text removed, a type leaf spelled as authored but for draco.drake.Text (record git-record-2026-11-29-0910). Its direct
 run passed 1318 tests / 96 suites including discovery and my full gate passed 1318 tests on November 29, the baseline 1318 tests /
-95 suites. Check `git log` and the handoff for whether its commit and its push happened; if not, settle that with me first.
+95 suites. I committed it as 2412cce and pushed it (8d06c4e..2412cce). I then
+accepted the next point: the Scala type-form renderer as the definition draco.genscala.TypeSpellingOf, deriving the new
+draco.scalatarget.Spelling, read by the engine's scalaType (record git-record-2026-11-29-0943); I accepted a rename from
+genscala.TypeFormOf after the first direct run found the simple name ambiguous. Its second direct run passed 1333 tests / 97 suites
+including discovery and my full gate passed 1333 tests on November 29, the baseline 1333 tests / 96 suites. Check `git log` and the
+handoff for whether its commit and its push happened; if not, settle that with me first.
 
 WHEN DEVELOPMENT RESUMES: bring ONE recommendation — a design point behind the assembly, or another of the 22 open issues — with its owning
 issue named and its remaining scope checked against the tree, for accept-or-correct. Touch nothing on the tracker before I decide. A docs point already

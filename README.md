@@ -342,7 +342,7 @@ output migration, not a migration of Scala source generation. Rule and actor sec
 remain hand-written. Codec payload lists now parse and emit; other codec-aspect clauses
 remain unsupported.
 `DomainLineOf` and `DomainLine` are retained as
-compatibility helpers, not the complete domain-aspect API. `GenScala` holds nothing yet,
+compatibility helpers, not the complete domain-aspect API. `GenScala` holds its first member since 2026-11-29 (`TypeSpellingOf`, the Scala spelling of a type form, deriving `scalatarget.Spelling`) and nothing else yet,
 and the six-way dispatch in `DracoGenerator` is its transform types, unwritten. `DrakeTarget` exists beside `Drake` so that what
 is learned targeting other languages can be turned on the definition language itself.
 

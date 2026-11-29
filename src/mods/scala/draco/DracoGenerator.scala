@@ -324,37 +324,18 @@ object DracoGenerator extends App {
     * is where it takes the target's spelling, once, at the generate entry. Everything
     * downstream reads `.valueType.text` (TypeForm). */
   def targetType (valueType: Json) : Json =
-    if (TypeForm.isTree(valueType)) Json.fromString(scalaType(valueType))
-    else if (valueType.text.isEmpty) Json.Null
-    else Json.fromString(scalaTypeExpression(valueType.text))
+    if (!TypeForm.isTree(valueType) && valueType.text.isEmpty) Json.Null
+    else Json.fromString(scalaType(valueType))
 
-  /** The ScalaTarget spelling of a type-form TREE: `F[A, B]` for every application
-    * (`Seq[T]` / `Set[T]` / `Map[K, V]` for the bracket nodes), `(A, B)` a tuple,
-    * `S => T` an arrow with a Morphic left operand parenthesized, `p <: b` a bound; a
-    * string leaf is a name and goes through scalaTypeExpression, which owns the one Text row. */
-  private def scalaType (form: Json) : String = TypeForm.node(form) match {
-    case None                          => scalaTypeExpression(form.text)
-    case Some(("->", Vector(s, t)))    =>
-      val left = scalaType(s)
-      s"${if (TypeForm.node(s).exists(_._1 == "->")) s"($left)" else left} => ${scalaType(t)}"
-    // The empty Objective is the unit type (2026-10-21); the ScalaTarget spells it `Unit`.
-    case Some(("(,)", Vector()))       => "Unit"
-    case Some(("(,)", members))        => members.map(scalaType).mkString("(", ", ", ")")
-    // The bracket nodes carry the collection sugar with no host head; this is the one
-    // place `Seq`, `Set` and `Map` are named for a tree (2026-09-18).
-    case Some(("[]", Vector(a)))       => s"Seq[${scalaType(a)}]"
-    case Some(("{}", Vector(a)))       => s"Set[${scalaType(a)}]"
-    case Some(("{}", Vector(k, v)))    => s"Map[${scalaType(k)}, ${scalaType(v)}]"
-    // The MUTABLE collections, `[T]+` / `{T}+` / `{K, V}+` (drake.dlt VALUE-TYPES, 2026-09-20):
-    // the `+` rides the node key; the ScalaTarget spells the mutable container, a Buffer
-    // being a Seq and a mutable Set a Set, so a `+` type reads as its immutable one.
-    case Some(("[]+", Vector(a)))      => s"mutable.Buffer[${scalaType(a)}]"
-    case Some(("{}+", Vector(a)))      => s"mutable.Set[${scalaType(a)}]"
-    case Some(("{}+", Vector(k, v)))   => s"mutable.Map[${scalaType(k)}, ${scalaType(v)}]"
-    case Some(("()", f +: arguments))  => s"${f.text}[${arguments.map(scalaType).mkString(", ")}]"
-    case Some((op @ ("<:" | ">:"), Vector(p, b))) => s"${scalaType(p)} $op ${scalaType(b)}"
-    case Some((op, _)) => sys.error(s"DracoGenerator.scalaType: not a type form: '$op' in ${form.noSpaces}")
-  }
+  /** The ScalaTarget spelling of a type form is the definition `genscala.TypeSpellingOf` since
+    * 2026-11-29 (GitHub #11), the first member of the GenScala transform domain: `F[A, B]` for
+    * every application (`Seq[T]` / `Set[T]` / `Map[K, V]` for the bracket nodes, the `mutable`
+    * containers for the `+` nodes), `(A, B)` a tuple and `Unit` the empty one, `S => T` an arrow
+    * with an arrow source parenthesized, `p <: b` a bound, and a leaf as authored but for the one
+    * row the target owns (`draco.drake.Text` to `String`). A node that is none of the nine is
+    * the empty text there, where the hand-written match raised. */
+  private def scalaType (form: Json) : String =
+    draco.genscala.TypeSpellingOf(draco.format.dracon.Dracon(form)).value
 
   private lazy val scalaSymbols: Map[String, Vector[String] => String] = Map(
     // A compound sequence operand (a `++` run) is parenthesized, or mkString binds to
@@ -2164,7 +2145,8 @@ object DracoGenerator extends App {
   // The corpus states a type in draco's OWN notation — a type-form TREE whose string leaves
   // are names (TypeLeafTest asserts it over main, mods and the test resources) — and the
   // Scala spelling is produced here and nowhere else: `scalaType` spells a tree, naming
-  // `Seq`, `Set` and `Map` for the bracket nodes, and `scalaTypeExpression` spells a leaf.
+  // `Seq`, `Set` and `Map` for the bracket nodes, and a leaf as authored but for the Text row —
+  // through the definition `genscala.TypeSpellingOf` since 2026-11-29.
   //
   // Until 2026-11-29 the leaf path also carried the STRING-ERA rewrite of the brace family
   // (`{T}` to `Set[T]`, `{K, V}` to `Map[K, V]`, `mut {T}` to `mutable.Set[T]`), from the
@@ -2172,11 +2154,6 @@ object DracoGenerator extends App {
   // carries a brace any more, so the rewrite and its comma splitter were removed (GitHub
   // #11), as the drake emitter's string-era respelling was on 2026-11-10.
 
-  /** A type LEAF in the Scala target's spelling: a name as authored, but for the one row the
-    * target owns. Match the owned identity, never an unqualified name in another domain:
-    * Text's definition is a descriptor; its values use the target's native text. */
-  private def scalaTypeExpression (valueType: String) : String =
-    if (valueType == "draco.drake.Text") "String" else valueType
 
   private def targetParameter (p: Parameter) : Parameter =
     Parameter(p.name, targetType(p.valueType), p.value, _now = p.now)

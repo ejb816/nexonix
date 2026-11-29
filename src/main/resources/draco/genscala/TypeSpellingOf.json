@@ -1,0 +1,777 @@
+{
+  "typeName": {
+    "name": "TypeSpellingOf",
+    "namePackage": [
+      "draco",
+      "genscala"
+    ]
+  },
+  "uses": [
+    {
+      "name": "Text",
+      "namePackage": [
+        "draco",
+        "drake"
+      ]
+    },
+    {
+      "name": "Dracon",
+      "namePackage": [
+        "draco",
+        "format",
+        "dracon"
+      ]
+    }
+  ],
+  "dracoAspect": {
+    "derivation": [
+      {
+        "name": "Spelling",
+        "namePackage": [
+          "draco",
+          "scalatarget"
+        ]
+      }
+    ],
+    "factory": {
+      "kind": "Factory",
+      "valueType": "TypeSpellingOf",
+      "parameters": [
+        {
+          "kind": "Parameter",
+          "name": "form",
+          "valueType": "Dracon"
+        }
+      ],
+      "body": [
+        {
+          "kind": "Local",
+          "name": "form",
+          "valueType": "Dracon",
+          "value": "_form"
+        },
+        {
+          "kind": "Local",
+          "name": "items",
+          "valueType": {
+            "->": [
+              "Text",
+              {
+                "[]": [
+                  "Dracon"
+                ]
+              }
+            ]
+          },
+          "value": {
+            "\\": [
+              "key",
+              {
+                "()": [
+                  {
+                    ".": [
+                      {
+                        "()": [
+                          "form.field",
+                          "key"
+                        ]
+                      },
+                      "itemsOrEmpty",
+                      "fold"
+                    ]
+                  },
+                  {
+                    "[]": [
+                    ]
+                  },
+                  {
+                    "\\": [
+                      "members",
+                      "members"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "kind": "Local",
+          "name": "text",
+          "valueType": {
+            "->": [
+              "Dracon",
+              "Text"
+            ]
+          },
+          "value": {
+            "\\": [
+              "member",
+              {
+                ".": [
+                  {
+                    "()": [
+                      "TypeSpellingOf",
+                      "member"
+                    ]
+                  },
+                  "value"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "kind": "Local",
+          "name": "list",
+          "valueType": {
+            "->": [
+              "Text",
+              "Text"
+            ]
+          },
+          "value": {
+            "\\": [
+              "key",
+              {
+                "()": [
+                  "join",
+                  "\", \"",
+                  {
+                    "()": [
+                      {
+                        ".": [
+                          {
+                            "()": [
+                              "items",
+                              "key"
+                            ]
+                          },
+                          "map"
+                        ]
+                      },
+                      "text"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "kind": "Local",
+          "name": "named",
+          "valueType": {
+            "->": [
+              "Text",
+              "Text"
+            ]
+          },
+          "value": {
+            "\\": [
+              "name",
+              {
+                "()": [
+                  {
+                    ".": [
+                      {
+                        "()": [
+                          "guard",
+                          {
+                            "==": [
+                              "name",
+                              "\"draco.drake.Text\""
+                            ]
+                          }
+                        ]
+                      },
+                      "ifThenElse"
+                    ]
+                  },
+                  "\"String\"",
+                  "name"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "kind": "Local",
+          "name": "source",
+          "valueType": "Text",
+          "value": {
+            "()": [
+              {
+                ".": [
+                  {
+                    "()": [
+                      "guard",
+                      {
+                        "()": [
+                          {
+                            ".": [
+                              {
+                                "()": [
+                                  "items",
+                                  "\"->\""
+                                ]
+                              },
+                              "head",
+                              "has"
+                            ]
+                          },
+                          "\"->\""
+                        ]
+                      }
+                    ]
+                  },
+                  "ifThenElse"
+                ]
+              },
+              {
+                "++": [
+                  "\"(\"",
+                  {
+                    "()": [
+                      "text",
+                      {
+                        ".": [
+                          {
+                            "()": [
+                              "items",
+                              "\"->\""
+                            ]
+                          },
+                          "head"
+                        ]
+                      }
+                    ]
+                  },
+                  "\")\""
+                ]
+              },
+              {
+                "()": [
+                  "text",
+                  {
+                    ".": [
+                      {
+                        "()": [
+                          "items",
+                          "\"->\""
+                        ]
+                      },
+                      "head"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "kind": "Local",
+          "name": "product",
+          "valueType": "Text",
+          "value": {
+            "()": [
+              {
+                ".": [
+                  {
+                    "()": [
+                      "guard",
+                      {
+                        ".": [
+                          {
+                            "()": [
+                              "items",
+                              "\"(,)\""
+                            ]
+                          },
+                          "isEmpty"
+                        ]
+                      }
+                    ]
+                  },
+                  "ifThenElse"
+                ]
+              },
+              "\"Unit\"",
+              {
+                "++": [
+                  "\"(\"",
+                  {
+                    "()": [
+                      "list",
+                      "\"(,)\""
+                    ]
+                  },
+                  "\")\""
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "kind": "Local",
+          "name": "keyed",
+          "valueType": {
+            "->": [
+              "Text",
+              "Text"
+            ]
+          },
+          "value": {
+            "\\": [
+              "key",
+              {
+                "()": [
+                  {
+                    ".": [
+                      {
+                        "()": [
+                          "guard",
+                          {
+                            "==": [
+                              {
+                                ".": [
+                                  {
+                                    "()": [
+                                      "items",
+                                      "key"
+                                    ]
+                                  },
+                                  "size"
+                                ]
+                              },
+                              "1"
+                            ]
+                          }
+                        ]
+                      },
+                      "ifThenElse"
+                    ]
+                  },
+                  {
+                    "++": [
+                      "\"Set[\"",
+                      {
+                        "()": [
+                          "list",
+                          "key"
+                        ]
+                      },
+                      "\"]\""
+                    ]
+                  },
+                  {
+                    "++": [
+                      "\"Map[\"",
+                      {
+                        "()": [
+                          "list",
+                          "key"
+                        ]
+                      },
+                      "\"]\""
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "kind": "Local",
+          "name": "bound",
+          "valueType": {
+            "->": [
+              "Text",
+              "Text"
+            ]
+          },
+          "value": {
+            "\\": [
+              "op",
+              {
+                "++": [
+                  {
+                    "()": [
+                      "text",
+                      {
+                        ".": [
+                          {
+                            "()": [
+                              "items",
+                              "op"
+                            ]
+                          },
+                          "head"
+                        ]
+                      }
+                    ]
+                  },
+                  "\" \"",
+                  "op",
+                  "\" \"",
+                  {
+                    "()": [
+                      "text",
+                      {
+                        ".": [
+                          {
+                            "()": [
+                              "items",
+                              "op"
+                            ]
+                          },
+                          "last"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "kind": "Local",
+          "name": "applied",
+          "valueType": "Text",
+          "value": {
+            "++": [
+              {
+                "()": [
+                  {
+                    ".": [
+                      {
+                        "()": [
+                          "items",
+                          "\"()\""
+                        ]
+                      },
+                      "head",
+                      "textOrEmpty",
+                      "fold"
+                    ]
+                  },
+                  "\"\"",
+                  {
+                    "\\": [
+                      "head",
+                      "head"
+                    ]
+                  }
+                ]
+              },
+              "\"[\"",
+              {
+                "()": [
+                  "join",
+                  "\", \"",
+                  {
+                    "()": [
+                      {
+                        ".": [
+                          {
+                            "()": [
+                              "items",
+                              "\"()\""
+                            ]
+                          },
+                          "tail",
+                          "map"
+                        ]
+                      },
+                      "text"
+                    ]
+                  }
+                ]
+              },
+              "\"]\""
+            ]
+          }
+        },
+        {
+          "kind": "Fixed",
+          "name": "value",
+          "valueType": "Text",
+          "value": {
+            "()": [
+              {
+                ".": [
+                  {
+                    "()": [
+                      "guard",
+                      {
+                        "()": [
+                          "form.has",
+                          "\"->\""
+                        ]
+                      }
+                    ]
+                  },
+                  "ifThenElse"
+                ]
+              },
+              {
+                "++": [
+                  "source",
+                  "\" => \"",
+                  {
+                    "()": [
+                      "text",
+                      {
+                        ".": [
+                          {
+                            "()": [
+                              "items",
+                              "\"->\""
+                            ]
+                          },
+                          "last"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "()": [
+                  {
+                    ".": [
+                      {
+                        "()": [
+                          "guard",
+                          {
+                            "()": [
+                              "form.has",
+                              "\"(,)\""
+                            ]
+                          }
+                        ]
+                      },
+                      "ifThenElse"
+                    ]
+                  },
+                  "product",
+                  {
+                    "()": [
+                      {
+                        ".": [
+                          {
+                            "()": [
+                              "guard",
+                              {
+                                "()": [
+                                  "form.has",
+                                  "\"[]\""
+                                ]
+                              }
+                            ]
+                          },
+                          "ifThenElse"
+                        ]
+                      },
+                      {
+                        "++": [
+                          "\"Seq[\"",
+                          {
+                            "()": [
+                              "list",
+                              "\"[]\""
+                            ]
+                          },
+                          "\"]\""
+                        ]
+                      },
+                      {
+                        "()": [
+                          {
+                            ".": [
+                              {
+                                "()": [
+                                  "guard",
+                                  {
+                                    "()": [
+                                      "form.has",
+                                      "\"{}\""
+                                    ]
+                                  }
+                                ]
+                              },
+                              "ifThenElse"
+                            ]
+                          },
+                          {
+                            "()": [
+                              "keyed",
+                              "\"{}\""
+                            ]
+                          },
+                          {
+                            "()": [
+                              {
+                                ".": [
+                                  {
+                                    "()": [
+                                      "guard",
+                                      {
+                                        "()": [
+                                          "form.has",
+                                          "\"[]+\""
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  "ifThenElse"
+                                ]
+                              },
+                              {
+                                "++": [
+                                  "\"mutable.Buffer[\"",
+                                  {
+                                    "()": [
+                                      "list",
+                                      "\"[]+\""
+                                    ]
+                                  },
+                                  "\"]\""
+                                ]
+                              },
+                              {
+                                "()": [
+                                  {
+                                    ".": [
+                                      {
+                                        "()": [
+                                          "guard",
+                                          {
+                                            "()": [
+                                              "form.has",
+                                              "\"{}+\""
+                                            ]
+                                          }
+                                        ]
+                                      },
+                                      "ifThenElse"
+                                    ]
+                                  },
+                                  {
+                                    "++": [
+                                      "\"mutable.\"",
+                                      {
+                                        "()": [
+                                          "keyed",
+                                          "\"{}+\""
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "()": [
+                                      {
+                                        ".": [
+                                          {
+                                            "()": [
+                                              "guard",
+                                              {
+                                                "()": [
+                                                  "form.has",
+                                                  "\"()\""
+                                                ]
+                                              }
+                                            ]
+                                          },
+                                          "ifThenElse"
+                                        ]
+                                      },
+                                      "applied",
+                                      {
+                                        "()": [
+                                          {
+                                            ".": [
+                                              {
+                                                "()": [
+                                                  "guard",
+                                                  {
+                                                    "()": [
+                                                      "form.has",
+                                                      "\"<:\""
+                                                    ]
+                                                  }
+                                                ]
+                                              },
+                                              "ifThenElse"
+                                            ]
+                                          },
+                                          {
+                                            "()": [
+                                              "bound",
+                                              "\"<:\""
+                                            ]
+                                          },
+                                          {
+                                            "()": [
+                                              {
+                                                ".": [
+                                                  {
+                                                    "()": [
+                                                      "guard",
+                                                      {
+                                                        "()": [
+                                                          "form.has",
+                                                          "\">:\""
+                                                        ]
+                                                      }
+                                                    ]
+                                                  },
+                                                  "ifThenElse"
+                                                ]
+                                              },
+                                              {
+                                                "()": [
+                                                  "bound",
+                                                  "\">:\""
+                                                ]
+                                              },
+                                              {
+                                                "()": [
+                                                  "form.textOrEmpty.fold",
+                                                  "\"\"",
+                                                  "named"
+                                                ]
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "domainAspect": {
+    "typeName": {
+      "name": "GenScala",
+      "namePackage": [
+        "draco",
+        "genscala"
+      ]
+    }
+  }
+}

@@ -10,7 +10,7 @@ object GenScala extends App with DracoType {
   override lazy val typeDefinition: TypeDefinition = TypeLoader.loadType(TypeName ("GenScala", _namePackage = Seq ("draco", "genscala")))
   lazy val dracoType: Type[GenScala] = Type[GenScala] (typeDefinition)
 
-  lazy val elementTypeNames: Seq[String] = Seq ()
+  lazy val elementTypeNames: Seq[String] = Seq ("TypeSpellingOf")
 
   lazy val domainType: Domain[GenScala] = Domain[GenScala] (typeDefinition)
 }

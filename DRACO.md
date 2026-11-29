@@ -65,8 +65,14 @@ new corpus data quietly adding to a known tail. See GitHub #62 for the enforced 
 suite does not mean nothing regressed.
 
 **The baselines, originating at `87a2bb9` (2026-08-31).** The last verified full-suite baseline is
+**1333 tests / 96 suites**, verified by Dev on 2026-11-29 for the definition-backed Scala type-form renderer (record
+`git-record-2026-11-29-0943`): `genscala.TypeSpellingOf` spells a type form for Scala, deriving the new `scalatarget.Spelling`, and the engine's
+`scalaType` delegates to it, every generated file unchanged; fifteen tests added (TypeSpellingOfTest's five, the 96th suite, and the five per-type
+gates of each of the two new corpus types); parse scope 134 + 73, surface losses 0 across 207 types, 134 aspect sections, GenDrake 132 of 132, the
+`Scala TypeForm over` line read by the gate grep's `TypeForm over`; its direct run 1333 / 97 including discovery, green on its second run (the
+first failed twelve tests on the transform's first name, ambiguous with `gendrake.TypeFormOf`; renamed). First full Dev gate green. Before it:
 **1318 tests / 95 suites**, verified by Dev on 2026-11-29 for the removal of the Scala generator's string-era brace rewrite (record
-`git-record-2026-11-29-0910`): `DracoGenerator.scalaTypeExpression` spells a type leaf as authored but for `draco.drake.Text`, no definition or
+`git-record-2026-11-29-0910`, committed as 2412cce, pushed): `DracoGenerator.scalaTypeExpression` spells a type leaf as authored but for `draco.drake.Text`, no definition or
 generated file changed; one test added (TypeLeafTest), no suite or corpus type, every headline unchanged; its direct run 1318 / 96 including
 discovery, green on its first run. First full Dev gate green. Before it:
 **1317 tests / 95 suites**, verified by Dev on 2026-11-15 for the formals check as a core definition (record
@@ -781,7 +787,7 @@ one at the end) and `gendrake.DefinitionOf` composes the six section transforms 
 the four rendering dependencies DracoAspectOf receives, through `definitionText`. `Drake.emit` is its
 three guards (a duplicate or malformed payload field, a discriminator — refused before anything
 renders) and that one call; what stays hand-written on the drake side is the guards and the
-renderers the transforms call back into (GitHub #11). Drake output only, as above. The first RENDERER crossed on
+renderers the transforms call back into (GitHub #11). Drake output only, as above (the Scala side began on 2026-11-29: `genscala.TypeSpellingOf`, deriving `scalatarget.Spelling`, spells a type form for Scala and the engine's `scalaType` delegates to it). The first RENDERER crossed on
 2026-11-11: `gendrake.TypeFormOf` maps a type form (a name leaf or one of the nine tree nodes) onto drake's spelling,
 recursively, deriving `draketarget.Surface`; the emitter's `drakeType` delegates to it, and `TypeForm.neutral` stays
 as the text of a tree for every other reader. The operator fixity table the parser and the expression renderer read is
@@ -1441,7 +1447,8 @@ claims against the code rather than treating a historical audit as permanent val
   After it: Dracon's `keys` and `compact`, the inspections the value-tree refusal needs (record `git-record-2026-11-14-2149`; committed by Dev as 101ea48 on 2026-11-14 after the gate of 1293 green, pushed).
   After it: the value-tree refusal as the definition `gendrake.ValueRefusalOf` (record `git-record-2026-11-14-2202`; committed by Dev as 980de86 on 2026-11-14 after the gate of 1305 green, pushed).
   After it: the formals check as the core definition `draco.FormalsRefusalOf` (record `git-record-2026-11-15-0916`; committed by Dev as 8d06c4e on 2026-11-15 after the gate of 1317 green, pushed, journal chapters 140–142 in the same commit).
-  After it: the Scala generator's string-era brace rewrite removed (record `git-record-2026-11-29-0910`; direct run 1318 green, Dev's gate of 1318 green on 2026-11-29, commit pending).
+  After it: the Scala generator's string-era brace rewrite removed (record `git-record-2026-11-29-0910`; committed by Dev as 2412cce on 2026-11-29 after the gate of 1318 green, pushed).
+  After it: the Scala type-form renderer as the definition `genscala.TypeSpellingOf` (record `git-record-2026-11-29-0943`; direct run 1333 green, Dev's gate of 1333 green on 2026-11-29, commit pending).
   Before it, 2026-11-10 after the single type-form renderer (record `git-record-2026-11-10-1714`, committed by Dev as e8dbd11 after his gate of 1200 green, pushed): the emitter's string-era type
   respelling removed, sentient Path authored `Primal([Waypoint])`, `TypeLeafTest` asserting every type leaf is a name, #11 open.
   Before it, the same day, after the definition-backed assembly of the drake surface (record `git-record-2026-11-10-1527`):
@@ -1592,6 +1599,10 @@ auto-memory, `.claude`/`.draco` settings) lives outside this file.
   the parser stops the binder list at the actor section's word. Name it `reason` (RefusalOf, 2026-11-14).
 - **`now` is a reserved word everywhere, including as a binding name.** A body binding called `now` is
   read as the strictness marker; name the thing `wave`, `current`, anything else (2026-10-12).
+- **A new definition's simple name must be unique across the ontology, or every bare reference to it fails.** A body
+  leaf resolves by unique lookup with no own-package precedence, so `genscala.TypeFormOf` beside `gendrake.TypeFormOf`
+  failed twelve tests on the first direct run (2026-11-29) and was renamed `TypeSpellingOf`. Grep the corpus for the
+  simple name before proposing one; the CLIs do not see it, the two-stage loader and the scoped gates do.
 - **A self-declaration is keyed by name and package, parameters free.** `Format(F)` self-declares as
   `domain draco format Format`, as its members point at it; a rule comparing the whole structural TypeName
   refuses the corpus's own parameterized domain and everything deriving from it (the endogenous run found
@@ -2912,6 +2923,23 @@ comments beside it corrected. TypeLeafTest +1: no type leaf in the test resource
 and tree spellings. No definition, JSON or generated Scala change; no suite, corpus type or grep line added. NOT BUILT:
 `genscala.TypeFormOf`, the renderer as a definition, whose own design question is what a Scala-side transform derives. Direct
 run: 1318 tests / 96 suites including discovery, zero failed, canceled, ignored, pending or aborted, green on its first run,
-every headline unchanged; the tree afterwards held the intended changes only. Dev's first full gate on 2026-11-29: 1318 tests, zero failed, canceled, ignored or pending, every headline unchanged, green on its first run; the baseline is 1318 / 95. Next on this thread, none
+every headline unchanged; the tree afterwards held the intended changes only. Dev's first full gate on 2026-11-29: 1318 tests, zero failed, canceled, ignored or pending, every headline unchanged, green on its first run; the baseline is 1318 / 95. Committed by Dev as 2412cce and pushed the same day (8d06c4e..2412cce). Next on this thread, none
 accepted. The journal is current through chapter 142. EgoActor and scripts/inspect-type.scala observed only; activation and
 .dcon deferred; PON suspended.
+
+**The Scala target's type-form renderer is a definition (2026-11-29, Claude Code; GitHub #11, the issue open).** The next
+related point after 2412cce. MEASURED: `scalaType`, 22 lines over the nine node kinds with three callers inside the engine;
+`draco.scalatarget` held nothing a Scala-side transform could derive. Dev accepted "Accepted, build it". BUILT:
+`scalatarget.Spelling` (`Primal(Text)`, factory `par value Text`, listed by ScalaTarget) and `genscala.TypeSpellingOf`
+(factory `par form Dracon`, deriving Spelling; the nine nodes as the engine spelled them and a leaf as authored but for
+`draco.drake.Text`), the first member of GenScala; `scalaType` is one call to it and `scalaTypeExpression` is removed. The §6
+generation order followed, the generated files stable; `DrakeCLI check` reads drift 0. THE NAME: recommended and first built
+as `genscala.TypeFormOf`; the first direct run failed 12 of 1333 on one cause, the simple name now ambiguous with
+`gendrake.TypeFormOf` under unique lookup (§6); Dev accepted the rename ("Accepted, rename it"), nothing committed touched.
+ONE DIFFERENCE: a node that is none of the nine yields the empty text where the hand-written match raised.
+`genscala.TypeSpellingOfTest` (5) is the 96th suite and compares all 2350 type forms of the corpus with a reference kept in
+the test. Two corpus types added: parse scope 134 + 73, surface losses 0 across 207 types, 134 aspect sections, GenDrake 132
+of 132; the new `Scala TypeForm over` line is read by the gate grep's existing `TypeForm over`. Second direct run: 1333 tests /
+97 suites including discovery, zero failed, canceled, ignored, pending or aborted; the tree afterwards held the intended
+changes only. Dev's first full gate on 2026-11-29: 1333 tests, zero failed, canceled, ignored or pending, every headline matching the direct run, the new `Scala TypeForm over` line as expected, green on its first run; the baseline is 1333 / 96. Next on this thread, none accepted. The journal is current through chapter 142. EgoActor and
+scripts/inspect-type.scala observed only; activation and .dcon deferred; PON suspended.

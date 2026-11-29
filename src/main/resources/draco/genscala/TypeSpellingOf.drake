@@ -1,0 +1,21 @@
+type TypeSpellingOf from draco scalatarget Spelling
+  factory
+    parameters
+      par form Dracon
+    body
+      loc form Dracon _form
+      loc items (Text -> [Dracon]) \key -> form.field(key).itemsOrEmpty.fold([], \members -> members)
+      loc text (Dracon -> Text) \member -> TypeSpellingOf(member).value
+      loc list (Text -> Text) \key -> join(", ", items(key).map(text))
+      loc named (Text -> Text) \name -> guard(name == "draco.drake.Text").ifThenElse("String", name)
+      loc source Text guard(items("->").head.has("->")).ifThenElse("(" ++ text(items("->").head) ++ ")", text(items("->").head))
+      loc product Text guard(items("(,)").isEmpty).ifThenElse("Unit", "(" ++ list("(,)") ++ ")")
+      loc keyed (Text -> Text) \key -> guard(items(key).size == 1).ifThenElse("Set[" ++ list(key) ++ "]", "Map[" ++ list(key) ++ "]")
+      loc bound (Text -> Text) \op -> text(items(op).head) ++ " " ++ op ++ " " ++ text(items(op).last)
+      loc applied Text items("()").head.textOrEmpty.fold("", \head -> head) ++ "[" ++ join(", ", items("()").tail.map(text)) ++ "]"
+      fix value Text guard(form.has("->")).ifThenElse(source ++ " => " ++ text(items("->").last), guard(form.has("(,)")).ifThenElse(product, guard(form.has("[]")).ifThenElse("Seq[" ++ list("[]") ++ "]", guard(form.has("{}")).ifThenElse(keyed("{}"), guard(form.has("[]+")).ifThenElse("mutable.Buffer[" ++ list("[]+") ++ "]", guard(form.has("{}+")).ifThenElse("mutable." ++ keyed("{}+"), guard(form.has("()")).ifThenElse(applied, guard(form.has("<:")).ifThenElse(bound("<:"), guard(form.has(">:")).ifThenElse(bound(">:"), form.textOrEmpty.fold("", named))))))))))
+uses [
+  draco drake Text
+  draco format dracon Dracon
+]
+domain draco genscala GenScala

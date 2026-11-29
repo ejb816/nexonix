@@ -1,0 +1,8 @@
+type Spelling from draco Primal(draco.drake.Text)
+  factory
+    parameters
+      par value Text
+uses [
+  draco drake Text
+]
+domain draco scalatarget ScalaTarget
