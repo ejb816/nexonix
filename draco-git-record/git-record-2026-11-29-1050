@@ -1,0 +1,59 @@
+The Scala target's symbol table is a definition: scalatarget.Symbols, read by the engine's expression renderer (GitHub #11)
+
+OWNING ISSUE: GitHub #11 (open; stays open). Nothing on the tracker was touched.
+
+WHY. After 4aa4a87 the Scala expression renderer read one more private table of the engine, `scalaSymbols`: six declared
+names a value may apply (drake.dlt SYMBOLS), each with a function from the rendered arguments to Scala text, looked up
+once in `render` before the ordinary `f(a, b)` spelling. The renderer cannot cross to a definition until both of its
+tables have. MEASURED: the corpus applies `guard` 130 times, `join` 34, `presence` 11, `add` 5, `progression` and `cons`
+once each; `bracket` (3) is not a row, being spelled from the argument trees. The design question — whether a table of
+functions can be authored in drake — was PROBED with the compiled parser before recommending: a lambda inside a pair
+inside a list literal comes back a full tree, the Scala fragments as quoted literals, which HostTextTest does not read as
+host syntax. Dev accepted "Accepted, build it".
+
+WHAT.
+- New trio `draco.scalatarget.Symbols`: the globals `spellings` (six pairs of a name and a `[Text] -> Text` lambda, in
+  the order join, presence, progression, cons, add, guard, each spelling what the hand-written row spelled) and `table`,
+  their map; two helper globals for `join`, `spaced` (a text containing whitespace) and `operand` (such a text
+  parenthesized), where the engine wrote a host placeholder lambda. Authored in drake with its `uses` record, JSON
+  `DrakeCLI parse`, Scala `GeneratorCLI generate`; listed by ScalaTarget. The simple name was checked unique (§6).
+- DracoGenerator.scala: `scalaSymbols` is `draco.scalatarget.Symbols.table`, lazily, typed `Seq[String] => String` where
+  the private table said Vector; `render` untouched; the rows' comments are kept as one comment above it.
+- The §6 generation order was followed; the generated files are stable on the recompiled engine. `DrakeCLI check` reads
+  drift 0 over main and mods.
+- `scalatarget.SymbolsTest` (4), the 98th suite: the six names; each row's spelling; the live generator's output for each
+  name; a head outside the table as an ordinary application and `bracket` keeping its block. DraconTest's pinned
+  ScalaTarget member list gains Symbols.
+- No other definition, JSON or generated Scala changes; no new grep line.
+
+ONE CORRECTION WHILE BUILDING. The first authored surface wrote the function type inside the pair and the map with a
+redundant pair of parentheses (`(Text, ([Text] -> Text))`); the parser dissolves it and `DrakeCLI check` reported one
+surface drift. The surface is the emitter's (`(Text, [Text] -> Text)`); the JSON is identical. The two points not probed
+at the recommendation — the `join` row and the function-valued map type — generated and compiled as written, and the
+delegation needed no adaptation.
+
+NOT BUILT. `bracketBlock` and the renderer itself.
+
+DIRECT RUN. Overlay of the 4aa4a87 classes with current main, mods and test resources on the loader roots: 1351 tests /
+99 suites including discovery, zero failed, canceled, ignored, pending or aborted, green on its first run. Headlines that
+move, by the one corpus type: parse scope 136 + 73 with 0 held back, surface losses 0 across 209 types, domain and draco
+aspect probes 136, GenDrake 134 of 134, 102 records, Definition 209 surfaces from 563 sections, Element 1222 (1475
+lines), Expression 753 (560 trees, 193 leaves), Slot 1210 (101 arrows), TypeForm and Scala TypeForm 2376 (557 trees, 1819
+leaves), type leaves 1819, host text 21 of 3440 in the 11 named seams, Refusal 209 definitions with 0 refused.
+Unchanged: rule 24, actor 15, 4 codec sections, Formal 36 (33 lists, 7 bounded), example gate 48 / 0, scenario 23 clean,
+the forest 1 of 2, the PON pair 42 and 7 as suspended, the rete finding categorical. The tree afterwards held the
+intended changes only.
+
+DEV'S GATE: 1351 tests on 2026-11-29, zero failed, canceled, ignored or pending, green on its first run; every headline
+matching the direct run. The baseline is 1351 tests / 98 suites.
+
+This record also folds 4aa4a87 (the Scala precedence table; pushed 0865957..4aa4a87, 14 files) into the shared
+documents. JOURNAL. Brought current through chapter 145 in this commit, Dev answering the commit question with "Journal first":
+chapters 143–145 cover the session from the open turn of chapter 142 through this increment's verified gate, from its
+original record (31 records, 16 Dev messages and 15 final replies, 15 completed exchanges, the answer itself the open
+turn; two compaction boundaries, originals on both sides of each; every record matched on uuid, timestamp and text
+hash), with the extract and audit draco-dev-journal/sources/claude-2026-11-15-to-29-session-2-continued. The introduction's
+count, checkpoint paragraph and index are updated; the draco-docs-synced-through markers in DRACO.md and README.md
+advance to chapter 145, each chapter's Status read against both.
+
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>

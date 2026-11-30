@@ -1,0 +1,309 @@
+{
+  "typeName": {
+    "name": "Symbols",
+    "namePackage": [
+      "draco",
+      "scalatarget"
+    ]
+  },
+  "uses": [
+    {
+      "name": "Text",
+      "namePackage": [
+        "draco",
+        "drake"
+      ]
+    }
+  ],
+  "dracoAspect": {
+    "globalElements": [
+      {
+        "kind": "Fixed",
+        "name": "spaced",
+        "valueType": {
+          "->": [
+            "Text",
+            "Boolean"
+          ]
+        },
+        "value": {
+          "\\": [
+            "text",
+            {
+              "()": [
+                "text.exists",
+                {
+                  "\\": [
+                    "c",
+                    "c.isWhitespace"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "kind": "Fixed",
+        "name": "operand",
+        "valueType": {
+          "->": [
+            "Text",
+            "Text"
+          ]
+        },
+        "value": {
+          "\\": [
+            "text",
+            {
+              "()": [
+                {
+                  ".": [
+                    {
+                      "()": [
+                        "guard",
+                        {
+                          "()": [
+                            "spaced",
+                            "text"
+                          ]
+                        }
+                      ]
+                    },
+                    "ifThenElse"
+                  ]
+                },
+                {
+                  "++": [
+                    "\"(\"",
+                    "text",
+                    "\")\""
+                  ]
+                },
+                "text"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "kind": "Fixed",
+        "name": "spellings",
+        "valueType": {
+          "[]": [
+            {
+              "(,)": [
+                "Text",
+                {
+                  "->": [
+                    {
+                      "[]": [
+                        "Text"
+                      ]
+                    },
+                    "Text"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "value": {
+          "[]": [
+            {
+              "(,)": [
+                "\"join\"",
+                {
+                  "\\": [
+                    "args",
+                    {
+                      "++": [
+                        {
+                          "()": [
+                            "operand",
+                            {
+                              "()": [
+                                "args",
+                                "1"
+                              ]
+                            }
+                          ]
+                        },
+                        "\".mkString(\"",
+                        {
+                          "()": [
+                            "args",
+                            "0"
+                          ]
+                        },
+                        "\")\""
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "(,)": [
+                "\"presence\"",
+                {
+                  "\\": [
+                    "args",
+                    {
+                      "++": [
+                        "\"(\"",
+                        {
+                          "()": [
+                            "args",
+                            "0"
+                          ]
+                        },
+                        "\" match { case Some(v) => draco.drake.Present(v); case None => draco.drake.Absent() })\""
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "(,)": [
+                "\"progression\"",
+                {
+                  "\\": [
+                    "args",
+                    {
+                      "++": [
+                        "\"LazyList.from(\"",
+                        {
+                          "()": [
+                            "args",
+                            "0"
+                          ]
+                        },
+                        "\", \"",
+                        {
+                          "()": [
+                            "args",
+                            "1"
+                          ]
+                        },
+                        "\")\""
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "(,)": [
+                "\"cons\"",
+                {
+                  "\\": [
+                    "args",
+                    {
+                      "++": [
+                        "\"LazyList.cons(\"",
+                        {
+                          "()": [
+                            "args",
+                            "0"
+                          ]
+                        },
+                        "\", LazyList.from(\"",
+                        {
+                          "()": [
+                            "args",
+                            "1"
+                          ]
+                        },
+                        "\"))\""
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "(,)": [
+                "\"add\"",
+                {
+                  "\\": [
+                    "args",
+                    {
+                      "++": [
+                        {
+                          "()": [
+                            "args",
+                            "0"
+                          ]
+                        },
+                        "\" += \"",
+                        {
+                          "()": [
+                            "args",
+                            "1"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "(,)": [
+                "\"guard\"",
+                {
+                  "\\": [
+                    "args",
+                    {
+                      "++": [
+                        "\"(if (\"",
+                        {
+                          "()": [
+                            "args",
+                            "0"
+                          ]
+                        },
+                        "\") draco.drake.Present[Unit](()) else draco.drake.Absent[Unit]())\""
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "kind": "Fixed",
+        "name": "table",
+        "valueType": {
+          "{}": [
+            "Text",
+            {
+              "->": [
+                {
+                  "[]": [
+                    "Text"
+                  ]
+                },
+                "Text"
+              ]
+            }
+          ]
+        },
+        "value": "spellings.toMap"
+      }
+    ]
+  },
+  "domainAspect": {
+    "typeName": {
+      "name": "ScalaTarget",
+      "namePackage": [
+        "draco",
+        "scalatarget"
+      ]
+    }
+  }
+}

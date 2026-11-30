@@ -342,7 +342,10 @@ output migration, not a migration of Scala source generation. Rule and actor sec
 remain hand-written. Codec payload lists now parse and emit; other codec-aspect clauses
 remain unsupported.
 `DomainLineOf` and `DomainLine` are retained as
-compatibility helpers, not the complete domain-aspect API. `GenScala` holds its first member since 2026-11-29 (`TypeSpellingOf`, the Scala spelling of a type form, deriving `scalatarget.Spelling`) and nothing else yet,
+compatibility helpers, not the complete domain-aspect API. `GenScala` holds its first member since 2026-11-29 (`TypeSpellingOf`, the Scala spelling of a type form, deriving `scalatarget.Spelling`) and nothing else yet;
+the two tables the engine's Scala expression renderer reads are definitions of the target since the same day
+(`scalatarget.Precedence`, the fourteen infix operators with Scala's level for each, and `scalatarget.Symbols`, the six
+declared names with their Scala spellings),
 and the six-way dispatch in `DracoGenerator` is its transform types, unwritten. `DrakeTarget` exists beside `Drake` so that what
 is learned targeting other languages can be turned on the definition language itself.
 
@@ -833,7 +836,10 @@ link checker are version-controlled alongside these documents. Either agent can
 read the skill directly from the checkout; automatic discovery is not required.
 Other `.draco` contents, including local settings and worktrees, remain ignored.
 
-Journal coverage reaches chapter 142 (November 15, 2026): chapters 140–142 continue the same session through the
+Journal coverage reaches chapter 145 (November 29, 2026): chapters 143–145 continue the same session through the
+formals check's commit and the first four increments on the Scala side — the brace rewrite removed, the type-form
+renderer, the precedence table and the symbol table as definitions — with their own extract and audit.
+Chapters 140–142 continue it through the
 element refusals as data and the formals check as a core definition, with their own extract and audit.
 Chapters 137–139 continue it through a
 method's formals on TypeElement, the refusals ahead of rendering and the failure form as data, with their own
@@ -887,7 +893,7 @@ figure unchanged: Create and Update as verbs over the abstract Latent shape, and
 moved into four Editor-domain rules over an Accepted fact, the actor thinned to a membrane and codec
 eligibility made transitive.
 
-<!-- draco-docs-synced-through: chapter 142 -->
+<!-- draco-docs-synced-through: chapter 145 -->
 
 Role slots now carry `Presence(RuleAspect)` and `Presence(ActorAspect)`. The containing
 record omits an Absent field and writes a Present aspect directly as its existing JSON

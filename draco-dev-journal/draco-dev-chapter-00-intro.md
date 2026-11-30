@@ -1,6 +1,6 @@
 # Draco Dev Journal — Introduction
 
-This journal documents the collaborative development of Draco, a self-describing domain-driven rule engine, across 142 chapters of development sessions between March 22 and November 15, 2026. An earlier session predating the journal (where initial companion object consistency work began) is referenced in Chapter 2 but was not captured. The sessions record Dev (the framework's creator) working with Claude and, in the latest chapters, Codex, capturing not just the code changes but the reasoning, missteps, and discoveries along the way. Chapters disclose where missing dialogue requires a factual summary instead.
+This journal documents the collaborative development of Draco, a self-describing domain-driven rule engine, across 145 chapters of development sessions between March 22 and November 29, 2026. An earlier session predating the journal (where initial companion object consistency work began) is referenced in Chapter 2 but was not captured. The sessions record Dev (the framework's creator) working with Claude and, in the latest chapters, Codex, capturing not just the code changes but the reasoning, missteps, and discoveries along the way. Chapters disclose where missing dialogue requires a factual summary instead.
 
 ## Journal Conventions
 
@@ -10,6 +10,18 @@ chapters 105–112. Original records survive both observed compactions. A separa
 Claude extract closes the prior handoff boundary. The journal includes the initial premature
 handoff claim, Dev’s challenge and Codex’s correction; this repair’s final reply lies outside
 the frozen prefix. Bounded recoverability does not establish completeness beyond that prefix.
+
+**November 29 integrity checkpoint:** Chapters 143–145 continue the same session from the open turn
+of chapter 142 — the formals check committed with chapters 140–142, then, after a rest of two weeks,
+four increments under GitHub #11 on the Scala side (the string-era brace rewrite removed, the
+type-form renderer as `genscala.TypeSpellingOf` after a first name that was not unique, the
+precedence table and the symbol table as definitions) — from its own record
+([retrieval audit](sources/claude-2026-11-15-to-29-session-2-continued-audit.md)): 31 records, 16 Dev
+messages and 15 final replies, 15 completed exchanges and one open turn — Dev's fourth "Journal
+first", asked after the gate of the fourth increment and before its commit. Two compaction
+boundaries are observed, each directly after a Dev message; original messages survive on both sides
+and no summary supplies a quotation. The session was still open when the extract was frozen, so the
+reply to the open turn is not journaled.
 
 **November 15 integrity checkpoint:** Chapters 140–142 continue the same session from the open turn
 of chapter 139 through five more increments under GitHub #11 — the element refusals as data (a kind
@@ -793,3 +805,15 @@ The block-value refusal is data at 6e475be (1292); Dracon gains `keys` and `comp
 ### [Chapter 142 - The Value-Tree Refusal, and the Formals Check in Core](draco-dev-chapter-142.md)
 
 `gendrake.ValueRefusalOf` at 980de86 (1305). The formals check becomes `draco.FormalsRefusalOf` (direct run 1317, Dev's gate not yet run at the chapter's close). Dev answers "Journal first".
+
+### [Chapter 143 - The Formals Check Committed, and the Scala Generator's Brace Rewrite Removed](draco-dev-chapter-143.md)
+
+Chapters 140–142 ride in 8d06c4e with the formals check (1317). Two weeks later the Scala generator's string-era brace rewrite is removed at 2412cce (1318), the first increment on the Scala side.
+
+### [Chapter 144 - The Scala Type-Form Renderer, and a Name That Was Not Unique](draco-dev-chapter-144.md)
+
+Built as `genscala.TypeFormOf`, the renderer fails twelve tests on a name ambiguous with `gendrake.TypeFormOf`; renamed `genscala.TypeSpellingOf`, deriving the new `scalatarget.Spelling`, at 0865957 (1333).
+
+### [Chapter 145 - The Scala Target's Two Tables: Precedence and Symbols](draco-dev-chapter-145.md)
+
+`scalatarget.Precedence` at 4aa4a87 (1342). `scalatarget.Symbols` passes Dev's gate of 1351 (uncommitted at the chapter's close). Dev answers "Journal first".

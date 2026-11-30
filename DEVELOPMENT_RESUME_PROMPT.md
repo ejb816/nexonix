@@ -22,7 +22,9 @@ written on November 14 when I answered a recommendation with "Journal first"; ch
 sources/claude-2026-11-14-session-2-continued) cover it through the failure form's verified gate, written the same day before its
 commit when I again answered "Journal first". Chapters 140–142 (extract and audit
 sources/claude-2026-11-14-to-15-session-2-continued) cover it through the formals check's direct run, written on November 15 before
-its gate when I answered "Journal first" a third time. Coverage is current through chapter 142 and only what followed that answer is not journaled.
+its gate when I answered "Journal first" a third time. Chapters 143–145 (extract and audit
+sources/claude-2026-11-15-to-29-session-2-continued) cover it through the Scala symbol table's verified gate, written on November 29 before
+its commit when I answered "Journal first" a fourth time. Coverage is current through chapter 145 and only what followed that answer is not journaled.
 
 DEVELOPMENT RESUMES WHEN I SAY SO. Preserved and NOT accepted: the assembly of the drake surface as a definition
 (draketarget.DefinitionText owning the order of the six sections, gendrake.DefinitionOf composing the six transforms,
@@ -180,6 +182,9 @@ including discovery and my full gate passed 1333 tests on November 29, the basel
 pushed it (2412cce..0865957). I then accepted the next point: the Scala operator precedence table as the definition
 draco.scalatarget.Precedence, read by the engine's expression renderer (record git-record-2026-11-29-1033). Its direct run passed
 1342 tests / 98 suites including discovery and my full gate passed 1342 tests on November 29, the baseline 1342 tests / 97 suites.
+I committed it as 4aa4a87 and pushed it (0865957..4aa4a87). I then accepted the next point: the Scala symbol table as the
+definition draco.scalatarget.Symbols, read by the engine's expression renderer (record git-record-2026-11-29-1050). Its direct run
+passed 1351 tests / 99 suites including discovery and my full gate passed 1351 tests on November 29, the baseline 1351 tests / 98 suites.
 Check `git log` and the handoff for whether its commit and its push happened; if not, settle that with me first.
 
 WHEN DEVELOPMENT RESUMES: bring ONE recommendation — a design point behind the assembly, or another of the 22 open issues — with its owning

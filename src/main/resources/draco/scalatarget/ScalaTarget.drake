@@ -5,4 +5,5 @@ domain draco scalatarget ScalaTarget
     HostBindings
     Spelling
     Precedence
+    Symbols
   ]

@@ -28,7 +28,8 @@
       "CirceCodecs",
       "HostBindings",
       "Spelling",
-      "Precedence"
+      "Precedence",
+      "Symbols"
     ]
   }
 }

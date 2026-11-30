@@ -333,28 +333,14 @@ object DracoGenerator extends App {
   private def scalaType (form: Json) : String =
     draco.genscala.TypeSpellingOf(draco.format.dracon.Dracon(form)).value
 
-  private lazy val scalaSymbols: Map[String, Vector[String] => String] = Map(
-    // A compound sequence operand (a `++` run) is parenthesized, or mkString binds to
-    // its last piece alone (2026-09-20: `join(".", namePackage ++ [name])`).
-    "join" -> { args => val xs = args(1); val operand = if (xs.exists(_.isWhitespace)) s"($xs)" else xs; s"$operand.mkString(${args(0)})" },
-    // `presence x` (drake.dlt SYMBOLS, 2026-09-18): the host's optional value as a Presence,
-    // the ONE conversion at the host boundary; a `match` so that both branches are typed
-    // against the declared result and `Absent()` infers its parameter from it.
-    "presence" -> { args => s"(${args(0)} match { case Some(v) => draco.drake.Present(v); case None => draco.drake.Absent() })" },
-    // `[T]` is the LAZY sequence, unboundedness in the value (Dev, 2026-09-20) — Haskell's list.
-    // The ScalaTarget's Seq is strict, so the two ways a definition BUILDS one lazily are
-    // symbols spelled with LazyList, whose values are Seqs: `progression(start, step)`, the
-    // unbounded arithmetic sequence, and `cons(x, xs)`, whose tail is by-name — LazyList.from
-    // returns a LazyList unchanged and wraps any other Seq lazily.
-    "progression" -> { args => s"LazyList.from(${args(0)}, ${args(1)})" },
-    "cons"        -> { args => s"LazyList.cons(${args(0)}, LazyList.from(${args(1)}))" },
-    // `add(xs, x)` — the one operation a `+` collection grants (drake.dlt SYMBOLS,
-    // 2026-09-20): in place, the same call on a Buffer and on a mutable Set.
-    "add"         -> { args => s"${args(0)} += ${args(1)}" },
-    // `guard(b)` (drake.dlt SYMBOLS, 2026-09-20): a truth as a PRESENCE OF NOTHING — Haskell's
-    // guard — the one bridge from a host Boolean to `ifThenElse`, which dispatches on Presence.
-    "guard"       -> { args => s"(if (${args(0)}) draco.drake.Present[Unit](()) else draco.drake.Absent[Unit]())" }
-  )
+  // The table is the definition `scalatarget.Symbols` since 2026-11-29 (GitHub #11): six declared
+  // names — `join` (Haskell's intercalate, a compound sequence operand parenthesized), `presence`
+  // (the host's optional value as a Presence, the one conversion at the host boundary),
+  // `progression` and `cons` (the two lazy builders of a `[T]`, spelled with LazyList), `add`
+  // (the one operation a `+` collection grants) and `guard` (a truth as a presence of nothing) —
+  // each with the function from its rendered arguments to Scala text. `bracket` is not a row: it
+  // is spelled from the argument trees (`bracketBlock`).
+  private lazy val scalaSymbols: Map[String, Seq[String] => String] = draco.scalatarget.Symbols.table
 
   /** A tree in a String-typed slot denotes its SURFACE TEXT and renders quoted (the
     * exemplar is TypeElement's own valueType) — except a `++` concatenation or a `()`
