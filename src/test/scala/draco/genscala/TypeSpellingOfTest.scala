@@ -89,7 +89,7 @@ class TypeSpellingOfTest extends AnyFunSuite with PersistentTestLog {
       _dracoAspect = DracoAspect(_derivation = Seq(Dracon(node("{}", leaf("K"), leaf("V"))))))
     assert(DracoGenerator.generate(td).contains("trait Carrier extends Map[K, V]"))
     // GenScala lists its first member, and ScalaTarget the text it derives
-    assert(GenScala.elementTypeNames == Seq("TypeSpellingOf"))
+    assert(GenScala.elementTypeNames.head == "TypeSpellingOf")
     assert(draco.scalatarget.ScalaTarget.elementTypeNames.contains("Spelling"))
   }
 

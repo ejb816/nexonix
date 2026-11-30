@@ -1,0 +1,68 @@
+The Scala target's expression renderer is a definition: genscala.ValueSpellingOf, deriving scalatarget.Spelling, read by the engine's expression (GitHub #11)
+
+OWNING ISSUE: GitHub #11 (open; stays open). Nothing on the tracker was touched.
+
+WHY. After 370ad89 both tables the Scala expression renderer reads were definitions (`scalatarget.Precedence`,
+`scalatarget.Symbols`), and what the engine still held by hand was the renderer: `render` (eight structural nodes and the
+fourteen infix operators), `scalaParenthesized` (the minimal pair by Scala's precedence), `bracketBlock` (the try/finally
+block of `bracket`, spelled from the argument trees) and two refusals raised from inside the rendering — about 55 lines,
+called at 26 sites of the engine. MEASURED: 781 values in the main and mods corpus, 3 of them carrying a `bracket`. Dev
+accepted "Accepted, build it" on one trio, `bracket` included (it can sit at any depth, so it cannot stay in the engine
+once the recursion moves), with the refusal made ahead of rendering by the existing `gendrake.ValueRefusalOf`.
+
+WHAT.
+- New trio `draco.genscala.ValueSpellingOf`, the second member of GenScala: factory `node`, `parent`, `index`, `count`,
+  deriving `scalatarget.Spelling`. The operator is the node's one key (`Dracon.keys`); each operand is spelled under its
+  operator at its position; `paired` is the hand-written rule over `Precedence.table` (under an infix parent a looser
+  child, or an equally tight one that is not the first, and a lambda or arrow always; as the receiver of a path or the
+  head of an application, any of those); an application's head is looked up in `Symbols.table` before the ordinary
+  `f(a, b)`; `bracket` with three arguments is the block, the resource named by the `use` lambda's parameter. Authored in
+  drake with its `uses` record, JSON `DrakeCLI parse`, Scala `GeneratorCLI generate`; listed by GenScala. The simple name
+  was checked unique before it was proposed (`ExpressionOf` is gendrake's).
+- DracoGenerator.scala: `expression` raises the first reason of `gendrake.ValueRefusalOf` and is then one call to the
+  definition; `render`, `scalaParenthesized`, `bracketBlock` and the two private table values `scalaPrecedence` and
+  `scalaSymbols` are removed (the file is 83 lines shorter). Its 26 callers are untouched.
+- The §6 generation order was followed (the new definition generated and compiled, then GenScala and the engine); the
+  generated files are stable on the recompiled engine. `DrakeCLI check` reads drift 0 over main and mods.
+- `genscala.ValueSpellingOfTest` (6), the 99th suite: each node's spelling; the minimal pairs; `bracket` in its four
+  shapes and nested; the lazy single read; the live generator and its refusals; and every value of the corpus compared
+  with a reference kept in the test, the hand-written renderer as it stood at 370ad89, and with the live engine.
+  TypeSpellingOfTest's pinned GenScala member list reads its first member.
+- No other definition, JSON or generated Scala changes. The new `Scala Expression over` line is read by the gate grep's
+  existing `Expression over`.
+
+DIFFERENCES. A value outside the tree language is refused before anything renders, as an IllegalArgumentException with
+`gendrake.ValueRefusalOf`'s message — the prefix reads `Drake.expression:` where the engine wrote
+`DracoGenerator.expression:`, the tree language being one whatever the target (flagged at the recommendation; no existing
+test changed for it). Called directly, the definition yields the empty text for a node outside the language, where the
+hand-written match raised.
+
+NOT AS FEARED. The two points not probed at the recommendation — the block's braces and `try`/`finally` as quoted
+literals, and the Text-slot quoting rule (§6) — forced no shape change: the surface parsed to full trees, generated and
+compiled as first authored, and HostTextTest's seam counts do not move.
+
+DIRECT RUN. Overlay of the 370ad89 classes with current main and mods resources, test resources on a loader root of their
+own: 1362 tests / 100 suites including discovery, zero failed, canceled, ignored, pending or aborted, on its second run.
+The first failed three ScenarioGenTest tests through the harness (test resources off the loader roots, 1359 / 3); nothing
+in the tree changed between the two. Headlines that move, by the one corpus type: parse scope 137 + 73 with 0 held back,
+surface losses 0 across 210 types, domain and draco aspect probes 137, GenDrake 135 of 135, 103 records, Definition 210
+surfaces from 566 sections, Element 1251 (1504 lines), Expression 781 (580 trees, 201 leaves), Slot 1240 (108 arrows),
+TypeForm and Scala TypeForm 2426 (567 trees, 1859 leaves), type leaves 1859, host text 21 of 3718 in the 11 named seams,
+Refusal 210 definitions with 0 refused; new, `Scala Expression over the corpus: 781 values spelled in 210 definitions (580
+trees, 201 leaves, 3 with a bracket), 0 differing`. Unchanged: rule 24, actor 15, 4 codec sections, Formal 36 (33 lists,
+7 bounded), example gate 48 / 0, scenario 23 clean, the forest 1 of 2, the PON pair 42 and 7 as suspended, the rete
+finding categorical. The tree afterwards held the intended changes only.
+
+DEV'S GATE: 1362 tests on 2026-11-30, zero failed, canceled, ignored or pending, green on its first run; every headline
+matching the direct run, the new `Scala Expression over` line as expected. The baseline is 1362 tests / 99 suites.
+
+This record also folds 370ad89 (the Scala symbol table and journal chapters 143–145; pushed 4aa4a87..370ad89, 21 files)
+into the shared documents. JOURNAL. Brought current through chapter 146 in this commit, Dev answering the journal
+question with "Journal first": chapter 146 covers the session from the open turn of chapter 145 through this increment's
+verified gate, from its original record (9 records, 5 Dev messages and 4 final replies, 4 completed exchanges, the
+answer itself the open turn; two compaction boundaries, originals on both sides of each; every record matched on uuid,
+timestamp and text hash), with the extract and audit draco-dev-journal/sources/claude-2026-11-29-to-30-session-2-continued.
+The introduction's count, checkpoint paragraph and index are updated; the draco-docs-synced-through markers in DRACO.md
+and README.md advance to chapter 146, its Status read against both.
+
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>

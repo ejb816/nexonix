@@ -18,6 +18,11 @@ the block below.
 
 ## [Unreleased]
 
+- The Scala target's expression renderer is a definition (GitHub #11): `genscala.ValueSpellingOf`, the second member of
+  the GenScala transform domain, spells a value tree for Scala with the minimal parentheses, reading
+  `scalatarget.Precedence` and `scalatarget.Symbols` and writing the `bracket` block; the engine's `expression` refuses a
+  value outside the tree language through `gendrake.ValueRefusalOf` (its message now prefixed `Drake.expression:`) and
+  delegates. No generated file changes. `genscala.ValueSpellingOfTest` adds six tests.
 - The Scala target's symbol table is a definition (GitHub #11): `scalatarget.Symbols` carries the six declared names
   (`join`, `presence`, `progression`, `cons`, `add`, `guard`), each with the function from its rendered arguments to
   Scala text, and the engine's expression renderer reads it in place of its private table. No generated file changes.
@@ -34,6 +39,9 @@ the block below.
   written as text were respelled `Set[T]`, `Map[K, V]` and `mutable.Set[T]`; a type is a type-form tree since
   2026-09-17 and no type leaf carries a brace, so a leaf is spelled as authored but for `draco.drake.Text`. No
   definition or generated file changes. `TypeLeafTest` adds one test over the test resources.
+- Journal chapter 146 covers November 29–30: the symbol table's commit and the Scala expression renderer as a
+  definition through its verified gate, from the session's original record, with one extract and audit under
+  `draco-dev-journal/sources/`.
 - Journal chapters 143–145 cover November 15 and 29: the formals check's commit and the first four increments on the
   Scala side (the brace rewrite removed, the type-form renderer, the precedence table, the symbol table), from the
   session's original record, with one extract and audit under `draco-dev-journal/sources/`.

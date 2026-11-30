@@ -65,8 +65,14 @@ new corpus data quietly adding to a known tail. See GitHub #62 for the enforced 
 suite does not mean nothing regressed.
 
 **The baselines, originating at `87a2bb9` (2026-08-31).** The last verified full-suite baseline is
+**1362 tests / 99 suites**, verified by Dev on 2026-11-30 for the Scala target's expression renderer as a definition (record
+`git-record-2026-11-29-2029`): `genscala.ValueSpellingOf` spells a value tree for Scala with the minimal parentheses, reading `scalatarget.Precedence` and `scalatarget.Symbols`, and the engine's
+`expression` is its refusal and one call, every generated file unchanged; eleven tests added (ValueSpellingOfTest's six, the 99th suite, and the five per-type
+gates of the one new corpus type); parse scope 137 + 73, surface losses 0 across 210 types, 137 aspect sections, GenDrake 135 of 135, the
+`Scala Expression over` line read by the gate grep's `Expression over`; its direct run 1362 / 100 including discovery, green on its second run (the
+first failed three ScenarioGenTest tests on a harness error, test resources off the loader roots). First full Dev gate green. Before it:
 **1351 tests / 98 suites**, verified by Dev on 2026-11-29 for the Scala target's symbol table as a definition (record
-`git-record-2026-11-29-1050`, journal chapters 143–145 in the same commit): `scalatarget.Symbols` carries the six declared names with the function from rendered arguments to Scala text for each and the engine's
+`git-record-2026-11-29-1050`, committed as 370ad89, pushed, journal chapters 143–145 in the same commit): `scalatarget.Symbols` carries the six declared names with the function from rendered arguments to Scala text for each and the engine's
 expression renderer reads it, every generated file unchanged; nine tests added (SymbolsTest's four, the 98th suite, and the five per-type
 gates of the one new corpus type); parse scope 136 + 73, surface losses 0 across 209 types, 136 aspect sections, GenDrake 134 of 134, no new
 grep line; its direct run 1351 / 99 including discovery, green on its first run. First full Dev gate green. Before it:
@@ -797,7 +803,7 @@ one at the end) and `gendrake.DefinitionOf` composes the six section transforms 
 the four rendering dependencies DracoAspectOf receives, through `definitionText`. `Drake.emit` is its
 three guards (a duplicate or malformed payload field, a discriminator — refused before anything
 renders) and that one call; what stays hand-written on the drake side is the guards and the
-renderers the transforms call back into (GitHub #11). Drake output only, as above (the Scala side began on 2026-11-29: `genscala.TypeSpellingOf`, deriving `scalatarget.Spelling`, spells a type form for Scala and the engine's `scalaType` delegates to it; the Scala operator precedence table is `scalatarget.Precedence` and its symbol table `scalatarget.Symbols` since the same day). The first RENDERER crossed on
+renderers the transforms call back into (GitHub #11). Drake output only, as above (the Scala side began on 2026-11-29: `genscala.TypeSpellingOf`, deriving `scalatarget.Spelling`, spells a type form for Scala and the engine's `scalaType` delegates to it; the Scala operator precedence table is `scalatarget.Precedence` and its symbol table `scalatarget.Symbols` since the same day, and the Scala expression renderer is `genscala.ValueSpellingOf`, the engine's `expression` its refusal and one call). The first RENDERER crossed on
 2026-11-11: `gendrake.TypeFormOf` maps a type form (a name leaf or one of the nine tree nodes) onto drake's spelling,
 recursively, deriving `draketarget.Surface`; the emitter's `drakeType` delegates to it, and `TypeForm.neutral` stays
 as the text of a tree for every other reader. The operator fixity table the parser and the expression renderer read is
@@ -1424,12 +1430,12 @@ first fails the gate, the regeneration follows, the second is green).
 
 ## 5. Documentation status
 
-Current documentation was reconciled through journal chapter 145 on 2026-11-29.
+Current documentation was reconciled through journal chapter 146 on 2026-11-30.
 Dates below distinguish that reconciliation from earlier rewrites; always check
 claims against the code rather than treating a historical audit as permanent validation:
 
-- **`README.md`** — **rewritten and verified 2026-08-15, synced through journal chapter 145 on
-  2026-11-29.** The canonical architecture doc, written in draco's own vocabulary rather than any
+- **`README.md`** — **rewritten and verified 2026-08-15, synced through journal chapter 146 on
+  2026-11-30.** The canonical architecture doc, written in draco's own vocabulary rather than any
   target's, with a *Language-specific residues* table recording every place a host term still leaks.
 - **`GETTING_STARTED_TARGET_*.md`** — **rewritten 2026-08-17**, one guide per target:
   `SCALA` (realized), `HASKELL` and `TYPESCRIPT` (stubs holding structure and open
@@ -1460,7 +1466,8 @@ claims against the code rather than treating a historical audit as permanent val
   After it: the Scala generator's string-era brace rewrite removed (record `git-record-2026-11-29-0910`; committed by Dev as 2412cce on 2026-11-29 after the gate of 1318 green, pushed).
   After it: the Scala type-form renderer as the definition `genscala.TypeSpellingOf` (record `git-record-2026-11-29-0943`; committed by Dev as 0865957 on 2026-11-29 after the gate of 1333 green, pushed).
   After it: the Scala precedence table as the definition `scalatarget.Precedence` (record `git-record-2026-11-29-1033`; committed by Dev as 4aa4a87 on 2026-11-29 after the gate of 1342 green, pushed).
-  After it: the Scala symbol table as the definition `scalatarget.Symbols` (record `git-record-2026-11-29-1050`; direct run 1351 green, Dev's gate of 1351 green on 2026-11-29, journal chapters 143–145 in the same commit).
+  After it: the Scala symbol table as the definition `scalatarget.Symbols` (record `git-record-2026-11-29-1050`; committed by Dev as 370ad89 on 2026-11-29 after the gate of 1351 green, pushed, journal chapters 143–145 in the same commit).
+  After it: the Scala expression renderer as the definition `genscala.ValueSpellingOf` (record `git-record-2026-11-29-2029`; direct run 1362 green, Dev's gate of 1362 green on 2026-11-30, journal chapter 146 in the same commit).
   Before it, 2026-11-10 after the single type-form renderer (record `git-record-2026-11-10-1714`, committed by Dev as e8dbd11 after his gate of 1200 green, pushed): the emitter's string-era type
   respelling removed, sentient Path authored `Primal([Waypoint])`, `TypeLeafTest` asserting every type leaf is a name, #11 open.
   Before it, the same day, after the definition-backed assembly of the drake surface (record `git-record-2026-11-10-1527`):
@@ -1691,7 +1698,7 @@ older quotations when extending an already-journaled task, but preserve historic
 Prefer a new development task at a verified increment boundary after the handoff is
 current, not solely because compaction occurred. No task is created automatically.
 
-<!-- draco-docs-synced-through: chapter 145 -->
+<!-- draco-docs-synced-through: chapter 146 -->
 
 **Role presence increment (2026-10-22, Codex; Dev verified 857 / 61).** Dev accepted Presence-typed
 rule/actor slots and their field-level encoding. Absent omits the key; Present writes its
@@ -2982,9 +2989,35 @@ pair and the map, a redundant pair the parser dissolves (§6: a type slot dissol
 `scalatarget.SymbolsTest` (4) is the 98th suite. One corpus type added: parse scope 136 + 73, surface losses 0 across 209
 types, 136 aspect sections, GenDrake 134 of 134; no new grep line. NOT BUILT: `bracketBlock`, the renderer. Direct run: 1351
 tests / 99 suites including discovery, zero failed, canceled, ignored, pending or aborted, green on its first run; the tree
-afterwards held the intended changes only. Dev's first full gate on 2026-11-29: 1351 tests, zero failed, canceled, ignored or pending, every headline matching the direct run, green on its first run; the baseline is 1351 / 98. Next on this thread, none accepted. THE JOURNAL was brought current
+afterwards held the intended changes only. Dev's first full gate on 2026-11-29: 1351 tests, zero failed, canceled, ignored or pending, every headline matching the direct run, green on its first run; the baseline is 1351 / 98. Committed by Dev as 370ad89 and pushed the same day (4aa4a87..370ad89, 21 files), the journal chapters in the same commit. Next on this thread, none accepted. THE JOURNAL was brought current
 through chapter 145 before the commit, Dev answering the commit question with "Journal first": chapters 143–145 cover the session from
 the open turn of chapter 142 through this increment's verified gate, from its original record — 31 records, 15 completed exchanges,
 the answer itself the open turn, two compaction boundaries with originals on both sides of each, every record matched on uuid, timestamp
 and text hash — with one extract and audit under `draco-dev-journal/sources/` (`claude-2026-11-15-to-29-session-2-continued`); the
 markers advance to chapter 145, each chapter's Status read against this file and README. EgoActor and scripts/inspect-type.scala observed only; activation and .dcon deferred; PON suspended.
+
+**The Scala target's expression renderer is a definition (2026-11-29, Claude Code; GitHub #11, the issue open).** The next
+related point after 370ad89. MEASURED: with both tables crossed, the engine still held `render`, `scalaParenthesized`,
+`bracketBlock` and two refusals raised from inside the rendering, about 55 lines behind 26 call sites; 781 values in the
+corpus, 3 carrying a `bracket`. Dev accepted "Accepted, build it". BUILT: `genscala.ValueSpellingOf` (factory `node`,
+`parent`, `index`, `count`, deriving `scalatarget.Spelling`; the operator read as the node's one key, the pair rule over
+`Precedence.table`, an applied head looked up in `Symbols.table`, `bracket` spelled from the argument trees), the second
+member of GenScala; the engine's `expression` raises the first reason of `gendrake.ValueRefusalOf` and is one call, and
+`render`, `scalaParenthesized`, `bracketBlock` and the two private table values leave DracoGenerator.scala. The simple name
+was checked unique (§6). The §6 generation order followed, the generated files stable; `DrakeCLI check` reads drift 0.
+DIFFERENCES: a value outside the tree language is refused before anything renders, with the drake side's message (the
+prefix `Drake.expression:` where the engine wrote `DracoGenerator.expression:`), flagged at the recommendation; the
+definition called directly yields the empty text for such a node. The two unprobed points — the block's braces as quoted
+literals, the Text-slot quoting rule — forced no shape change. `genscala.ValueSpellingOfTest` (6) is the 99th suite and
+compares every value of the corpus with a reference kept in the test. One corpus type added: parse scope 137 + 73, surface
+losses 0 across 210 types, 137 aspect sections, GenDrake 135 of 135; the new `Scala Expression over` line is read by the
+gate grep's existing `Expression over`. Direct run: 1362 tests / 100 suites including discovery, zero failed, canceled,
+ignored, pending or aborted, on its second run (the first failed three ScenarioGenTest tests through the harness, test
+resources off the loader roots); the tree afterwards held the intended changes only. Dev's first full gate on 2026-11-30: 1362 tests, zero failed, canceled, ignored or pending, every headline matching the direct run, the new `Scala Expression over` line as expected, green on its first run; the baseline is 1362 / 99. Next on this
+thread, none accepted. THE JOURNAL was brought current through chapter 146 before the commit, Dev answering the commit
+question with "Journal first": chapter 146 covers the session from the open turn of chapter 145 through this increment's
+verified gate, from its original record — 9 records, 4 completed exchanges, the answer itself the open turn, two compaction
+boundaries with originals on both sides of each, every record matched on uuid, timestamp and text hash — with one extract
+and audit under `draco-dev-journal/sources/` (`claude-2026-11-29-to-30-session-2-continued`); the markers advance to chapter
+146, its Status read against this file and README. EgoActor and scripts/inspect-type.scala observed only;
+activation and .dcon deferred; PON suspended.

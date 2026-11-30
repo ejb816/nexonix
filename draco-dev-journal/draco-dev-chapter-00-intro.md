@@ -1,6 +1,6 @@
 # Draco Dev Journal — Introduction
 
-This journal documents the collaborative development of Draco, a self-describing domain-driven rule engine, across 145 chapters of development sessions between March 22 and November 29, 2026. An earlier session predating the journal (where initial companion object consistency work began) is referenced in Chapter 2 but was not captured. The sessions record Dev (the framework's creator) working with Claude and, in the latest chapters, Codex, capturing not just the code changes but the reasoning, missteps, and discoveries along the way. Chapters disclose where missing dialogue requires a factual summary instead.
+This journal documents the collaborative development of Draco, a self-describing domain-driven rule engine, across 146 chapters of development sessions between March 22 and November 30, 2026. An earlier session predating the journal (where initial companion object consistency work began) is referenced in Chapter 2 but was not captured. The sessions record Dev (the framework's creator) working with Claude and, in the latest chapters, Codex, capturing not just the code changes but the reasoning, missteps, and discoveries along the way. Chapters disclose where missing dialogue requires a factual summary instead.
 
 ## Journal Conventions
 
@@ -10,6 +10,16 @@ chapters 105–112. Original records survive both observed compactions. A separa
 Claude extract closes the prior handoff boundary. The journal includes the initial premature
 handoff claim, Dev’s challenge and Codex’s correction; this repair’s final reply lies outside
 the frozen prefix. Bounded recoverability does not establish completeness beyond that prefix.
+
+**November 30 integrity checkpoint:** Chapter 146 continues the same session from the open turn of
+chapter 145 — the symbol table committed with chapters 143–145, then the Scala expression renderer
+as the definition `genscala.ValueSpellingOf` through Dev's gate — from its own record
+([retrieval audit](sources/claude-2026-11-29-to-30-session-2-continued-audit.md)): 9 records, 5 Dev
+messages and 4 final replies, 4 completed exchanges and one open turn — Dev's fifth "Journal
+first", asked after the gate and before the commit. Two compaction boundaries are observed, each
+directly after a Dev message; original messages survive on both sides and no summary supplies a
+quotation. The session was still open when the extract was frozen, so the reply to the open turn
+is not journaled.
 
 **November 29 integrity checkpoint:** Chapters 143–145 continue the same session from the open turn
 of chapter 142 — the formals check committed with chapters 140–142, then, after a rest of two weeks,
@@ -817,3 +827,7 @@ Built as `genscala.TypeFormOf`, the renderer fails twelve tests on a name ambigu
 ### [Chapter 145 - The Scala Target's Two Tables: Precedence and Symbols](draco-dev-chapter-145.md)
 
 `scalatarget.Precedence` at 4aa4a87 (1342). `scalatarget.Symbols` passes Dev's gate of 1351 (uncommitted at the chapter's close). Dev answers "Journal first".
+
+### [Chapter 146 - The Scala Expression Renderer as a Definition](draco-dev-chapter-146.md)
+
+Chapters 143–145 ride in 370ad89 with the symbol table (1351). `genscala.ValueSpellingOf` passes Dev's gate of 1362 (uncommitted at the chapter's close). Dev answers "Journal first".

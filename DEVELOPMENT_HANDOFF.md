@@ -3,14 +3,44 @@
 Refreshed November 10, 2026 by Claude Code in the session that RECEIVED the handoff below and did its first task: the
 journal is current through chapter 127, through chapter 129 since that session journaled itself the same day, and through
 chapter 133 since November 13, when it journaled the renderer thread before the element renderer's commit, and through
-chapter 136 and then chapter 139 since November 14, and through chapter 142 since November 15, and through chapter 145 since November 29 (see the current checkpoint). The checkpoint that follows this paragraph's section was prepared earlier the same day
+chapter 136 and then chapter 139 since November 14, and through chapter 142 since November 15, and through chapter 145 since November 29, and through chapter 146 since November 30 (see the current checkpoint). The checkpoint that follows this paragraph's section was prepared earlier the same day
 by the previous Claude Code session, at Dev's direction, for a NEW SESSION in either agent: Dev called the handoff when
 that session's context reached 75%, with the journal several sessions behind. It supersedes the record-and-codec, actor-section, rule-section and host-text checkpoints of the same day, the #49, #63, #47 and #50 checkpoints of November 9 and the November 8, November 6
 and November 4 checkpoints below, which stay as written as the history of this handoff; the dated sections below them are the history of the increments,
 kept as written. Git records, commits and journal chapters retain their historical evidence. No
 destination session has been launched or messaged, and no private agent memory is required.
 
-## Current checkpoint — the Scala symbol table as a definition (Claude Code, November 29, 2026; direct run 1351 / 99; Dev's gate 1351 green)
+## Current checkpoint — the Scala expression renderer as a definition (Claude Code, November 29, 2026; direct run 1362 / 100; Dev's gate 1362 green on November 30; commit pending)
+
+Same session. HEAD 370ad89, pushed (Dev's paste: 4aa4a87..370ad89, 21 files), Dev's gate 1351 tests on it; the baseline is
+1351 / 98. Dev accepted ("Accepted, build it") the next related point under GitHub #11 (open; stays open). Record
+`git-record-2026-11-29-2029`, which also folds 370ad89.
+
+- **Built.** `draco.genscala.ValueSpellingOf` (one new trio, the second member of GenScala, deriving `scalatarget.Spelling`):
+  a value tree spelled for Scala with the minimal parentheses, reading `Precedence.table` and `Symbols.table`, `bracket`
+  included. The engine's `expression` raises the first reason of `gendrake.ValueRefusalOf` and is one call; `render`,
+  `scalaParenthesized`, `bracketBlock` and the two private table values are removed. `genscala.ValueSpellingOfTest` (6) is
+  the 99th suite; TypeSpellingOfTest's pinned GenScala member list reads its first member.
+- **Differences.** The refusal is made before anything renders and carries the drake side's message (prefix
+  `Drake.expression:`), flagged at the recommendation; the definition called directly yields the empty text for a node
+  outside the language.
+- **Evidence.** `DrakeCLI check` drift 0; generated files stable. Direct run: 1362 tests / 100 suites including discovery,
+  on its second run (the first failed three ScenarioGenTest tests through the harness: test resources off the loader
+  roots). Headlines that move: parse scope 137 + 73, losses 0 across 210 types, aspect sections 137, GenDrake 135 of 135,
+  103 records, Definition 210 surfaces from 566 sections, Element 1251 (1504 lines), Expression 781 (580 trees, 201
+  leaves), Slot 1240 (108 arrows), TypeForm and Scala TypeForm 2426 (567 trees, 1859 leaves), type leaves 1859, host text
+  21 of 3718, Refusal 210 definitions with 0 refused; new `Scala Expression over the corpus: 781 values … 0 differing`,
+  read by the gate grep's `Expression over`. Expected Dev gate: 1362 tests.
+- **In the tree, uncommitted.** The ValueSpellingOf trio, the GenScala trio, DracoGenerator.scala, ValueSpellingOfTest,
+  TypeSpellingOfTest; chapter 146, its extract and audit, the journal introduction; CHANGELOG.md, DRACO.md, README.md,
+  this file, the resume prompt, the record.
+- **Next on this thread, none accepted.**
+- **Journal.** Current through chapter 146, written after the gate and before the commit when Dev answered the journal
+  question with "Journal first" a fifth time (9 records, 4 completed exchanges, two compaction boundaries with originals
+  on both sides; extract and audit `draco-dev-journal/sources/claude-2026-11-29-to-30-session-2-continued`; markers at
+  chapter 146). Uncovered is what follows that answer.
+
+## Previous checkpoint — the Scala symbol table as a definition (Claude Code, November 29, 2026; committed 370ad89, pushed)
 
 Same session. HEAD 4aa4a87, pushed (Dev's paste: 0865957..4aa4a87, 14 files), Dev's gate 1342 tests on it; the baseline is
 1342 / 97. Dev accepted ("Accepted, build it") the next related point under GitHub #11 (open; stays open). Record
@@ -28,7 +58,7 @@ Same session. HEAD 4aa4a87, pushed (Dev's paste: 0865957..4aa4a87, 14 files), De
   1819, host text 21 of 3440, Refusal 209 definitions with 0 refused. No new grep line. Dev's gate: 1351 tests on November 29,
   zero failed, canceled, ignored or pending, every headline matching the direct run, green on its first run; the baseline is
   **1351 tests / 98 suites**.
-- **In the tree, uncommitted.** The Symbols trio, the ScalaTarget trio, DracoGenerator.scala, SymbolsTest, DraconTest;
+- **Committed as 370ad89, pushed (4aa4a87..370ad89, 21 files).** The Symbols trio, the ScalaTarget trio, DracoGenerator.scala, SymbolsTest, DraconTest;
   chapters 143–145, their extract and audit, the journal introduction; CHANGELOG.md, DRACO.md, README.md, this file, the
   resume prompt, the record.
 - **Next on this thread, none accepted.** Both tables the Scala expression renderer reads are definitions; what it still

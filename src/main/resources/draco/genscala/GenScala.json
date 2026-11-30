@@ -35,7 +35,8 @@
       ]
     },
     "elementTypeNames": [
-      "TypeSpellingOf"
+      "TypeSpellingOf",
+      "ValueSpellingOf"
     ],
     "source": {
       "name": "TypeDefinition",

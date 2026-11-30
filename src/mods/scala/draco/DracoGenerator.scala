@@ -143,97 +143,23 @@ object DracoGenerator extends App {
     * host-opaque source text, passed through verbatim; Json.Null is the absent
     * value (""). An object value is a structured expression tree: a single-key
     * object {op: [operands]} applying the operator symbol to its operands.
-    * Operators: "." (n-ary path join), "->" (binary function/type arrow —
-    * Haskell form; ScalaTarget renders " => "), "()"
-    * (application — first operand applied to the rest), "\" (lambda — Haskell
-    * form \p1 p2 -> body: leading operands are parameters, last is the body),
-    * and the infix
-    * set ("*", "==", "!=") joining operands with the operator. A string-literal
-    * leaf keeps its embedded quotes ("\"Primes\"") and passes through verbatim.
-    * This renderer is the ScalaTarget projection: lambda renders (p1, p2) =>
-    * body (bare param when single). A conditional is `ifThenElse` on a Presence — a call.
-    * Rendering writes the MINIMAL parentheses by SCALA'S precedence (2026-09-21):
-    * the tree is already associated, and a pair appears only where Scala would read
-    * the flat text differently — `scalaParenthesized` below. */
-  def expression (value: Json) : String = render(value, None, 0, 1)
-
-  private def render (value: Json, parent: Option[String], index: Int, count: Int) : String = {
-    if (value == null || value.isNull) ""
-    else value.asString.getOrElse {
-      value.asObject.map(_.toList) match {
-        case Some((op, operands) :: Nil) =>
-          val all  = operands.asArray.getOrElse(Vector(operands))
-          val args = all.zipWithIndex.map { case (a, i) => render(a, Some(op), i, all.size) }
-          val text = op match {
-            case "."        => args.mkString(".")
-            case "->"       => args.mkString(" => ")
-            // `bracket` (drake.dlt DECLARED NAMES, 2026-09-22) is spelled from the TREES, not the
-            // rendered arguments: the resource is bound to the `use` lambda's parameter.
-            case "()" if all.head == Json.fromString("bracket") && all.size == 4 => bracketBlock(all(1), all(2), all(3))
-            case "()"       =>
-              scalaSymbols.get(args.head) match {
-                case Some(spell) => spell(args.tail)
-                case None        => s"${args.head}(${args.tail.mkString(", ")})"
-              }
-            case "\\"       =>
-              val params = if (args.size == 2) args.head else args.init.mkString("(", ", ", ")")
-              s"$params => ${args.last}"
-            case "="        => s"${args(0)} = ${args(1)}"
-            case "(,)"      => args.mkString("(", ", ", ")")
-            // The neutral collection literals (drake.dlt VALUE-TYPES, 2026-09-18): the
-            // ScalaTarget alone names Seq and Set.
-            case "[]"       => if (args.isEmpty) "Seq.empty" else s"Seq(${args.mkString(", ")})"
-            case "{}"       => if (args.isEmpty) "Set.empty" else s"Set(${args.mkString(", ")})"
-            // "++" (drake.dlt CONCATENATION) keeps its spelling: Scala's `++` on a String
-            // demands a String operand, where `+` would coerce anything to text.
-            case _ if scalaPrecedence.contains(op) => args.mkString(s" $op ")
-            case _          => sys.error(s"DracoGenerator.expression: unknown operator '$op' in ${value.noSpaces}")
-          }
-          if (parent.exists(p => scalaParenthesized(p, op, index, count))) s"($text)" else text
-        case _ => sys.error(s"DracoGenerator.expression: unrenderable value ${value.noSpaces}")
-      }
-    }
-  }
-
-  /** `bracket(acquire, release, use)` — Haskell's Control.Exception.bracket — spelled as the
-    * block a Scala author writes: the resource bound to the `use` lambda's parameter, its body
-    * under `try`, the `release` body under `finally`. A `release` whose parameter is named
-    * otherwise is bound inside the finally; a `use` or `release` that is not a one-parameter
-    * lambda is applied to the resource. The guarantee lives in the target's `finally`, as it
-    * lives inside Haskell's function: nothing on the drake surface is a block. */
-  private def bracketBlock (acquire: Json, release: Json, use: Json) : String = {
-    def unary (v: Json) : Option[(String, Json)] =
-      Expression.node(v).collect { case ("\\", Vector(p, body)) if p.asString.exists(_.nonEmpty) => (p.asString.get, body) }
-    val resource = unary(use).map(_._1).getOrElse("resource")
-    def applied (v: Json) : String = unary(v) match {
-      case Some((p, body)) if p == resource => expression(body)
-      case Some((p, body))                  => s"{ val $p = $resource; ${expression(body)} }"
-      case None                             => s"${expression(v)}($resource)"
-    }
-    s"{ val $resource = ${expression(acquire)}; try ${applied(use)} finally ${applied(release)} }"
-  }
-
-  /** Scala's precedence for the infix operators the tree language declares — by the
-    * operator's FIRST character, as the language defines it, every one grouping left:
-    * `* / %` above `+ -` and `++` (which Scala ranks with `+`, where drake ranks it
-    * below), above the comparisons, above `== !=`, above `&&`, above `||`. This is the
-    * ScalaTarget's table, not drake's: the same tree is parenthesized per target. Since
-    * 2026-11-29 it is the definition `scalatarget.Precedence` (GitHub #11), as drake's is
-    * `draketarget.Fixity`; this engine reads it, lazily, because the object extends App. */
-  private lazy val scalaPrecedence: Map[String, Int] = draco.scalatarget.Precedence.table
-
-  /** Whether the node `child`, operand `index` of `count` under `parent`, needs a pair in
-    * SCALA: under an infix parent, a looser child, or an equally tight one that is not the
-    * first (all group left), and a lambda, arrow or conditional always, since none of them
-    * is an infix operand in Scala; as the receiver of a path or the head of an application,
-    * any of those. Arguments, tuple and literal members, a lambda's body: never. */
-  private def scalaParenthesized (parent: String, child: String, index: Int, count: Int) : Boolean = {
-    def clause (op: String) = op == "\\" || op == "->"
-    (scalaPrecedence.get(parent), scalaPrecedence.get(child)) match {
-      case (Some(p), Some(c)) => c < p || (c == p && index > 0)
-      case (Some(_), None)    => clause(child)
-      case (None, _)          => (parent == "." || parent == "()") && index == 0 && (scalaPrecedence.contains(child) || clause(child))
-    }
+    * Since 2026-11-29 the renderer is the definition `genscala.ValueSpellingOf`
+    * (GitHub #11), deriving `scalatarget.Spelling` as `genscala.TypeSpellingOf` does: a
+    * path joined by dots, an arrow as ` => `, an application `f(a, b)` — or the spelling
+    * `scalatarget.Symbols` gives a declared name, or the try/finally block of `bracket`,
+    * spelled from the argument trees — a lambda `(p1, p2) => body` (bare parameter when
+    * single), a named argument `a = b`, a tuple, `Seq(...)` / `Set(...)` for the neutral
+    * collection literals, and an infix operator of `scalatarget.Precedence` between its
+    * operands, with the MINIMAL parentheses by Scala's precedence (2026-09-21): under an
+    * infix parent a looser child, or an equally tight one that is not the first, and a
+    * lambda or arrow always; as the receiver of a path or the head of an application, any
+    * of those. A definition cannot raise, so a value outside the tree language is refused
+    * HERE, before anything renders, by the first reason of `gendrake.ValueRefusalOf` — the
+    * tree language is one, whatever the target. */
+  def expression (value: Json) : String = {
+    if (value != null)
+      draco.gendrake.ValueRefusalOf(draco.format.dracon.Dracon(value)).reasons.headOption.foreach(reason => throw new IllegalArgumentException(reason))
+    draco.genscala.ValueSpellingOf(draco.format.dracon.Dracon(if (value == null) Json.Null else value)).value
   }
 
   /** Load the draco TypeDefinition a plain `name` refers to — dotted
@@ -332,15 +258,6 @@ object DracoGenerator extends App {
     * the empty text there, where the hand-written match raised. */
   private def scalaType (form: Json) : String =
     draco.genscala.TypeSpellingOf(draco.format.dracon.Dracon(form)).value
-
-  // The table is the definition `scalatarget.Symbols` since 2026-11-29 (GitHub #11): six declared
-  // names — `join` (Haskell's intercalate, a compound sequence operand parenthesized), `presence`
-  // (the host's optional value as a Presence, the one conversion at the host boundary),
-  // `progression` and `cons` (the two lazy builders of a `[T]`, spelled with LazyList), `add`
-  // (the one operation a `+` collection grants) and `guard` (a truth as a presence of nothing) —
-  // each with the function from its rendered arguments to Scala text. `bracket` is not a row: it
-  // is spelled from the argument trees (`bracketBlock`).
-  private lazy val scalaSymbols: Map[String, Seq[String] => String] = draco.scalatarget.Symbols.table
 
   /** A tree in a String-typed slot denotes its SURFACE TEXT and renders quoted (the
     * exemplar is TypeElement's own valueType) — except a `++` concatenation or a `()`

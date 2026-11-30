@@ -1,0 +1,40 @@
+type ValueSpellingOf from draco scalatarget Spelling
+  factory
+    parameters
+      par node Dracon
+      par parent Text ""
+      par index Int 0
+      par count Int 1
+    body
+      loc node Dracon _node
+      loc parent Text _parent
+      loc index Int _index
+      loc count Int _count
+      loc lambda Text "\\"
+      loc op Text guard(node.keys.size == 1).ifThenElse(node.keys.head, "")
+      loc items [Dracon] node.field(op).itemsOrEmpty.fold([node.field(op)], \members -> members)
+      loc args [Text] items.indices.map(\i -> ValueSpellingOf(items(i), op, i, items.size).value)
+      loc infix (Text -> Boolean) \key -> Precedence.table.contains(key)
+      loc level (Text -> Int) \key -> Precedence.table(key)
+      loc clause Boolean op == lambda || op == "->"
+      loc looser Boolean level(op) < level(parent) || level(op) == level(parent) && index > 0
+      loc paired Boolean guard(infix(parent)).ifThenElse(guard(infix(op)).ifThenElse(looser, clause), (parent == "." || parent == "()") && index == 0 && (infix(op) || clause))
+      loc spell (Dracon -> Text) \value -> ValueSpellingOf(value).value
+      loc members (Dracon -> [Dracon]) \value -> value.field(lambda).itemsOrEmpty.fold([], \parts -> parts)
+      loc binder (Dracon -> Text) \value -> members(value).head.textOrEmpty.fold("", \name -> name)
+      loc unary (Dracon -> Boolean) \value -> value.keys == [lambda] && members(value).size == 2 && binder(value) != ""
+      loc bracketed Boolean op == "()" && items.size == 4 && items.head.textOrEmpty.fold(false, \head -> head == "bracket")
+      loc resource Text guard(unary(items(3))).ifThenElse(binder(items(3)), "resource")
+      loc applied (Dracon -> Text) \value -> guard(unary(value)).ifThenElse(guard(binder(value) == resource).ifThenElse(spell(members(value).last), "{ val " ++ binder(value) ++ " = " ++ resource ++ "; " ++ spell(members(value).last) ++ " }"), spell(value) ++ "(" ++ resource ++ ")")
+      loc block Text "{ val " ++ resource ++ " = " ++ spell(items(1)) ++ "; try " ++ applied(items(3)) ++ " finally " ++ applied(items(2)) ++ " }"
+      loc call Text presence(Symbols.table.get(args.head)).fold(args.head ++ "(" ++ join(", ", args.tail) ++ ")", \symbol -> symbol(args.tail))
+      loc binders Text guard(args.size == 2).ifThenElse(args.head, "(" ++ join(", ", args.init) ++ ")")
+      loc text Text guard(op == ".").ifThenElse(join(".", args), guard(op == "->").ifThenElse(join(" => ", args), guard(bracketed).ifThenElse(block, guard(op == "()").ifThenElse(call, guard(op == lambda).ifThenElse(binders ++ " => " ++ args.last, guard(op == "=").ifThenElse(args.head ++ " = " ++ args.last, guard(op == "(,)").ifThenElse("(" ++ join(", ", args) ++ ")", guard(op == "[]").ifThenElse(guard(args.isEmpty).ifThenElse("Seq.empty", "Seq(" ++ join(", ", args) ++ ")"), guard(op == "{}").ifThenElse(guard(args.isEmpty).ifThenElse("Set.empty", "Set(" ++ join(", ", args) ++ ")"), guard(infix(op)).ifThenElse(join(" " ++ op ++ " ", args), node.textOrEmpty.fold("", \leaf -> leaf)))))))))))
+      fix value Text guard(paired).ifThenElse("(" ++ text ++ ")", text)
+uses [
+  draco drake Text
+  draco format dracon Dracon
+  draco scalatarget Precedence
+  draco scalatarget Symbols
+]
+domain draco genscala GenScala

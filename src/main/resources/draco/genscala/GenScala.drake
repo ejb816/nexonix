@@ -5,4 +5,5 @@ domain draco genscala GenScala
   target draco scalatarget ScalaTarget
   types [
     TypeSpellingOf
+    ValueSpellingOf
   ]

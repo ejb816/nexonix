@@ -1,0 +1,1282 @@
+{
+  "typeName": {
+    "name": "ValueSpellingOf",
+    "namePackage": [
+      "draco",
+      "genscala"
+    ]
+  },
+  "uses": [
+    {
+      "name": "Text",
+      "namePackage": [
+        "draco",
+        "drake"
+      ]
+    },
+    {
+      "name": "Dracon",
+      "namePackage": [
+        "draco",
+        "format",
+        "dracon"
+      ]
+    },
+    {
+      "name": "Precedence",
+      "namePackage": [
+        "draco",
+        "scalatarget"
+      ]
+    },
+    {
+      "name": "Symbols",
+      "namePackage": [
+        "draco",
+        "scalatarget"
+      ]
+    }
+  ],
+  "dracoAspect": {
+    "derivation": [
+      {
+        "name": "Spelling",
+        "namePackage": [
+          "draco",
+          "scalatarget"
+        ]
+      }
+    ],
+    "factory": {
+      "kind": "Factory",
+      "valueType": "ValueSpellingOf",
+      "parameters": [
+        {
+          "kind": "Parameter",
+          "name": "node",
+          "valueType": "Dracon"
+        },
+        {
+          "kind": "Parameter",
+          "name": "parent",
+          "valueType": "Text",
+          "value": "\"\""
+        },
+        {
+          "kind": "Parameter",
+          "name": "index",
+          "valueType": "Int",
+          "value": "0"
+        },
+        {
+          "kind": "Parameter",
+          "name": "count",
+          "valueType": "Int",
+          "value": "1"
+        }
+      ],
+      "body": [
+        {
+          "kind": "Local",
+          "name": "node",
+          "valueType": "Dracon",
+          "value": "_node"
+        },
+        {
+          "kind": "Local",
+          "name": "parent",
+          "valueType": "Text",
+          "value": "_parent"
+        },
+        {
+          "kind": "Local",
+          "name": "index",
+          "valueType": "Int",
+          "value": "_index"
+        },
+        {
+          "kind": "Local",
+          "name": "count",
+          "valueType": "Int",
+          "value": "_count"
+        },
+        {
+          "kind": "Local",
+          "name": "lambda",
+          "valueType": "Text",
+          "value": "\"\\\\\""
+        },
+        {
+          "kind": "Local",
+          "name": "op",
+          "valueType": "Text",
+          "value": {
+            "()": [
+              {
+                ".": [
+                  {
+                    "()": [
+                      "guard",
+                      {
+                        "==": [
+                          "node.keys.size",
+                          "1"
+                        ]
+                      }
+                    ]
+                  },
+                  "ifThenElse"
+                ]
+              },
+              "node.keys.head",
+              "\"\""
+            ]
+          }
+        },
+        {
+          "kind": "Local",
+          "name": "items",
+          "valueType": {
+            "[]": [
+              "Dracon"
+            ]
+          },
+          "value": {
+            "()": [
+              {
+                ".": [
+                  {
+                    "()": [
+                      "node.field",
+                      "op"
+                    ]
+                  },
+                  "itemsOrEmpty",
+                  "fold"
+                ]
+              },
+              {
+                "[]": [
+                  {
+                    "()": [
+                      "node.field",
+                      "op"
+                    ]
+                  }
+                ]
+              },
+              {
+                "\\": [
+                  "members",
+                  "members"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "kind": "Local",
+          "name": "args",
+          "valueType": {
+            "[]": [
+              "Text"
+            ]
+          },
+          "value": {
+            "()": [
+              "items.indices.map",
+              {
+                "\\": [
+                  "i",
+                  {
+                    ".": [
+                      {
+                        "()": [
+                          "ValueSpellingOf",
+                          {
+                            "()": [
+                              "items",
+                              "i"
+                            ]
+                          },
+                          "op",
+                          "i",
+                          "items.size"
+                        ]
+                      },
+                      "value"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "kind": "Local",
+          "name": "infix",
+          "valueType": {
+            "->": [
+              "Text",
+              "Boolean"
+            ]
+          },
+          "value": {
+            "\\": [
+              "key",
+              {
+                "()": [
+                  "Precedence.table.contains",
+                  "key"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "kind": "Local",
+          "name": "level",
+          "valueType": {
+            "->": [
+              "Text",
+              "Int"
+            ]
+          },
+          "value": {
+            "\\": [
+              "key",
+              {
+                "()": [
+                  "Precedence.table",
+                  "key"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "kind": "Local",
+          "name": "clause",
+          "valueType": "Boolean",
+          "value": {
+            "||": [
+              {
+                "==": [
+                  "op",
+                  "lambda"
+                ]
+              },
+              {
+                "==": [
+                  "op",
+                  "\"->\""
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "kind": "Local",
+          "name": "looser",
+          "valueType": "Boolean",
+          "value": {
+            "||": [
+              {
+                "<": [
+                  {
+                    "()": [
+                      "level",
+                      "op"
+                    ]
+                  },
+                  {
+                    "()": [
+                      "level",
+                      "parent"
+                    ]
+                  }
+                ]
+              },
+              {
+                "&&": [
+                  {
+                    "==": [
+                      {
+                        "()": [
+                          "level",
+                          "op"
+                        ]
+                      },
+                      {
+                        "()": [
+                          "level",
+                          "parent"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    ">": [
+                      "index",
+                      "0"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "kind": "Local",
+          "name": "paired",
+          "valueType": "Boolean",
+          "value": {
+            "()": [
+              {
+                ".": [
+                  {
+                    "()": [
+                      "guard",
+                      {
+                        "()": [
+                          "infix",
+                          "parent"
+                        ]
+                      }
+                    ]
+                  },
+                  "ifThenElse"
+                ]
+              },
+              {
+                "()": [
+                  {
+                    ".": [
+                      {
+                        "()": [
+                          "guard",
+                          {
+                            "()": [
+                              "infix",
+                              "op"
+                            ]
+                          }
+                        ]
+                      },
+                      "ifThenElse"
+                    ]
+                  },
+                  "looser",
+                  "clause"
+                ]
+              },
+              {
+                "&&": [
+                  {
+                    "||": [
+                      {
+                        "==": [
+                          "parent",
+                          "\".\""
+                        ]
+                      },
+                      {
+                        "==": [
+                          "parent",
+                          "\"()\""
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "==": [
+                      "index",
+                      "0"
+                    ]
+                  },
+                  {
+                    "||": [
+                      {
+                        "()": [
+                          "infix",
+                          "op"
+                        ]
+                      },
+                      "clause"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "kind": "Local",
+          "name": "spell",
+          "valueType": {
+            "->": [
+              "Dracon",
+              "Text"
+            ]
+          },
+          "value": {
+            "\\": [
+              "value",
+              {
+                ".": [
+                  {
+                    "()": [
+                      "ValueSpellingOf",
+                      "value"
+                    ]
+                  },
+                  "value"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "kind": "Local",
+          "name": "members",
+          "valueType": {
+            "->": [
+              "Dracon",
+              {
+                "[]": [
+                  "Dracon"
+                ]
+              }
+            ]
+          },
+          "value": {
+            "\\": [
+              "value",
+              {
+                "()": [
+                  {
+                    ".": [
+                      {
+                        "()": [
+                          "value.field",
+                          "lambda"
+                        ]
+                      },
+                      "itemsOrEmpty",
+                      "fold"
+                    ]
+                  },
+                  {
+                    "[]": [
+                    ]
+                  },
+                  {
+                    "\\": [
+                      "parts",
+                      "parts"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "kind": "Local",
+          "name": "binder",
+          "valueType": {
+            "->": [
+              "Dracon",
+              "Text"
+            ]
+          },
+          "value": {
+            "\\": [
+              "value",
+              {
+                "()": [
+                  {
+                    ".": [
+                      {
+                        "()": [
+                          "members",
+                          "value"
+                        ]
+                      },
+                      "head",
+                      "textOrEmpty",
+                      "fold"
+                    ]
+                  },
+                  "\"\"",
+                  {
+                    "\\": [
+                      "name",
+                      "name"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "kind": "Local",
+          "name": "unary",
+          "valueType": {
+            "->": [
+              "Dracon",
+              "Boolean"
+            ]
+          },
+          "value": {
+            "\\": [
+              "value",
+              {
+                "&&": [
+                  {
+                    "==": [
+                      "value.keys",
+                      {
+                        "[]": [
+                          "lambda"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "==": [
+                      {
+                        ".": [
+                          {
+                            "()": [
+                              "members",
+                              "value"
+                            ]
+                          },
+                          "size"
+                        ]
+                      },
+                      "2"
+                    ]
+                  },
+                  {
+                    "!=": [
+                      {
+                        "()": [
+                          "binder",
+                          "value"
+                        ]
+                      },
+                      "\"\""
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "kind": "Local",
+          "name": "bracketed",
+          "valueType": "Boolean",
+          "value": {
+            "&&": [
+              {
+                "==": [
+                  "op",
+                  "\"()\""
+                ]
+              },
+              {
+                "==": [
+                  "items.size",
+                  "4"
+                ]
+              },
+              {
+                "()": [
+                  "items.head.textOrEmpty.fold",
+                  "false",
+                  {
+                    "\\": [
+                      "head",
+                      {
+                        "==": [
+                          "head",
+                          "\"bracket\""
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "kind": "Local",
+          "name": "resource",
+          "valueType": "Text",
+          "value": {
+            "()": [
+              {
+                ".": [
+                  {
+                    "()": [
+                      "guard",
+                      {
+                        "()": [
+                          "unary",
+                          {
+                            "()": [
+                              "items",
+                              "3"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "ifThenElse"
+                ]
+              },
+              {
+                "()": [
+                  "binder",
+                  {
+                    "()": [
+                      "items",
+                      "3"
+                    ]
+                  }
+                ]
+              },
+              "\"resource\""
+            ]
+          }
+        },
+        {
+          "kind": "Local",
+          "name": "applied",
+          "valueType": {
+            "->": [
+              "Dracon",
+              "Text"
+            ]
+          },
+          "value": {
+            "\\": [
+              "value",
+              {
+                "()": [
+                  {
+                    ".": [
+                      {
+                        "()": [
+                          "guard",
+                          {
+                            "()": [
+                              "unary",
+                              "value"
+                            ]
+                          }
+                        ]
+                      },
+                      "ifThenElse"
+                    ]
+                  },
+                  {
+                    "()": [
+                      {
+                        ".": [
+                          {
+                            "()": [
+                              "guard",
+                              {
+                                "==": [
+                                  {
+                                    "()": [
+                                      "binder",
+                                      "value"
+                                    ]
+                                  },
+                                  "resource"
+                                ]
+                              }
+                            ]
+                          },
+                          "ifThenElse"
+                        ]
+                      },
+                      {
+                        "()": [
+                          "spell",
+                          {
+                            ".": [
+                              {
+                                "()": [
+                                  "members",
+                                  "value"
+                                ]
+                              },
+                              "last"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "++": [
+                          "\"{ val \"",
+                          {
+                            "()": [
+                              "binder",
+                              "value"
+                            ]
+                          },
+                          "\" = \"",
+                          "resource",
+                          "\"; \"",
+                          {
+                            "()": [
+                              "spell",
+                              {
+                                ".": [
+                                  {
+                                    "()": [
+                                      "members",
+                                      "value"
+                                    ]
+                                  },
+                                  "last"
+                                ]
+                              }
+                            ]
+                          },
+                          "\" }\""
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "++": [
+                      {
+                        "()": [
+                          "spell",
+                          "value"
+                        ]
+                      },
+                      "\"(\"",
+                      "resource",
+                      "\")\""
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "kind": "Local",
+          "name": "block",
+          "valueType": "Text",
+          "value": {
+            "++": [
+              "\"{ val \"",
+              "resource",
+              "\" = \"",
+              {
+                "()": [
+                  "spell",
+                  {
+                    "()": [
+                      "items",
+                      "1"
+                    ]
+                  }
+                ]
+              },
+              "\"; try \"",
+              {
+                "()": [
+                  "applied",
+                  {
+                    "()": [
+                      "items",
+                      "3"
+                    ]
+                  }
+                ]
+              },
+              "\" finally \"",
+              {
+                "()": [
+                  "applied",
+                  {
+                    "()": [
+                      "items",
+                      "2"
+                    ]
+                  }
+                ]
+              },
+              "\" }\""
+            ]
+          }
+        },
+        {
+          "kind": "Local",
+          "name": "call",
+          "valueType": "Text",
+          "value": {
+            "()": [
+              {
+                ".": [
+                  {
+                    "()": [
+                      "presence",
+                      {
+                        "()": [
+                          "Symbols.table.get",
+                          "args.head"
+                        ]
+                      }
+                    ]
+                  },
+                  "fold"
+                ]
+              },
+              {
+                "++": [
+                  "args.head",
+                  "\"(\"",
+                  {
+                    "()": [
+                      "join",
+                      "\", \"",
+                      "args.tail"
+                    ]
+                  },
+                  "\")\""
+                ]
+              },
+              {
+                "\\": [
+                  "symbol",
+                  {
+                    "()": [
+                      "symbol",
+                      "args.tail"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "kind": "Local",
+          "name": "binders",
+          "valueType": "Text",
+          "value": {
+            "()": [
+              {
+                ".": [
+                  {
+                    "()": [
+                      "guard",
+                      {
+                        "==": [
+                          "args.size",
+                          "2"
+                        ]
+                      }
+                    ]
+                  },
+                  "ifThenElse"
+                ]
+              },
+              "args.head",
+              {
+                "++": [
+                  "\"(\"",
+                  {
+                    "()": [
+                      "join",
+                      "\", \"",
+                      "args.init"
+                    ]
+                  },
+                  "\")\""
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "kind": "Local",
+          "name": "text",
+          "valueType": "Text",
+          "value": {
+            "()": [
+              {
+                ".": [
+                  {
+                    "()": [
+                      "guard",
+                      {
+                        "==": [
+                          "op",
+                          "\".\""
+                        ]
+                      }
+                    ]
+                  },
+                  "ifThenElse"
+                ]
+              },
+              {
+                "()": [
+                  "join",
+                  "\".\"",
+                  "args"
+                ]
+              },
+              {
+                "()": [
+                  {
+                    ".": [
+                      {
+                        "()": [
+                          "guard",
+                          {
+                            "==": [
+                              "op",
+                              "\"->\""
+                            ]
+                          }
+                        ]
+                      },
+                      "ifThenElse"
+                    ]
+                  },
+                  {
+                    "()": [
+                      "join",
+                      "\" => \"",
+                      "args"
+                    ]
+                  },
+                  {
+                    "()": [
+                      {
+                        ".": [
+                          {
+                            "()": [
+                              "guard",
+                              "bracketed"
+                            ]
+                          },
+                          "ifThenElse"
+                        ]
+                      },
+                      "block",
+                      {
+                        "()": [
+                          {
+                            ".": [
+                              {
+                                "()": [
+                                  "guard",
+                                  {
+                                    "==": [
+                                      "op",
+                                      "\"()\""
+                                    ]
+                                  }
+                                ]
+                              },
+                              "ifThenElse"
+                            ]
+                          },
+                          "call",
+                          {
+                            "()": [
+                              {
+                                ".": [
+                                  {
+                                    "()": [
+                                      "guard",
+                                      {
+                                        "==": [
+                                          "op",
+                                          "lambda"
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  "ifThenElse"
+                                ]
+                              },
+                              {
+                                "++": [
+                                  "binders",
+                                  "\" => \"",
+                                  "args.last"
+                                ]
+                              },
+                              {
+                                "()": [
+                                  {
+                                    ".": [
+                                      {
+                                        "()": [
+                                          "guard",
+                                          {
+                                            "==": [
+                                              "op",
+                                              "\"=\""
+                                            ]
+                                          }
+                                        ]
+                                      },
+                                      "ifThenElse"
+                                    ]
+                                  },
+                                  {
+                                    "++": [
+                                      "args.head",
+                                      "\" = \"",
+                                      "args.last"
+                                    ]
+                                  },
+                                  {
+                                    "()": [
+                                      {
+                                        ".": [
+                                          {
+                                            "()": [
+                                              "guard",
+                                              {
+                                                "==": [
+                                                  "op",
+                                                  "\"(,)\""
+                                                ]
+                                              }
+                                            ]
+                                          },
+                                          "ifThenElse"
+                                        ]
+                                      },
+                                      {
+                                        "++": [
+                                          "\"(\"",
+                                          {
+                                            "()": [
+                                              "join",
+                                              "\", \"",
+                                              "args"
+                                            ]
+                                          },
+                                          "\")\""
+                                        ]
+                                      },
+                                      {
+                                        "()": [
+                                          {
+                                            ".": [
+                                              {
+                                                "()": [
+                                                  "guard",
+                                                  {
+                                                    "==": [
+                                                      "op",
+                                                      "\"[]\""
+                                                    ]
+                                                  }
+                                                ]
+                                              },
+                                              "ifThenElse"
+                                            ]
+                                          },
+                                          {
+                                            "()": [
+                                              {
+                                                ".": [
+                                                  {
+                                                    "()": [
+                                                      "guard",
+                                                      "args.isEmpty"
+                                                    ]
+                                                  },
+                                                  "ifThenElse"
+                                                ]
+                                              },
+                                              "\"Seq.empty\"",
+                                              {
+                                                "++": [
+                                                  "\"Seq(\"",
+                                                  {
+                                                    "()": [
+                                                      "join",
+                                                      "\", \"",
+                                                      "args"
+                                                    ]
+                                                  },
+                                                  "\")\""
+                                                ]
+                                              }
+                                            ]
+                                          },
+                                          {
+                                            "()": [
+                                              {
+                                                ".": [
+                                                  {
+                                                    "()": [
+                                                      "guard",
+                                                      {
+                                                        "==": [
+                                                          "op",
+                                                          "\"{}\""
+                                                        ]
+                                                      }
+                                                    ]
+                                                  },
+                                                  "ifThenElse"
+                                                ]
+                                              },
+                                              {
+                                                "()": [
+                                                  {
+                                                    ".": [
+                                                      {
+                                                        "()": [
+                                                          "guard",
+                                                          "args.isEmpty"
+                                                        ]
+                                                      },
+                                                      "ifThenElse"
+                                                    ]
+                                                  },
+                                                  "\"Set.empty\"",
+                                                  {
+                                                    "++": [
+                                                      "\"Set(\"",
+                                                      {
+                                                        "()": [
+                                                          "join",
+                                                          "\", \"",
+                                                          "args"
+                                                        ]
+                                                      },
+                                                      "\")\""
+                                                    ]
+                                                  }
+                                                ]
+                                              },
+                                              {
+                                                "()": [
+                                                  {
+                                                    ".": [
+                                                      {
+                                                        "()": [
+                                                          "guard",
+                                                          {
+                                                            "()": [
+                                                              "infix",
+                                                              "op"
+                                                            ]
+                                                          }
+                                                        ]
+                                                      },
+                                                      "ifThenElse"
+                                                    ]
+                                                  },
+                                                  {
+                                                    "()": [
+                                                      "join",
+                                                      {
+                                                        "++": [
+                                                          "\" \"",
+                                                          "op",
+                                                          "\" \""
+                                                        ]
+                                                      },
+                                                      "args"
+                                                    ]
+                                                  },
+                                                  {
+                                                    "()": [
+                                                      "node.textOrEmpty.fold",
+                                                      "\"\"",
+                                                      {
+                                                        "\\": [
+                                                          "leaf",
+                                                          "leaf"
+                                                        ]
+                                                      }
+                                                    ]
+                                                  }
+                                                ]
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "kind": "Fixed",
+          "name": "value",
+          "valueType": "Text",
+          "value": {
+            "()": [
+              {
+                ".": [
+                  {
+                    "()": [
+                      "guard",
+                      "paired"
+                    ]
+                  },
+                  "ifThenElse"
+                ]
+              },
+              {
+                "++": [
+                  "\"(\"",
+                  "text",
+                  "\")\""
+                ]
+              },
+              "text"
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "domainAspect": {
+    "typeName": {
+      "name": "GenScala",
+      "namePackage": [
+        "draco",
+        "genscala"
+      ]
+    }
+  }
+}
