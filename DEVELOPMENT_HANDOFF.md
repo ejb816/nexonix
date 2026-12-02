@@ -1,16 +1,146 @@
 # Development Handoff
 
+**Prepared December 2, 2026 by Claude Code, at Dev's direction, for a NEW CLAUDE CODE SESSION.** The current checkpoint
+below is the handoff: GitHub #11 is paused, the work is DRACO as a binary dependency for a service whose message domains
+are CUI and are never described here, and one commit (record `git-record-2026-12-02-0934`) was handed to Dev after a green
+gate of 1362 tests. Everything under it is history, kept as written, beginning with the opening of the November 10 handoff:
+
 Refreshed November 10, 2026 by Claude Code in the session that RECEIVED the handoff below and did its first task: the
 journal is current through chapter 127, through chapter 129 since that session journaled itself the same day, and through
 chapter 133 since November 13, when it journaled the renderer thread before the element renderer's commit, and through
-chapter 136 and then chapter 139 since November 14, and through chapter 142 since November 15, and through chapter 145 since November 29, and through chapter 146 since November 30 (see the current checkpoint). The checkpoint that follows this paragraph's section was prepared earlier the same day
+chapter 136 and then chapter 139 since November 14, and through chapter 142 since November 15, and through chapter 145 since November 29, and through chapter 146 since November 30, and through chapter 148 since December 2 (see the current checkpoint). The checkpoint that follows this paragraph's section was prepared earlier the same day
 by the previous Claude Code session, at Dev's direction, for a NEW SESSION in either agent: Dev called the handoff when
 that session's context reached 75%, with the journal several sessions behind. It supersedes the record-and-codec, actor-section, rule-section and host-text checkpoints of the same day, the #49, #63, #47 and #50 checkpoints of November 9 and the November 8, November 6
 and November 4 checkpoints below, which stay as written as the history of this handoff; the dated sections below them are the history of the increments,
 kept as written. Git records, commits and journal chapters retain their historical evidence. No
 destination session has been launched or messaged, and no private agent memory is required.
 
-## Current checkpoint — the Scala expression renderer as a definition (Claude Code, November 29, 2026; direct run 1362 / 100; Dev's gate 1362 green on November 30; commit pending)
+## Current checkpoint — HANDOFF TO A NEW CLAUDE CODE SESSION: `DomainBuilder.canonical` gated green, #11 paused (Claude Code, December 2, 2026; Dev's gate 1362; one commit and push handed over)
+
+Prepared at Dev's direction with the gate result ("After the following Gate passing result is processed, prepare for
+hand-off to a new work-session for Claude Code"). No destination session was launched or messaged by this one; no
+private agent memory is required.
+
+**Observed at preparation.** Branch main, HEAD cb2e9d7, pushed. The tree holds ONE pending commit of 15 paths, its
+message the record `git-record-2026-12-02-0934`: the `DomainBuilder.canonical` increment, the pause documentation of
+December 1 (record `git-record-2026-12-01-1434`, included as written) and journal chapters 147–148. The commit block and a
+separate push block were handed to Dev after the green gate. THE RECEIVING SESSION CHECKS FIRST, with `git status -sb`
+and `git log --oneline -3`, whether that commit and its push happened; if the tree still holds these paths, settle that
+with Dev before anything else, and do not rewrite the record.
+
+**The standing situation.**
+- **GitHub #11 is PAUSED** (Dev, December 1), open, until Dev resumes it. Bring no increment under it. Preserved
+  UNACCEPTED: `genscala.FormalSpellingOf`. PON is suspended as before; activation and .dcon are deferred.
+- **The work now** is a domain ontology for a message data transformation service, built with the framework as it
+  stands. Its message domains are CUI and are authored in a SEPARATE environment against DRACO as a binary dependency
+  built from this repository. NEVER ask Dev to describe, paste or summarize those messages; record nothing about them
+  here; work only from non-sensitive stand-ins and bug reproductions. This repository's part is the dependency and any
+  update or fix to it.
+- **The dependency** (Dev, December 1): a THIN jar — the service's own build declares DRACO's third-party dependencies;
+  never ask for `sbt assembly` for this. The release, when Dev says it is ready, is named `draco-0.1.0-beta.1`, an
+  experimental beta pre-release. No release is prepared or accepted.
+
+**This increment.**
+- **Accepted.** Dev, December 2: "Accepted, build it", on the recommendation to put the list of DRACO's own domains in the
+  jar. Owning issue: none fits; surfaced in conversation, no issue proposed. Not #11 work.
+- **Why.** The consumer rehearsal (checkpoint below) found one gap: `DomainBuilder.load` needs DRACO's eighteen domains
+  declared beside the caller's own, and the list existed only in test code (`CanonicalScope`, a second copy in
+  `DomainLoadingTest`), which is not in the jar.
+- **Built.** `DomainBuilder.canonical: Seq[TypeName]` in `src/mods/scala/draco/DomainBuilder.scala`, beside `identities`
+  and `load`; `CanonicalScope.domains` and `DomainLoadingTest`'s list read it. A declaration, nothing scanned; the example
+  domains under `domains` are not listed. No definition, JSON, generated Scala or behavior change; no test added.
+- **Evidence.** Direct run of every discovered suite on a fresh overlay of the classes of Dev's gate at cb2e9d7 with the
+  three files recompiled: 1362 tests / 100 suites including discovery, zero failed, canceled, ignored, pending or aborted,
+  green on its first run, every headline line identical to the direct run of cb2e9d7. The rehearsal rerun on a thin jar
+  carrying the change, reading the list from the jar: two-stage load 22 domains, 178 derivations; everything else as before.
+- **Gate.** Dev's full `sbt test` on December 2: 1362 tests, zero failed, canceled, ignored or pending, every headline
+  identical to the gate of cb2e9d7, green on its first run (Dev's paste carries no `Suites:` line). The baseline stays
+  1362 tests / 99 suites.
+- **Not changed.** Name resolution (the same simple name on both sides of a transform is spelled in full, the existing
+  convention); `build.sbt`, the version, the dependency list, the release. Each is a later point; none is accepted.
+
+**Open, none accepted — the receiving session brings ONE of these, or what Dev names, as a single recommendation.**
+- The release `draco-0.1.0-beta.1`: what the thin jar is built by, the version in `build.sbt`, what ships in it (the mods
+  engine, the example `domains.*`), and the dependency list a consuming build declares. Measured on the rehearsal's path:
+  scala-library, circe core, generic and parser, evrete core and dsl-java, pekko actor-typed and a logging backend at run
+  time; scala-compiler and scala-reflect once `DomainBuilder` is touched; scala-swing, jline and circe-optics not needed;
+  JeroMQ not determined. The last release is v2.0.0-alpha.6 and its workflow builds a FAT jar on a `v*` tag.
+- Not yet rehearsed: a consumer package colliding with the shipped `domains.*` examples; the ontology rules over a
+  composed `DomainOntology` from a consumer; the jar as an actual build dependency (sbt or other) instead of a classpath.
+- A tracker comment on #11 recording the pause: waits for Dev's word. The tracker is untouched.
+- The rehearsal itself lives in this session's scratchpad, outside the repository and temporary
+  (`/private/tmp/claude-501/-Users-edwardburke-IdeaProjects-nexonix/92b66875-d6a1-4bde-bc3d-a3186065293e/scratchpad/consumer/`);
+  Dev has not said whether to keep it. It is not a prerequisite: this checkpoint and the one below describe it fully
+  enough to rebuild, and it contains nothing sensitive.
+- Observed only, as before: the orphaned doc comment above `targetType` in DracoGenerator.scala;
+  `domains/sentient/EgoActor.scala`; `scripts/inspect-type.scala`; the Scala guide's authoring section.
+
+**Journal.** Current through chapter 148: chapters 147–148, extract and audit
+`sources/claude-2026-11-30-to-12-02-session-2-continued` (19 records, 9 completed exchanges, one compaction boundary),
+written before the gate when Dev answered the gate question with "Journal first". They ride in the pending commit. NOT
+journaled: what followed that answer — the journal reply, Dev's gate paste with the handoff direction, and this
+preparation (source: Claude Code session `92b66875-d6a1-4bde-bc3d-a3186065293e`, after source line 8568). The markers in
+DRACO.md and README.md are at chapter 148.
+
+**Practices in force.** One design point per reply, one recommendation, build only what Dev accepts; no sbt, commit or
+push by the agent; every handed-over block begins `cd /Users/edwardburke/IdeaProjects/nexonix &&`; a commit block is
+followed by a separate push block; a direct run of every discovered suite before a gate is handed over (procedure in the
+dated sections below); new issues only with Dev's approval.
+
+## Previous checkpoint — GitHub #11 paused; a message data transformation ontology next (Claude Code, December 1, 2026; committed with the checkpoint above)
+
+Same session. HEAD cb2e9d7, pushed (Dev's paste: 370ad89..cb2e9d7, 19 files), Dev's gate 1362 tests on it; the baseline is
+1362 / 99; the tree was clean before this documentation-only change (record `git-record-2026-12-01-1434`).
+
+- **Dev's decision (December 1).** "I don't think I can afford the time to complete the remaining increments in #11, as I
+  now need focus on higher short term priorities that don't require programming language portability, or even a functioning
+  domain rules editor. Can we cleanly pause the #11 work, and use the existing version of DRACO framework to create a domain
+  ontology for a message data transformation service?"
+- **#11 is PAUSED, open, until Dev resumes it.** No increment is to be recommended under it. Preserved UNACCEPTED: the Scala
+  formal spelling as `genscala.FormalSpellingOf`. The model's estimate of the remainder, not a plan: roughly 40 to 50
+  increments for the Scala generator, the drake parser not counted.
+- **Where it stops.** Drake surface: rendered and refused entirely by definitions. Scala side: `genscala.TypeSpellingOf`,
+  `scalatarget.Precedence`, `scalatarget.Symbols` and `genscala.ValueSpellingOf` are definitions; the rest of
+  `DracoGenerator` and the drake parser are hand-written and work as they are. Nothing is half-built. One orphaned doc
+  comment (the removed `scalaSymbols`, above `targetType`) is left, a comment only.
+- **The new work is NOT done in this repository.** Dev, December 1: "The DRACO framework has to exist as a read-only clone in the development environment. That environment will create a binary dependency for the target service development, and any updates or fixes to DRACO will occur in this environment. The target service development environment requires message domains be CUI (Controlled Unclassified Information) so the definitions cannot be developed in the open source environment."
+  The message domains are CUI: never ask for, describe or record them here. This repository supplies DRACO as a BINARY
+  DEPENDENCY and takes its updates and fixes. Open design point, nothing accepted: what that dependency must be. Measured:
+  the last release is v2.0.0-alpha.6 (August 17), far behind HEAD; the release workflow builds a fat jar on a `v*` tag;
+  the jar carries the mods engine and the example domains; `DefinitionPath.hostRoots` reads jar roots.
+- **Consumer rehearsal (accepted "Accepted, build it", December 1; first pass, not a release).** A stand-in transform domain
+  with no sensitive content (`relay`: an inbound and an outbound message domain, a transform domain between them, two
+  rules; 14 definitions) was authored OUTSIDE the repository and taken through parse, generate, compile, load, validate
+  and run using only a jar of the current compiled classes plus the declared dependency jars. WORKS: `DrakeCLI parse` and
+  `check` (drift 0), `GeneratorCLI generate` for all 14, compilation against the jar alone, `TypeLoader` resolving the
+  consumer's definitions from its own root, `DomainBuilder.define` / `validate` clean for all four domains, and one JSON
+  message decoded, transformed by the rules and encoded. TWO FINDINGS, both in the two-stage loader `DomainBuilder.load`,
+  neither on the working path: (1) a consumer must declare draco's own domains, and the list of them exists only in test
+  code (`CanonicalScope`); (2) with them declared, the same simple name on both sides of a transform (`Degrees` in the
+  inbound and the outbound domain) is refused as ambiguous, bare names resolving by unique lookup with no own-package
+  precedence. NOT YET CHECKED: the assembled fat jar itself (the pass used a thin jar and separate dependency jars), a
+  consumer package colliding with the shipped `domains.*` examples, an actor, the ontology rules over a composed
+  `DomainOntology`. The rehearsal lives in the session scratchpad, not in the repository; nothing in the tree changed.
+- **Dev's two decisions on the dependency (December 1).** "The external dependencies of DRACO itself are expected to be
+  referenced directly by the service in it's own build, not supplied by files included in the DRACO build", so the artifact
+  is a THIN jar and not the assembled fat jar; the request to run `sbt assembly` is withdrawn. "When ready to do a release,
+  it will be named draco-0.1.0-beta.1, as an experimental beta pre-release release." No release is prepared or accepted yet.
+- **Rehearsal, second pass (same day; the form Dev described: thin jar, dependencies separate).** Added a generated ACTOR
+  (JSON-decoded message in, consumer called with the transformed message: works), the composed `DomainOntology` (composes;
+  it states the transform domain's dependency on the target side only, the source side being a factory parameter, not a
+  derivation), and a consumer definition whose name the jar already holds (`domains.aerial.Position`: refused loudly, "defined
+  at 2 roots"). The ambiguity finding has a WORKAROUND inside the existing convention: with the shared names spelled in full
+  (`relay.inbound.Degrees`) and ALL 18 of draco's own domains declared, `DomainBuilder.load` succeeds (22 domains). So the
+  one real gap is that the list of draco's own domains is not in the jar. Run-time dependencies measured on this path:
+  scala-library, circe core/generic/parser (with cats, shapeless, jawn), evrete core and dsl-java, pekko actor and
+  actor-typed (with config, slf4j, logback); scala-compiler and scala-reflect are needed as soon as `DomainBuilder` is
+  touched (it reaches the generator); scala-swing, jline, circe-optics and monocle were not needed. The testkit was used
+  only by the rehearsal's own driver.
+- **Tracker.** Untouched. A comment on #11 recording the pause waits for Dev's word.
+- **Journal.** Current through chapter 146. Uncovered is what follows Dev's "Journal first" of November 30: the commit of
+  cb2e9d7, the `FormalSpellingOf` recommendation, the estimate, and this decision.
+
+## Previous checkpoint — the Scala expression renderer as a definition (Claude Code, November 29, 2026; committed cb2e9d7, pushed November 30)
 
 Same session. HEAD 370ad89, pushed (Dev's paste: 4aa4a87..370ad89, 21 files), Dev's gate 1351 tests on it; the baseline is
 1351 / 98. Dev accepted ("Accepted, build it") the next related point under GitHub #11 (open; stays open). Record

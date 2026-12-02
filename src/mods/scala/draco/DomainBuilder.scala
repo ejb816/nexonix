@@ -66,6 +66,21 @@ object DomainBuilder {
       td
     }
 
+  /** DRACO's own domains, the declarations a caller of `identities` or `load` supplies so that
+    * its own definitions can name the framework's types (2026-12-02). Until then the list existed
+    * only in test code, so a project holding DRACO as a binary dependency could not declare them:
+    * its own domains go after these, `DomainBuilder.load(DomainBuilder.canonical ++ own, bindings)`.
+    * It is a declaration, not a discovery — nothing is scanned — and it names the eighteen domains
+    * the Scala target ships: the fourteen of `src/main` and the staged dreams and service domains.
+    * The example domains under `domains` are not framework domains and are not listed. */
+  lazy val canonical: Seq[TypeName] = Seq(
+    "draco.dreams.editor.Editor", "draco.dreams.user.User", "draco.dreams.Dreams", "draco.service.Service",
+    "draco.gendrake.GenDrake", "draco.genscala.GenScala", "draco.scalatarget.ScalaTarget",
+    "draco.draketarget.DrakeTarget", "draco.generator.carrier.Carrier", "draco.generator.Generator",
+    "draco.drake.Drake", "draco.rete.Rete", "draco.format.xml.XML", "draco.format.dracon.Dracon",
+    "draco.format.Format", "draco.primes.Primes", "draco.base.Base", "draco.Draco"
+  ).map { path => val parts = path.split('.').toSeq; TypeName(parts.last, parts.dropRight(1)) }
+
   /** STAGE ONE of two-stage loading (Dev accepted 2026-10-21): the identity-only
     * ontology of an explicitly declared set of domains. A domain definition's own name,
     * its self-declaration and its `types` list are qualified by construction — a listed

@@ -64,9 +64,10 @@ real defects in one August session were caught only by reading a headline that m
 new corpus data quietly adding to a known tail. See GitHub #62 for the enforced non-PON gates and the suspended remainder. A green
 suite does not mean nothing regressed.
 
-**The baselines, originating at `87a2bb9` (2026-08-31).** The last verified full-suite baseline is
+**The baselines, originating at `87a2bb9` (2026-08-31).** Dev's latest full gate, on 2026-12-02 for `DomainBuilder.canonical`
+(record `git-record-2026-12-02-0934`; no test added, every headline unchanged), passed the same 1362 tests. The last verified full-suite baseline is
 **1362 tests / 99 suites**, verified by Dev on 2026-11-30 for the Scala target's expression renderer as a definition (record
-`git-record-2026-11-29-2029`): `genscala.ValueSpellingOf` spells a value tree for Scala with the minimal parentheses, reading `scalatarget.Precedence` and `scalatarget.Symbols`, and the engine's
+`git-record-2026-11-29-2029`, committed as cb2e9d7, pushed, journal chapter 146 in the same commit): `genscala.ValueSpellingOf` spells a value tree for Scala with the minimal parentheses, reading `scalatarget.Precedence` and `scalatarget.Symbols`, and the engine's
 `expression` is its refusal and one call, every generated file unchanged; eleven tests added (ValueSpellingOfTest's six, the 99th suite, and the five per-type
 gates of the one new corpus type); parse scope 137 + 73, surface losses 0 across 210 types, 137 aspect sections, GenDrake 135 of 135, the
 `Scala Expression over` line read by the gate grep's `Expression over`; its direct run 1362 / 100 including discovery, green on its second run (the
@@ -1430,12 +1431,12 @@ first fails the gate, the regeneration follows, the second is green).
 
 ## 5. Documentation status
 
-Current documentation was reconciled through journal chapter 146 on 2026-11-30.
+Current documentation was reconciled through journal chapter 148 on 2026-12-02.
 Dates below distinguish that reconciliation from earlier rewrites; always check
 claims against the code rather than treating a historical audit as permanent validation:
 
-- **`README.md`** — **rewritten and verified 2026-08-15, synced through journal chapter 146 on
-  2026-11-30.** The canonical architecture doc, written in draco's own vocabulary rather than any
+- **`README.md`** — **rewritten and verified 2026-08-15, synced through journal chapter 148 on
+  2026-12-02.** The canonical architecture doc, written in draco's own vocabulary rather than any
   target's, with a *Language-specific residues* table recording every place a host term still leaks.
 - **`GETTING_STARTED_TARGET_*.md`** — **rewritten 2026-08-17**, one guide per target:
   `SCALA` (realized), `HASKELL` and `TYPESCRIPT` (stubs holding structure and open
@@ -1467,7 +1468,9 @@ claims against the code rather than treating a historical audit as permanent val
   After it: the Scala type-form renderer as the definition `genscala.TypeSpellingOf` (record `git-record-2026-11-29-0943`; committed by Dev as 0865957 on 2026-11-29 after the gate of 1333 green, pushed).
   After it: the Scala precedence table as the definition `scalatarget.Precedence` (record `git-record-2026-11-29-1033`; committed by Dev as 4aa4a87 on 2026-11-29 after the gate of 1342 green, pushed).
   After it: the Scala symbol table as the definition `scalatarget.Symbols` (record `git-record-2026-11-29-1050`; committed by Dev as 370ad89 on 2026-11-29 after the gate of 1351 green, pushed, journal chapters 143–145 in the same commit).
-  After it: the Scala expression renderer as the definition `genscala.ValueSpellingOf` (record `git-record-2026-11-29-2029`; direct run 1362 green, Dev's gate of 1362 green on 2026-11-30, journal chapter 146 in the same commit).
+  After it: the Scala expression renderer as the definition `genscala.ValueSpellingOf` (record `git-record-2026-11-29-2029`; direct run 1362 green, committed by Dev as cb2e9d7 on 2026-11-30 after the gate of 1362 green, pushed, journal chapter 146 in the same commit).
+  After it, documentation only: GitHub #11 PAUSED at Dev's direction on 2026-12-01 (record `git-record-2026-12-01-1434`).
+  After it: DRACO's own domain declarations as `DomainBuilder.canonical` (record `git-record-2026-12-02-0934`, one commit with the pause documentation and journal chapters 147–148; direct run 1362 green; Dev's gate 1362 green on 2026-12-02, every headline unchanged; a HANDOFF TO A NEW CLAUDE CODE SESSION prepared at Dev's direction the same day).
   Before it, 2026-11-10 after the single type-form renderer (record `git-record-2026-11-10-1714`, committed by Dev as e8dbd11 after his gate of 1200 green, pushed): the emitter's string-era type
   respelling removed, sentient Path authored `Primal([Waypoint])`, `TypeLeafTest` asserting every type leaf is a name, #11 open.
   Before it, the same day, after the definition-backed assembly of the drake surface (record `git-record-2026-11-10-1527`):
@@ -1698,7 +1701,7 @@ older quotations when extending an already-journaled task, but preserve historic
 Prefer a new development task at a verified increment boundary after the handoff is
 current, not solely because compaction occurred. No task is created automatically.
 
-<!-- draco-docs-synced-through: chapter 146 -->
+<!-- draco-docs-synced-through: chapter 148 -->
 
 **Role presence increment (2026-10-22, Codex; Dev verified 857 / 61).** Dev accepted Presence-typed
 rule/actor slots and their field-level encoding. Absent omits the key; Present writes its
@@ -3013,7 +3016,7 @@ compares every value of the corpus with a reference kept in the test. One corpus
 losses 0 across 210 types, 137 aspect sections, GenDrake 135 of 135; the new `Scala Expression over` line is read by the
 gate grep's existing `Expression over`. Direct run: 1362 tests / 100 suites including discovery, zero failed, canceled,
 ignored, pending or aborted, on its second run (the first failed three ScenarioGenTest tests through the harness, test
-resources off the loader roots); the tree afterwards held the intended changes only. Dev's first full gate on 2026-11-30: 1362 tests, zero failed, canceled, ignored or pending, every headline matching the direct run, the new `Scala Expression over` line as expected, green on its first run; the baseline is 1362 / 99. Next on this
+resources off the loader roots); the tree afterwards held the intended changes only. Dev's first full gate on 2026-11-30: 1362 tests, zero failed, canceled, ignored or pending, every headline matching the direct run, the new `Scala Expression over` line as expected, green on its first run; the baseline is 1362 / 99. Committed by Dev as cb2e9d7 and pushed the same day (370ad89..cb2e9d7, 19 files), the journal chapter in the same commit. Next on this
 thread, none accepted. THE JOURNAL was brought current through chapter 146 before the commit, Dev answering the commit
 question with "Journal first": chapter 146 covers the session from the open turn of chapter 145 through this increment's
 verified gate, from its original record — 9 records, 4 completed exchanges, the answer itself the open turn, two compaction
@@ -3021,3 +3024,62 @@ boundaries with originals on both sides of each, every record matched on uuid, t
 and audit under `draco-dev-journal/sources/` (`claude-2026-11-29-to-30-session-2-continued`); the markers advance to chapter
 146, its Status read against this file and README. EgoActor and scripts/inspect-type.scala observed only;
 activation and .dcon deferred; PON suspended.
+
+**GitHub #11 is paused; the next work is a domain ontology for a message data transformation service (Dev, 2026-12-01).**
+After cb2e9d7 the next point under #11 was recommended — the Scala spelling of a formal type parameter as the definition
+`genscala.FormalSpellingOf` — and Dev asked for an estimate of what remains (the model's answer: roughly 40 to 50 increments
+for the Scala generator, the drake parser not counted) and for what follows it. Dev then decided, in these words: "I don't
+think I can afford the time to complete the remaining increments in #11, as I now need focus on higher short term priorities
+that don't require programming language portability, or even a functioning domain rules editor. Can we cleanly pause the #11
+work, and use the existing version of DRACO framework to create a domain ontology for a message data transformation service?"
+THE PAUSE. #11 stays open and is PAUSED until Dev resumes it, as PON is suspended: no further increment is recommended under
+it, and the `FormalSpellingOf` recommendation is preserved UNACCEPTED. The tree at cb2e9d7 is a complete stopping point —
+committed, pushed, Dev's gate 1362 green, the baseline 1362 tests / 99 suites, the journal current through chapter 146.
+WHERE IT STOPS: the drake surface is rendered and refused entirely by definitions; on the Scala side the type spelling
+(`genscala.TypeSpellingOf`), the two tables (`scalatarget.Precedence`, `scalatarget.Symbols`) and the expression renderer
+(`genscala.ValueSpellingOf`) are definitions, and everything else in `DracoGenerator` — formals and names, initializers,
+bodies, codecs, sections, imports, dispatch — is hand-written and WORKS AS IT IS; the drake parser is hand-written. Nothing is
+half-built. ONE LEFTOVER, observed and not fixed: the doc comment of the removed `scalaSymbols` sits orphaned above
+`targetType` in DracoGenerator.scala, a comment only. THE NEW WORK IS NOT DONE HERE (Dev, the same day): "The DRACO framework has to exist as a read-only clone in the development environment. That environment will create a binary dependency for the target service development, and any updates or fixes to DRACO will occur in this environment. The target service development environment requires message domains be CUI (Controlled Unclassified Information) so the definitions cannot be developed in the open source environment." So the message domains are authored in a separate, CUI
+environment against DRACO as a BINARY DEPENDENCY built from this repository; nothing about those messages is to be asked
+for, described or recorded here, and this repository's part is the dependency and any fix to it. What that dependency must
+be (its form, its version, a consumer rehearsal) is the open design point; nothing is accepted. It uses the framework as it stands — definitions authored in drake, the
+existing generator, transform domains (source and target present in the domain aspect), the two-stage loader and the core
+validation rules — and requires neither a second target nor the dreams Editor. Documentation only (record
+`git-record-2026-12-01-1434`): no engine, definition, Scala or test change, no sbt, no tracker action. The journal is current through
+chapter 146; uncovered is what follows Dev's "Journal first" of November 30. EgoActor and scripts/inspect-type.scala observed
+only; activation and .dcon deferred; PON suspended.
+
+**DRACO's own domain declarations ship with the framework: `DomainBuilder.canonical` (2026-12-02, Claude Code; no owning issue,
+surfaced in conversation, none filed).** The first fix to the binary dependency. Dev settled its form on December 1: "the external
+dependencies of DRACO itself are expected to be referenced directly by the service in it's own build, not supplied by files
+included in the DRACO build" — a THIN jar, the consuming build declaring the third-party dependencies — and "when ready to do a
+release, it will be named draco-0.1.0-beta.1, as an experimental beta pre-release release"; no release is prepared or accepted.
+Dev accepted a CONSUMER REHEARSAL the same day: a stand-in transform domain with no sensitive content (an inbound and an outbound
+message domain, a transform domain between them, two rules, one actor; 15 definitions), authored OUTSIDE the repository and taken
+through `DrakeCLI parse` and `check`, `GeneratorCLI generate`, compilation, `TypeLoader`, `DomainBuilder.define` / `validate`
+and a run, against a jar of the compiled classes with the dependency jars separate. It worked end to end: one JSON message
+decoded, transformed by the rules and encoded, in a bare session and through the generated actor; a consumer definition whose name
+the jar already holds refused at two roots. TWO FINDINGS, both in `DomainBuilder.load`. (1) The same simple name on both sides of
+a transform (`Degrees` in the inbound and the outbound domain) is ambiguous bare and must be spelled in full — the existing
+convention for a non-unique name (§6), not a defect. (2) THE GAP: a consumer's bodies name the framework's types, so the caller
+must declare DRACO's own eighteen domains beside its own, and that list existed only in test code (`CanonicalScope`, and a second
+copy in `DomainLoadingTest`), which is not in the jar. Dev accepted "Accepted, build it" on December 2. BUILT:
+`DomainBuilder.canonical: Seq[TypeName]`, the eighteen in the order the tests listed them, beside `identities` and `load` — a
+declaration, nothing scanned, the example domains under `domains` not listed — and the two test copies read it; a consumer writes
+`DomainBuilder.load(DomainBuilder.canonical ++ own, bindings)`. No definition, JSON, generated Scala or behavior change; no test
+added. MEASURED on the rehearsal's path, for the consuming build's dependency list: scala-library, circe core, generic and parser,
+evrete core and dsl-java, pekko actor-typed and a logging backend at run time; scala-compiler and scala-reflect as soon as
+`DomainBuilder` is touched (it reaches the generator); scala-swing, jline and circe-optics not needed; JeroMQ not determined.
+NOT CHANGED: name resolution; `build.sbt`, the version, the dependency list, the release — later points, none accepted. Direct
+run on a fresh overlay of the classes of Dev's gate at cb2e9d7 with the three files recompiled: 1362 tests / 100 suites including
+discovery, zero failed, canceled, ignored, pending or aborted, green on its first run, every headline line identical to the direct
+run of cb2e9d7; the rehearsal rerun on a thin jar carrying the change, reading the list from the jar: 22 domains, 178 derivations.
+Dev's first full gate on 2026-12-02: 1362 tests, zero failed, canceled, ignored or pending, every headline identical to the gate of cb2e9d7, green on its first run; the baseline stays 1362 / 99. Dev then directed a handoff to a new Claude Code work session; DEVELOPMENT_HANDOFF.md and DEVELOPMENT_RESUME_PROMPT.md carry it. This commit also carries the pause documentation of December 1, the two editing
+the same shared documents. THE JOURNAL was brought current through chapter 148 before the gate, Dev answering the gate question with "Journal first":
+chapters 147–148 cover the session from the open turn of chapter 146 through this increment's direct run, from its original
+record — 19 records, 9 completed exchanges, the answer itself the open turn, one compaction boundary with originals on both sides,
+every record matched on uuid, timestamp and text hash, nothing in the range describing the CUI messages — with one extract and
+audit under `draco-dev-journal/sources/` (`claude-2026-11-30-to-12-02-session-2-continued`); the markers advance to chapter 148,
+each chapter's Status read against this file and README. EgoActor and scripts/inspect-type.scala observed only; activation and
+.dcon deferred; PON suspended; #11 paused.

@@ -17,13 +17,8 @@ import java.nio.file.{Files, Path}
  */
 class DomainLoadingTest extends AnyFunSuite {
 
-  /** The canonical domains, as `InitializationTest` supplies them. */
-  private val canonical: Seq[TypeName] = Seq(
-    "draco.dreams.editor.Editor", "draco.dreams.user.User", "draco.dreams.Dreams", "draco.service.Service",
-    "draco.gendrake.GenDrake", "draco.genscala.GenScala", "draco.scalatarget.ScalaTarget",
-    "draco.draketarget.DrakeTarget", "draco.generator.carrier.Carrier", "draco.generator.Generator",
-    "draco.drake.Drake", "draco.rete.Rete", "draco.format.xml.XML", "draco.format.dracon.Dracon",
-    "draco.format.Format", "draco.primes.Primes", "draco.base.Base", "draco.Draco").map(typeName)
+  /** The canonical domains: the framework's own declaration (`DomainBuilder.canonical`, 2026-12-02). */
+  private val canonical: Seq[TypeName] = DomainBuilder.canonical
 
   private def typeName(path: String): TypeName = { val parts = path.split('.').toSeq; TypeName(parts.last, parts.dropRight(1)) }
 

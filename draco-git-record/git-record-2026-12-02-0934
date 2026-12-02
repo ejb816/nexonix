@@ -1,0 +1,65 @@
+DRACO's own domain declarations ship with the framework: DomainBuilder.canonical; with it, the pause of GitHub #11 recorded on December 1
+
+OWNING ISSUE: none fits; surfaced to Dev in conversation, no issue proposed or filed. This is not GitHub #11 work (#11 is
+open and PAUSED since 2026-12-01). Nothing on the tracker was touched.
+
+THIS COMMIT CARRIES TWO THINGS. (1) The increment below. (2) The documentation of the pause, written on December 1 under
+record `git-record-2026-12-01-1434`, which was handed over and not yet committed when this increment was accepted; the
+two edit the same four shared documents, so they go in one commit and that record is included as written. One sentence
+of it is superseded: it calls the form of the binary dependency the open design point, and Dev settled two parts of that
+the same day (next paragraph).
+
+DEV'S DECISIONS ON THE DEPENDENCY (December 1). "My mistake in not mentioning that the external dependencies of DRACO
+itself are expected to be referenced directly by the service in it's own build, not supplied by files included in the
+DRACO build. Also, when ready to do a release, it will be named draco-0.1.0-beta.1, as an experimental beta pre-release
+release." So: a thin jar of DRACO's own classes and definitions, the consuming build declaring the third-party
+dependencies; the name of the release when Dev says it is ready. No release is prepared or accepted.
+
+WHY. Dev accepted ("Accepted, build it", December 1) a consumer rehearsal: a stand-in transform domain with no sensitive
+content, authored outside the repository and taken through parse, generate, compile, load, validate and run against a
+jar of the compiled classes with the dependency jars kept separate. It worked end to end, a generated actor included.
+It found one gap. `DomainBuilder.load`, the two-stage loader, resolves every declared body against the declared domains,
+and a consumer's definitions name the framework's types, so the caller must declare DRACO's own eighteen domains beside
+its own. That list existed only in test code (`CanonicalScope`, and a second copy in `DomainLoadingTest`), which is not
+in the jar; the rehearsal had to copy it by hand. Without it the loader fails on `draco.DracoType`, then on
+`draco.rete.StatefulSession`. Dev accepted the fix ("Accepted, build it", December 2).
+
+WHAT.
+- src/mods/scala/draco/DomainBuilder.scala: `lazy val canonical: Seq[TypeName]`, the eighteen domains in the order the
+  tests listed them, beside `identities` and `load`, its users. A declaration, not a discovery: nothing is scanned. The
+  example domains under `domains` are not framework domains and are not listed. A consumer writes
+  `DomainBuilder.load(DomainBuilder.canonical ++ own, bindings)`.
+- src/test/scala/draco/CanonicalScope.scala: `domains` is `DomainBuilder.canonical`.
+- src/test/scala/draco/DomainLoadingTest.scala: its private copy of the list is `DomainBuilder.canonical`.
+- CHANGELOG.md, DRACO.md, DEVELOPMENT_HANDOFF.md, DEVELOPMENT_RESUME_PROMPT.md: this increment, and the pause.
+- README.md: one sentence in the two-stage loading paragraph naming `DomainBuilder.canonical`.
+- draco-dev-journal: chapters 147–148, their extract and audit (`sources/claude-2026-11-30-to-12-02-session-2-continued`),
+  the introduction's checkpoint and index; the `draco-docs-synced-through` markers advance to chapter 148.
+No definition, JSON or generated Scala change; no test added or removed; no engine behavior changed.
+
+NOT CHANGED, DELIBERATELY. Name resolution: the rehearsal's other finding, that the same simple name on both sides of a
+transform must be spelled in full, is the corpus's existing convention for a non-unique name and works as it stands.
+`build.sbt`, the version, the dependency list and the release are a later point.
+
+EVIDENCE. The three files compiled with scalac into a fresh overlay of the classes of Dev's gate at cb2e9d7. Direct run
+of every discovered suite on compiled classes with current main, mods and test resources on the loader roots: 1362 tests
+/ 100 suites including discovery, zero failed, canceled, ignored, pending or aborted, green on its first run; every
+headline line identical to the direct run of cb2e9d7 (compared by diff). The rehearsal rerun on a thin jar carrying the
+change, its driver reading `DomainBuilder.canonical` from the jar: parse 15 of 15, `DrakeCLI check` drift 0, generate
+15 of 15, 41 classes compiled, four domains loaded and validated clean, the two-stage load 22 domains with 178
+derivations, one message transformed in a bare session and through the generated actor, a name the jar already holds
+refused at two roots. The tree afterwards held the intended changes only.
+
+GATE. Dev's full `sbt test` on December 2, before this commit: 1362 tests, zero failed, canceled, ignored or pending,
+every headline identical to the gate of cb2e9d7, green on its first run. The baseline stays 1362 tests / 99 suites.
+
+HANDOFF. With the gate result Dev directed a handoff to a new Claude Code work session; DEVELOPMENT_HANDOFF.md and
+DEVELOPMENT_RESUME_PROMPT.md are refreshed for it in this commit. Nothing is accepted beyond this increment.
+
+JOURNAL. Dev answered the gate question with "Journal first" (December 2). Chapters 147–148 cover the session from the
+open turn of chapter 146 through this increment's direct run, from the original session record: 19 records, 10 Dev
+messages and 9 final replies, 9 completed exchanges, the answer itself the open turn; one compaction boundary, originals
+on both sides; every record re-read from its source line and matched on uuid, timestamp and text hash. Nothing in the
+range describes the target service's messages. The journal is current through chapter 148.
+
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>

@@ -269,7 +269,10 @@ composed with no members, so the dictionary holds a name-only placeholder per li
 over that ontology and an explicit binding vocabulary, then composes the populated ontology. The
 anchors need no scope because they are qualified by construction; the identity-only ontology is,
 as a scope, identical to the populated one. Nothing is discovered: which domains exist is the
-caller's declaration, and a declaration nothing defines is refused. The companions above keep
+caller's declaration, and a declaration nothing defines is refused. The framework's own eighteen
+domains are themselves a declaration, `DomainBuilder.canonical` (2026-12-02): a project holding
+draco as a binary dependency declares them beside its own,
+`DomainBuilder.load(DomainBuilder.canonical ++ own, bindings)`. The companions above keep
 loading unscoped, and the bootstrap files are unchanged.
 
 ### Domains
@@ -836,7 +839,9 @@ link checker are version-controlled alongside these documents. Either agent can
 read the skill directly from the checkout; automatic discovery is not required.
 Other `.draco` contents, including local settings and worktrees, remain ignored.
 
-Journal coverage reaches chapter 146 (November 30, 2026): chapter 146 continues the same session through the symbol
+Journal coverage reaches chapter 148 (December 2, 2026): chapters 147–148 continue the same session through the pause of
+GitHub #11 at Dev's direction, DRACO as a thin binary dependency for work done in a separate environment, a consumer
+rehearsal outside the repository and `DomainBuilder.canonical`, with their own extract and audit. Chapter 146 continues the same session through the symbol
 table's commit and the Scala expression renderer as the definition `genscala.ValueSpellingOf`, with its own extract and audit.
 Chapters 143–145 continue the same session through the
 formals check's commit and the first four increments on the Scala side — the brace rewrite removed, the type-form
@@ -895,7 +900,7 @@ figure unchanged: Create and Update as verbs over the abstract Latent shape, and
 moved into four Editor-domain rules over an Accepted fact, the actor thinned to a membrane and codec
 eligibility made transitive.
 
-<!-- draco-docs-synced-through: chapter 146 -->
+<!-- draco-docs-synced-through: chapter 148 -->
 
 Role slots now carry `Presence(RuleAspect)` and `Presence(ActorAspect)`. The containing
 record omits an Absent field and writes a Present aspect directly as its existing JSON

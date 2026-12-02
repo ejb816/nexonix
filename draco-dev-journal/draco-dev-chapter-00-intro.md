@@ -1,6 +1,6 @@
 # Draco Dev Journal — Introduction
 
-This journal documents the collaborative development of Draco, a self-describing domain-driven rule engine, across 146 chapters of development sessions between March 22 and November 30, 2026. An earlier session predating the journal (where initial companion object consistency work began) is referenced in Chapter 2 but was not captured. The sessions record Dev (the framework's creator) working with Claude and, in the latest chapters, Codex, capturing not just the code changes but the reasoning, missteps, and discoveries along the way. Chapters disclose where missing dialogue requires a factual summary instead.
+This journal documents the collaborative development of Draco, a self-describing domain-driven rule engine, across 148 chapters of development sessions between March 22 and December 2, 2026. An earlier session predating the journal (where initial companion object consistency work began) is referenced in Chapter 2 but was not captured. The sessions record Dev (the framework's creator) working with Claude and, in the latest chapters, Codex, capturing not just the code changes but the reasoning, missteps, and discoveries along the way. Chapters disclose where missing dialogue requires a factual summary instead.
 
 ## Journal Conventions
 
@@ -10,6 +10,17 @@ chapters 105–112. Original records survive both observed compactions. A separa
 Claude extract closes the prior handoff boundary. The journal includes the initial premature
 handoff claim, Dev’s challenge and Codex’s correction; this repair’s final reply lies outside
 the frozen prefix. Bounded recoverability does not establish completeness beyond that prefix.
+
+**December 2 integrity checkpoint:** Chapters 147–148 continue the same session from the open turn of
+chapter 146 — the expression renderer committed with chapter 146, the remainder of GitHub #11
+estimated, the issue paused by Dev, and DRACO as a binary dependency for work done elsewhere, through
+the direct run of `DomainBuilder.canonical` — from its own record
+([retrieval audit](sources/claude-2026-11-30-to-12-02-session-2-continued-audit.md)): 19 records, 10 Dev
+messages and 9 final replies, 9 completed exchanges and one open turn — Dev's sixth "Journal
+first", asked before the gate. One compaction boundary is observed, directly after a Dev message;
+original messages survive on both sides and no summary supplies a quotation. Nothing in the range
+describes the target service's messages, which are CUI and are not recorded in this repository. The
+session was still open when the extract was frozen, so the reply to the open turn is not journaled.
 
 **November 30 integrity checkpoint:** Chapter 146 continues the same session from the open turn of
 chapter 145 — the symbol table committed with chapters 143–145, then the Scala expression renderer
@@ -831,3 +842,11 @@ Built as `genscala.TypeFormOf`, the renderer fails twelve tests on a name ambigu
 ### [Chapter 146 - The Scala Expression Renderer as a Definition](draco-dev-chapter-146.md)
 
 Chapters 143–145 ride in 370ad89 with the symbol table (1351). `genscala.ValueSpellingOf` passes Dev's gate of 1362 (uncommitted at the chapter's close). Dev answers "Journal first".
+
+### [Chapter 147 - The Remainder of #11, Estimated](draco-dev-chapter-147.md)
+
+Chapter 146 rides in cb2e9d7 with the expression renderer (1362). `genscala.FormalSpellingOf` is recommended and not answered. Dev asks how many increments #11 still holds (the model's estimate: 40 to 50) and what follows them.
+
+### [Chapter 148 - #11 Paused; DRACO as a Binary Dependency](draco-dev-chapter-148.md)
+
+Dev pauses #11. The next work, a message data transformation ontology, is CUI and done elsewhere against DRACO as a thin binary dependency (release name `draco-0.1.0-beta.1`, none prepared). A consumer rehearsal outside the repository; its one gap fixed as `DomainBuilder.canonical` (direct run 1362, gate not run at the chapter's close). Dev answers "Journal first".

@@ -18,6 +18,10 @@ the block below.
 
 ## [Unreleased]
 
+- DRACO's own domain declarations ship with the framework: `DomainBuilder.canonical` lists the eighteen domains a caller
+  of `DomainBuilder.identities` or `load` declares beside its own, so a project holding DRACO as a binary dependency can
+  run the two-stage loader (`DomainBuilder.load(DomainBuilder.canonical ++ own, bindings)`). The list existed only in
+  test code. No definition, generated file or behavior changes; no test added.
 - The Scala target's expression renderer is a definition (GitHub #11): `genscala.ValueSpellingOf`, the second member of
   the GenScala transform domain, spells a value tree for Scala with the minimal parentheses, reading
   `scalatarget.Precedence` and `scalatarget.Symbols` and writing the `bracket` block; the engine's `expression` refuses a
@@ -39,6 +43,11 @@ the block below.
   written as text were respelled `Set[T]`, `Map[K, V]` and `mutable.Set[T]`; a type is a type-form tree since
   2026-09-17 and no type leaf carries a brace, so a leaf is spelled as authored but for `draco.drake.Text`. No
   definition or generated file changes. `TypeLeafTest` adds one test over the test resources.
+- Development under GitHub #11 is paused at Dev's direction (2026-12-01); the issue stays open. The tree at cb2e9d7 is
+  the stopping point. Documentation only.
+- Journal chapters 147–148 cover November 30 to December 2: the expression renderer's commit, the estimate of what #11
+  still holds, its pause, DRACO as a binary dependency and the consumer rehearsal through `DomainBuilder.canonical`'s
+  direct run, from the session's original record, with one extract and audit under `draco-dev-journal/sources/`.
 - Journal chapter 146 covers November 29–30: the symbol table's commit and the Scala expression renderer as a
   definition through its verified gate, from the session's original record, with one extract and audit under
   `draco-dev-journal/sources/`.

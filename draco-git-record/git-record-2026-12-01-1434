@@ -1,0 +1,28 @@
+GitHub #11 is paused at Dev's direction; the shared documents record the stopping point at cb2e9d7
+
+OWNING ISSUE: GitHub #11 (open; stays open, PAUSED). Nothing on the tracker was touched.
+
+WHY. After cb2e9d7 the next point under #11 was recommended (the Scala spelling of a formal type parameter as the
+definition `genscala.FormalSpellingOf`). Dev asked how many increments remain; the model's estimate was roughly 40 to 50
+for the Scala generator, the drake parser not counted. Dev then decided: "I don't think I can afford the time to complete
+the remaining increments in #11, as I now need focus on higher short term priorities that don't require programming
+language portability, or even a functioning domain rules editor. Can we cleanly pause the #11 work, and use the existing
+version of DRACO framework to create a domain ontology for a message data transformation service?"
+
+WHAT. Documentation only.
+- DRACO.md: cb2e9d7 folded into the §1 baseline entry, the §5 line and the closing paragraph of the ValueSpellingOf
+  increment; a §5 line and a closing paragraph recording the pause, where the thread stops, the one orphaned comment left
+  in DracoGenerator.scala, and that the new work is not yet scoped or accepted.
+- DEVELOPMENT_HANDOFF.md: a new current checkpoint for the pause; the ValueSpellingOf checkpoint marked committed.
+- DEVELOPMENT_RESUME_PROMPT.md: cb2e9d7, the pause and the new direction.
+- CHANGELOG.md: one entry.
+
+PRESERVED, NOT ACCEPTED. `genscala.FormalSpellingOf`. NOT DONE HERE. The message data transformation ontology: Dev
+stated the same day that its message domains are CUI and are developed in a separate environment against DRACO as a
+binary dependency built from this repository, which takes the updates and fixes. Nothing about those messages is recorded
+here. What the dependency must be is the open design point; nothing is accepted.
+
+NO engine, definition, generated Scala or test change; no sbt run. The gate of 1362 tests at cb2e9d7 stands; the baseline
+is 1362 tests / 99 suites. The journal is current through chapter 146; this exchange is uncovered.
+
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>

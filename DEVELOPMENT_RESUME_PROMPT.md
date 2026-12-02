@@ -1,14 +1,25 @@
 Continue Draco development in /Users/edwardburke/IdeaProjects/nexonix.
 
-This is a November 10, 2026 handoff for a NEW SESSION in either agent, prepared by Claude Code when I called it and
-refreshed the same day after the journal was brought current. First read AGENTS.md/CLAUDE.md (both link to DRACO.md),
-DEVELOPMENT_HANDOFF.md and the shared documentation skill at .draco/skills/update-draco-docs/SKILL.md.
-Inspect git status/log and preserve any uncommitted documentation. No private agent memory is required.
+This is a December 2, 2026 handoff for a NEW CLAUDE CODE SESSION, prepared by Claude Code at my direction after my gate
+passed. First read AGENTS.md/CLAUDE.md (both link to DRACO.md), DEVELOPMENT_HANDOFF.md (its current checkpoint) and the
+shared documentation skill at .draco/skills/update-draco-docs/SKILL.md. Inspect git status/log and preserve any
+uncommitted documentation. No private agent memory is required.
 
-STATE: HEAD should be the journal commit d815338 (record git-record-2026-11-10-1343), or a fold commit above it, on top of the handoff commit 043f578 and c70d6b8, pushed —
-check with `git status -sb` and `git log`. c70d6b8 is the last implementation commit; my full sbt gate on it, 1183 tests /
-82 suites with every headline matching, is the baseline. Every commit block handed to me ends with a push block. The gate
-grep is the one in DRACO.md section 1.
+STATE: the last implementation commit before this handoff is cb2e9d7, pushed. On top of it ONE commit was handed to me,
+its message draco-git-record/git-record-2026-12-02-0934: DomainBuilder.canonical, the documentation of the #11 pause and
+journal chapters 147–148. My full sbt gate on that tree passed on December 2 — 1362 tests, every headline unchanged —
+and the baseline is 1362 tests / 99 suites. CHECK FIRST with `git status -sb` and `git log --oneline -3` whether that
+commit and its push happened; if not, settle that with me before anything else. Every commit block handed to me is
+followed by a separate push block. The gate grep is the one in DRACO.md section 1.
+
+WHERE WE ARE: GitHub #11 is PAUSED (my decision of December 1) — bring nothing under it. The work now is a domain
+ontology for a message data transformation service on the framework as it stands. Its message domains are CUI, authored
+in a separate environment against DRACO as a binary dependency built from this repository: never ask me to describe them
+here, and record nothing about them. The dependency is a THIN jar (the service's build declares DRACO's third-party
+dependencies); the release, when I say it is ready, is named draco-0.1.0-beta.1. Nothing is accepted beyond
+DomainBuilder.canonical. Bring ONE recommendation for accept-or-correct — the handoff's current checkpoint lists the open
+points (the release's contents and build, the unrehearsed consumer cases) — or ask me what the service work has turned up.
+Everything from "THE JOURNAL IS CURRENT" down to the standing rules at the end is HISTORY, kept as written.
 
 THE JOURNAL IS CURRENT. A Claude Code session wrote chapters 113–127 on November 10 from the original records (three
 Claude Code session records and the Codex rollouts of November 4–5), with four extracts and audits under
@@ -26,7 +37,9 @@ its gate when I answered "Journal first" a third time. Chapters 143–145 (extra
 sources/claude-2026-11-15-to-29-session-2-continued) cover it through the Scala symbol table's verified gate, written on November 29 before
 its commit when I answered "Journal first" a fourth time. Chapter 146 (extract and audit
 sources/claude-2026-11-29-to-30-session-2-continued) covers it through the Scala expression renderer's verified gate, written on November 30 before
-its commit when I answered "Journal first" a fifth time. Coverage is current through chapter 146 and only what followed that answer is not journaled.
+its commit when I answered "Journal first" a fifth time. Chapters 147–148 (extract and audit
+sources/claude-2026-11-30-to-12-02-session-2-continued) cover it through the pause of #11 and the direct run of DomainBuilder.canonical, written on December 2 before
+my gate when I answered "Journal first" a sixth time. Coverage is current through chapter 148 and only what followed that answer is not journaled.
 
 DEVELOPMENT RESUMES WHEN I SAY SO. Preserved and NOT accepted: the assembly of the drake surface as a definition
 (draketarget.DefinitionText owning the order of the six sections, gendrake.DefinitionOf composing the six transforms,
@@ -189,10 +202,20 @@ definition draco.scalatarget.Symbols, read by the engine's expression renderer (
 passed 1351 tests / 99 suites including discovery and my full gate passed 1351 tests on November 29, the baseline 1351 tests / 98 suites.
 I committed it as 370ad89 and pushed it (4aa4a87..370ad89), journal chapters 143–145 in the same commit. I then accepted the next
 point: the Scala expression renderer as the definition draco.genscala.ValueSpellingOf, the engine's expression its refusal and one
-call (record git-record-2026-11-29-2029). Its direct run passed 1362 tests / 100 suites including discovery; my full gate passed 1362 tests on November 30, the baseline 1362 tests / 99 suites; the commit was pending.
-Check `git log` and the handoff for whether its commit and its push happened; if not, settle that with me first.
+call (record git-record-2026-11-29-2029). Its direct run passed 1362 tests / 100 suites including discovery; my full gate passed 1362 tests on November 30, the baseline 1362 tests / 99 suites.
+I committed it as cb2e9d7 and pushed it (370ad89..cb2e9d7), journal chapter 146 in the same commit.
+ON DECEMBER 1 I PAUSED GITHUB #11: I cannot afford the time for its remaining increments, having higher short-term priorities that
+need neither language portability nor a functioning domain rules editor. #11 stays open and paused until I resume it; bring no
+increment under it. The recommendation of genscala.FormalSpellingOf is preserved unaccepted (record git-record-2026-12-01-1434).
+THE WORK NOW is a domain ontology for a message data transformation service, built with the framework as it stands. The message domains are CUI and are
+authored in a separate environment against DRACO as a binary dependency built from this repository: never ask me to describe them
+here. This repository's part is that dependency and any update or fix to it. The dependency is a THIN jar: the service's own build
+declares DRACO's third-party dependencies. When I say a release is ready it is named draco-0.1.0-beta.1; none is prepared.
+ON DECEMBER 2 I accepted the first fix a consumer rehearsal found: DRACO's own eighteen domain declarations as DomainBuilder.canonical
+(record git-record-2026-12-02-0934, which also carries the pause documentation in the same commit). Its direct run passed 1362 tests / 100 suites including discovery and my full gate passed 1362 tests on December 2, the baseline unchanged at
+1362 tests / 99 suites. I then called a handoff to a new Claude Code session; its one commit and push were handed to me — check `git log`.
 
-WHEN DEVELOPMENT RESUMES: bring ONE recommendation — a design point behind the assembly, or another of the 22 open issues — with its owning
+WHEN DEVELOPMENT RESUMES: bring ONE recommendation — on the binary dependency (see WHERE WE ARE above; #11 and its design points are paused) — with its owning
 issue named and its remaining scope checked against the tree, for accept-or-correct. Touch nothing on the tracker before I decide. A docs point already
 surfaced and not acted on: GETTING_STARTED_TARGET_SCALA.md's authoring section still presents JSON as what is authored.
 
