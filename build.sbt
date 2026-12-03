@@ -80,10 +80,12 @@ lazy val root = (project in file("."))
      // name is refused as defined at two roots. Packaging only — compilation, tests and
      // the assembled jar are unaffected (2026-12-02). The logging configuration stays out
      // too: a library jar carrying logback.xml competes with the consumer's own, decided
-     // by classpath order (2026-12-03).
+     // by classpath order (2026-12-03). So do the older org.nexonix classes under
+     // src/main/scala/org, which nothing under draco refers to (2026-12-03).
      Compile / packageBin / mappings ~= { _.filterNot { case (_, path) =>
        val entry = path.replace('\\', '/')
-       entry == "domains" || entry.startsWith("domains/") || entry == "logback.xml"
+       entry == "domains" || entry.startsWith("domains/") || entry == "logback.xml" ||
+         entry == "org" || entry.startsWith("org/")
      } },
 
     libraryDependencies ++= Seq(

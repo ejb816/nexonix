@@ -1,0 +1,45 @@
+The packaged jar carries draco.* alone: the older org.nexonix classes are left out of packageBin
+
+OWNING ISSUE: none fits; surfaced to Dev in conversation, no issue proposed or filed. This is not GitHub #11 work (#11 is
+open and PAUSED since 2026-12-01). Nothing on the tracker was touched.
+
+WHY. The record of dfc57e1 (the logging configuration left out; committed and pushed by Dev on 2026-12-03,
+087aefd..dfc57e1) observed 39 entries under `org/` in the thin jar. MEASURED before recommending: they come from nine
+source files under `src/main/scala/org/nexonix` (354 lines) — a hand-written rete engine and its example, an early
+`format.Value`, an `archon` package object, three `*Main` stubs — and nothing refers to them: no file under
+`src/main/scala/draco`, `src/mods` or the definitions names them, and no test uses them (the tests under
+`src/test/scala/org/nexonix` share the package name only; the one mention is a commented-out line in TestRete.scala).
+A service holding DRACO as a binary dependency would get a second, unrelated rete engine and a second `Value` type on
+its classpath under DRACO's own organization name. Dev accepted "Accepted, build it" on December 3, on the
+recommendation to leave them out of the packaged jar as the example domains and the logging configuration were.
+
+WHAT.
+- build.sbt: the `Compile / packageBin / mappings` filter drops the entry `org` and every entry under `org/` as well.
+  Packaging only: the nine sources stay in the tree, and compilation, tests and the assembled jar are unaffected. No
+  source, definition, generated Scala or test change.
+
+EVIDENCE.
+- A thin jar built with `jar` from `target/scala-2.13/classes` (the classes of Dev's gate of December 3) without
+  `domains`, `logback.xml` and `org`: top-level entries `draco` (836), `NullSourceContent`, `META-INF`. This applies the
+  filter's rule by hand; THE SBT SETTING ITSELF HAS NOT BEEN RUN by the agent, which does not run sbt.
+- The consumer rehearsal (the stand-in `relay` transform, 15 definitions, no sensitive content, outside the repository)
+  rerun against that jar with the dependency jars separate: 15 parsed, drift 0, 15 generated, 41 classes compiled, the
+  four domains loaded and valid, `DomainBuilder.canonical ++ relay` 22 domains and 178 derivations, the message decoded,
+  transformed and encoded in a bare session and through the generated actor — every line as against the jar of dfc57e1.
+- Direct run of every discovered suite on the class directories of the December 2 direct run (the sources are those of
+  dfc57e1; `git status` shows `build.sbt` alone modified): 1362 tests / 100 suites including discovery, zero failed,
+  canceled, ignored, pending or aborted, green on its first run, every headline line identical to the previous direct
+  run. It verifies that nothing else moved; it does not exercise the build setting.
+
+NOT CHANGED, each a later point and none accepted: the nine source files themselves (deleting them is Dev's decision);
+the version in `build.sbt` and the jar's name; the dependency list a consuming build declares; the release
+`draco-0.1.0-beta.1` and its workflow. OBSERVED, not acted on: the jar's one remaining entry outside `draco/` and
+`META-INF` is `NullSourceContent`, the zero-byte file `src/main/resources/NullSourceContent` (dated September 2025); no
+source or definition names it by a text search, and whether anything reads it as a resource was not determined.
+
+GATE FOR DEV: the full `sbt test` with the §1 grep (expected 1362 tests, every headline unchanged), then `sbt package`
+and a listing of the jar showing no `org/`, no `logback.xml` and no `domains/` entry, and 836 under `draco/`.
+
+GATE RESULT (added before the commit). Dev's full gate on 2026-12-03: 1362 tests, zero failed, canceled, ignored or pending, every headline identical to the direct run, green on its first run; Dev's `sbt package` the same day: 0 entries under `org/`, 0 `logback.xml`, 0 under `domains/`, 836 under `draco/` in `draco_2.13-2.0.0-alpha.6.jar`, as the hand-built jar; the baseline stays 1362 / 99.
+
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>

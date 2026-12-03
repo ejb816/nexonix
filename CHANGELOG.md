@@ -18,6 +18,9 @@ the block below.
 
 ## [Unreleased]
 
+- The packaged jar (`sbt package`) no longer carries the older `org.nexonix` classes (a hand-written rete engine, an early
+  `format.Value`, three `*Main` stubs), which nothing under `draco` uses: its classes are `draco.*` alone. The sources stay
+  in the tree and the assembled jar is unchanged.
 - The packaged jar (`sbt package`) carries no logging configuration: `logback.xml` is left out, so a project holding
   DRACO as a binary dependency configures its own logging without a competing file on the classpath. A project that
   supplies none gets logback's default (DEBUG and above on the console). The assembled jar is unchanged.

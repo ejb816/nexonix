@@ -1472,7 +1472,8 @@ claims against the code rather than treating a historical audit as permanent val
   After it, documentation only: GitHub #11 PAUSED at Dev's direction on 2026-12-01 (record `git-record-2026-12-01-1434`).
   After it: DRACO's own domain declarations as `DomainBuilder.canonical` (record `git-record-2026-12-02-0934`, one commit with the pause documentation and journal chapters 147–148; direct run 1362 green; Dev's gate 1362 green on 2026-12-02, every headline unchanged; a HANDOFF TO A NEW CLAUDE CODE SESSION prepared at Dev's direction the same day; committed by Dev as e11cd12, pushed).
   After it: the packaged jar carrying `draco.*` only, the example domains left out of `packageBin` (record `git-record-2026-12-02-1406`; `build.sbt` alone; direct run 1362 green; Dev's gate 1362 green and `sbt package` listing clean on 2026-12-03; committed by Dev as 087aefd, pushed).
-  After it: `logback.xml` left out of the packaged jar too (record `git-record-2026-12-03-1007`; `build.sbt` alone; direct run 1362 green; Dev's gate 1362 green and `sbt package` listing clean on 2026-12-03).
+  After it: `logback.xml` left out of the packaged jar too (record `git-record-2026-12-03-1007`; `build.sbt` alone; direct run 1362 green; Dev's gate 1362 green and `sbt package` listing clean on 2026-12-03; committed by Dev as dfc57e1, pushed).
+  After it: the older `org.nexonix` classes left out of the packaged jar too (record `git-record-2026-12-03-1035`; `build.sbt` alone; direct run 1362 green; Dev's gate 1362 green and `sbt package` listing clean on 2026-12-03).
   Before it, 2026-11-10 after the single type-form renderer (record `git-record-2026-11-10-1714`, committed by Dev as e8dbd11 after his gate of 1200 green, pushed): the emitter's string-era type
   respelling removed, sentient Path authored `Primal([Waypoint])`, `TypeLeafTest` asserting every type leaf is a name, #11 open.
   Before it, the same day, after the definition-backed assembly of the drake surface (record `git-record-2026-11-10-1527`):
@@ -3117,3 +3118,21 @@ Record `git-record-2026-12-03-1007`. NOT CHANGED, none accepted: the version and
 the release and its workflow. OBSERVED, not acted on: the jar's 39 entries under `org/` are older `org.nexonix` classes. The
 journal is current through chapter 148; uncovered is what follows Dev's "Journal first" of December 2, this session included.
 EgoActor and scripts/inspect-type.scala observed only; activation and .dcon deferred; PON suspended; #11 paused.
+
+**The packaged jar's classes are draco.\* alone (2026-12-03, Claude Code; no owning issue, surfaced in conversation, none
+filed).** The next related point after dfc57e1 (the logging configuration left out; committed and pushed by Dev on 2026-12-03,
+087aefd..dfc57e1), whose record had observed it. MEASURED: the jar's 39 entries under `org/` come from nine source files under
+`src/main/scala/org/nexonix` (354 lines: a hand-written rete engine and its example, an early `format.Value`, an `archon` package
+object, three `*Main` stubs), and nothing under `src/main/scala/draco`, `src/mods`, the definitions or the tests uses them — the
+tests under `src/test/scala/org/nexonix` share the package name only. Dev accepted "Accepted, build it". BUILT: the `packageBin`
+filter in `build.sbt` drops `org` and everything under it as well; the sources stay, and compilation, tests and the assembled jar
+are unaffected; no source, definition or test change. EVIDENCE: a hand-built jar without them (836 `draco` entries, `META-INF`,
+`NullSourceContent`); the consumer rehearsal against it, every line as before; direct run 1362 tests / 100 suites including
+discovery, green on its first run, every headline identical to the previous direct run. The sbt setting itself was not run by the
+agent. Dev's full gate on 2026-12-03: 1362 tests, zero failed, canceled, ignored or pending, every headline identical to the direct run, green on its first run; Dev's `sbt package` the same day: 0 under `org/`, 0 `logback.xml`, 0 under `domains/`, 836 under `draco/`; the baseline stays 1362 / 99.
+Record `git-record-2026-12-03-1035`. NOT CHANGED, none accepted: the nine source files (deleting them is Dev's decision); the
+version and jar name; the consuming build's dependency list; the release and its workflow. OBSERVED, not acted on: the jar's one
+other entry is the zero-byte `src/main/resources/NullSourceContent`, named by no source or definition; whether anything reads it
+was not determined. The journal is current through chapter 148; uncovered is what follows Dev's "Journal first" of December 2,
+this session included. EgoActor and scripts/inspect-type.scala observed only; activation and .dcon deferred; PON suspended; #11
+paused.
