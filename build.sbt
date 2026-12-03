@@ -74,6 +74,16 @@ lazy val root = (project in file("."))
      Compile / unmanagedSourceDirectories += baseDirectory.value / "src" / "mods" / "scala" / "domains",
      Compile / unmanagedResourceDirectories += baseDirectory.value / "src" / "mods" / "resources",
 
+     // The packaged (thin) jar carries draco.* only. The example tier above is compiled
+     // and tested here but is not shipped: a consumer has no use for it, and it would
+     // occupy the top-level package `domains`, where a consumer definition of the same
+     // name is refused as defined at two roots. Packaging only — compilation, tests and
+     // the assembled jar are unaffected (2026-12-02).
+     Compile / packageBin / mappings ~= { _.filterNot { case (_, path) =>
+       val entry = path.replace('\\', '/')
+       entry == "domains" || entry.startsWith("domains/")
+     } },
+
     libraryDependencies ++= Seq(
       dependencies.pekkoActorTyped,
       dependencies.pekkoActorTestkitTyped,

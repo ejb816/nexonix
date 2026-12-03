@@ -15,7 +15,39 @@ and November 4 checkpoints below, which stay as written as the history of this h
 kept as written. Git records, commits and journal chapters retain their historical evidence. No
 destination session has been launched or messaged, and no private agent memory is required.
 
-## Current checkpoint — HANDOFF TO A NEW CLAUDE CODE SESSION: `DomainBuilder.canonical` gated green, #11 paused (Claude Code, December 2, 2026; Dev's gate 1362; one commit and push handed over)
+## Current checkpoint — the packaged jar carries draco.* only (Claude Code, December 2, 2026, the session that received the handoff below; direct run 1362 / 100; Dev's gate 1362 green and `sbt package` clean on December 3; commit and push handed over)
+
+**Received.** `git status -sb` and `git log` at the start: HEAD e11cd12 (the commit handed over below), `main` equal to
+`origin/main`, tree clean. The standing situation of the checkpoint below is unchanged: #11 paused, PON suspended,
+activation and .dcon deferred, the CUI message domains never described here, a THIN jar, `draco-0.1.0-beta.1` when Dev
+says so.
+
+- **Accepted.** Dev, December 2: "Accepted, build it", on the one recommendation that the thin jar carry `draco.*` only,
+  the example domains left out. Owning issue: none fits; none proposed.
+- **Built.** `build.sbt`, one setting on root: `Compile / packageBin / mappings ~= …` drops `domains` and every entry
+  under `domains/`. Packaging only; compilation, tests and the assembled jar are unaffected. No source, definition,
+  generated Scala or test change. Record `git-record-2026-12-02-1406`; CHANGELOG entry written with it.
+- **Evidence.** A jar built by hand from `target/scala-2.13/classes` (Dev's gate at e11cd12) without `domains`: 836
+  `draco` entries, 39 under `org`, none under `domains/`. The consumer rehearsal rerun against it with the dependency
+  jars separate: every line as on December 2, and the consumer's own `domains.aerial.Position`, refused at two roots
+  before, now loads as its one root. Direct run of every discovered suite on the morning's class directories
+  (`target/scala-2.13/dr-classes`, `dr-test`; sources unchanged since): 1362 tests / 100 suites including discovery,
+  zero failed, canceled, ignored, pending or aborted, every headline as at e11cd12.
+- **Gate.** The agent did not run the sbt setting. Dev's full gate on 2026-12-03: 1362 tests, zero failed, canceled, ignored or pending, every headline identical to the direct run, green on its first run; Dev's `sbt package` the same day: 0 entries under `domains/`, 836 under `draco/` in `draco_2.13-2.0.0-alpha.6.jar`, as the hand-built jar; the baseline stays 1362 / 99.
+  Dev's paste carries no `Suites:` line. The commit block and a separate push block were handed over on December 3; the
+  next session checks `git log` for them.
+- **The rehearsal** now lives in this session's scratchpad, copied from the previous one's, still temporary and outside
+  the repository:
+  `/private/tmp/claude-501/-Users-edwardburke-IdeaProjects-nexonix/4589052c-8807-4bd1-b4e9-7cce48fb784c/scratchpad/consumer/`.
+- **Open, none accepted.** The version in `build.sbt` and the jar's name; the dependency list a consuming build
+  declares; the release and its workflow; the jar as an actual build dependency; the ontology rules over a composed
+  `DomainOntology` from a consumer. The collision case with the shipped examples no longer exists. Observed, not acted
+  on: `src/main/resources/logback.xml` ships in the jar and would compete with a consumer's logging configuration. The
+  tracker is untouched; `DEVELOPMENT_RESUME_PROMPT.md` is as the previous session left it.
+- **Journal.** Current through chapter 148; uncovered is what followed Dev's "Journal first" of December 2 in session
+  `92b66875-d6a1-4bde-bc3d-a3186065293e` and all of this session.
+
+## Previous checkpoint — HANDOFF TO A NEW CLAUDE CODE SESSION: `DomainBuilder.canonical` gated green, #11 paused (Claude Code, December 2, 2026; Dev's gate 1362; one commit and push handed over; committed as e11cd12, pushed)
 
 Prepared at Dev's direction with the gate result ("After the following Gate passing result is processed, prepare for
 hand-off to a new work-session for Claude Code"). No destination session was launched or messaged by this one; no

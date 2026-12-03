@@ -1470,7 +1470,8 @@ claims against the code rather than treating a historical audit as permanent val
   After it: the Scala symbol table as the definition `scalatarget.Symbols` (record `git-record-2026-11-29-1050`; committed by Dev as 370ad89 on 2026-11-29 after the gate of 1351 green, pushed, journal chapters 143–145 in the same commit).
   After it: the Scala expression renderer as the definition `genscala.ValueSpellingOf` (record `git-record-2026-11-29-2029`; direct run 1362 green, committed by Dev as cb2e9d7 on 2026-11-30 after the gate of 1362 green, pushed, journal chapter 146 in the same commit).
   After it, documentation only: GitHub #11 PAUSED at Dev's direction on 2026-12-01 (record `git-record-2026-12-01-1434`).
-  After it: DRACO's own domain declarations as `DomainBuilder.canonical` (record `git-record-2026-12-02-0934`, one commit with the pause documentation and journal chapters 147–148; direct run 1362 green; Dev's gate 1362 green on 2026-12-02, every headline unchanged; a HANDOFF TO A NEW CLAUDE CODE SESSION prepared at Dev's direction the same day).
+  After it: DRACO's own domain declarations as `DomainBuilder.canonical` (record `git-record-2026-12-02-0934`, one commit with the pause documentation and journal chapters 147–148; direct run 1362 green; Dev's gate 1362 green on 2026-12-02, every headline unchanged; a HANDOFF TO A NEW CLAUDE CODE SESSION prepared at Dev's direction the same day; committed by Dev as e11cd12, pushed).
+  After it: the packaged jar carrying `draco.*` only, the example domains left out of `packageBin` (record `git-record-2026-12-02-1406`; `build.sbt` alone; direct run 1362 green; Dev's gate 1362 green and `sbt package` listing clean on 2026-12-03).
   Before it, 2026-11-10 after the single type-form renderer (record `git-record-2026-11-10-1714`, committed by Dev as e8dbd11 after his gate of 1200 green, pushed): the emitter's string-era type
   respelling removed, sentient Path authored `Primal([Waypoint])`, `TypeLeafTest` asserting every type leaf is a name, #11 open.
   Before it, the same day, after the definition-backed assembly of the drake surface (record `git-record-2026-11-10-1527`):
@@ -3083,3 +3084,18 @@ every record matched on uuid, timestamp and text hash, nothing in the range desc
 audit under `draco-dev-journal/sources/` (`claude-2026-11-30-to-12-02-session-2-continued`); the markers advance to chapter 148,
 each chapter's Status read against this file and README. EgoActor and scripts/inspect-type.scala observed only; activation and
 .dcon deferred; PON suspended; #11 paused.
+
+**The packaged jar carries draco.\* only (2026-12-02, Claude Code, the session that received the handoff above; no owning issue,
+surfaced in conversation, none filed).** The handed-over commit was found committed and pushed as e11cd12. The first point on the
+release's contents: `build.sbt` compiles the example tier into root, so the thin jar carried it — 247 entries under `domains/`, the
+suspended `domains.pon` among them — in the top-level package where a consumer definition of the same name is refused as defined at
+two roots. MEASURED before recommending: nothing under `src/main`, `src/mods/scala/draco` or `src/mods/resources/draco` refers to an
+example type. Dev accepted "Accepted, build it". BUILT: one setting on root, `Compile / packageBin / mappings ~= …`, dropping
+`domains` and everything under it from the packaged jar; compilation, tests and the assembled jar unaffected; no source, definition
+or test change. EVIDENCE: a jar built by hand from the classes of Dev's gate at e11cd12 with `domains` left out (836 `draco`
+entries, none under `domains/`); the consumer rehearsal rerun against it, every line as on December 2 but the one intended — the
+consumer's own `domains.aerial.Position` now loads as its one root; direct run on the class directories of the morning's run, the
+sources unchanged: 1362 tests / 100 suites including discovery, green, every headline as at e11cd12. The sbt setting itself was not run by the agent. Dev's full gate on 2026-12-03: 1362 tests, zero failed, canceled, ignored or pending, every headline identical to the direct run, green on its first run; Dev's `sbt package` the same day: 0 entries under `domains/`, 836 under `draco/` in `draco_2.13-2.0.0-alpha.6.jar`, as the hand-built jar; the baseline stays 1362 / 99. Record `git-record-2026-12-02-1406`. NOT CHANGED, none accepted: the version and jar name, the consuming
+build's dependency list, the release and its workflow. OBSERVED, not acted on: `logback.xml` ships in the jar. The journal is
+current through chapter 148; uncovered is what follows Dev's "Journal first" of December 2. EgoActor and
+scripts/inspect-type.scala observed only; activation and .dcon deferred; PON suspended; #11 paused.

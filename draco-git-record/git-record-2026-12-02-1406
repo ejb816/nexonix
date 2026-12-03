@@ -1,0 +1,47 @@
+The packaged jar carries draco.* only: the example domains are left out of packageBin
+
+OWNING ISSUE: none fits; surfaced to Dev in conversation, no issue proposed or filed. This is not GitHub #11 work (#11 is
+open and PAUSED since 2026-12-01). Nothing on the tracker was touched.
+
+WHY. The binary dependency Dev settled on December 1 is a THIN jar, the consuming build declaring DRACO's third-party
+dependencies. `build.sbt` compiles the example tier into root (`src/mods/scala/domains`, `src/mods/resources/domains`),
+so the packaged jar carried it: 247 entries under `domains/` in the rehearsal jar of December 2, the suspended
+`domains.pon` among them. A service has no use for the examples, and they occupy the top-level package `domains`, where
+a consumer definition of the same name is refused as defined at two roots (rehearsed December 1 with
+`domains.aerial.Position`). MEASURED before recommending: every mention of `domains.` under `src/main`,
+`src/mods/scala/draco` and `src/mods/resources/draco` is a comment or a local value named `domains`; nothing in the
+framework or its engine refers to an example type. Dev accepted "Accepted, build it" on December 2, on the
+recommendation that the thin jar carry `draco.*` only.
+
+WHAT.
+- build.sbt: one setting on root, `Compile / packageBin / mappings ~= { … }`, dropping the entry `domains` and every
+  entry under `domains/` from the packaged jar. Packaging only: compilation, the test classpath and the assembled jar
+  (which reads class directories, not `packageBin`) are unaffected. No source, definition, generated Scala or test change.
+
+EVIDENCE.
+- A thin jar built with `jar` from `target/scala-2.13/classes` (the classes of Dev's gate at e11cd12; `DomainBuilder$`
+  carries `canonical`) with the `domains` directory left out: top-level entries `draco` (836), `org` (39), `logback.xml`,
+  `NullSourceContent`, `META-INF`; no `domains/` entry. This applies the filter's rule by hand; THE SBT SETTING ITSELF HAS
+  NOT BEEN RUN by the agent, which does not run sbt. Dev's `sbt package` and a listing of its jar are the check.
+- The consumer rehearsal of December 1–2 (the stand-in `relay` transform, 15 definitions, no sensitive content, outside
+  the repository), copied from the previous session's scratchpad and rerun against that jar with the dependency jars
+  separate: 15 parsed, drift 0, 15 generated, 41 classes compiled, the four domains loaded and valid, the two-stage load
+  `DomainBuilder.canonical ++ relay` 22 domains and 178 derivations, the message decoded, transformed and encoded in a
+  bare session and through the generated actor — every line as on December 2. ONE LINE DIFFERS, as intended: the
+  consumer's own `domains.aerial.Position`, refused at two roots against the old jar, now loads as its one root.
+- Direct run of every discovered suite on the class directories of this morning's direct run (the sources are those of
+  e11cd12; `git status` shows `build.sbt` alone modified): 1362 tests / 100 suites including discovery, zero failed,
+  canceled, ignored, pending or aborted, green on its first run, every headline line as at e11cd12. It verifies that
+  nothing else moved; it does not exercise the build setting.
+
+NOT CHANGED, each a later point and none accepted: the version in `build.sbt` and the jar's name; the dependency list a
+consuming build declares; the release `draco-0.1.0-beta.1` and its workflow (which builds a fat jar on a `v*` tag).
+OBSERVED, not acted on: `src/main/resources/logback.xml` ships in the jar and would compete with a consumer's own
+logging configuration; the jar's 39 entries under `org/` are the root-compiled `org.nexonix` classes.
+
+GATE FOR DEV: the full `sbt test` with the §1 grep (expected 1362 tests, every headline unchanged), then `sbt package`
+and a listing of the jar showing no `domains/` entry.
+
+GATE RESULT (added before the commit). Dev's full gate on 2026-12-03: 1362 tests, zero failed, canceled, ignored or pending, every headline identical to the direct run, green on its first run; Dev's `sbt package` the same day: 0 entries under `domains/`, 836 under `draco/` in `draco_2.13-2.0.0-alpha.6.jar`, as the hand-built jar; the baseline stays 1362 / 99.
+
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>

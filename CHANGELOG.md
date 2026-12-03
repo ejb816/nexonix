@@ -18,6 +18,9 @@ the block below.
 
 ## [Unreleased]
 
+- The packaged jar (`sbt package`) carries `draco.*` only: the example domains under `domains` are compiled and tested
+  as before but are no longer in the jar, so a project holding DRACO as a binary dependency owns the `domains` package
+  outright. The assembled jar is unchanged.
 - DRACO's own domain declarations ship with the framework: `DomainBuilder.canonical` lists the eighteen domains a caller
   of `DomainBuilder.identities` or `load` declares beside its own, so a project holding DRACO as a binary dependency can
   run the two-stage loader (`DomainBuilder.load(DomainBuilder.canonical ++ own, bindings)`). The list existed only in

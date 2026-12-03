@@ -272,7 +272,9 @@ as a scope, identical to the populated one. Nothing is discovered: which domains
 caller's declaration, and a declaration nothing defines is refused. The framework's own eighteen
 domains are themselves a declaration, `DomainBuilder.canonical` (2026-12-02): a project holding
 draco as a binary dependency declares them beside its own,
-`DomainBuilder.load(DomainBuilder.canonical ++ own, bindings)`. The companions above keep
+`DomainBuilder.load(DomainBuilder.canonical ++ own, bindings)`. The packaged jar (`sbt package`)
+carries `draco.*` only since the same day: the example domains are compiled and tested but not
+shipped, so the `domains` package is the consumer's own. The companions above keep
 loading unscoped, and the bootstrap files are unchanged.
 
 ### Domains
