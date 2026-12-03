@@ -15,7 +15,33 @@ and November 4 checkpoints below, which stay as written as the history of this h
 kept as written. Git records, commits and journal chapters retain their historical evidence. No
 destination session has been launched or messaged, and no private agent memory is required.
 
-## Current checkpoint — the packaged jar's classes are draco.* alone (Claude Code, December 3, 2026; direct run 1362 / 100; Dev's gate 1362 green and `sbt package` listing clean; commit and push handed over)
+## Current checkpoint — the two dead NullSourceContent files are removed (Claude Code, December 3, 2026; direct run 1362 / 100; Dev's gate 1362 green and `sbt package` listing clean; commit and push handed over)
+
+Same session as the three checkpoints below, all committed and pushed by Dev on December 3 (087aefd, dfc57e1, 5502424:
+dfc57e1..5502424); the tree was clean before this increment. The standing situation is unchanged: #11 paused, PON
+suspended, activation and .dcon deferred, the CUI message domains never described here, a THIN jar,
+`draco-0.1.0-beta.1` when Dev says so.
+
+- **Accepted.** Dev, December 3: "Accepted, build it", on the one recommendation to delete the two dead
+  `NullSourceContent` resource files. Owning issue: none fits; none proposed.
+- **Measured.** Zero-byte files from 60381a5 (September 2025), read then by a hand-written `SourceContent.scala`; no
+  source, definition, script or build file names them now.
+- **Built.** `src/main/resources/NullSourceContent` and `src/test/resources/NullSourceContent` deleted; nothing else.
+  Record `git-record-2026-12-03-1052`; CHANGELOG entry written with it.
+- **Evidence.** A hand-built jar holding `draco` (836) and `META-INF` alone; the consumer rehearsal against it, output
+  identical by `diff`; direct run with both files removed from `target/scala-2.13/dr-classes` and `dr-test`: 1362
+  tests / 100 suites including discovery, every headline identical to the previous direct run.
+- **Dev's gate, December 3.** 1362 tests, zero failed, canceled, ignored or pending, every headline identical to the
+  direct run; `sbt package`: no `NullSourceContent`, 836 under `draco/`, 0 outside `draco/` and `META-INF/`. The
+  baseline stays 1362 / 99.
+- **Open, none accepted.** Deleting the nine `org.nexonix` sources; the version in `build.sbt` and the jar's name; the
+  dependency list a consuming build declares; the release and its workflow; the jar as an actual build dependency; the
+  ontology rules over a composed `DomainOntology` from a consumer. The tracker is untouched;
+  `DEVELOPMENT_RESUME_PROMPT.md` is as the previous session left it.
+- **Journal.** Current through chapter 148; uncovered is what followed Dev's "Journal first" of December 2 and all of
+  this session (Claude Code session `4589052c-8807-4bd1-b4e9-7cce48fb784c`).
+
+## Previous checkpoint — the packaged jar's classes are draco.* alone (Claude Code, December 3, 2026; direct run 1362 / 100; Dev's gate 1362 green and `sbt package` listing clean; committed by Dev as 5502424, pushed)
 
 Same session as the two checkpoints below, both committed and pushed by Dev on December 3 (087aefd, then dfc57e1:
 087aefd..dfc57e1); the tree was clean before this increment. The standing situation is unchanged: #11 paused, PON

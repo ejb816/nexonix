@@ -18,6 +18,8 @@ the block below.
 
 ## [Unreleased]
 
+- Two empty resource files named `NullSourceContent` (main and test), read by nothing since `SourceContent` became
+  definition-backed, are removed. The packaged jar now holds `draco/` and `META-INF` alone.
 - The packaged jar (`sbt package`) no longer carries the older `org.nexonix` classes (a hand-written rete engine, an early
   `format.Value`, three `*Main` stubs), which nothing under `draco` uses: its classes are `draco.*` alone. The sources stay
   in the tree and the assembled jar is unchanged.

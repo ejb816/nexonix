@@ -1473,7 +1473,8 @@ claims against the code rather than treating a historical audit as permanent val
   After it: DRACO's own domain declarations as `DomainBuilder.canonical` (record `git-record-2026-12-02-0934`, one commit with the pause documentation and journal chapters 147–148; direct run 1362 green; Dev's gate 1362 green on 2026-12-02, every headline unchanged; a HANDOFF TO A NEW CLAUDE CODE SESSION prepared at Dev's direction the same day; committed by Dev as e11cd12, pushed).
   After it: the packaged jar carrying `draco.*` only, the example domains left out of `packageBin` (record `git-record-2026-12-02-1406`; `build.sbt` alone; direct run 1362 green; Dev's gate 1362 green and `sbt package` listing clean on 2026-12-03; committed by Dev as 087aefd, pushed).
   After it: `logback.xml` left out of the packaged jar too (record `git-record-2026-12-03-1007`; `build.sbt` alone; direct run 1362 green; Dev's gate 1362 green and `sbt package` listing clean on 2026-12-03; committed by Dev as dfc57e1, pushed).
-  After it: the older `org.nexonix` classes left out of the packaged jar too (record `git-record-2026-12-03-1035`; `build.sbt` alone; direct run 1362 green; Dev's gate 1362 green and `sbt package` listing clean on 2026-12-03).
+  After it: the older `org.nexonix` classes left out of the packaged jar too (record `git-record-2026-12-03-1035`; `build.sbt` alone; direct run 1362 green; Dev's gate 1362 green and `sbt package` listing clean on 2026-12-03; committed by Dev as 5502424, pushed).
+  After it: the two dead `NullSourceContent` resource files removed (record `git-record-2026-12-03-1052`; direct run 1362 green; Dev's gate 1362 green and `sbt package` listing clean on 2026-12-03).
   Before it, 2026-11-10 after the single type-form renderer (record `git-record-2026-11-10-1714`, committed by Dev as e8dbd11 after his gate of 1200 green, pushed): the emitter's string-era type
   respelling removed, sentient Path authored `Primal([Waypoint])`, `TypeLeafTest` asserting every type leaf is a name, #11 open.
   Before it, the same day, after the definition-backed assembly of the drake surface (record `git-record-2026-11-10-1527`):
@@ -3136,3 +3137,18 @@ other entry is the zero-byte `src/main/resources/NullSourceContent`, named by no
 was not determined. The journal is current through chapter 148; uncovered is what follows Dev's "Journal first" of December 2,
 this session included. EgoActor and scripts/inspect-type.scala observed only; activation and .dcon deferred; PON suspended; #11
 paused.
+
+**The two dead NullSourceContent resource files are removed (2026-12-03, Claude Code; no owning issue, surfaced in conversation,
+none filed).** The next related point after 5502424 (the older org.nexonix classes left out; committed and pushed by Dev on
+2026-12-03, dfc57e1..5502424), whose record had observed the entry. MEASURED: `src/main/resources/NullSourceContent` and
+`src/test/resources/NullSourceContent` are zero-byte files from 60381a5 (September 2025), when a hand-written `SourceContent.scala`
+read the file as a classpath resource; that code is gone, `SourceContent` being generated from its definition, and no source,
+definition, script or build file names the file. Dev accepted "Accepted, build it" on deleting both rather than filtering the
+entry. BUILT: the two files deleted; no source, definition, test or build change. Unlike the three packaging increments before it
+this changes the tree, so the class directories and the assembled jar lose the entry too. EVIDENCE: a hand-built jar holding
+`draco` (836) and `META-INF` alone; the consumer rehearsal against it, output identical by `diff`; direct run with both files
+removed from the loader roots, 1362 tests / 100 suites including discovery, green on its first run, every headline identical to
+the previous direct run. Dev's full gate on 2026-12-03: 1362 tests, zero failed, canceled, ignored or pending, every headline identical to the direct run, green on its first run; Dev's `sbt package` the same day: no `NullSourceContent`, 836 under `draco/`, 0 outside `draco/` and `META-INF/`; the baseline stays 1362 / 99. Record `git-record-2026-12-03-1052`. NOT CHANGED, none accepted: the nine `org.nexonix` source files; the
+version and jar name; the consuming build's dependency list; the release and its workflow. The journal is current through chapter
+148; uncovered is what follows Dev's "Journal first" of December 2, this session included. EgoActor and
+scripts/inspect-type.scala observed only; activation and .dcon deferred; PON suspended; #11 paused.
