@@ -18,6 +18,9 @@ the block below.
 
 ## [Unreleased]
 
+- Journal chapters 149–152 cover December 2 and 3: the gate and commit of `DomainBuilder.canonical`, the handoff to a new
+  session, the packaged jar reduced to `draco/` alone and the consuming build's dependency list, from two sessions'
+  original records, with one extract and audit under `draco-dev-journal/sources/`.
 - `GETTING_STARTED_TARGET_SCALA.md` gains "Draco as a binary dependency": the libraries a project holding the thin jar
   declares in its own build, measured — scala-library, scala-reflect, scala-compiler, circe-core, circe-parser,
   evrete-core and pekko-actor-typed, with JeroMQ for `draco.service.zeromq` alone.

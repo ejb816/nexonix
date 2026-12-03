@@ -8,14 +8,38 @@ gate of 1362 tests. Everything under it is history, kept as written, beginning w
 Refreshed November 10, 2026 by Claude Code in the session that RECEIVED the handoff below and did its first task: the
 journal is current through chapter 127, through chapter 129 since that session journaled itself the same day, and through
 chapter 133 since November 13, when it journaled the renderer thread before the element renderer's commit, and through
-chapter 136 and then chapter 139 since November 14, and through chapter 142 since November 15, and through chapter 145 since November 29, and through chapter 146 since November 30, and through chapter 148 since December 2 (see the current checkpoint). The checkpoint that follows this paragraph's section was prepared earlier the same day
+chapter 136 and then chapter 139 since November 14, and through chapter 142 since November 15, and through chapter 145 since November 29, and through chapter 146 since November 30, and through chapter 148 since December 2, and through chapter 152 since December 3 (see the current checkpoint). The checkpoint that follows this paragraph's section was prepared earlier the same day
 by the previous Claude Code session, at Dev's direction, for a NEW SESSION in either agent: Dev called the handoff when
 that session's context reached 75%, with the journal several sessions behind. It supersedes the record-and-codec, actor-section, rule-section and host-text checkpoints of the same day, the #49, #63, #47 and #50 checkpoints of November 9 and the November 8, November 6
 and November 4 checkpoints below, which stay as written as the history of this handoff; the dated sections below them are the history of the increments,
 kept as written. Git records, commits and journal chapters retain their historical evidence. No
 destination session has been launched or messaged, and no private agent memory is required.
 
-## Current checkpoint — the consuming build's dependency list is written down (Claude Code, December 3, 2026; documentation only; commit and push handed over)
+## Current checkpoint — the journal is current through chapter 152 (Claude Code, December 3, 2026; documentation only; commit and push handed over)
+
+Same session as the five checkpoints below, all committed and pushed by Dev (087aefd, dfc57e1, 5502424, fae896f,
+b5d42a2: fae896f..b5d42a2); the tree was clean before this increment. The packaged jar holds `draco/` (836 entries) and
+`META-INF` alone, and the list a consuming build declares is in `GETTING_STARTED_TARGET_SCALA.md` §5. The standing
+situation is unchanged: #11 paused, PON suspended, activation and .dcon deferred, the CUI message domains never
+described here, a THIN jar, `draco-0.1.0-beta.1` when Dev says so. Baseline 1362 tests / 99 suites, Dev's gate of
+December 3 at fae896f.
+
+- **Accepted.** Dev, December 3: "Accepted, build it", on the one recommendation to bring the journal current before
+  anything further is built.
+- **Written.** Chapters 149–152 and one extract and audit (`claude-2026-12-02-to-03-two-sessions`), from two original
+  session records: 39 records, 19 completed exchanges, one open turn, two compaction boundaries with originals on both
+  sides, 39 of 39 matched on uuid, timestamp and text hash. Introduction, markers (chapter 152), DRACO.md, README and
+  CHANGELOG updated. Record `git-record-2026-12-03-1520`.
+- **Journal coverage.** Current through chapter 152. Uncovered: what follows Dev's "Accepted, build it" of December 3 to
+  the journal recommendation, in Claude Code session `4589052c-8807-4bd1-b4e9-7cce48fb784c`.
+- **Open, none accepted.** Trimming `libraryDependencies` in `build.sbt`; deleting the nine `org.nexonix` sources; the
+  version in `build.sbt` and the jar's name; the release and its workflow; the jar as an actual build dependency; the
+  ontology rules over a composed `DomainOntology` from a consumer; a tracker comment on #11 recording the pause.
+- **Not refreshed.** `DEVELOPMENT_RESUME_PROMPT.md` is the December 2 handoff's prompt; no new handoff has been
+  directed. A receiving session reads this checkpoint and `git log` first.
+- **Rehearsal materials.** In the session scratchpad, outside the repository and not durable.
+
+## Previous checkpoint — the consuming build's dependency list is written down (Claude Code, December 3, 2026; documentation only; committed by Dev as b5d42a2, pushed)
 
 Same session as the four checkpoints below, all committed and pushed by Dev on December 3 (087aefd, dfc57e1, 5502424,
 fae896f: 5502424..fae896f); the tree was clean before this increment. The packaged jar holds `draco/` (836 entries) and

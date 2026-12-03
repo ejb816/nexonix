@@ -1431,12 +1431,12 @@ first fails the gate, the regeneration follows, the second is green).
 
 ## 5. Documentation status
 
-Current documentation was reconciled through journal chapter 148 on 2026-12-02.
+Current documentation was reconciled through journal chapter 152 on 2026-12-03.
 Dates below distinguish that reconciliation from earlier rewrites; always check
 claims against the code rather than treating a historical audit as permanent validation:
 
-- **`README.md`** — **rewritten and verified 2026-08-15, synced through journal chapter 148 on
-  2026-12-02.** The canonical architecture doc, written in draco's own vocabulary rather than any
+- **`README.md`** — **rewritten and verified 2026-08-15, synced through journal chapter 152 on
+  2026-12-03.** The canonical architecture doc, written in draco's own vocabulary rather than any
   target's, with a *Language-specific residues* table recording every place a host term still leaks.
 - **`GETTING_STARTED_TARGET_*.md`** — **rewritten 2026-08-17**, one guide per target:
   `SCALA` (realized), `HASKELL` and `TYPESCRIPT` (stubs holding structure and open
@@ -1475,7 +1475,8 @@ claims against the code rather than treating a historical audit as permanent val
   After it: `logback.xml` left out of the packaged jar too (record `git-record-2026-12-03-1007`; `build.sbt` alone; direct run 1362 green; Dev's gate 1362 green and `sbt package` listing clean on 2026-12-03; committed by Dev as dfc57e1, pushed).
   After it: the older `org.nexonix` classes left out of the packaged jar too (record `git-record-2026-12-03-1035`; `build.sbt` alone; direct run 1362 green; Dev's gate 1362 green and `sbt package` listing clean on 2026-12-03; committed by Dev as 5502424, pushed).
   After it: the two dead `NullSourceContent` resource files removed (record `git-record-2026-12-03-1052`; direct run 1362 green; Dev's gate 1362 green and `sbt package` listing clean on 2026-12-03; committed by Dev as fae896f, pushed).
-  After it, documentation only: the dependency list a consuming build declares, measured, in the Scala guide (record `git-record-2026-12-03-1445`; no sbt gate asked for).
+  After it, documentation only: the dependency list a consuming build declares, measured, in the Scala guide (record `git-record-2026-12-03-1445`; no sbt gate asked for; committed by Dev as b5d42a2, pushed).
+  After it, documentation only: journal chapters 149–152 (record `git-record-2026-12-03-1520`).
   Before it, 2026-11-10 after the single type-form renderer (record `git-record-2026-11-10-1714`, committed by Dev as e8dbd11 after his gate of 1200 green, pushed): the emitter's string-era type
   respelling removed, sentient Path authored `Primal([Waypoint])`, `TypeLeafTest` asserting every type leaf is a name, #11 open.
   Before it, the same day, after the definition-backed assembly of the drake surface (record `git-record-2026-11-10-1527`):
@@ -1706,7 +1707,7 @@ older quotations when extending an already-journaled task, but preserve historic
 Prefer a new development task at a verified increment boundary after the handoff is
 current, not solely because compaction occurred. No task is created automatically.
 
-<!-- draco-docs-synced-through: chapter 148 -->
+<!-- draco-docs-synced-through: chapter 152 -->
 
 **Role presence increment (2026-10-22, Codex; Dev verified 857 / 61).** Dev accepted Presence-typed
 rule/actor slots and their field-level encoding. Absent omits the key; Present writes its
@@ -3171,3 +3172,19 @@ workflow. OBSERVED: `target/streams/runtime/dependencyClasspath/_global/streams/
 classpath export for a direct run's jars, as the procedure already does. The journal is current through chapter 148; uncovered is
 what follows Dev's "Journal first" of December 2, this session included. EgoActor and scripts/inspect-type.scala observed only;
 activation and .dcon deferred; PON suspended; #11 paused.
+
+**The journal is current through chapter 152 (2026-12-03, Claude Code; Dev answered "Accepted, build it").** After b5d42a2 (the
+dependency list; committed and pushed by Dev on 2026-12-03, fae896f..b5d42a2) the session, compacted once, recommended the journal
+before anything further was built. Chapters 149–152 cover the range from the open turn of chapter 148 through Dev's acceptance of
+this update, from TWO original session records — the close of session `92b66875-…` (the gate for `DomainBuilder.canonical`, the
+handoff, e11cd12) and the whole of session `4589052c-…` to that point (087aefd, dfc57e1, 5502424, fae896f, b5d42a2): 39 records, 20
+Dev messages and 19 final replies, 19 completed exchanges, the acceptance itself the open turn, two compaction boundaries with
+originals on both sides of each, every record matched on uuid, timestamp and text hash; one extract and audit under
+`draco-dev-journal/sources/` (`claude-2026-12-02-to-03-two-sessions`). Nothing in the range describes the CUI message domains. The
+markers advance to chapter 152: each chapter's Status was read against this file and README, whose dated paragraphs already carry
+every increment. ONE THING the originals show: Dev's first paste after the dependency-list increment repeated the previous commit's
+output, and the reply caught it from `git log` before b5d42a2 was made. Documentation only (record `git-record-2026-12-03-1520`):
+no build, source or test change, no sbt, no tracker action; the baseline stays 1362 / 99. Uncovered is what follows that
+acceptance. Open, none accepted: trimming `libraryDependencies` in `build.sbt`; the nine `org.nexonix` source files; the version
+and jar name; the release and its workflow. EgoActor and scripts/inspect-type.scala observed only; activation and .dcon deferred;
+PON suspended; #11 paused.

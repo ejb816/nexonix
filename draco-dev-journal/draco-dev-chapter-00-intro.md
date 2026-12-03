@@ -1,6 +1,6 @@
 # Draco Dev Journal — Introduction
 
-This journal documents the collaborative development of Draco, a self-describing domain-driven rule engine, across 148 chapters of development sessions between March 22 and December 2, 2026. An earlier session predating the journal (where initial companion object consistency work began) is referenced in Chapter 2 but was not captured. The sessions record Dev (the framework's creator) working with Claude and, in the latest chapters, Codex, capturing not just the code changes but the reasoning, missteps, and discoveries along the way. Chapters disclose where missing dialogue requires a factual summary instead.
+This journal documents the collaborative development of Draco, a self-describing domain-driven rule engine, across 152 chapters of development sessions between March 22 and December 3, 2026. An earlier session predating the journal (where initial companion object consistency work began) is referenced in Chapter 2 but was not captured. The sessions record Dev (the framework's creator) working with Claude and, in the latest chapters, Codex, capturing not just the code changes but the reasoning, missteps, and discoveries along the way. Chapters disclose where missing dialogue requires a factual summary instead.
 
 ## Journal Conventions
 
@@ -10,6 +10,17 @@ chapters 105–112. Original records survive both observed compactions. A separa
 Claude extract closes the prior handoff boundary. The journal includes the initial premature
 handoff claim, Dev’s challenge and Codex’s correction; this repair’s final reply lies outside
 the frozen prefix. Bounded recoverability does not establish completeness beyond that prefix.
+
+**December 3 integrity checkpoint:** Chapters 149–152 run from the open turn of chapter 148 across TWO
+session records — the close of the session chapters 128–148 cover (the gate for `DomainBuilder.canonical`,
+the handoff Dev directed, commit e11cd12) and the new Claude Code session that received it (the packaged
+jar reduced to `draco/` alone in four increments, the consuming build's dependency list measured) — from
+their own records ([retrieval audit](sources/claude-2026-12-02-to-03-two-sessions-audit.md)): 39 records,
+20 Dev messages and 19 final replies, 19 completed exchanges and one open turn, Dev's acceptance of this
+journal update. Two compaction boundaries, one in each session, with originals on both sides of each;
+every record was matched on uuid, timestamp and text hash against both frozen prefixes. Nothing in the
+range describes the CUI message domains. Bounded recoverability does not establish completeness beyond
+those prefixes.
 
 **December 2 integrity checkpoint:** Chapters 147–148 continue the same session from the open turn of
 chapter 146 — the expression renderer committed with chapter 146, the remainder of GitHub #11
@@ -850,3 +861,19 @@ Chapter 146 rides in cb2e9d7 with the expression renderer (1362). `genscala.Form
 ### [Chapter 148 - #11 Paused; DRACO as a Binary Dependency](draco-dev-chapter-148.md)
 
 Dev pauses #11. The next work, a message data transformation ontology, is CUI and done elsewhere against DRACO as a thin binary dependency (release name `draco-0.1.0-beta.1`, none prepared). A consumer rehearsal outside the repository; its one gap fixed as `DomainBuilder.canonical` (direct run 1362, gate not run at the chapter's close). Dev answers "Journal first".
+
+### [Chapter 149 - The Canonical Declarations Verified; Handoff to a New Session](draco-dev-chapter-149.md)
+
+Chapters 147–148 written before the gate. Dev's gate passes for `DomainBuilder.canonical` (1362) and Dev directs a handoff to a new Claude Code session. The fix, the pause documentation and the two chapters ride in e11cd12.
+
+### [Chapter 150 - A New Session; the Packaged Jar Carries draco.* Only](draco-dev-chapter-150.md)
+
+The new session receives the handoff from Dev's pasted prompt and finds e11cd12 pushed. The example domains are left out of the packaged jar: one `build.sbt` setting, Dev's gate of 1362 and `sbt package`, 087aefd.
+
+### [Chapter 151 - No Logging Configuration, No org.nexonix Classes](draco-dev-chapter-151.md)
+
+Two more entries in the packaging filter: `logback.xml` (dfc57e1; a consumer with no logging configuration now gets logback's default) and the older `org.nexonix` classes (5502424), each at Dev's gate of 1362.
+
+### [Chapter 152 - The Jar Holds draco Alone; the Dependency List, Measured](draco-dev-chapter-152.md)
+
+Two dead `NullSourceContent` files deleted (fae896f, 1362): the jar holds `draco/` and `META-INF` alone. The consuming build's dependency list measured and written into the Scala guide, correcting the December 2 list (b5d42a2). Dev accepts a journal update.

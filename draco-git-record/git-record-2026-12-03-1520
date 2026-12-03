@@ -1,0 +1,44 @@
+Journal chapters 149–152: the handoff of December 2 and the thin jar's contents, from two original session records
+
+OWNING ISSUE: none; documentation only. GitHub #11 is open and PAUSED since 2026-12-01. Nothing on the tracker was touched.
+
+WHY. After b5d42a2 (the dependency list; committed and pushed by Dev on 2026-12-03, fae896f..b5d42a2) the journal ended
+at chapter 148 with six commits uncovered — e11cd12, 087aefd, dfc57e1, 5502424, fae896f, b5d42a2 — across the close of
+one session and all of the next, which had compacted once. The agent recommended bringing it current before anything
+further was built; Dev answered "Accepted, build it".
+
+WHAT.
+- draco-dev-journal/draco-dev-chapter-149.md … 152.md: four chapters from ORIGINAL message records, never from a
+  compaction summary. 149: chapters 147–148 written, Dev's gate for `DomainBuilder.canonical`, the handoff Dev directed,
+  commit e11cd12. 150: the new session receives the handoff; the example domains left out of the packaged jar (087aefd).
+  151: `logback.xml` left out (dfc57e1); the older `org.nexonix` classes left out (5502424). 152: the two dead
+  `NullSourceContent` files deleted (fae896f); the consuming build's dependency list measured and written into the Scala
+  guide, correcting the December 2 list (b5d42a2); the journal request as the open turn.
+- draco-dev-journal/sources/claude-2026-12-02-to-03-two-sessions.jsonl and -audit.md: one bounded extract and audit over
+  two session records (`92b66875-…` from its line 8568, `4589052c-…` from its first message): 39 records, 20 Dev
+  messages (9 assertive, 11 responsive) and 19 final replies, 19 completed exchanges and one open turn; two compaction
+  boundaries with originals on both sides of each; every record re-read from its source line and matched on uuid,
+  timestamp and text hash (39 of 39); both prefixes frozen with their SHA-256. The audit states that nothing in the
+  range describes the CUI message domains.
+- draco-dev-journal/draco-dev-chapter-00-intro.md: the chapter count and date range, a December 3 integrity
+  checkpoint, four index entries.
+- DRACO.md, README.md: the `draco-docs-synced-through` markers advance to chapter 152, each chapter's Status read
+  against both files, whose dated paragraphs already carry every increment the chapters cover; §5's reconciliation
+  line and handoff list; a dated paragraph. b5d42a2 is folded in.
+- DEVELOPMENT_HANDOFF.md: a new current checkpoint; the previous one marked committed (b5d42a2, pushed).
+- CHANGELOG.md: one `[Unreleased]` entry.
+
+ONE THING THE ORIGINALS SHOW that the documents had not said: Dev's first paste after the dependency-list increment was
+the PREVIOUS commit's output again; the reply read `git log` and `git status` and handed the blocks over a second time
+before b5d42a2 was made. Chapter 152 keeps both pastes.
+
+NOT CHANGED: no build, source, definition, generated Scala or test change; no sbt gate asked for. The baseline stays
+1362 tests / 99 suites, Dev's gate of December 3 at fae896f. `DEVELOPMENT_RESUME_PROMPT.md` is as the session of
+December 2 left it: it is that handoff's prompt, reproduced in chapter 150, and no new handoff has been directed.
+
+CHECKS: the shared link checker in report mode; every chapter link and extract link resolved; `git diff --check`.
+
+UNCOVERED after this commit: what follows Dev's "Accepted, build it" of December 3 to the journal recommendation (the
+open turn of chapter 152), in session `4589052c-8807-4bd1-b4e9-7cce48fb784c`.
+
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
