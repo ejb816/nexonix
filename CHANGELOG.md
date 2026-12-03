@@ -18,6 +18,9 @@ the block below.
 
 ## [Unreleased]
 
+- The packaged jar (`sbt package`) carries no logging configuration: `logback.xml` is left out, so a project holding
+  DRACO as a binary dependency configures its own logging without a competing file on the classpath. A project that
+  supplies none gets logback's default (DEBUG and above on the console). The assembled jar is unchanged.
 - The packaged jar (`sbt package`) carries `draco.*` only: the example domains under `domains` are compiled and tested
   as before but are no longer in the jar, so a project holding DRACO as a binary dependency owns the `domains` package
   outright. The assembled jar is unchanged.

@@ -274,7 +274,8 @@ domains are themselves a declaration, `DomainBuilder.canonical` (2026-12-02): a 
 draco as a binary dependency declares them beside its own,
 `DomainBuilder.load(DomainBuilder.canonical ++ own, bindings)`. The packaged jar (`sbt package`)
 carries `draco.*` only since the same day: the example domains are compiled and tested but not
-shipped, so the `domains` package is the consumer's own. The companions above keep
+shipped, so the `domains` package is the consumer's own; nor does it carry `logback.xml` (2026-12-03),
+the consumer configuring its own logging. The companions above keep
 loading unscoped, and the bootstrap files are unchanged.
 
 ### Domains
