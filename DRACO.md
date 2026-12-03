@@ -1474,7 +1474,8 @@ claims against the code rather than treating a historical audit as permanent val
   After it: the packaged jar carrying `draco.*` only, the example domains left out of `packageBin` (record `git-record-2026-12-02-1406`; `build.sbt` alone; direct run 1362 green; Dev's gate 1362 green and `sbt package` listing clean on 2026-12-03; committed by Dev as 087aefd, pushed).
   After it: `logback.xml` left out of the packaged jar too (record `git-record-2026-12-03-1007`; `build.sbt` alone; direct run 1362 green; Dev's gate 1362 green and `sbt package` listing clean on 2026-12-03; committed by Dev as dfc57e1, pushed).
   After it: the older `org.nexonix` classes left out of the packaged jar too (record `git-record-2026-12-03-1035`; `build.sbt` alone; direct run 1362 green; Dev's gate 1362 green and `sbt package` listing clean on 2026-12-03; committed by Dev as 5502424, pushed).
-  After it: the two dead `NullSourceContent` resource files removed (record `git-record-2026-12-03-1052`; direct run 1362 green; Dev's gate 1362 green and `sbt package` listing clean on 2026-12-03).
+  After it: the two dead `NullSourceContent` resource files removed (record `git-record-2026-12-03-1052`; direct run 1362 green; Dev's gate 1362 green and `sbt package` listing clean on 2026-12-03; committed by Dev as fae896f, pushed).
+  After it, documentation only: the dependency list a consuming build declares, measured, in the Scala guide (record `git-record-2026-12-03-1445`; no sbt gate asked for).
   Before it, 2026-11-10 after the single type-form renderer (record `git-record-2026-11-10-1714`, committed by Dev as e8dbd11 after his gate of 1200 green, pushed): the emitter's string-era type
   respelling removed, sentient Path authored `Primal([Waypoint])`, `TypeLeafTest` asserting every type leaf is a name, #11 open.
   Before it, the same day, after the definition-backed assembly of the drake surface (record `git-record-2026-11-10-1527`):
@@ -3152,3 +3153,21 @@ the previous direct run. Dev's full gate on 2026-12-03: 1362 tests, zero failed,
 version and jar name; the consuming build's dependency list; the release and its workflow. The journal is current through chapter
 148; uncovered is what follows Dev's "Journal first" of December 2, this session included. EgoActor and
 scripts/inspect-type.scala observed only; activation and .dcon deferred; PON suspended; #11 paused.
+
+**The consuming build's dependency list is written down, measured (2026-12-03, Claude Code; no owning issue, surfaced in
+conversation, none filed).** The next related point after fae896f (the two dead NullSourceContent files removed; committed and
+pushed by Dev on 2026-12-03, 5502424..fae896f), with the jar holding `draco/` and `META-INF` alone. Dev accepted "Accepted, build
+it". MEASURED: `jdeps` over the jar of Dev's `sbt package` finds its classes referencing scala-library, scala-reflect,
+scala-compiler, circe-core, circe-parser, evrete-core, pekko-actor-typed and jeromq, no other library, JeroMQ by the one class
+`draco.service.zeromq.PairTextTransport`; the consumer rehearsal rerun on the first seven and their own transitive dependencies
+(plus Pekko's test kit, which the rehearsal's driver uses) gives output identical to the full list, and fails at generation
+without scala-compiler or scala-reflect. A CORRECTION to the December 2 paragraph above: circe-generic, evrete-dsl-java and a
+logging backend are NOT needed on the rehearsal's path — that list was the classpath supplied, not a minimum. BUILT:
+`GETTING_STARTED_TARGET_SCALA.md` §5 gains "Draco as a binary dependency" (the jar's contents, the list with versions, logging as
+the consumer's, three consumer rules); README points to it. Documentation only: no build, source, definition or test change, no
+sbt gate asked for; the baseline stays 1362 / 99 at fae896f. Record `git-record-2026-12-03-1445`. NOT CHANGED, none accepted:
+trimming `libraryDependencies` in `build.sbt`; the nine `org.nexonix` source files; the version and jar name; the release and its
+workflow. OBSERVED: `target/streams/runtime/dependencyClasspath/_global/streams/export` is stale (July, no JeroMQ); read the test
+classpath export for a direct run's jars, as the procedure already does. The journal is current through chapter 148; uncovered is
+what follows Dev's "Journal first" of December 2, this session included. EgoActor and scripts/inspect-type.scala observed only;
+activation and .dcon deferred; PON suspended; #11 paused.

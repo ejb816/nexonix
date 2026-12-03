@@ -1,0 +1,45 @@
+The dependency list a consuming build declares is written down, measured: seven libraries, JeroMQ for the bridge alone
+
+OWNING ISSUE: none fits; surfaced to Dev in conversation, no issue proposed or filed. This is not GitHub #11 work (#11 is
+open and PAUSED since 2026-12-01). Nothing on the tracker was touched.
+
+WHY. The binary dependency is a THIN jar, the consuming build declaring DRACO's third-party dependencies (Dev,
+December 1). After fae896f (the two dead NullSourceContent files removed; committed and pushed by Dev on 2026-12-03,
+5502424..fae896f) the jar holds `draco/` and `META-INF` alone, and the list a consumer must declare existed only in the
+record of December 2, with JeroMQ "not determined". Dev accepted "Accepted, build it" on December 3, on the
+recommendation to write the list into the Scala guide, with the rehearsal rerun on exactly that list as evidence.
+
+MEASURED.
+- `jdeps` over the jar of Dev's `sbt package` of December 3, against the current test classpath export: the jar's
+  classes reference scala-library, scala-reflect, scala-compiler, circe-core, circe-parser, evrete-core,
+  pekko-actor-typed and jeromq, and no other library. JeroMQ is referenced by one class,
+  `draco.service.zeromq.PairTextTransport`.
+- The consumer rehearsal (the stand-in `relay` transform, 15 definitions, two rules, one actor, no sensitive content,
+  outside the repository) rerun against the hand-built jar on a classpath of the seven libraries and their own
+  transitive dependencies (cats-core, cats-kernel, circe-numbers, circe-jawn, jawn-parser, pekko-actor, config,
+  slf4j-api), plus Pekko's test kit, which the rehearsal's own driver uses to run the actor: output identical, by
+  `diff`, to the run on the full list. Without scala-compiler, or without scala-reflect, it fails at generation.
+
+A CORRECTION this forces. The record of December 2 (`git-record-2026-12-02-0934`, and the DRACO.md paragraph written
+with it) listed circe-generic, evrete-dsl-java and a logging backend as needed on the rehearsal's path. Removed one at a
+time and then together — with pekko-slf4j, shapeless and logback — the rehearsal's output is identical. They are not
+needed on that path; the earlier list was the classpath that had been supplied, not a minimum. The claim is bounded by
+what the rehearsal exercises.
+
+WHAT.
+- GETTING_STARTED_TARGET_SCALA.md: a subsection of §5, "Draco as a binary dependency" — what the thin jar holds, the
+  measured list with the versions DRACO is built against, the libraries DRACO's build lists that a consumer need not
+  declare, logging as the consumer's, and three rules a consumer meets (declare `DomainBuilder.canonical` beside its own
+  domains; spell a non-unique simple name in full; one root per definition).
+- No build, source, definition or test change. `build.sbt`'s own dependency list is untouched.
+
+NO SBT GATE is asked for: nothing compiled or loaded changes. The baseline stays 1362 tests / 99 suites, Dev's gate of
+December 3 at fae896f.
+
+NOT CHANGED, each a later point and none accepted: trimming `libraryDependencies` in `build.sbt` (the test kit to test
+scope; scala-swing, jline, circe-optics, circe-generic, evrete-dsl-java); the nine `org.nexonix` source files; the
+version in `build.sbt` and the jar's name; the release `draco-0.1.0-beta.1` and its workflow. OBSERVED, not acted on:
+`target/streams/runtime/dependencyClasspath/_global/streams/export` is dated July and no longer lists JeroMQ; the test
+classpath export is current and is the one to read.
+
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>

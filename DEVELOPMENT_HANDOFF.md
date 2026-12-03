@@ -15,7 +15,33 @@ and November 4 checkpoints below, which stay as written as the history of this h
 kept as written. Git records, commits and journal chapters retain their historical evidence. No
 destination session has been launched or messaged, and no private agent memory is required.
 
-## Current checkpoint — the two dead NullSourceContent files are removed (Claude Code, December 3, 2026; direct run 1362 / 100; Dev's gate 1362 green and `sbt package` listing clean; commit and push handed over)
+## Current checkpoint — the consuming build's dependency list is written down (Claude Code, December 3, 2026; documentation only; commit and push handed over)
+
+Same session as the four checkpoints below, all committed and pushed by Dev on December 3 (087aefd, dfc57e1, 5502424,
+fae896f: 5502424..fae896f); the tree was clean before this increment. The packaged jar holds `draco/` (836 entries) and
+`META-INF` alone. The standing situation is unchanged: #11 paused, PON suspended, activation and .dcon deferred, the CUI
+message domains never described here, a THIN jar, `draco-0.1.0-beta.1` when Dev says so.
+
+- **Accepted.** Dev, December 3: "Accepted, build it", on the one recommendation to write the measured dependency list
+  into `GETTING_STARTED_TARGET_SCALA.md`. Owning issue: none fits; none proposed.
+- **Measured.** `jdeps` over Dev's packaged jar: scala-library, scala-reflect, scala-compiler, circe-core,
+  circe-parser, evrete-core, pekko-actor-typed, and jeromq from `draco.service.zeromq.PairTextTransport` alone. The
+  rehearsal on the first seven and their transitive dependencies (plus Pekko's test kit for its own driver): output
+  identical to the full list.
+- **Correction.** The December 2 list named circe-generic, evrete-dsl-java and a logging backend as needed; removed,
+  the rehearsal is unchanged. Bounded by what the rehearsal exercises.
+- **Built.** The guide's §5 subsection "Draco as a binary dependency"; a pointer in README. Record
+  `git-record-2026-12-03-1445`; CHANGELOG entry written with it. No sbt gate asked for; baseline 1362 / 99 at fae896f.
+- **Open, none accepted.** Trimming `libraryDependencies` in `build.sbt`; deleting the nine `org.nexonix` sources; the
+  version in `build.sbt` and the jar's name; the release and its workflow; the jar as an actual build dependency; the
+  ontology rules over a composed `DomainOntology` from a consumer. The tracker is untouched;
+  `DEVELOPMENT_RESUME_PROMPT.md` is as the previous session left it.
+- **Rehearsal materials.** In the session scratchpad, outside the repository and not durable; the stand-in is
+  reconstructible from the records of December 1–3.
+- **Journal.** Current through chapter 148; uncovered is what followed Dev's "Journal first" of December 2 and all of
+  this session (Claude Code session `4589052c-8807-4bd1-b4e9-7cce48fb784c`).
+
+## Previous checkpoint — the two dead NullSourceContent files are removed (Claude Code, December 3, 2026; direct run 1362 / 100; Dev's gate 1362 green and `sbt package` listing clean; committed by Dev as fae896f, pushed)
 
 Same session as the three checkpoints below, all committed and pushed by Dev on December 3 (087aefd, dfc57e1, 5502424:
 dfc57e1..5502424); the tree was clean before this increment. The standing situation is unchanged: #11 paused, PON

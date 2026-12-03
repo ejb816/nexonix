@@ -230,6 +230,48 @@ Celsius.dracoType       // Type[Celsius]
 Definitions are resolved through a `DefinitionPath` whose default roots come from the
 JVM classpath. A name found at more than one root is a hard error, not a silent choice.
 
+### Draco as a binary dependency
+
+`sbt package` builds a **thin** jar, `target/scala-2.13/draco_2.13-<version>.jar`: Draco's own
+classes and definitions under `draco/` and nothing else — no example domains, no logging
+configuration, no third-party classes. A project that holds it as a dependency declares the
+third-party libraries in its own build. The list below was measured on 2026-12-03, by reading
+what the jar's classes reference and by running a stand-in consumer project (definitions
+parsed, checked, generated, compiled, loaded, validated and run, in a bare session and through
+a generated actor) on exactly these libraries and their own transitive dependencies:
+
+| needed | library | version built against |
+|---|---|---|
+| always | `"org.scala-lang" % "scala-library"` | 2.13.16 |
+| always | `"org.scala-lang" % "scala-reflect"` | 2.13.16 |
+| always | `"org.scala-lang" % "scala-compiler"` | 2.13.16 |
+| always | `"io.circe" %% "circe-core"` | 0.14.1 |
+| always | `"io.circe" %% "circe-parser"` | 0.14.1 |
+| always | `"org.evrete" % "evrete-core"` | 4.0.3 |
+| always | `"org.apache.pekko" %% "pekko-actor-typed"` | 1.2.0-M1 |
+| only for `draco.service.zeromq` | `"org.zeromq" % "jeromq"` | 0.6.0 |
+
+Draco's own build also lists `circe-generic`, `circe-optics`, `evrete-dsl-java`,
+`pekko-actor-testkit-typed`, `logback-classic`, `scala-swing` and `jline`. No class in the jar
+references any of them and the stand-in consumer ran without them; `pekko-actor-testkit-typed`
+is worth declaring in the consumer's test scope if its tests drive actors as Draco's do.
+
+**Logging is the consumer's.** The jar ships no logging configuration and no backend, and no
+Draco class references a logging API; Pekko logs through SLF4J. With a backend and no
+configuration of its own, a consumer gets that backend's default (logback: DEBUG and above on
+the console).
+
+Three rules a consumer meets:
+
+- **Declare Draco's domains beside your own.** A consumer's definitions name the framework's
+  types, so the two-stage loader needs them:
+  `DomainBuilder.load(DomainBuilder.canonical ++ own, bindings)`.
+- **Spell a non-unique simple name in full.** A bare name resolves by unique lookup across the
+  whole ontology; the same simple name on both sides of a transform, or one Draco already
+  holds, is ambiguous bare.
+- **One root per definition.** A consumer definition whose name and package the jar already
+  holds is refused as defined at two roots. The jar occupies `draco` alone.
+
 ---
 
 ## 6. Command reference

@@ -18,6 +18,9 @@ the block below.
 
 ## [Unreleased]
 
+- `GETTING_STARTED_TARGET_SCALA.md` gains "Draco as a binary dependency": the libraries a project holding the thin jar
+  declares in its own build, measured — scala-library, scala-reflect, scala-compiler, circe-core, circe-parser,
+  evrete-core and pekko-actor-typed, with JeroMQ for `draco.service.zeromq` alone.
 - Two empty resource files named `NullSourceContent` (main and test), read by nothing since `SourceContent` became
   definition-backed, are removed. The packaged jar now holds `draco/` and `META-INF` alone.
 - The packaged jar (`sbt package`) no longer carries the older `org.nexonix` classes (a hand-written rete engine, an early
