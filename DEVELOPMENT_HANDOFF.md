@@ -15,7 +15,32 @@ and November 4 checkpoints below, which stay as written as the history of this h
 kept as written. Git records, commits and journal chapters retain their historical evidence. No
 destination session has been launched or messaged, and no private agent memory is required.
 
-## Current checkpoint — the journal is current through chapter 152 (Claude Code, December 3, 2026; documentation only; commit and push handed over)
+## Current checkpoint — three unused libraries leave the build (Claude Code, December 3, 2026; `build.sbt` and the Scala guide; direct run 1362 / 100; Dev's gate 1362 green and `sbt package` listing clean on December 5; commit and push handed over)
+
+Same session as the checkpoints below, all committed and pushed by Dev (087aefd, dfc57e1, 5502424, fae896f, b5d42a2,
+a106059: b5d42a2..a106059); the tree was clean before this increment. The standing situation is unchanged: #11 paused,
+PON suspended, activation and .dcon deferred, the CUI message domains never described here, a THIN jar,
+`draco-0.1.0-beta.1` when Dev says so. Baseline 1362 tests / 99 suites, Dev's gate of December 3 at fae896f.
+
+- **Accepted.** Dev, December 3: "Accepted, build it", on the one recommendation to remove scala-swing, jline and
+  evrete-dsl-java from `libraryDependencies`.
+- **Built.** `build.sbt`: the three declarations, two version values and three list rows removed, the stale REPL comment
+  replaced. `GETTING_STARTED_TARGET_SCALA.md` §5 updated. No source, definition or test change. Record
+  `git-record-2026-12-03-1854`.
+- **Measured.** No source in main, mods or test imports the three; the packaged jar references none (`jdeps`, b5d42a2).
+  The declared jline 3.22.0 was already evicted by scala-compiler's transitive jline 3.27.1, which stays.
+- **Evidence.** Direct run with scala-swing, evrete-dsl-java and both jline jars off the classpath: 1362 / 100 including
+  discovery, green on its first run, every headline as at fae896f. sbt not run by the agent.
+- **Dev's gate, December 5.** Full `sbt test`: 1362, zero failed, every headline identical to the direct run, first run.
+  `sbt package`: 836 under `draco/`, 0 outside `draco/` and `META-INF/`.
+- **Open, none accepted.** The test kit and circe-optics to test scope; circe-generic and the nine `org.nexonix`
+  sources; the version in `build.sbt` and the jar's name; the release and its workflow; the jar as an actual build
+  dependency; the ontology rules over a composed `DomainOntology` from a consumer; a tracker comment on #11's pause.
+- **Journal coverage.** Current through chapter 152. Uncovered: what follows Dev's "Accepted, build it" of December 3 to
+  the journal recommendation, in Claude Code session `4589052c-8807-4bd1-b4e9-7cce48fb784c`.
+- **Not refreshed.** `DEVELOPMENT_RESUME_PROMPT.md` is the December 2 handoff's prompt; no new handoff has been directed.
+
+## Previous checkpoint — the journal is current through chapter 152 (Claude Code, December 3, 2026; documentation only; committed by Dev as a106059, pushed)
 
 Same session as the five checkpoints below, all committed and pushed by Dev (087aefd, dfc57e1, 5502424, fae896f,
 b5d42a2: fae896f..b5d42a2); the tree was clean before this increment. The packaged jar holds `draco/` (836 entries) and

@@ -1476,7 +1476,8 @@ claims against the code rather than treating a historical audit as permanent val
   After it: the older `org.nexonix` classes left out of the packaged jar too (record `git-record-2026-12-03-1035`; `build.sbt` alone; direct run 1362 green; Dev's gate 1362 green and `sbt package` listing clean on 2026-12-03; committed by Dev as 5502424, pushed).
   After it: the two dead `NullSourceContent` resource files removed (record `git-record-2026-12-03-1052`; direct run 1362 green; Dev's gate 1362 green and `sbt package` listing clean on 2026-12-03; committed by Dev as fae896f, pushed).
   After it, documentation only: the dependency list a consuming build declares, measured, in the Scala guide (record `git-record-2026-12-03-1445`; no sbt gate asked for; committed by Dev as b5d42a2, pushed).
-  After it, documentation only: journal chapters 149–152 (record `git-record-2026-12-03-1520`).
+  After it, documentation only: journal chapters 149–152 (record `git-record-2026-12-03-1520`; committed by Dev as a106059, pushed).
+  After it: three unused libraries removed from `libraryDependencies` (record `git-record-2026-12-03-1854`; `build.sbt` alone; direct run 1362 green; Dev's gate 1362 green and `sbt package` listing clean on 2026-12-05).
   Before it, 2026-11-10 after the single type-form renderer (record `git-record-2026-11-10-1714`, committed by Dev as e8dbd11 after his gate of 1200 green, pushed): the emitter's string-era type
   respelling removed, sentient Path authored `Primal([Waypoint])`, `TypeLeafTest` asserting every type leaf is a name, #11 open.
   Before it, the same day, after the definition-backed assembly of the drake surface (record `git-record-2026-11-10-1527`):
@@ -3188,3 +3189,23 @@ no build, source or test change, no sbt, no tracker action; the baseline stays 1
 acceptance. Open, none accepted: trimming `libraryDependencies` in `build.sbt`; the nine `org.nexonix` source files; the version
 and jar name; the release and its workflow. EgoActor and scripts/inspect-type.scala observed only; activation and .dcon deferred;
 PON suspended; #11 paused.
+
+**The build lists three libraries fewer: scala-swing, jline and evrete-dsl-java (2026-12-03, Claude Code; no owning issue, surfaced
+in conversation, none filed).** The next related point after a106059 (journal chapters 149–152; committed and pushed by Dev on
+2026-12-03, b5d42a2..a106059), and the first trim of the build's own list that the dependency-list record named. It matters to a
+consumer only if its build takes DRACO through published metadata (a POM or ivy file) rather than as a bare jar file: every library
+the build lists is then pulled into the consumer's build. MEASURED before recommending: no source under `src/main/scala`,
+`src/mods/scala` (the scala-cli scripts included) or `src/test/scala` imports any of the three; the `jdeps` reading of b5d42a2
+shows the packaged jar referencing none; the comment in `build.sbt` that jline was used by the REPL was stale (`draco.REPL` is a
+generated companion). Dev accepted "Accepted, build it". BUILT: `build.sbt` loses the three declarations, their two version values
+and their three rows in `libraryDependencies`, and the stale comment is replaced; `GETTING_STARTED_TARGET_SCALA.md` §5 says so. No
+source, definition or test change. ONE FACT found while building: the jline the build declared (3.22.0) was never the one on the
+classpath — `scala-compiler` brings jline 3.27.1 transitively, and still will; scala-swing and evrete-dsl-java leave the classpath.
+EVIDENCE: direct run of every discovered suite with scala-swing, evrete-dsl-java and BOTH jline jars taken off the classpath (a
+stronger removal than the build makes): 1362 tests / 100 suites including discovery, zero failed, canceled, ignored, pending or
+aborted, green on its first run, every headline as at fae896f. The sbt build itself was not run by the agent; Dev's gate is the
+full `sbt test`, then `sbt package`. The assembled jar loses scala-swing and evrete-dsl-java too. Dev's full gate on 2026-12-05: 1362 tests, zero failed, canceled, ignored or pending, every headline identical to the direct run, green on its first run, so sbt resolves the trimmed list and nothing relied on a transitive dependency of the two; Dev's `sbt package` the same day: 836 entries under `draco/`, 0 outside `draco/` and `META-INF/`; the baseline stays 1362 / 99. Record
+`git-record-2026-12-03-1854`. NOT CHANGED, none accepted: the test kit and circe-optics to test scope; circe-generic (used by one
+`org.nexonix` file) and the nine `org.nexonix` source files; the version and jar name; the release and its workflow. The journal is
+current through chapter 152; uncovered is what follows Dev's acceptance of that update. EgoActor and scripts/inspect-type.scala
+observed only; activation and .dcon deferred; PON suspended; #11 paused.

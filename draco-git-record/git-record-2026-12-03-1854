@@ -1,0 +1,50 @@
+Three unused libraries leave the build: scala-swing, jline and evrete-dsl-java are no longer listed
+
+OWNING ISSUE: none fits; surfaced to Dev in conversation, no issue proposed or filed. This is not GitHub #11 work (#11 is
+open and PAUSED since 2026-12-01). Nothing on the tracker was touched.
+
+WHY. The record of b5d42a2 wrote down the libraries a consuming build declares and named trimming DRACO's own
+`libraryDependencies` as a later point. After a106059 (journal chapters 149-152; committed and pushed by Dev on
+2026-12-03, b5d42a2..a106059) it was brought as the next point. It matters to a consumer only if its build takes DRACO
+through published metadata (a POM or ivy file) rather than as a bare jar file: every library the build lists is then
+pulled into the consumer's build. Dev accepted "Accepted, build it" on December 3, on the recommendation to remove the
+three libraries nothing uses and leave the rest.
+
+MEASURED before recommending.
+- No source under `src/main/scala`, `src/mods/scala` (the scala-cli scripts included) or `src/test/scala` imports
+  scala-swing, jline or evrete-dsl-java. The only text hits for jline are scala-cli build leftovers under
+  `src/mods/scala/scripts/.scala-build`.
+- The `jdeps` reading of b5d42a2: the packaged jar references none of the three.
+- The comment in `build.sbt` that jline is "used at runtime by the REPL" was stale: `draco.REPL` is a generated
+  companion with no console code.
+
+WHAT.
+- build.sbt: the declarations `scalaSwing`, `jline` and `evreteJavaDsl`, the values `scalaSwingVersion` and
+  `jlineVersion`, and the three rows in root's `libraryDependencies` are removed; the stale comment is replaced by a
+  dated note.
+- GETTING_STARTED_TARGET_SCALA.md §5: the sentence listing what DRACO's build also declares no longer names the three.
+- No source, definition, generated Scala or test change.
+
+ONE FACT found while building. The jline the build declared (3.22.0) was not the one on the classpath: scala-compiler
+brings jline 3.27.1 transitively and evicted it, and still brings it. So the removal takes scala-swing and
+evrete-dsl-java off the classpath and leaves jline 3.27.1 there. Whether either of the two brought a transitive
+dependency of its own was not determined; `sbt` resolves that at the gate.
+
+EVIDENCE.
+- Direct run of every discovered suite on the class directories of the December 2 direct run (sources unchanged since)
+  with scala-swing, evrete-dsl-java and BOTH jline jars taken off the classpath, a stronger removal than the build
+  makes: 1362 tests / 100 suites including discovery, zero failed, canceled, ignored, pending or aborted, green on its
+  first run, every headline line as at fae896f.
+- THE SBT BUILD ITSELF HAS NOT BEEN RUN by the agent, which does not run sbt. The assembled jar would lose scala-swing
+  and evrete-dsl-java too; it was not built.
+
+NOT CHANGED, each a later point and none accepted: `pekko-actor-testkit-typed` and `circe-optics` to test scope;
+`circe-generic` (imported by one `org.nexonix` file) and the nine `org.nexonix` source files; the version in `build.sbt`
+and the jar's name; the release `draco-0.1.0-beta.1` and its workflow.
+
+GATE FOR DEV: the full `sbt test` with the §1 grep (expected 1362 tests, every headline unchanged), then `sbt package`
+and a listing of the jar: 836 entries under `draco/`, none outside `draco/` and `META-INF/`.
+
+GATE RESULT (added before the commit). Dev's full gate on 2026-12-05: 1362 tests, zero failed, canceled, ignored or pending, every headline identical to the direct run, green on its first run, so sbt resolves the trimmed list and nothing relied on a transitive dependency of the two; Dev's `sbt package` the same day: 836 entries under `draco/`, 0 outside `draco/` and `META-INF/`; the baseline stays 1362 / 99.
+
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>

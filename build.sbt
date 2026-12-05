@@ -15,10 +15,8 @@ lazy val dependencies =
     val pekkoActorVersion = "1.2.0-M1"
     val scalaTestVersion = "3.2.15"
     val scalaVersion = "2.13.16"
-    val scalaSwingVersion = "2.1.1"
     val jeromqVersion = "0.6.0"
     val jeromq = "org.zeromq" % "jeromq" % jeromqVersion
-    val jlineVersion = "3.22.0"
     val pekkoActorTyped = "org.apache.pekko" %% "pekko-actor-typed" % pekkoActorVersion
     val pekkoActorTestkitTyped = "org.apache.pekko" %% "pekko-actor-testkit-typed" % pekkoActorVersion
     val slf4jImpl = "ch.qos.logback" % "logback-classic" % "1.5.11"
@@ -27,13 +25,9 @@ lazy val dependencies =
     val circeParser = "io.circe" %% "circe-parser" % circeVersion
     val circeOptics =  "io.circe" %% "circe-optics" % circeVersion
     val evreteCore = "org.evrete" % "evrete-core" % evreteVersion
-    val evreteJavaDsl = "org.evrete" % "evrete-dsl-java" % evreteVersion
     val scalaTest = "org.scalatest" %% "scalatest" % scalaTestVersion % Test
     val scalaReflect = "org.scala-lang" % "scala-reflect" % scalaVersion
     val scalaCompiler = "org.scala-lang" % "scala-compiler" % scalaVersion
-
-    val scalaSwing = "org.scala-lang.modules" %% "scala-swing" % scalaSwingVersion
-    val jline = "org.jline" % "jline" % jlineVersion
   }
 
 lazy val root = (project in file("."))
@@ -97,12 +91,9 @@ lazy val root = (project in file("."))
       dependencies.circeParser,
       dependencies.circeOptics,
       dependencies.evreteCore,
-      dependencies.evreteJavaDsl,
       dependencies.scalaTest,
       dependencies.scalaReflect,
-      dependencies.scalaSwing,
       dependencies.scalaCompiler,
-      dependencies.jline,
       dependencies.jeromq
     ),
 
@@ -150,4 +141,6 @@ lazy val mods = (project in file("src/mods"))
 // compiler bridge — it tried to load `scala.tools.xsbt.CompilerBridge` via the
 // CompilerInterface2 ServiceLoader (no-arg ctor) and failed with
 // `ServiceConfigurationError`. Letting sbt manage the instance fixes it.
-// `jline` (used at runtime by the REPL) moved into root's libraryDependencies above.
+// Removed 2026-12-03: scala-swing, jline and evrete-dsl-java, which no source under main, mods or
+// test imports (the REPL comment that stood here was stale). scala-compiler still brings its own
+// jline transitively.

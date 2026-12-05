@@ -18,6 +18,8 @@ the block below.
 
 ## [Unreleased]
 
+- The build no longer lists `scala-swing`, `jline` and `evrete-dsl-java`, which no source under main, mods or test
+  imports. `scala-compiler` still brings its own `jline` transitively; the packaged jar's classes are unchanged.
 - Journal chapters 149–152 cover December 2 and 3: the gate and commit of `DomainBuilder.canonical`, the handoff to a new
   session, the packaged jar reduced to `draco/` alone and the consuming build's dependency list, from two sessions'
   original records, with one extract and audit under `draco-dev-journal/sources/`.

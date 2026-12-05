@@ -251,8 +251,9 @@ a generated actor) on exactly these libraries and their own transitive dependenc
 | always | `"org.apache.pekko" %% "pekko-actor-typed"` | 1.2.0-M1 |
 | only for `draco.service.zeromq` | `"org.zeromq" % "jeromq"` | 0.6.0 |
 
-Draco's own build also lists `circe-generic`, `circe-optics`, `evrete-dsl-java`,
-`pekko-actor-testkit-typed`, `logback-classic`, `scala-swing` and `jline`. No class in the jar
+Draco's own build also lists `circe-generic`, `circe-optics`, `pekko-actor-testkit-typed` and
+`logback-classic` (`evrete-dsl-java`, `scala-swing` and `jline`, which nothing used, left the
+build on 2026-12-03). No class in the jar
 references any of them and the stand-in consumer ran without them; `pekko-actor-testkit-typed`
 is worth declaring in the consumer's test scope if its tests drive actors as Draco's do.
 
