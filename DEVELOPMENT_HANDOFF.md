@@ -15,7 +15,31 @@ and November 4 checkpoints below, which stay as written as the history of this h
 kept as written. Git records, commits and journal chapters retain their historical evidence. No
 destination session has been launched or messaged, and no private agent memory is required.
 
-## Current checkpoint — the release workflow attaches the thin jar (Claude Code, December 7, 2026; `.github/workflows/release.yml` and the Scala guide; no sbt gate asked for; commit pending)
+## Current checkpoint — Dev's correction: the thin jar is built in a clone, not released (Claude Code, December 7, 2026; `.github/workflows/release.yml` and the Scala guide; no sbt gate asked for; commit pending)
+
+Same session as the checkpoints below, all committed and pushed by Dev (087aefd, dfc57e1, 5502424, fae896f, b5d42a2,
+a106059, a12e098, 89110f5, 30544b3, f9bd050: 30544b3..f9bd050); the tree was clean before this increment. The standing
+situation: #11 paused, PON suspended, activation and .dcon deferred, the CUI message domains never described here.
+Baseline 1361 tests / 98 suites, Dev's gate of December 7.
+
+- **Dev's decision, December 7 (verbatim).** "The thin jar is intended to be created in a draoo clone in the service
+  developers user environment, not be supplied as part of the release on GitHub." The dependency is `sbt package` run in
+  a read-only clone of this repository. Do NOT propose release-artifact, publishing or metadata work for it.
+- **What it corrected.** f9bd050 attached the thin jar to the release on the model's assumption, not Dev's word; the
+  naming recommendation that followed it is withdrawn.
+- **Accepted and built.** "Accepted, build it" on: stop attaching, keep the build-and-check. The workflow attaches the
+  assembled jar alone; `sbt package` and the contents check stay as verification. Scala guide §5 says how the dependency
+  is obtained. Record `git-record-2026-12-07-1036`.
+- **Evidence and its limit.** YAML parses, ten steps, one `files` pattern that does not match the thin jar; the check's
+  script unchanged from f9bd050's local run. First proved at a release.
+- **Open, none accepted.** `logback-classic`'s scope (now of little weight: no consumer resolves DRACO through
+  published metadata); the version in `build.sbt`, which names the locally built jar; the release itself; the ontology
+  rules over a composed `DomainOntology` from a consumer; a tracker comment on #11's pause.
+- **Journal coverage.** Current through chapter 152. Uncovered: what follows Dev's "Accepted, build it" of December 3 to
+  the journal recommendation, in Claude Code session `4589052c-8807-4bd1-b4e9-7cce48fb784c`.
+- **Not refreshed.** `DEVELOPMENT_RESUME_PROMPT.md` is the December 2 handoff's prompt; no new handoff has been directed.
+
+## Previous checkpoint — the release workflow attaches the thin jar (Claude Code, December 7, 2026; `.github/workflows/release.yml` and the Scala guide; no sbt gate asked for; committed by Dev as f9bd050, pushed; ITS ATTACHMENT CORRECTED by the checkpoint above)
 
 Same session as the checkpoints below, all committed and pushed by Dev (087aefd, dfc57e1, 5502424, fae896f, b5d42a2,
 a106059, a12e098, 89110f5, 30544b3: 89110f5..30544b3); the tree was clean before this increment. The standing situation

@@ -234,11 +234,13 @@ JVM classpath. A name found at more than one root is a hard error, not a silent 
 
 `sbt package` builds a **thin** jar, `target/scala-2.13/draco_2.13-<version>.jar`: Draco's own
 classes and definitions under `draco/` and nothing else — no example domains, no logging
-configuration, no third-party classes. A release carries two jars (since 2026-12-07; a release
-before that carried the assembled jar alone): `draco_2.13-<version>.jar`, this thin jar, is the
-one a consuming build takes; `draco-<version>.jar` is the assembled jar for the command-line
-tools, with every third-party library inside, and is not a dependency. A project that holds the
-thin jar as a dependency declares the third-party libraries in its own build. The list below was measured on 2026-12-03, by reading
+configuration, no third-party classes. It is obtained by building it: a service developer
+clones this repository, read-only, and runs `sbt package` there. A GitHub release does not
+supply it — the jar a release carries, `draco-<version>.jar`, is the assembled jar for the
+command-line tools, with every third-party library inside, and is not a dependency. (The
+release workflow builds the thin jar only to check its contents, so a clone at a release tag
+yields a clean one.) A project that holds the thin jar as a dependency declares the
+third-party libraries in its own build. The list below was measured on 2026-12-03, by reading
 what the jar's classes reference and by running a stand-in consumer project (definitions
 parsed, checked, generated, compiled, loaded, validated and run, in a bare session and through
 a generated actor) on exactly these libraries and their own transitive dependencies:

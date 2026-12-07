@@ -1482,7 +1482,8 @@ claims against the code rather than treating a historical audit as permanent val
   After it: three unused libraries removed from `libraryDependencies` (record `git-record-2026-12-03-1854`; `build.sbt` alone; direct run 1362 green; Dev's gate 1362 green and `sbt package` listing clean on 2026-12-05; committed by Dev as a12e098, pushed).
   After it: the test kit and circe-optics moved to test scope (record `git-record-2026-12-05-0032`; `build.sbt` alone; direct run 1362 green; Dev's gate 1362 green and `sbt package` listing clean on 2026-12-06; committed by Dev as 89110f5, pushed).
   After it: the nine older `org.nexonix` sources and the empty `TestRete` deleted, `circe-generic` out of the build (record `git-record-2026-12-07-0857`; direct run 1361 green; Dev's gate 1361 green and `sbt package` listing clean on 2026-12-07; committed by Dev as 30544b3, pushed).
-  After it: the release workflow builds, checks and attaches the thin jar (record `git-record-2026-12-07-1006`; the workflow, the Scala guide; no sbt gate asked for; commit pending).
+  After it: the release workflow builds, checks and attaches the thin jar (record `git-record-2026-12-07-1006`; the workflow, the Scala guide; no sbt gate asked for; committed by Dev as f9bd050, pushed; its ATTACHMENT corrected by the next).
+  After it, Dev's correction: the thin jar is built in a clone, not released; the workflow attaches the assembled jar alone and keeps the check (record `git-record-2026-12-07-1036`; no sbt gate asked for; commit pending).
   Before it, 2026-11-10 after the single type-form renderer (record `git-record-2026-11-10-1714`, committed by Dev as e8dbd11 after his gate of 1200 green, pushed): the emitter's string-era type
   respelling removed, sentient Path authored `Primal([Waypoint])`, `TypeLeafTest` asserting every type leaf is a name, #11 open.
   Before it, the same day, after the definition-backed assembly of the drake surface (record `git-record-2026-11-10-1527`):
@@ -3270,4 +3271,23 @@ OBSERVED, not acted on: under a version `0.1.0-beta.1` the two attached files wo
 `draco_2.13-0.1.0-beta.1.jar` (thin), so the name Dev gave the release is the assembled jar's file name — part of the open point on
 the version and jar name. NOT CHANGED, none accepted: `logback-classic`'s scope; the version and jar name; the release itself. The
 journal is current through chapter 152; uncovered is what follows Dev's acceptance of that update. EgoActor and
+scripts/inspect-type.scala observed only; activation and .dcon deferred; PON suspended; #11 paused.
+
+**The thin jar is built in a clone, not released; the workflow's attachment is withdrawn (2026-12-07, Claude Code; Dev's
+correction; no owning issue, none filed).** After f9bd050 (the release workflow building, checking and attaching the thin jar;
+committed and pushed by Dev on 2026-12-07, 30544b3..f9bd050) the session recommended a naming decision for the two release files,
+and Dev answered: "The thin jar is intended to be created in a draoo clone in the service developers user environment, not be
+supplied as part of the release on GitHub." (verbatim; "draoo" is draco). So f9bd050's attachment rested on the model's
+assumption that the release delivers the dependency, which Dev had not said; the naming recommendation was withdrawn with it.
+Dev accepted "Accepted, build it" on the correction recommended: stop attaching, keep the build-and-check. BUILT:
+`.github/workflows/release.yml` attaches `target/scala-2.13/draco-*.jar` alone again, the assembled jar; the `sbt package` step and
+the contents check stay as verification, so a clone at a release tag yields a clean thin jar; `GETTING_STARTED_TARGET_SCALA.md` §5
+says the dependency is obtained by `sbt package` in a read-only clone and that a release does not supply it. No build, source,
+definition or test change; no release cut. EVIDENCE, and its limit: the file parses as YAML, ten steps in order, `files` the one
+pattern, which does not match the thin jar's name; the check's script is unchanged from the one run locally for f9bd050. The
+workflow itself is first proved at a release. No sbt gate asked for; the baseline stays 1361 / 98. Record
+`git-record-2026-12-07-1036`. WHAT THIS SETTLES for later points: nothing about the dependency goes through published artifacts or
+metadata — what matters is that `sbt package` in a clean clone at a given commit yields the right jar, which the jar's name then
+stamps with `build.sbt`'s version. NOT CHANGED, none accepted: `logback-classic`'s scope; the version in `build.sbt`; the release
+itself. The journal is current through chapter 152; uncovered is what follows Dev's acceptance of that update. EgoActor and
 scripts/inspect-type.scala observed only; activation and .dcon deferred; PON suspended; #11 paused.

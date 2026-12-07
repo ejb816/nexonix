@@ -1,0 +1,37 @@
+Corrected: the thin jar is built in a clone, not attached to a release
+
+OWNING ISSUE: none fits; no issue proposed or filed. This is not GitHub #11 work (#11 is open and PAUSED since
+2026-12-01). Nothing on the tracker was touched.
+
+WHY. f9bd050 (committed and pushed by Dev on 2026-12-07, 30544b3..f9bd050) made the release workflow build, check and
+ATTACH the thin jar. The attachment rested on the model's assumption that a GitHub release is how the binary dependency
+reaches the service; Dev had not said so. When the session went on to recommend a naming decision for the two release
+files, Dev corrected it (verbatim, "draoo" being draco):
+
+  "The thin jar is intended to be created in a draoo clone in the service developers user environment, not be supplied
+  as part of the release on GitHub."
+
+The naming recommendation was withdrawn. Dev accepted "Accepted, build it" on the one recommendation that followed: stop
+attaching the thin jar, keep the workflow's build-and-check of it.
+
+WHAT.
+- .github/workflows/release.yml: `files` is `target/scala-2.13/draco-*.jar` alone again, the assembled jar (the pattern
+  does not match `draco_2.13-<version>.jar`). The "Build thin JAR" step and the "Thin JAR must carry draco only" check
+  stay, as verification only, their comments saying the thin jar is not a release artifact.
+- GETTING_STARTED_TARGET_SCALA.md §5: the dependency is obtained by `sbt package` in a read-only clone of this
+  repository; a release does not supply it. The sentence of f9bd050 saying a release carries two jars is replaced.
+- CHANGELOG.md, DRACO.md, DEVELOPMENT_HANDOFF.md: the entry, the dated paragraph and §5 line, the checkpoint with Dev's
+  statement; they also fold f9bd050.
+No build, source, definition or test change. No release is cut.
+
+WHY THE CHECK STAYS. A developer who builds from a release tag gets a thin jar whose contents that tag's release run
+verified: `draco/` and `META-INF/` only. It publishes nothing.
+
+EVIDENCE, AND ITS LIMIT. The file parses as YAML, ten steps in order, `files` the one pattern. The check's script is
+unchanged from the one run locally for f9bd050 (pass on Dev's thin jar, fail on a tampered copy, fail on a missing jar).
+The workflow itself cannot be run here and is first proved at a release. No sbt gate was asked for; the baseline stays
+1361 tests / 98 suites.
+
+NOT CHANGED, none accepted: `logback-classic`'s scope; the version in `build.sbt`; the release itself.
+
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>

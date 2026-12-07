@@ -65,14 +65,15 @@ jobs:
 
       # The thin jar is the BINARY DEPENDENCY: Draco's own classes and definitions and
       # nothing else, the consuming build declaring the third-party libraries itself
-      # (GETTING_STARTED_TARGET_SCALA.md §5). The assembled jar above is for the
-      # command-line tools. Until 2026-12-07 a release carried the assembled jar alone.
+      # (GETTING_STARTED_TARGET_SCALA.md §5). It is NOT a release artifact: a service
+      # developer builds it with `sbt package` in a clone of this repository. It is built
+      # here only to be checked, so that a clone at a release tag yields a clean one.
       - name: Build thin JAR
         run: sbt package
 
       # The thin jar's contents are a promise to its consumers: draco/ and META-INF/
       # only. An entry anywhere else (an example domain, a logging configuration, a
-      # stray package) fails the release here instead of reaching a consuming build.
+      # stray package) fails the release here instead of being met in a consumer's clone.
       - name: Thin JAR must carry draco only
         run: |
           THIN="target/scala-2.13/draco_2.13-${GITHUB_REF_NAME#v}.jar"
@@ -94,11 +95,9 @@ jobs:
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v3
         with:
-          # Two artifacts: draco-<version>.jar, assembled, for the command-line tools;
-          # draco_2.13-<version>.jar, thin, the binary dependency.
-          files: |
-            target/scala-2.13/draco-*.jar
-            target/scala-2.13/draco_2.13-*.jar
+          # The assembled jar alone, for the command-line tools. The pattern does not
+          # match the thin jar (draco_2.13-<version>.jar), which is not released.
+          files: target/scala-2.13/draco-*.jar
           # Fail rather than publish a release with no artifact attached.
           fail_on_unmatched_files: true
           # The written notes become the release body; GitHub's generated commit list

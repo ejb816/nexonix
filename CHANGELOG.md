@@ -18,6 +18,9 @@ the block below.
 
 ## [Unreleased]
 
+- Corrected: the release workflow no longer attaches the thin jar. The binary dependency is built by `sbt package` in a
+  clone of this repository, not supplied by a GitHub release; the workflow still builds it and fails a release whose thin
+  jar holds anything outside `draco/` and `META-INF/`. A release carries the assembled jar alone, as before.
 - The release workflow builds and attaches the thin jar (`draco_2.13-<version>.jar`, the binary dependency) beside the
   assembled jar, and fails a release whose thin jar holds anything outside `draco/` and `META-INF/`. Until now a release
   carried the assembled jar alone. No release is cut by this change.
