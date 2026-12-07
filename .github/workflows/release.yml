@@ -63,12 +63,42 @@ jobs:
       - name: Build fat JAR
         run: sbt assembly
 
+      # The thin jar is the BINARY DEPENDENCY: Draco's own classes and definitions and
+      # nothing else, the consuming build declaring the third-party libraries itself
+      # (GETTING_STARTED_TARGET_SCALA.md §5). The assembled jar above is for the
+      # command-line tools. Until 2026-12-07 a release carried the assembled jar alone.
+      - name: Build thin JAR
+        run: sbt package
+
+      # The thin jar's contents are a promise to its consumers: draco/ and META-INF/
+      # only. An entry anywhere else (an example domain, a logging configuration, a
+      # stray package) fails the release here instead of reaching a consuming build.
+      - name: Thin JAR must carry draco only
+        run: |
+          THIN="target/scala-2.13/draco_2.13-${GITHUB_REF_NAME#v}.jar"
+          if [ ! -f "$THIN" ]; then
+            echo "::error::Missing ${THIN}"
+            exit 1
+          fi
+          INSIDE=$(jar tf "$THIN" | grep -c '^draco/' || true)
+          OUTSIDE=$(jar tf "$THIN" | grep -vc '^draco/\|^META-INF/' || true)
+          echo "thin jar: $THIN ($INSIDE entries under draco/, $OUTSIDE outside draco/ and META-INF/)"
+          if [ "$INSIDE" -eq 0 ] || [ "$OUTSIDE" -ne 0 ]; then
+            jar tf "$THIN" | grep -v '^draco/\|^META-INF/' || true
+            echo "::error::The thin jar must hold draco/ and META-INF/ only"
+            exit 1
+          fi
+
       # --- Publish ---
 
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v3
         with:
-          files: target/scala-2.13/draco-*.jar
+          # Two artifacts: draco-<version>.jar, assembled, for the command-line tools;
+          # draco_2.13-<version>.jar, thin, the binary dependency.
+          files: |
+            target/scala-2.13/draco-*.jar
+            target/scala-2.13/draco_2.13-*.jar
           # Fail rather than publish a release with no artifact attached.
           fail_on_unmatched_files: true
           # The written notes become the release body; GitHub's generated commit list

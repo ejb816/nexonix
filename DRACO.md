@@ -1481,7 +1481,8 @@ claims against the code rather than treating a historical audit as permanent val
   After it, documentation only: journal chapters 149–152 (record `git-record-2026-12-03-1520`; committed by Dev as a106059, pushed).
   After it: three unused libraries removed from `libraryDependencies` (record `git-record-2026-12-03-1854`; `build.sbt` alone; direct run 1362 green; Dev's gate 1362 green and `sbt package` listing clean on 2026-12-05; committed by Dev as a12e098, pushed).
   After it: the test kit and circe-optics moved to test scope (record `git-record-2026-12-05-0032`; `build.sbt` alone; direct run 1362 green; Dev's gate 1362 green and `sbt package` listing clean on 2026-12-06; committed by Dev as 89110f5, pushed).
-  After it: the nine older `org.nexonix` sources and the empty `TestRete` deleted, `circe-generic` out of the build (record `git-record-2026-12-07-0857`; direct run 1361 green; Dev's gate 1361 green and `sbt package` listing clean on 2026-12-07).
+  After it: the nine older `org.nexonix` sources and the empty `TestRete` deleted, `circe-generic` out of the build (record `git-record-2026-12-07-0857`; direct run 1361 green; Dev's gate 1361 green and `sbt package` listing clean on 2026-12-07; committed by Dev as 30544b3, pushed).
+  After it: the release workflow builds, checks and attaches the thin jar (record `git-record-2026-12-07-1006`; the workflow, the Scala guide; no sbt gate asked for; commit pending).
   Before it, 2026-11-10 after the single type-form renderer (record `git-record-2026-11-10-1714`, committed by Dev as e8dbd11 after his gate of 1200 green, pushed): the emitter's string-era type
   respelling removed, sentient Path authored `Primal([Waypoint])`, `TypeLeafTest` asserting every type leaf is a name, #11 open.
   Before it, the same day, after the definition-backed assembly of the drake surface (record `git-record-2026-11-10-1527`):
@@ -3251,3 +3252,22 @@ assembled jar loses the old classes and `circe-generic`. Dev's full gate on 2026
 `logback-classic`'s scope; the version and jar name; the release and its workflow. The journal is current through chapter 152;
 uncovered is what follows Dev's acceptance of that update. EgoActor and scripts/inspect-type.scala observed only; activation and
 .dcon deferred; PON suspended; #11 paused.
+
+**The release workflow attaches the thin jar (2026-12-07, Claude Code; no owning issue, surfaced in conversation, none filed).** The
+next related point after 30544b3 (the older org.nexonix sources deleted, circe-generic out of the build; committed and pushed by
+Dev on 2026-12-07, 89110f5..30544b3). MEASURED: `.github/workflows/release.yml` ran `sbt test` and `sbt assembly` on a `v*` tag and
+attached `target/scala-2.13/draco-*.jar` — the assembled jar alone, every third-party library inside; the thin jar Dev chose as the
+binary dependency on December 1 (`draco_2.13-<version>.jar`) was neither built nor matched by the pattern. Dev accepted "Accepted,
+build it". BUILT: three changes to the workflow — an `sbt package` step after the assembly; a step that fails the release when the
+thin jar is missing, holds nothing under `draco/`, or holds any entry outside `draco/` and `META-INF/` (the listing Dev has run by
+hand since 087aefd); both jars attached. `GETTING_STARTED_TARGET_SCALA.md` §5 says which of the two a consuming build takes. No
+build, source, definition or test change; NO RELEASE IS CUT — the workflow runs only when a tag is pushed, and the version and the
+release remain Dev's to call. EVIDENCE, and its limit: the file parses as YAML with the ten steps in order; the new check's script,
+run locally under the workflow's shell options against the thin jar of Dev's `sbt package`, passes (836 under `draco/`, 0 outside),
+fails on a copy with one stray `domains/` entry added, and fails when the jar is absent. The workflow itself cannot be run here: it
+is first proved at a release. No sbt gate asked for; the baseline stays 1361 / 98 at 30544b3. Record `git-record-2026-12-07-1006`.
+OBSERVED, not acted on: under a version `0.1.0-beta.1` the two attached files would be `draco-0.1.0-beta.1.jar` (assembled) and
+`draco_2.13-0.1.0-beta.1.jar` (thin), so the name Dev gave the release is the assembled jar's file name — part of the open point on
+the version and jar name. NOT CHANGED, none accepted: `logback-classic`'s scope; the version and jar name; the release itself. The
+journal is current through chapter 152; uncovered is what follows Dev's acceptance of that update. EgoActor and
+scripts/inspect-type.scala observed only; activation and .dcon deferred; PON suspended; #11 paused.

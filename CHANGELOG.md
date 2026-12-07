@@ -18,6 +18,9 @@ the block below.
 
 ## [Unreleased]
 
+- The release workflow builds and attaches the thin jar (`draco_2.13-<version>.jar`, the binary dependency) beside the
+  assembled jar, and fails a release whose thin jar holds anything outside `draco/` and `META-INF/`. Until now a release
+  carried the assembled jar alone. No release is cut by this change.
 - The nine older `org.nexonix` source files under `src/main/scala/org` (a hand-written rete engine and its example, an
   early `format.Value`, empty stubs), which nothing under `draco` used, are deleted, with the one empty test that named a
   type of theirs (`TestRete`); `circe-generic`, imported only by one of them, leaves the build. The suite is 1361 tests /

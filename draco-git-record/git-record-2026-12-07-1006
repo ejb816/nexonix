@@ -1,0 +1,40 @@
+The release workflow builds, checks and attaches the thin jar
+
+OWNING ISSUE: none fits; surfaced to Dev in conversation, no issue proposed or filed. This is not GitHub #11 work (#11 is
+open and PAUSED since 2026-12-01). Nothing on the tracker was touched.
+
+WHY. After 30544b3 (the older org.nexonix sources deleted, circe-generic out of the build; committed and pushed by Dev on
+2026-12-07, 89110f5..30544b3) the thin jar's contents and the build's dependency list were settled, and the release
+workflow still published something else. Dev decided on December 1 that the binary dependency is a THIN jar, the
+consuming build declaring the third-party libraries itself. Dev accepted "Accepted, build it" on December 7.
+
+MEASURED before recommending. `.github/workflows/release.yml`, on a `v*` tag: `sbt test`, `sbt assembly`, then
+`files: target/scala-2.13/draco-*.jar`. That pattern matches the assembled jar (`draco-<version>.jar`, every third-party
+library inside) and not the thin jar (`draco_2.13-<version>.jar`), which the workflow never built. A release cut as the
+workflow stood would have carried the one artifact a consuming build should not take.
+
+WHAT.
+- .github/workflows/release.yml: a "Build thin JAR" step (`sbt package`) after the assembly; a "Thin JAR must carry draco
+  only" step that fails the release when `target/scala-2.13/draco_2.13-<tag version>.jar` is missing, holds no entry
+  under `draco/`, or holds any entry outside `draco/` and `META-INF/`, printing the offending entries; the release's
+  `files` lists both jars.
+- GETTING_STARTED_TARGET_SCALA.md §5: a release carries two jars, and the thin one is the dependency.
+- CHANGELOG.md, DRACO.md, DEVELOPMENT_HANDOFF.md: the entry, the dated paragraph and §5 line, the checkpoint; they also
+  fold 30544b3.
+No build, source, definition or test change. NO RELEASE IS CUT: the workflow runs only on a pushed tag; no tag, no
+version change, no release notes.
+
+EVIDENCE, AND ITS LIMIT. The file parses as YAML, ten steps in order, `files` holding the two patterns. The new check's
+script, extracted from the file and run locally with `bash -e -o pipefail` (the shell options a workflow `run` step
+uses): passes on the thin jar of Dev's `sbt package` of December 7 (836 entries under `draco/`, 0 outside); fails,
+naming the entry, on a copy with one `domains/` entry added; fails when the jar is absent. The workflow itself cannot be
+run here and is first proved at a release. No sbt gate was asked for: nothing sbt compiles or tests changed. The
+baseline stays 1361 tests / 98 suites at 30544b3.
+
+OBSERVED, not acted on. Under a version `0.1.0-beta.1` the attached files would be `draco-0.1.0-beta.1.jar` (assembled)
+and `draco_2.13-0.1.0-beta.1.jar` (thin): the name Dev gave the release is the assembled jar's file name. Part of the
+open point on the version and the jar's name.
+
+NOT CHANGED, none accepted: `logback-classic`'s scope; the version and jar name; the release itself.
+
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
