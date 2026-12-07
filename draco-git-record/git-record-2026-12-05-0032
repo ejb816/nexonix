@@ -1,0 +1,43 @@
+The test kit and circe-optics are test-scope dependencies of the build
+
+OWNING ISSUE: none fits; surfaced to Dev in conversation, no issue proposed or filed. This is not GitHub #11 work (#11 is
+open and PAUSED since 2026-12-01). Nothing on the tracker was touched.
+
+WHY. After a12e098 (scala-swing, jline and evrete-dsl-java removed from the build; committed and pushed by Dev on
+2026-12-05, a106059..a12e098) two libraries were still listed in compile scope that only tests use. In compile scope
+they are part of what the build publishes as its dependencies, so a consumer resolving DRACO through published metadata
+receives them, and the assembled jar carries them. Dev accepted "Accepted, build it" on December 5.
+
+MEASURED before recommending.
+- `pekko-actor-testkit-typed`: imported by four test files (ProviderProjectionTest, ConsumerProjectionTest,
+  OutputProjectionTest, RolePresenceTest); by no source under `src/main/scala` or `src/mods/scala`, the scala-cli
+  scripts included.
+- `circe-optics` (and monocle, which it brings): imported by one test file (TestCirceJson); by no main or mods source.
+- The `jdeps` reading of b5d42a2: the packaged jar references neither.
+
+WHAT.
+- build.sbt: `pekkoActorTestkitTyped` and `circeOptics` carry `% Test`, as `scalaTest` does.
+- GETTING_STARTED_TARGET_SCALA.md §5: the sentence on what DRACO's build also lists says the two are for its tests alone.
+- No source, definition, generated Scala or test change. The packaged jar's classes are unchanged.
+
+EVIDENCE.
+- Direct run of every discovered suite on the compiled classes of the December 2 direct run (sources unchanged since)
+  with the current test classpath export: 1362 tests / 100 suites including discovery, zero failed, canceled, ignored,
+  pending or aborted, green on its first run, every headline line as at a12e098.
+- That run does NOT exercise the scope change: a direct run has one classpath for everything. That main and mods compile
+  without the two libraries is indicated by the import counts above and proved only by sbt. THE SBT BUILD HAS NOT BEEN
+  RUN by the agent, which does not run sbt. The assembled jar was not built.
+
+NOT CHANGED, each a later point and none accepted: `logback-classic` (no source imports it; the tests and the assembled
+CLI use it at run time); `circe-generic` (imported by one `org.nexonix` file) and the nine `org.nexonix` source files;
+the version in `build.sbt` and the jar's name; the release `draco-0.1.0-beta.1` and its workflow.
+
+GATE FOR DEV: the full `sbt test` with the §1 grep (expected 1362 tests, every headline unchanged), then `sbt package`
+and a listing of the jar: 836 entries under `draco/`, none outside `draco/` and `META-INF/`.
+
+GATE RESULT (added before the commit): Dev's full `sbt test` on 2026-12-06: 1362 tests, zero failed, canceled, ignored or
+pending, every headline identical to the direct run, green on its first run — so main and mods compile with the two libraries
+in test scope. Dev's `sbt package` the same day: 836 entries under `draco/`, 0 outside `draco/` and `META-INF/`. The baseline
+stays 1362 tests / 99 suites.
+
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>

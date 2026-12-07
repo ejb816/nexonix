@@ -18,6 +18,8 @@ the block below.
 
 ## [Unreleased]
 
+- `pekko-actor-testkit-typed` and `circe-optics`, which only tests import, are test-scope dependencies of the build: they
+  are no longer part of what the build publishes as its dependencies, nor of the assembled jar.
 - The build no longer lists `scala-swing`, `jline` and `evrete-dsl-java`, which no source under main, mods or test
   imports. `scala-compiler` still brings its own `jline` transitively; the packaged jar's classes are unchanged.
 - Journal chapters 149–152 cover December 2 and 3: the gate and commit of `DomainBuilder.canonical`, the handoff to a new

@@ -15,7 +15,31 @@ and November 4 checkpoints below, which stay as written as the history of this h
 kept as written. Git records, commits and journal chapters retain their historical evidence. No
 destination session has been launched or messaged, and no private agent memory is required.
 
-## Current checkpoint — three unused libraries leave the build (Claude Code, December 3, 2026; `build.sbt` and the Scala guide; direct run 1362 / 100; Dev's gate 1362 green and `sbt package` listing clean on December 5; commit and push handed over)
+## Current checkpoint — the test kit and circe-optics move to test scope (Claude Code, December 5, 2026; `build.sbt` and the Scala guide; direct run 1362 / 100; Dev's gate 1362 green and package listing clean on December 6; commit pending)
+
+Same session as the checkpoints below, all committed and pushed by Dev (087aefd, dfc57e1, 5502424, fae896f, b5d42a2,
+a106059, a12e098: a106059..a12e098); the tree was clean before this increment. The standing situation is unchanged: #11
+paused, PON suspended, activation and .dcon deferred, the CUI message domains never described here, a THIN jar,
+`draco-0.1.0-beta.1` when Dev says so. Baseline 1362 tests / 99 suites, Dev's gate of December 5 at a12e098.
+
+- **Accepted.** Dev, December 5: "Accepted, build it", on the one recommendation to move `pekko-actor-testkit-typed` and
+  `circe-optics` to test scope.
+- **Built.** `build.sbt`: two `% Test` markers. `GETTING_STARTED_TARGET_SCALA.md` §5 updated. No source, definition or
+  test change. Record `git-record-2026-12-05-0032`.
+- **Measured.** Four test files import the test kit, one imports circe-optics; no main or mods source imports either.
+- **Evidence.** Direct run 1362 / 100 including discovery, green on its first run, every headline as at a12e098. It does
+  not exercise the scope change; sbt not run by the agent.
+- **Dev's gate, December 6.** Full `sbt test`: 1362 tests, zero failed, canceled, ignored or pending, every headline
+  identical to the direct run, so main and mods compile with the two in test scope. `sbt package`: 836 under `draco/`,
+  nothing outside `draco/` and `META-INF/`. Baseline stays 1362 / 99. Next: Dev's commit and push.
+- **Open, none accepted.** `logback-classic`'s scope; circe-generic and the nine `org.nexonix` sources; the version in
+  `build.sbt` and the jar's name; the release and its workflow; the jar as an actual build dependency; the ontology
+  rules over a composed `DomainOntology` from a consumer; a tracker comment on #11's pause.
+- **Journal coverage.** Current through chapter 152. Uncovered: what follows Dev's "Accepted, build it" of December 3 to
+  the journal recommendation, in Claude Code session `4589052c-8807-4bd1-b4e9-7cce48fb784c`.
+- **Not refreshed.** `DEVELOPMENT_RESUME_PROMPT.md` is the December 2 handoff's prompt; no new handoff has been directed.
+
+## Previous checkpoint — three unused libraries leave the build (Claude Code, December 3, 2026; `build.sbt` and the Scala guide; direct run 1362 / 100; Dev's gate 1362 green and `sbt package` listing clean on December 5; committed by Dev as a12e098, pushed)
 
 Same session as the checkpoints below, all committed and pushed by Dev (087aefd, dfc57e1, 5502424, fae896f, b5d42a2,
 a106059: b5d42a2..a106059); the tree was clean before this increment. The standing situation is unchanged: #11 paused,

@@ -1477,7 +1477,8 @@ claims against the code rather than treating a historical audit as permanent val
   After it: the two dead `NullSourceContent` resource files removed (record `git-record-2026-12-03-1052`; direct run 1362 green; Dev's gate 1362 green and `sbt package` listing clean on 2026-12-03; committed by Dev as fae896f, pushed).
   After it, documentation only: the dependency list a consuming build declares, measured, in the Scala guide (record `git-record-2026-12-03-1445`; no sbt gate asked for; committed by Dev as b5d42a2, pushed).
   After it, documentation only: journal chapters 149–152 (record `git-record-2026-12-03-1520`; committed by Dev as a106059, pushed).
-  After it: three unused libraries removed from `libraryDependencies` (record `git-record-2026-12-03-1854`; `build.sbt` alone; direct run 1362 green; Dev's gate 1362 green and `sbt package` listing clean on 2026-12-05).
+  After it: three unused libraries removed from `libraryDependencies` (record `git-record-2026-12-03-1854`; `build.sbt` alone; direct run 1362 green; Dev's gate 1362 green and `sbt package` listing clean on 2026-12-05; committed by Dev as a12e098, pushed).
+  After it: the test kit and circe-optics moved to test scope (record `git-record-2026-12-05-0032`; `build.sbt` alone; direct run 1362 green; Dev's gate 1362 green and `sbt package` listing clean on 2026-12-06).
   Before it, 2026-11-10 after the single type-form renderer (record `git-record-2026-11-10-1714`, committed by Dev as e8dbd11 after his gate of 1200 green, pushed): the emitter's string-era type
   respelling removed, sentient Path authored `Primal([Waypoint])`, `TypeLeafTest` asserting every type leaf is a name, #11 open.
   Before it, the same day, after the definition-backed assembly of the drake surface (record `git-record-2026-11-10-1527`):
@@ -3209,3 +3210,19 @@ full `sbt test`, then `sbt package`. The assembled jar loses scala-swing and evr
 `org.nexonix` file) and the nine `org.nexonix` source files; the version and jar name; the release and its workflow. The journal is
 current through chapter 152; uncovered is what follows Dev's acceptance of that update. EgoActor and scripts/inspect-type.scala
 observed only; activation and .dcon deferred; PON suspended; #11 paused.
+
+**The test kit and circe-optics are test-scope dependencies (2026-12-05, Claude Code; no owning issue, surfaced in conversation,
+none filed).** The next related point after a12e098 (three unused libraries removed; committed and pushed by Dev on 2026-12-05,
+a106059..a12e098). MEASURED before recommending: `pekko-actor-testkit-typed` is imported by four test files and `circe-optics`
+(with monocle, which it brings) by one, and by no source under `src/main/scala` or `src/mods/scala`, the scala-cli scripts
+included; the `jdeps` reading of b5d42a2 shows the packaged jar referencing neither. Dev accepted "Accepted, build it". BUILT: two
+`% Test` markers in `build.sbt`'s `dependencies` block, as `scalaTest` carries; `GETTING_STARTED_TARGET_SCALA.md` §5 says so. No
+source, definition or test change. The two leave what the build publishes as its dependencies and the assembled jar; the packaged
+jar's classes are unchanged. EVIDENCE: direct run of every discovered suite on the compiled classes with the current test
+classpath: 1362 tests / 100 suites including discovery, zero failed, canceled, ignored, pending or aborted, green on its first run,
+every headline as at a12e098. It does NOT exercise the scope change — a direct run has one classpath — so that main and mods
+compile without the two is shown by the import counts and proved only by Dev's gate: the full `sbt test`, then `sbt package`. Dev's full gate on 2026-12-06: 1362 tests, zero failed, canceled, ignored or pending, every headline identical to the direct run, green on its first run, so main and mods compile with the two in test scope; Dev's `sbt package` the same day: 836 entries under `draco/`, 0 outside `draco/` and `META-INF/`; the baseline stays 1362 / 99.
+Record `git-record-2026-12-05-0032`. NOT CHANGED, none accepted: `logback-classic` (no source imports it; the tests and the
+assembled CLI use it at run time); `circe-generic` and the nine `org.nexonix` source files; the version and jar name; the release
+and its workflow. The journal is current through chapter 152; uncovered is what follows Dev's acceptance of that update. EgoActor
+and scripts/inspect-type.scala observed only; activation and .dcon deferred; PON suspended; #11 paused.
