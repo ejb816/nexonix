@@ -1483,7 +1483,8 @@ claims against the code rather than treating a historical audit as permanent val
   After it: the test kit and circe-optics moved to test scope (record `git-record-2026-12-05-0032`; `build.sbt` alone; direct run 1362 green; Dev's gate 1362 green and `sbt package` listing clean on 2026-12-06; committed by Dev as 89110f5, pushed).
   After it: the nine older `org.nexonix` sources and the empty `TestRete` deleted, `circe-generic` out of the build (record `git-record-2026-12-07-0857`; direct run 1361 green; Dev's gate 1361 green and `sbt package` listing clean on 2026-12-07; committed by Dev as 30544b3, pushed).
   After it: the release workflow builds, checks and attaches the thin jar (record `git-record-2026-12-07-1006`; the workflow, the Scala guide; no sbt gate asked for; committed by Dev as f9bd050, pushed; its ATTACHMENT corrected by the next).
-  After it, Dev's correction: the thin jar is built in a clone, not released; the workflow attaches the assembled jar alone and keeps the check (record `git-record-2026-12-07-1036`; no sbt gate asked for; commit pending).
+  After it, Dev's correction: the thin jar is built in a clone, not released; the workflow attaches the assembled jar alone and keeps the check (record `git-record-2026-12-07-1036`; no sbt gate asked for; committed by Dev as 971faa7, pushed).
+  After it, documentation only: the dependency's build rehearsed by Dev in a fresh GitHub clone (jar identical by entry list) and its steps in the Scala guide (record `git-record-2026-12-07-1050`; commit pending).
   Before it, 2026-11-10 after the single type-form renderer (record `git-record-2026-11-10-1714`, committed by Dev as e8dbd11 after his gate of 1200 green, pushed): the emitter's string-era type
   respelling removed, sentient Path authored `Primal([Waypoint])`, `TypeLeafTest` asserting every type leaf is a name, #11 open.
   Before it, the same day, after the definition-backed assembly of the drake surface (record `git-record-2026-11-10-1527`):
@@ -3291,3 +3292,22 @@ metadata — what matters is that `sbt package` in a clean clone at a given comm
 stamps with `build.sbt`'s version. NOT CHANGED, none accepted: `logback-classic`'s scope; the version in `build.sbt`; the release
 itself. The journal is current through chapter 152; uncovered is what follows Dev's acceptance of that update. EgoActor and
 scripts/inspect-type.scala observed only; activation and .dcon deferred; PON suspended; #11 paused.
+
+**The dependency's build is rehearsed in a fresh clone and its steps written down (2026-12-07, Claude Code; no owning issue, none
+filed).** The next related point after 971faa7 (Dev's correction: the thin jar is built in a clone, not released; committed and
+pushed by Dev on 2026-12-07, f9bd050..971faa7). With the dependency defined as what `sbt package` yields in a clean clone, every
+package run so far had been in Dev's working tree. MEASURED before recommending, without sbt: a scratch clone at 971faa7 compared
+with the working tree over `build.sbt`, `project/`, `src/main`, the mods sources and resources and `src/test` lacks nothing the
+build reads — the differences are seven empty directories, sbt's own `project/project` and `project/target`, and CRLF line endings
+in the working copies of two test files (`org/nexonix/actors/ChatRoom.scala`, `HelloWorld.scala`); the ignored `src/generated` (31
+old generator outputs) is not compiled. Dev accepted "Accepted, build it". THE REHEARSAL, run by Dev: `git clone` from GitHub into
+a temporary directory, HEAD 971faa7, `sbt package` there: success, 836 entries under `draco/`, 0 outside `draco/` and `META-INF/`,
+and the sorted entry list identical to the working tree's jar (0 differing lines). BUILT: `GETTING_STARTED_TARGET_SCALA.md` §5 gains
+"Building it" — the clone-and-package line, checking out the commit or tag first, where the jar lands, that the jar's name carries
+`build.sbt`'s version so two commits under one version share a name, that `sbt test` is optional for a consumer. Documentation
+only; no sbt gate asked for; the baseline stays 1361 / 98. LIMITS, stated in the guide: Dev's machine held sbt's downloaded plugins
+and libraries, so a first build without them, which needs network access, was not tested; the comparison is of entry NAMES, not
+bytes. OBSERVED, not inspected: the clone's compile reported "one warning found". Record `git-record-2026-12-07-1050`. NOT CHANGED,
+none accepted: `logback-classic`'s scope; the version in `build.sbt`; the release itself. The journal is current through chapter
+152; uncovered is what follows Dev's acceptance of that update. EgoActor and scripts/inspect-type.scala observed only; activation
+and .dcon deferred; PON suspended; #11 paused.

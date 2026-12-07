@@ -15,7 +15,30 @@ and November 4 checkpoints below, which stay as written as the history of this h
 kept as written. Git records, commits and journal chapters retain their historical evidence. No
 destination session has been launched or messaged, and no private agent memory is required.
 
-## Current checkpoint — Dev's correction: the thin jar is built in a clone, not released (Claude Code, December 7, 2026; `.github/workflows/release.yml` and the Scala guide; no sbt gate asked for; commit pending)
+## Current checkpoint — the dependency's build rehearsed in a fresh clone (Claude Code, December 7, 2026; the Scala guide; documentation only; commit pending)
+
+Same session as the checkpoints below, all committed and pushed by Dev (087aefd, dfc57e1, 5502424, fae896f, b5d42a2,
+a106059, a12e098, 89110f5, 30544b3, f9bd050, 971faa7: f9bd050..971faa7); the tree was clean before this increment. The
+standing situation: #11 paused, PON suspended, activation and .dcon deferred, the CUI message domains never described
+here; THE DEPENDENCY IS `sbt package` IN A CLONE, never a release artifact (Dev, December 7). Baseline 1361 / 98.
+
+- **Accepted.** Dev, December 7: "Accepted, build it", on rehearsing `sbt package` in a fresh clone and writing the
+  service developer's steps into the guide.
+- **Measured without sbt.** A scratch clone at 971faa7 lacks no build input the working tree has (differences: empty
+  directories, sbt's own `project/` output, CRLF in two test files' working copies).
+- **Dev's rehearsal.** GitHub clone into `/tmp/draco-clone-rehearsal`, HEAD 971faa7, `sbt package`: success, 836 under
+  `draco/`, 0 outside, entry list identical to the working tree's jar.
+- **Built.** `GETTING_STARTED_TARGET_SCALA.md` §5 "Building it". Record `git-record-2026-12-07-1050`.
+- **Limits.** Not tested without sbt's cache (a first build needs network); entry names compared, not bytes; one compile
+  warning in the clone, not inspected.
+- **Open, none accepted.** `logback-classic`'s scope (of little weight now); the version in `build.sbt`, which names
+  the locally built jar; the release itself; the ontology rules over a composed `DomainOntology` from a consumer; a
+  tracker comment on #11's pause.
+- **Journal coverage.** Current through chapter 152. Uncovered: what follows Dev's "Accepted, build it" of December 3 to
+  the journal recommendation, in Claude Code session `4589052c-8807-4bd1-b4e9-7cce48fb784c` — five commits by now (a12e098 … 971faa7).
+- **Not refreshed.** `DEVELOPMENT_RESUME_PROMPT.md` is the December 2 handoff's prompt; no new handoff has been directed.
+
+## Previous checkpoint — Dev's correction: the thin jar is built in a clone, not released (Claude Code, December 7, 2026; `.github/workflows/release.yml` and the Scala guide; no sbt gate asked for; committed by Dev as 971faa7, pushed)
 
 Same session as the checkpoints below, all committed and pushed by Dev (087aefd, dfc57e1, 5502424, fae896f, b5d42a2,
 a106059, a12e098, 89110f5, 30544b3, f9bd050: 30544b3..f9bd050); the tree was clean before this increment. The standing

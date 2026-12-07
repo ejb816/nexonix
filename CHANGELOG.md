@@ -18,6 +18,8 @@ the block below.
 
 ## [Unreleased]
 
+- The Scala guide gives the steps for building the binary dependency in a fresh clone (`sbt package`), rehearsed from a
+  GitHub clone: the jar's contents are identical to the working tree's. Documentation only.
 - Corrected: the release workflow no longer attaches the thin jar. The binary dependency is built by `sbt package` in a
   clone of this repository, not supplied by a GitHub release; the workflow still builds it and fails a release whose thin
   jar holds anything outside `draco/` and `META-INF/`. A release carries the assembled jar alone, as before.

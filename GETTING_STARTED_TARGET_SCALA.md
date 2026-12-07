@@ -240,7 +240,22 @@ supply it — the jar a release carries, `draco-<version>.jar`, is the assembled
 command-line tools, with every third-party library inside, and is not a dependency. (The
 release workflow builds the thin jar only to check its contents, so a clone at a release tag
 yields a clean one.) A project that holds the thin jar as a dependency declares the
-third-party libraries in its own build. The list below was measured on 2026-12-03, by reading
+third-party libraries in its own build.
+
+**Building it.** In a fresh clone, with JDK 17 and sbt (§1):
+
+```bash
+git clone https://github.com/ejb816/nexonix.git && cd nexonix && sbt package
+```
+
+Check out the commit or tag you mean to build before `sbt package`; the default branch is
+`main`. The jar is `target/scala-2.13/draco_2.13-<version>.jar`, the version being the one in
+`build.sbt` at that commit, so two commits under one version produce jars of the same name.
+Running `sbt test` first is optional for a consumer; the suite is Draco's own gate. Rehearsed
+on 2026-12-07 from a fresh GitHub clone at `971faa7`: the jar's entry list was identical to
+the one built in the working tree (836 entries under `draco/`, none outside `draco/` and
+`META-INF/`). That machine already held sbt's downloaded plugins and libraries; a first build
+on a machine without them needs network access to fetch them, which the rehearsal did not test. The list below was measured on 2026-12-03, by reading
 what the jar's classes reference and by running a stand-in consumer project (definitions
 parsed, checked, generated, compiled, loaded, validated and run, in a bare session and through
 a generated actor) on exactly these libraries and their own transitive dependencies:
