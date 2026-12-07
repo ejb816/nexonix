@@ -21,7 +21,6 @@ lazy val dependencies =
     val pekkoActorTestkitTyped = "org.apache.pekko" %% "pekko-actor-testkit-typed" % pekkoActorVersion % Test
     val slf4jImpl = "ch.qos.logback" % "logback-classic" % "1.5.11"
     val circeCore = "io.circe" %% "circe-core" % circeVersion
-    val circeGeneric = "io.circe" %% "circe-generic" % circeVersion
     val circeParser = "io.circe" %% "circe-parser" % circeVersion
     val circeOptics =  "io.circe" %% "circe-optics" % circeVersion % Test
     val evreteCore = "org.evrete" % "evrete-core" % evreteVersion
@@ -74,12 +73,11 @@ lazy val root = (project in file("."))
      // name is refused as defined at two roots. Packaging only — compilation, tests and
      // the assembled jar are unaffected (2026-12-02). The logging configuration stays out
      // too: a library jar carrying logback.xml competes with the consumer's own, decided
-     // by classpath order (2026-12-03). So do the older org.nexonix classes under
-     // src/main/scala/org, which nothing under draco refers to (2026-12-03).
+     // by classpath order (2026-12-03). The older org.nexonix classes, filtered here from
+     // 2026-12-03, were deleted from the tree on 2026-12-07.
      Compile / packageBin / mappings ~= { _.filterNot { case (_, path) =>
        val entry = path.replace('\\', '/')
-       entry == "domains" || entry.startsWith("domains/") || entry == "logback.xml" ||
-         entry == "org" || entry.startsWith("org/")
+       entry == "domains" || entry.startsWith("domains/") || entry == "logback.xml"
      } },
 
     libraryDependencies ++= Seq(
@@ -87,7 +85,6 @@ lazy val root = (project in file("."))
       dependencies.pekkoActorTestkitTyped,
       dependencies.slf4jImpl,
       dependencies.circeCore,
-      dependencies.circeGeneric,
       dependencies.circeParser,
       dependencies.circeOptics,
       dependencies.evreteCore,
@@ -144,3 +141,5 @@ lazy val mods = (project in file("src/mods"))
 // Removed 2026-12-03: scala-swing, jline and evrete-dsl-java, which no source under main, mods or
 // test imports (the REPL comment that stood here was stale). scala-compiler still brings its own
 // jline transitively.
+// Removed 2026-12-07: circe-generic, whose one importer was an empty object among the older
+// org.nexonix sources deleted the same day.

@@ -18,6 +18,10 @@ the block below.
 
 ## [Unreleased]
 
+- The nine older `org.nexonix` source files under `src/main/scala/org` (a hand-written rete engine and its example, an
+  early `format.Value`, empty stubs), which nothing under `draco` used, are deleted, with the one empty test that named a
+  type of theirs (`TestRete`); `circe-generic`, imported only by one of them, leaves the build. The suite is 1361 tests /
+  98 suites. The packaged jar is unchanged; the assembled jar loses the old classes and `circe-generic`.
 - `pekko-actor-testkit-typed` and `circe-optics`, which only tests import, are test-scope dependencies of the build: they
   are no longer part of what the build publishes as its dependencies, nor of the assembled jar.
 - The build no longer lists `scala-swing`, `jline` and `evrete-dsl-java`, which no source under main, mods or test

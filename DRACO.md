@@ -64,7 +64,9 @@ real defects in one August session were caught only by reading a headline that m
 new corpus data quietly adding to a known tail. See GitHub #62 for the enforced non-PON gates and the suspended remainder. A green
 suite does not mean nothing regressed.
 
-**The baselines, originating at `87a2bb9` (2026-08-31).** Dev's latest full gate, on 2026-12-02 for `DomainBuilder.canonical`
+**The baselines, originating at `87a2bb9` (2026-08-31).** The current baseline is **1361 tests / 98 suites**, verified by Dev on 2026-12-07 (record
+`git-record-2026-12-07-0857`): the empty `TestRete` was deleted with the older `org.nexonix` sources it named, one test and one suite fewer, every headline unchanged.
+Before it, Dev's full gate on 2026-12-02 for `DomainBuilder.canonical`
 (record `git-record-2026-12-02-0934`; no test added, every headline unchanged), passed the same 1362 tests. The last verified full-suite baseline is
 **1362 tests / 99 suites**, verified by Dev on 2026-11-30 for the Scala target's expression renderer as a definition (record
 `git-record-2026-11-29-2029`, committed as cb2e9d7, pushed, journal chapter 146 in the same commit): `genscala.ValueSpellingOf` spells a value tree for Scala with the minimal parentheses, reading `scalatarget.Precedence` and `scalatarget.Symbols`, and the engine's
@@ -1478,7 +1480,8 @@ claims against the code rather than treating a historical audit as permanent val
   After it, documentation only: the dependency list a consuming build declares, measured, in the Scala guide (record `git-record-2026-12-03-1445`; no sbt gate asked for; committed by Dev as b5d42a2, pushed).
   After it, documentation only: journal chapters 149–152 (record `git-record-2026-12-03-1520`; committed by Dev as a106059, pushed).
   After it: three unused libraries removed from `libraryDependencies` (record `git-record-2026-12-03-1854`; `build.sbt` alone; direct run 1362 green; Dev's gate 1362 green and `sbt package` listing clean on 2026-12-05; committed by Dev as a12e098, pushed).
-  After it: the test kit and circe-optics moved to test scope (record `git-record-2026-12-05-0032`; `build.sbt` alone; direct run 1362 green; Dev's gate 1362 green and `sbt package` listing clean on 2026-12-06).
+  After it: the test kit and circe-optics moved to test scope (record `git-record-2026-12-05-0032`; `build.sbt` alone; direct run 1362 green; Dev's gate 1362 green and `sbt package` listing clean on 2026-12-06; committed by Dev as 89110f5, pushed).
+  After it: the nine older `org.nexonix` sources and the empty `TestRete` deleted, `circe-generic` out of the build (record `git-record-2026-12-07-0857`; direct run 1361 green; Dev's gate 1361 green and `sbt package` listing clean on 2026-12-07).
   Before it, 2026-11-10 after the single type-form renderer (record `git-record-2026-11-10-1714`, committed by Dev as e8dbd11 after his gate of 1200 green, pushed): the emitter's string-era type
   respelling removed, sentient Path authored `Primal([Waypoint])`, `TypeLeafTest` asserting every type leaf is a name, #11 open.
   Before it, the same day, after the definition-backed assembly of the drake surface (record `git-record-2026-11-10-1527`):
@@ -3226,3 +3229,25 @@ Record `git-record-2026-12-05-0032`. NOT CHANGED, none accepted: `logback-classi
 assembled CLI use it at run time); `circe-generic` and the nine `org.nexonix` source files; the version and jar name; the release
 and its workflow. The journal is current through chapter 152; uncovered is what follows Dev's acceptance of that update. EgoActor
 and scripts/inspect-type.scala observed only; activation and .dcon deferred; PON suspended; #11 paused.
+
+**The older org.nexonix sources are deleted, and circe-generic leaves the build (2026-12-07, Claude Code; no owning issue, surfaced
+in conversation, none filed).** The next related point after 89110f5 (the test kit and circe-optics to test scope; committed and
+pushed by Dev on 2026-12-06, a12e098..89110f5). MEASURED before recommending: nine files, 354 lines, under
+`src/main/scala/org/nexonix` (a hand-written rete engine and its example, an early `format.Value`, two empty package objects, four
+empty `*Main` and test stubs), referred to by nothing under `src/main/scala/draco`, `src/mods` or the definitions and filtered out
+of the packaged jar since 5502424; `circe-generic` imported by exactly one file in the tree, the empty `JsonMain` among them. A
+CORRECTION to the paragraph of 5502424 above, which said the tests under `src/test/scala/org/nexonix` share the package name
+only: one, `TestRete`, names the old engine's `Fact` type in a helper, its test body entirely commented out, asserting nothing;
+the other eight use `draco.*` alone. Dev accepted "Accepted, build it". BUILT: the nine sources and `TestRete.scala` deleted;
+`build.sbt` loses `circe-generic` (declaration and row) and the `org` clause of the `packageBin` filter, which has nothing left to
+drop; the Scala guide §5 and README say so. No definition or generated Scala change. THE BASELINE MOVES by the one empty test and
+its suite: 1361 tests / 98 suites. EVIDENCE: direct run of every discovered suite with the 31 old class files, `TestRete`'s class
+and the `circe-generic` jar taken off the classpath: 1361 tests / 99 suites including discovery, zero failed, canceled, ignored,
+pending or aborted, green on its first run, every headline as at 89110f5; the tree afterwards held the intended changes only. It
+removes classes rather than recompiling, so that the remaining sources COMPILE without the ten files and the library is proved
+only by Dev's gate: the full `sbt test`, then `sbt package`; whether another library needs `shapeless`, which `circe-generic`
+brought, was not determined and is resolved by sbt there. The packaged jar is expected unchanged (836 under `draco/`); the
+assembled jar loses the old classes and `circe-generic`. Dev's full gate on 2026-12-07: 1361 tests, zero failed, canceled, ignored or pending, every headline identical to the direct run, green on its first run, so everything compiles without the ten files and the library; Dev's `sbt package` the same day: 836 entries under `draco/`, 0 outside `draco/` and `META-INF/`; the baseline is 1361 / 98 (§1). Record `git-record-2026-12-07-0857`. NOT CHANGED, none accepted:
+`logback-classic`'s scope; the version and jar name; the release and its workflow. The journal is current through chapter 152;
+uncovered is what follows Dev's acceptance of that update. EgoActor and scripts/inspect-type.scala observed only; activation and
+.dcon deferred; PON suspended; #11 paused.

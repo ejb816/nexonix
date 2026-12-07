@@ -275,7 +275,7 @@ draco as a binary dependency declares them beside its own,
 `DomainBuilder.load(DomainBuilder.canonical ++ own, bindings)`. The packaged jar (`sbt package`)
 carries `draco.*` only since the same day: the example domains are compiled and tested but not
 shipped, so the `domains` package is the consumer's own; nor does it carry `logback.xml` (2026-12-03),
-the consumer configuring its own logging, or the older `org.nexonix` classes, which nothing under `draco` uses.
+the consumer configuring its own logging; the older `org.nexonix` classes, which nothing under `draco` used, were deleted from the tree on 2026-12-07.
 The libraries a consuming build declares are listed, measured, in `GETTING_STARTED_TARGET_SCALA.md` §5. The companions above keep
 loading unscoped, and the bootstrap files are unchanged.
 

@@ -1,0 +1,49 @@
+The older org.nexonix sources are deleted and circe-generic leaves the build
+
+OWNING ISSUE: none fits; surfaced to Dev in conversation, no issue proposed or filed. This is not GitHub #11 work (#11 is
+open and PAUSED since 2026-12-01). Nothing on the tracker was touched.
+
+WHY. After 89110f5 (the test kit and circe-optics moved to test scope; committed and pushed by Dev on 2026-12-06,
+a12e098..89110f5) one library was still listed for code nothing uses: `circe-generic`, imported by a single empty object
+among nine older `org.nexonix` source files that had been filtered out of the packaged jar since 5502424 and that Dev's
+decision alone could delete. Dev accepted "Accepted, build it" on December 7.
+
+MEASURED before recommending.
+- The nine files, 354 lines, under `src/main/scala/org/nexonix`: a hand-written rete engine (`Rete.scala`) and its example,
+  an early `format.Value`, two empty package objects (`archon`, `rules.rete`), and the empty `ActorMain`, `ReteMain`,
+  `JsonMain` and `TypeDefinitionTests`. Nothing under `src/main/scala/draco`, `src/mods` or the definitions refers to them.
+- `circe-generic`: imported by exactly one file in the tree, `org/nexonix/format/json/JsonMain.scala`.
+- A CORRECTION to the record of 5502424 (`git-record-2026-12-03-1035`), which said the tests under
+  `src/test/scala/org/nexonix` share the package name only: `TestRete.scala` names the old engine's `Fact` type in a
+  helper function. Its test body is entirely commented out and asserts nothing. The other eight test files there use
+  `draco.*` alone and stay.
+
+WHAT.
+- Deleted: the nine source files under `src/main/scala/org/nexonix`, and `src/test/scala/org/nexonix/rules/rete/TestRete.scala`.
+- build.sbt: the `circeGeneric` declaration and its `libraryDependencies` row removed; the `org` clause of the
+  `Compile / packageBin / mappings` filter removed, there being nothing left for it to drop; comments dated.
+- GETTING_STARTED_TARGET_SCALA.md §5 and README.md: the sentences on what the build lists and what the jar leaves out.
+- CHANGELOG.md, DRACO.md, DEVELOPMENT_HANDOFF.md: the entry, the dated paragraph and §5 line, the checkpoint; they also
+  fold 89110f5.
+No definition, JSON or generated Scala change.
+
+THE BASELINE MOVES: 1362 tests / 99 suites becomes 1361 / 98, by the one empty test and its suite. No headline moves.
+
+EVIDENCE. Direct run of every discovered suite on the compiled classes with the 31 old class files, `TestRete`'s class and
+the `circe-generic` jar taken off the classpath: 1361 tests / 99 suites including discovery, zero failed, canceled,
+ignored, pending or aborted, green on its first run, every headline as at 89110f5; the tree afterwards held the intended
+changes only. The run removes classes rather than recompiling: it shows nothing left references them at run time, and
+that the remaining sources compile without the ten files and the library is proved only by the gate. Whether another
+library needs `shapeless`, which `circe-generic` brought, was not determined; sbt resolves that at the gate.
+
+NOT CHANGED, none accepted: `logback-classic`'s scope; the version and jar name; the release and its workflow.
+
+GATE FOR DEV: the full `sbt test` with the §1 grep (expected 1361 tests, every headline unchanged), then `sbt package`
+and a listing of the jar: 836 entries under `draco/`, none outside `draco/` and `META-INF/`.
+
+GATE RESULT (added before the commit): Dev's full `sbt test` on 2026-12-07: 1361 tests, zero failed, canceled, ignored or
+pending, every headline identical to the direct run, green on its first run — so main, mods and the tests compile without
+the ten files and `circe-generic`, and sbt resolves the list without it. Dev's `sbt package` the same day: 836 entries
+under `draco/`, 0 outside `draco/` and `META-INF/`. The baseline is 1361 tests / 98 suites.
+
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
