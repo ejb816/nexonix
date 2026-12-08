@@ -15,7 +15,27 @@ and November 4 checkpoints below, which stay as written as the history of this h
 kept as written. Git records, commits and journal chapters retain their historical evidence. No
 destination session has been launched or messaged, and no private agent memory is required.
 
-## Current checkpoint — the dependency's build rehearsed in a fresh clone (Claude Code, December 7, 2026; the Scala guide; documentation only; commit pending)
+## Current checkpoint — the journal is current through chapter 155 (Claude Code, December 7, 2026; documentation only; commit pending)
+
+Same session as the checkpoints below, all committed and pushed by Dev (087aefd, dfc57e1, 5502424, fae896f, b5d42a2,
+a106059, a12e098, 89110f5, 30544b3, f9bd050, 971faa7, 9fb859f: 971faa7..9fb859f); the tree was clean before this update.
+The standing situation: #11 paused, PON suspended, activation and .dcon deferred, the CUI message domains never described
+here; THE DEPENDENCY IS `sbt package` IN A CLONE, never a release artifact (Dev, December 7). Baseline 1361 / 98.
+
+- **Accepted.** Dev, December 7: "Accepted, build it", on bringing the journal current before anything further is built.
+- **Written.** Chapters 153–155 from the original record of session `4589052c-8807-4bd1-b4e9-7cce48fb784c`, lines 959
+  through 2079: 41 records, 20 completed exchanges, the acceptance the open turn; extract and audit
+  `draco-dev-journal/sources/claude-2026-12-03-to-07-session-continued`; two compaction boundaries, originals on both
+  sides, 41 of 41 matched on uuid, timestamp and text hash. Introduction, markers (chapter 155), DRACO.md, README updated.
+  Record `git-record-2026-12-07-1103`.
+- **Journal coverage.** Current through chapter 155. Uncovered: what follows Dev's "Accepted, build it" of December 7 to
+  the journal recommendation (source line 2079).
+- **Open, none accepted.** The version in `build.sbt`, which names the locally built jar (recommended next);
+  `logback-classic`'s scope (of little weight now); the release itself; the ontology rules over a composed
+  `DomainOntology` from a consumer; a tracker comment on #11's pause.
+- **Not refreshed.** `DEVELOPMENT_RESUME_PROMPT.md` is the December 2 handoff's prompt; no new handoff has been directed.
+
+## Previous checkpoint — the dependency's build rehearsed in a fresh clone (Claude Code, December 7, 2026; the Scala guide; documentation only; committed by Dev as 9fb859f, pushed)
 
 Same session as the checkpoints below, all committed and pushed by Dev (087aefd, dfc57e1, 5502424, fae896f, b5d42a2,
 a106059, a12e098, 89110f5, 30544b3, f9bd050, 971faa7: f9bd050..971faa7); the tree was clean before this increment. The

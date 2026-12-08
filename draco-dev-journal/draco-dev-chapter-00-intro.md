@@ -1,6 +1,6 @@
 # Draco Dev Journal — Introduction
 
-This journal documents the collaborative development of Draco, a self-describing domain-driven rule engine, across 152 chapters of development sessions between March 22 and December 3, 2026. An earlier session predating the journal (where initial companion object consistency work began) is referenced in Chapter 2 but was not captured. The sessions record Dev (the framework's creator) working with Claude and, in the latest chapters, Codex, capturing not just the code changes but the reasoning, missteps, and discoveries along the way. Chapters disclose where missing dialogue requires a factual summary instead.
+This journal documents the collaborative development of Draco, a self-describing domain-driven rule engine, across 155 chapters of development sessions between March 22 and December 7, 2026. An earlier session predating the journal (where initial companion object consistency work began) is referenced in Chapter 2 but was not captured. The sessions record Dev (the framework's creator) working with Claude and, in the latest chapters, Codex, capturing not just the code changes but the reasoning, missteps, and discoveries along the way. Chapters disclose where missing dialogue requires a factual summary instead.
 
 ## Journal Conventions
 
@@ -10,6 +10,16 @@ chapters 105–112. Original records survive both observed compactions. A separa
 Claude extract closes the prior handoff boundary. The journal includes the initial premature
 handoff claim, Dev’s challenge and Codex’s correction; this repair’s final reply lies outside
 the frozen prefix. Bounded recoverability does not establish completeness beyond that prefix.
+
+**December 7 integrity checkpoint:** Chapters 153–155 continue the Claude Code session
+`4589052c-8807-4bd1-b4e9-7cce48fb784c` from the open turn of chapter 152 through seven commits (a106059,
+a12e098, 89110f5, 30544b3, f9bd050, 971faa7, 9fb859f), from its original record: 41 records, 21 Dev-side
+(10 assertive, 11 responsive) and 20 final replies, 20 completed exchanges, Dev's acceptance of the journal
+update the open turn. Two compaction boundaries, originals on both sides of each; every record matched on
+uuid, timestamp and text hash. One responsive record is not a message Dev wrote: the app's delivery of a
+commit block Dev ran by an unintended click. Nothing in the range describes the service's message domains.
+See the [extract](sources/claude-2026-12-03-to-07-session-continued.jsonl) and
+[audit](sources/claude-2026-12-03-to-07-session-continued-audit.md).
 
 **December 3 integrity checkpoint:** Chapters 149–152 run from the open turn of chapter 148 across TWO
 session records — the close of the session chapters 128–148 cover (the gate for `DomainBuilder.canonical`,
@@ -877,3 +887,15 @@ Two more entries in the packaging filter: `logback.xml` (dfc57e1; a consumer wit
 ### [Chapter 152 - The Jar Holds draco Alone; the Dependency List, Measured](draco-dev-chapter-152.md)
 
 Two dead `NullSourceContent` files deleted (fae896f, 1362): the jar holds `draco/` and `META-INF` alone. The consuming build's dependency list measured and written into the Scala guide, correcting the December 2 list (b5d42a2). Dev accepts a journal update.
+
+### [Chapter 153 - The Journal Committed; the Build's Own List Trimmed](draco-dev-chapter-153.md)
+
+Chapters 149–152 committed (a106059). Two trims of `build.sbt`: scala-swing, jline and evrete-dsl-java removed (a12e098), the test kit and circe-optics to test scope (89110f5), each at Dev's gate of 1362 with the package listing clean.
+
+### [Chapter 154 - The Older org.nexonix Sources Deleted](draco-dev-chapter-154.md)
+
+Nine old source files and the empty `TestRete` deleted, `circe-generic` out of the build (30544b3); the baseline moves to 1361 tests / 98 suites. The commit block was run from the app by an unintended click.
+
+### [Chapter 155 - The Release Workflow, Dev's Correction, and a Fresh-Clone Rehearsal](draco-dev-chapter-155.md)
+
+The release workflow attaches the thin jar (f9bd050); Dev corrects it — the thin jar is created in a clone in the service developer's environment, not supplied by a release — and the attachment is withdrawn (971faa7). Dev rehearses `sbt package` in a fresh GitHub clone and the steps go into the guide (9fb859f). Dev accepts a journal update.

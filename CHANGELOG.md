@@ -18,6 +18,9 @@ the block below.
 
 ## [Unreleased]
 
+- Journal chapters 153–155 (documentation only): the build's dependency list trimmed, the older `org.nexonix` sources
+  deleted, the release workflow's thin-jar check, Dev's decision that the thin jar is built in a clone, and the
+  fresh-clone rehearsal, from the session's original record with an extract and audit.
 - The Scala guide gives the steps for building the binary dependency in a fresh clone (`sbt package`), rehearsed from a
   GitHub clone: the jar's contents are identical to the working tree's. Documentation only.
 - Corrected: the release workflow no longer attaches the thin jar. The binary dependency is built by `sbt package` in a

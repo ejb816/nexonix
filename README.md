@@ -843,7 +843,10 @@ link checker are version-controlled alongside these documents. Either agent can
 read the skill directly from the checkout; automatic discovery is not required.
 Other `.draco` contents, including local settings and worktrees, remain ignored.
 
-Journal coverage reaches chapter 152 (December 3, 2026): chapters 149–152 cover the close of that session (the gate for
+Journal coverage reaches chapter 155 (December 7, 2026): chapters 153–155 continue the same session through two trims of the
+build's own dependency list, the deletion of the older `org.nexonix` sources (baseline 1361 tests / 98 suites), the release workflow's
+check of the thin jar, Dev's decision that the thin jar is built by `sbt package` in a clone and not supplied by a release, and a
+fresh-clone rehearsal, with their own extract and audit. Chapters 149–152 cover the close of that session (the gate for
 `DomainBuilder.canonical`, the handoff, e11cd12) and the new session that received it (the packaged jar reduced to `draco/`
 alone, the consuming build's dependency list measured), from two session records with one extract and audit. Chapters 147–148 continue the same session through the pause of
 GitHub #11 at Dev's direction, DRACO as a thin binary dependency for work done in a separate environment, a consumer
@@ -906,7 +909,7 @@ figure unchanged: Create and Update as verbs over the abstract Latent shape, and
 moved into four Editor-domain rules over an Accepted fact, the actor thinned to a membrane and codec
 eligibility made transitive.
 
-<!-- draco-docs-synced-through: chapter 152 -->
+<!-- draco-docs-synced-through: chapter 155 -->
 
 Role slots now carry `Presence(RuleAspect)` and `Presence(ActorAspect)`. The containing
 record omits an Absent field and writes a Present aspect directly as its existing JSON

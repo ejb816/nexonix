@@ -1,0 +1,44 @@
+Journal chapters 153–155: the build's list trimmed, the old sources deleted, and where the thin jar is built
+
+OWNING ISSUE: none; documentation only. Nothing on the tracker was touched. GitHub #11 stays open and PAUSED.
+
+WHY. After 9fb859f (the dependency's build rehearsed in a fresh clone; committed and pushed by Dev on 2026-12-07,
+971faa7..9fb859f) the journal ended at chapter 152 with seven commits uncovered, and the session had been compacted
+twice since. The range holds Dev's correction of December 7 about where the thin jar is created, best taken from the
+original record. Dev accepted "Accepted, build it" on bringing the journal current before anything further is built.
+
+WHAT.
+- draco-dev-journal/draco-dev-chapter-153.md, -154.md, -155.md: the session from the open turn of chapter 152 through
+  Dev's acceptance of this update. 153: chapters 149–152 committed (a106059); three unused libraries removed (a12e098);
+  the test kit and circe-optics to test scope (89110f5). 154: the nine older org.nexonix sources and the empty TestRete
+  deleted, circe-generic out of the build, baseline 1361 / 98 (30544b3). 155: the release workflow attaching the thin
+  jar (f9bd050), Dev's correction and the attachment withdrawn (971faa7), the fresh-clone rehearsal (9fb859f).
+- draco-dev-journal/sources/claude-2026-12-03-to-07-session-continued.jsonl and -audit.md: the bounded extract and its
+  retrieval audit.
+- draco-dev-journal/draco-dev-chapter-00-intro.md: chapter count and dates, the December 7 integrity checkpoint, three
+  index entries.
+- DRACO.md and README.md: the `draco-docs-synced-through` markers advance to chapter 155, the coverage sentences, the
+  dated paragraph and §5 line; DRACO.md also folds 9fb859f.
+- DEVELOPMENT_HANDOFF.md, CHANGELOG.md: the checkpoint and the entry.
+
+SOURCE AND COUNTS. One original session record, `4589052c-8807-4bd1-b4e9-7cce48fb784c.jsonl`, physical lines 959 through
+2079, prefix SHA-256 f321586ac4afedb474ecc83df714e9b8ebc4f5dba650b46b6010748a7f9d2bb7. 41 records: 21 Dev-side (10
+assertive, 11 responsive) and 20 final replies; 20 completed exchanges; one open turn, Dev's acceptance of this update.
+Record 1 repeats the previous extract's open turn, its hash equal. Two compaction boundaries (lines 1194 and 1521), each
+directly after a paste, originals on both sides; the two replacement summaries are excluded and quoted nowhere. Every
+record was re-read from its source line and matched on uuid, timestamp and text hash (41 of 41). One responsive record
+is not a message Dev wrote: the app's delivery of the commit block for 30544b3, run by an unintended click, which Dev
+explains in the next message. The three gate pastes were compared line by line with the one reproduced in chapter 149:
+identical but for the `Tests:` line of the last, 1361.
+
+SENSITIVE CONTENT. Nothing in the range describes the target service's message domains; the extract was read for this
+before it was written.
+
+MARKERS. Each chapter's Status was read against DRACO.md and README.md, whose dated paragraphs and guide references
+already carry every increment in the range; the markers advance from chapter 152 to chapter 155.
+
+NOT DONE. No build, source, definition, test or workflow change; no sbt; no tracker action. The baseline stays 1361
+tests / 98 suites. `DEVELOPMENT_RESUME_PROMPT.md` is not refreshed: no new handoff has been directed. Uncovered by the
+journal: what follows Dev's acceptance of this update.
+
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
