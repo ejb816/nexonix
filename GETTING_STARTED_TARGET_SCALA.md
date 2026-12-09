@@ -252,8 +252,10 @@ Check out the commit or tag you mean to build before `sbt package`; the default 
 `main`. The jar is `target/scala-2.13/draco_2.13-<version>.jar`, the version being the one in
 `build.sbt` at that commit, so two commits under one version produce jars of the same name.
 Since 2026-12-08 that version is `0.1.0-beta.1-SNAPSHOT`, so a clone of `main` yields
-`draco_2.13-0.1.0-beta.1-SNAPSHOT.jar`: a build on the way to `0.1.0-beta.1`, not the release. Record the commit
-you built from beside the jar; the name alone does not identify it.
+`draco_2.13-0.1.0-beta.1-SNAPSHOT.jar`: a build on the way to `0.1.0-beta.1`, not the release. The name alone
+does not identify the commit, so since 2026-12-09 the jar's manifest does: `unzip -p <jar> META-INF/MANIFEST.MF`
+shows a line `Draco-Commit:` with the full hash of the commit packaged, `-dirty` appended when a tracked file
+differed from it, or `unknown` when git could not answer.
 Running `sbt test` first is optional for a consumer; the suite is Draco's own gate. Rehearsed
 on 2026-12-07 from a fresh GitHub clone at `971faa7`: the jar's entry list was identical to
 the one built in the working tree (836 entries under `draco/`, none outside `draco/` and

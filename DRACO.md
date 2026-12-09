@@ -1486,7 +1486,8 @@ claims against the code rather than treating a historical audit as permanent val
   After it, Dev's correction: the thin jar is built in a clone, not released; the workflow attaches the assembled jar alone and keeps the check (record `git-record-2026-12-07-1036`; no sbt gate asked for; committed by Dev as 971faa7, pushed).
   After it, documentation only: the dependency's build rehearsed by Dev in a fresh GitHub clone (jar identical by entry list) and its steps in the Scala guide (record `git-record-2026-12-07-1050`; committed by Dev as 9fb859f, pushed).
   After it, documentation only: journal chapters 153–155 (record `git-record-2026-12-07-1103`; committed by Dev as 7b3c63f on 2026-12-08, pushed).
-  After it: the build version set to `0.1.0-beta.1-SNAPSHOT` (record `git-record-2026-12-08-1303`; `build.sbt`, README, the Scala guide; direct run 1361 green; Dev's gate 1361 green and `sbt package` naming the jar as stated on 2026-12-09; commit pending).
+  After it: the build version set to `0.1.0-beta.1-SNAPSHOT` (record `git-record-2026-12-08-1303`; `build.sbt`, README, the Scala guide; direct run 1361 green; Dev's gate 1361 green and `sbt package` naming the jar as stated on 2026-12-09; committed by Dev as 05a3717, pushed).
+  After it: the packaged jar's manifest names its commit, `Draco-Commit` (record `git-record-2026-12-09-1037`; `build.sbt`, the Scala guide; direct run 1361 green; Dev's gate 1361 green and the manifest line present on 2026-12-09; commit pending).
   Before it, 2026-11-10 after the single type-form renderer (record `git-record-2026-11-10-1714`, committed by Dev as e8dbd11 after his gate of 1200 green, pushed): the emitter's string-era type
   respelling removed, sentient Path authored `Primal([Waypoint])`, `TypeLeafTest` asserting every type leaf is a name, #11 open.
   Before it, the same day, after the definition-backed assembly of the drake surface (record `git-record-2026-11-10-1527`):
@@ -3346,5 +3347,22 @@ classes, 1361 tests / 99 suites including discovery, zero failed, canceled, igno
 every headline as at 30544b3; a direct run does not read `build.sbt`, so that sbt accepts the version and names the jar as stated
 is proved only by Dev's gate: the full `sbt test`, then `sbt package`. Dev's full gate on 2026-12-09: 1361 tests, zero failed, canceled, ignored or pending, every headline identical to the direct run, green on its first run; Dev's `sbt package` the same day: `target/scala-2.13/draco_2.13-0.1.0-beta.1-SNAPSHOT.jar`, 836 entries under `draco/`, 0 outside `draco/` and `META-INF/`. The baseline stays 1361 / 98. Record
 `git-record-2026-12-08-1303`. NOT CHANGED, none accepted: `logback-classic`'s scope; the release itself. The journal is current
+through chapter 155; uncovered is what follows Dev's acceptance of that update. EgoActor and scripts/inspect-type.scala observed
+only; activation and .dcon deferred; PON suspended; #11 paused.
+
+**The packaged jar's manifest names the commit it was built from (2026-12-09, Claude Code; no owning issue, surfaced in conversation,
+none filed).** The next related point after 05a3717 (the build version; committed and pushed by Dev on 2026-12-09, 7b3c63f..05a3717).
+MEASURED: every commit until the release builds a thin jar of one name, and the manifest of the jar Dev packaged on December 9
+carried title, version, vendor and main class and nothing identifying the commit. Dev accepted "Accepted, build it". BUILT:
+`build.sbt` gains a top-level `packagedCommit(base)` (the full hash of HEAD by `git rev-parse`, `-dirty` appended when a tracked
+file differs, `unknown` when git cannot answer) and one setting on root, `Compile / packageBin / packageOptions +=
+Package.ManifestAttributes("Draco-Commit" -> …)`; the Scala guide §5 says how to read it (`unzip -p <jar> META-INF/MANIFEST.MF`).
+No timestamp, on purpose: two builds of one commit agree. No source, definition, test or workflow change; no release cut.
+EVIDENCE, and its limit: the helper compiled with the project's scalac and run outside sbt gives the hash with `-dirty` in the
+project directory and `unknown` outside a clone; direct run 1361 tests / 99 suites including discovery, green on its first run,
+every headline line identical to the run of December 8. The agent did not run sbt: that the setting loads, that the line reaches
+the manifest and that sbt repackages when only the commit changes are proved by Dev's gate, the full `sbt test`, then `sbt package`
+and the manifest. Dev's full gate on 2026-12-09: 1361 tests, zero failed, canceled, ignored or pending, every headline identical to the direct run, green on its first run; Dev's `sbt package` the same day: the manifest carries `Draco-Commit: 05a371701631f66cceb1b2de210b68d6cda404bb-dirty` (the tree held this uncommitted change), 836 entries under `draco/`, 0 outside `draco/` and `META-INF/`. Still to show after the commit: a package run on the clean tree replacing the line with the new hash. NOT DETERMINED: whether the assembled jar's manifest takes the line too. The baseline stays 1361 / 98. Record
+`git-record-2026-12-09-1037`. NOT CHANGED, none accepted: `logback-classic`'s scope; the release itself. The journal is current
 through chapter 155; uncovered is what follows Dev's acceptance of that update. EgoActor and scripts/inspect-type.scala observed
 only; activation and .dcon deferred; PON suspended; #11 paused.

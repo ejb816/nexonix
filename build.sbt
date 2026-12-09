@@ -29,6 +29,23 @@ lazy val dependencies =
     val scalaCompiler = "org.scala-lang" % "scala-compiler" % scalaVersion
   }
 
+// The commit a jar was packaged from, for its manifest (2026-12-09). The binary dependency is
+// built by `sbt package` in a clone, and every commit under one version builds a jar of the
+// same name, so the jar says which commit it is: the full hash of HEAD, with "-dirty" appended
+// when a tracked file differs from it, and "unknown" when git cannot answer (no git on the
+// path, or a source tree that is not a clone). No timestamp: two builds of one commit agree.
+def packagedCommit(base: File): String = {
+  def git(arguments: String*): Option[String] =
+    scala.util.Try(
+      scala.sys.process.Process("git" +: arguments, base).!!(scala.sys.process.ProcessLogger(_ => ())).trim
+    ).toOption
+  git("rev-parse", "HEAD").filter(_.nonEmpty) match {
+    case Some(hash) =>
+      if (git("status", "--porcelain", "--untracked-files=no").exists(_.nonEmpty)) hash + "-dirty" else hash
+    case None => "unknown"
+  }
+}
+
 lazy val root = (project in file("."))
   .settings(
     name := "draco",
@@ -79,6 +96,10 @@ lazy val root = (project in file("."))
        val entry = path.replace('\\', '/')
        entry == "domains" || entry.startsWith("domains/") || entry == "logback.xml"
      } },
+
+     // The packaged jar's manifest names the commit it was built from (packagedCommit, above).
+     Compile / packageBin / packageOptions +=
+       Package.ManifestAttributes("Draco-Commit" -> packagedCommit(baseDirectory.value)),
 
     libraryDependencies ++= Seq(
       dependencies.pekkoActorTyped,

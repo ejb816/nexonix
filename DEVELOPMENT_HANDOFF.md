@@ -15,7 +15,30 @@ and November 4 checkpoints below, which stay as written as the history of this h
 kept as written. Git records, commits and journal chapters retain their historical evidence. No
 destination session has been launched or messaged, and no private agent memory is required.
 
-## Current checkpoint — the build version is 0.1.0-beta.1-SNAPSHOT (Claude Code, December 8, 2026; `build.sbt`, README and the Scala guide; direct run 1361 / 99; Dev's gate 1361 green and the jar named as stated on December 9; commit pending)
+## Current checkpoint — the packaged jar's manifest names its commit (Claude Code, December 9, 2026; `build.sbt` and the Scala guide; direct run 1361 / 99; Dev's gate 1361 green and the manifest line present on December 9; commit pending)
+
+Same session as the checkpoints below, all committed and pushed by Dev (… 7b3c63f, 05a3717: 7b3c63f..05a3717); the tree was
+clean before this increment. The standing situation: #11 paused, PON suspended, activation and .dcon deferred, the CUI
+message domains never described here; THE DEPENDENCY IS `sbt package` IN A CLONE, never a release artifact (Dev,
+December 7). Baseline 1361 / 98. Build version `0.1.0-beta.1-SNAPSHOT`.
+
+- **Accepted.** Dev, December 9: "Accepted, build it", on `sbt package` writing the commit into the thin jar's manifest;
+  no timestamp, on purpose.
+- **Built.** `build.sbt`: `packagedCommit(base)` and `Compile / packageBin / packageOptions +=
+  Package.ManifestAttributes("Draco-Commit" -> …)`; the Scala guide §5. Record `git-record-2026-12-09-1037`.
+- **Evidence.** The helper compiled and run outside sbt (hash with `-dirty` in the project, `unknown` outside a clone);
+  direct run 1361 tests / 99 suites including discovery, green, headlines identical to December 8. sbt not run by the
+  agent: Dev's gate (`sbt test`, `sbt package`, the manifest) proves the setting.
+- **Gate.** Dev's full gate on 2026-12-09: 1361 tests, zero failed, canceled, ignored or pending, every headline identical to the direct run, green on its first run; Dev's `sbt package` the same day: the manifest carries `Draco-Commit: 05a371701631f66cceb1b2de210b68d6cda404bb-dirty` (the tree held this uncommitted change), 836 entries under `draco/`, 0 outside `draco/` and `META-INF/`.
+- **Still to show.** After the commit, a package run on the clean tree replacing the line with the new hash.
+- **Not determined.** Whether the assembled jar's manifest takes the line.
+- **Journal coverage.** Current through chapter 155. Uncovered: what follows Dev's "Accepted, build it" of December 7 to
+  the journal recommendation (source line 2079).
+- **Open, none accepted.** `logback-classic`'s scope (of little weight now); the release itself; the ontology rules over
+  a composed `DomainOntology` from a consumer; a tracker comment on #11's pause.
+- **Not refreshed.** `DEVELOPMENT_RESUME_PROMPT.md` is the December 2 handoff's prompt; no new handoff has been directed.
+
+## Previous checkpoint — the build version is 0.1.0-beta.1-SNAPSHOT (Claude Code, December 8, 2026; `build.sbt`, README and the Scala guide; direct run 1361 / 99; Dev's gate 1361 green and the jar named as stated on December 9; committed by Dev as 05a3717, pushed)
 
 Same session as the checkpoints below, all committed and pushed by Dev (… 9fb859f, 7b3c63f: 9fb859f..7b3c63f); the tree was
 clean before this increment. The standing situation: #11 paused, PON suspended, activation and .dcon deferred, the CUI

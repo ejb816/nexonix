@@ -1,0 +1,38 @@
+The packaged jar's manifest names the commit it was built from
+
+OWNING ISSUE: none fits; no issue proposed or filed. This is not GitHub #11 work (#11 is open and PAUSED since
+2026-12-01). Nothing on the tracker was touched.
+
+WHY. After 05a3717 (the build version set to `0.1.0-beta.1-SNAPSHOT`; committed and pushed by Dev on 2026-12-09,
+7b3c63f..05a3717) every commit until the release builds a thin jar of one name. MEASURED on the jar of Dev's
+`sbt package` of December 9: its manifest carries the title, the version, the vendor and the main class, and nothing
+that identifies the commit; the guide asked the service developer to record the commit beside the jar by hand. Dev
+accepted "Accepted, build it" on December 9 on having `sbt package` write it. LEFT OUT on purpose, stated at the
+recommendation: a build timestamp, under which two builds of one commit would differ.
+
+WHAT.
+- build.sbt: a top-level `packagedCommit(base)` — the full hash from `git rev-parse HEAD` run in the project
+  directory, `-dirty` appended when `git status --porcelain --untracked-files=no` prints anything, `unknown` when git
+  cannot answer — and one setting on root, `Compile / packageBin / packageOptions +=
+  Package.ManifestAttributes("Draco-Commit" -> …)`. Nothing else in the build changes.
+- GETTING_STARTED_TARGET_SCALA.md §5 "Building it": how to read the line, in place of recording the commit by hand.
+- CHANGELOG.md, DRACO.md, DEVELOPMENT_HANDOFF.md: the entry, the dated paragraph and §5 line, the checkpoint; they also
+  fold 05a3717.
+No source, definition, test or workflow change. No release cut.
+
+EVIDENCE, and its limit. The helper, copied out of `build.sbt` into an object, compiled with the project's scalac and
+run outside sbt: the project directory gives `05a371701631f66cceb1b2de210b68d6cda404bb-dirty` (build.sbt modified), a
+directory that is not a clone gives `unknown`. Direct run of every discovered suite on the compiled classes: 1361 tests /
+99 suites including discovery, zero failed, canceled, ignored, pending or aborted, green on its first run, every headline
+line identical to the direct run of December 8. NOT RUN by the agent: sbt. That the setting loads, that the line reaches
+the manifest, and that sbt repackages when only the commit changes are proved by Dev's gate: the full `sbt test`, then
+`sbt package` and the manifest. Packaged before the commit, the value is expected to end in `-dirty`. NOT DETERMINED:
+whether the assembled jar's manifest takes the line too.
+
+GATE RESULT (added before the commit). Dev's full gate on 2026-12-09: 1361 tests, zero failed, canceled, ignored or pending, every headline identical to the direct run, green on its first run; Dev's `sbt package` the same day: the manifest carries `Draco-Commit: 05a371701631f66cceb1b2de210b68d6cda404bb-dirty` (the tree held this uncommitted change), 836 entries under `draco/`, 0 outside `draco/` and `META-INF/`. So the setting loads and the line reaches the manifest; the
+baseline stays 1361 tests / 98 suites. STILL TO SHOW, after the commit: that a package run on the clean tree replaces
+the line with the new commit's hash.
+
+NOT CHANGED, none accepted: `logback-classic`'s scope; the release itself.
+
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
