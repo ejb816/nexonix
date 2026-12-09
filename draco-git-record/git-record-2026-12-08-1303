@@ -1,0 +1,42 @@
+The build version is 0.1.0-beta.1-SNAPSHOT, which names the jar a clone builds
+
+OWNING ISSUE: none fits; no issue proposed or filed. This is not GitHub #11 work (#11 is open and PAUSED since
+2026-12-01). Nothing on the tracker was touched.
+
+WHY. After 7b3c63f (journal chapters 153–155; committed and pushed by Dev on 2026-12-08, 9fb859f..7b3c63f) the next
+related point was the version in `build.sbt`. It still read `2.0.0-alpha.6`, the release of August 17, so a clone at
+today's HEAD built `draco_2.13-2.0.0-alpha.6.jar`, the name a clone at the August tag would build, several hundred
+commits apart. Since Dev's decision of December 7 the binary dependency is whatever `sbt package` yields in a clone, and
+the version is the one label that jar carries. Dev named the coming release `draco-0.1.0-beta.1` on December 1. Dev
+accepted "Accepted, build it" on December 8 on `0.1.0-beta.1-SNAPSHOT`: a build on the way to that release, not the
+release. FLAGGED at the recommendation and accepted with it: the number sorts below `2.0.0-alpha.6`. REJECTED: plain
+`0.1.0-beta.1` now, under which every commit before the tag would build a jar with the release's exact name.
+
+WHAT.
+- build.sbt: `ThisBuild / version := "0.1.0-beta.1-SNAPSHOT"`. Nothing else in the build changes. The thin jar becomes
+  `target/scala-2.13/draco_2.13-0.1.0-beta.1-SNAPSHOT.jar`, the assembled jar `draco-0.1.0-beta.1-SNAPSHOT.jar`.
+- README.md: the "Current build version" sentence.
+- GETTING_STARTED_TARGET_SCALA.md §5 "Building it": the jar name a clone of `main` yields, and that the commit built
+  from should be recorded beside the jar, the name not identifying it.
+- CHANGELOG.md, DRACO.md, DEVELOPMENT_HANDOFF.md: the entry, the dated paragraph and §5 line, the checkpoint; they also
+  fold 7b3c63f.
+No source, definition, test or workflow change. NO RELEASE IS CUT.
+
+MEASURED. No source under `src/main/scala` or `src/mods/scala` reads the build version; `build.sbt` reads it once, for
+the assembled jar's name. The release workflow compares the tag with this line and refuses a mismatch, so a tag
+`v0.1.0-beta.1` pushed while the suffix stands fails the release: the suffix comes off in the commit that is tagged.
+
+EVIDENCE, and its limit. Direct run of every discovered suite on the compiled classes of December 7 (no source, definition
+or test resource changed since 30544b3), current test classpath: 1361 tests / 99 suites including discovery, zero failed,
+canceled, ignored, pending or aborted, green on its first run, every headline as at 30544b3 (example gate 48 / 0, surface
+losses 0 across 210 types, parse scope 137 + 73 with 0 held back, host text 21 of 3718 in the 11 named seams, scenario 23
+clean, GenDrake 135 of 135, the PON pair 42 and 7 as suspended, the rete finding categorical). A direct run does not read
+`build.sbt`, so it proves only that nothing else moved; that sbt accepts the version and names the jar as stated is proved
+by Dev's gate: the full `sbt test`, then `sbt package`.
+
+GATE RESULT (added before the commit). Dev's full gate on 2026-12-09: 1361 tests, zero failed, canceled, ignored or pending, every headline identical to the direct run, green on its first run; Dev's `sbt package` the same day: `target/scala-2.13/draco_2.13-0.1.0-beta.1-SNAPSHOT.jar`, 836 entries under `draco/`, 0 outside `draco/` and `META-INF/`. So sbt accepts the version and names the jar as stated;
+the baseline stays 1361 tests / 98 suites.
+
+NOT CHANGED, none accepted: `logback-classic`'s scope; the release itself.
+
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>

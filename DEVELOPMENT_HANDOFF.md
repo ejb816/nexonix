@@ -15,7 +15,29 @@ and November 4 checkpoints below, which stay as written as the history of this h
 kept as written. Git records, commits and journal chapters retain their historical evidence. No
 destination session has been launched or messaged, and no private agent memory is required.
 
-## Current checkpoint — the journal is current through chapter 155 (Claude Code, December 7, 2026; documentation only; commit pending)
+## Current checkpoint — the build version is 0.1.0-beta.1-SNAPSHOT (Claude Code, December 8, 2026; `build.sbt`, README and the Scala guide; direct run 1361 / 99; Dev's gate 1361 green and the jar named as stated on December 9; commit pending)
+
+Same session as the checkpoints below, all committed and pushed by Dev (… 9fb859f, 7b3c63f: 9fb859f..7b3c63f); the tree was
+clean before this increment. The standing situation: #11 paused, PON suspended, activation and .dcon deferred, the CUI
+message domains never described here; THE DEPENDENCY IS `sbt package` IN A CLONE, never a release artifact (Dev,
+December 7). Baseline 1361 / 98.
+
+- **Accepted.** Dev, December 8: "Accepted, build it", on `ThisBuild / version := "0.1.0-beta.1-SNAPSHOT"`, flagged as
+  sorting below `2.0.0-alpha.6`. Rejected: plain `0.1.0-beta.1` before the tag.
+- **Built.** Line 2 of `build.sbt`; README's version sentence; the Scala guide §5. Thin jar
+  `target/scala-2.13/draco_2.13-0.1.0-beta.1-SNAPSHOT.jar`. No source, definition, test or workflow change; no release.
+  Record `git-record-2026-12-08-1303`.
+- **Evidence.** Direct run 1361 tests / 99 suites including discovery, green, every headline as at 30544b3. It does not
+  read `build.sbt`: Dev's gate proves the version and the jar name.
+- **Gate.** Dev's full gate on 2026-12-09: 1361 tests, zero failed, canceled, ignored or pending, every headline identical to the direct run, green on its first run; Dev's `sbt package` the same day: `target/scala-2.13/draco_2.13-0.1.0-beta.1-SNAPSHOT.jar`, 836 entries under `draco/`, 0 outside `draco/` and `META-INF/`.
+- **At release.** The workflow refuses a tag unequal to the build version: drop `-SNAPSHOT` in the commit that is tagged.
+- **Journal coverage.** Current through chapter 155. Uncovered: what follows Dev's "Accepted, build it" of December 7 to
+  the journal recommendation (source line 2079).
+- **Open, none accepted.** `logback-classic`'s scope (of little weight now); the release itself; the ontology rules over
+  a composed `DomainOntology` from a consumer; a tracker comment on #11's pause.
+- **Not refreshed.** `DEVELOPMENT_RESUME_PROMPT.md` is the December 2 handoff's prompt; no new handoff has been directed.
+
+## Previous checkpoint — the journal is current through chapter 155 (Claude Code, December 7, 2026; documentation only; committed by Dev as 7b3c63f on December 8, pushed)
 
 Same session as the checkpoints below, all committed and pushed by Dev (087aefd, dfc57e1, 5502424, fae896f, b5d42a2,
 a106059, a12e098, 89110f5, 30544b3, f9bd050, 971faa7, 9fb859f: 971faa7..9fb859f); the tree was clean before this update.

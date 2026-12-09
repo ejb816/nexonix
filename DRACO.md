@@ -1485,7 +1485,8 @@ claims against the code rather than treating a historical audit as permanent val
   After it: the release workflow builds, checks and attaches the thin jar (record `git-record-2026-12-07-1006`; the workflow, the Scala guide; no sbt gate asked for; committed by Dev as f9bd050, pushed; its ATTACHMENT corrected by the next).
   After it, Dev's correction: the thin jar is built in a clone, not released; the workflow attaches the assembled jar alone and keeps the check (record `git-record-2026-12-07-1036`; no sbt gate asked for; committed by Dev as 971faa7, pushed).
   After it, documentation only: the dependency's build rehearsed by Dev in a fresh GitHub clone (jar identical by entry list) and its steps in the Scala guide (record `git-record-2026-12-07-1050`; committed by Dev as 9fb859f, pushed).
-  After it, documentation only: journal chapters 153–155 (record `git-record-2026-12-07-1103`; commit pending).
+  After it, documentation only: journal chapters 153–155 (record `git-record-2026-12-07-1103`; committed by Dev as 7b3c63f on 2026-12-08, pushed).
+  After it: the build version set to `0.1.0-beta.1-SNAPSHOT` (record `git-record-2026-12-08-1303`; `build.sbt`, README, the Scala guide; direct run 1361 green; Dev's gate 1361 green and `sbt package` naming the jar as stated on 2026-12-09; commit pending).
   Before it, 2026-11-10 after the single type-form renderer (record `git-record-2026-11-10-1714`, committed by Dev as e8dbd11 after his gate of 1200 green, pushed): the emitter's string-era type
   respelling removed, sentient Path authored `Primal([Waypoint])`, `TypeLeafTest` asserting every type leaf is a name, #11 open.
   Before it, the same day, after the definition-backed assembly of the drake surface (record `git-record-2026-11-10-1527`):
@@ -3328,3 +3329,22 @@ reads "draoo" for draco. Documentation only (record `git-record-2026-12-07-1103`
 sbt, no tracker action; the baseline stays 1361 / 98. Uncovered is what follows that acceptance. Open, none accepted: the version in
 `build.sbt`, which names the locally built jar; `logback-classic`'s scope; the release itself. EgoActor and
 scripts/inspect-type.scala observed only; activation and .dcon deferred; PON suspended; #11 paused.
+
+**The build version is 0.1.0-beta.1-SNAPSHOT (2026-12-08, Claude Code; no owning issue, surfaced in conversation, none filed).**
+The next related point after 7b3c63f (journal chapters 153–155; committed and pushed by Dev on 2026-12-08, 9fb859f..7b3c63f).
+MEASURED: `build.sbt` still read `2.0.0-alpha.6`, the release of August 17, so a clone at HEAD built a thin jar with the name a
+clone at the August tag would build; since Dev's decision of December 7 the dependency is what `sbt package` yields in a clone, and
+the version is the one label that jar carries. No source reads the build version; the build reads it once, for the assembled jar's
+name. Dev accepted "Accepted, build it" on `0.1.0-beta.1-SNAPSHOT` — a build on the way to the release Dev named on December 1, not
+that release — with the flag that the number sorts below `2.0.0-alpha.6`. REJECTED: plain `0.1.0-beta.1` now, every commit before
+the tag then building a jar with the release's exact name. BUILT: line 2 of `build.sbt`; README's version sentence; the Scala guide
+§5 (the jar name a clone of `main` yields, and recording the commit beside the jar). The thin jar is
+`draco_2.13-0.1.0-beta.1-SNAPSHOT.jar`, the assembled one `draco-0.1.0-beta.1-SNAPSHOT.jar`. No source, definition, test or
+workflow change; NO RELEASE IS CUT. ONE CONSEQUENCE: the release workflow refuses a tag that does not equal this line, so the
+suffix comes off in the commit that is tagged. EVIDENCE, and its limit: direct run of every discovered suite on the compiled
+classes, 1361 tests / 99 suites including discovery, zero failed, canceled, ignored, pending or aborted, green on its first run,
+every headline as at 30544b3; a direct run does not read `build.sbt`, so that sbt accepts the version and names the jar as stated
+is proved only by Dev's gate: the full `sbt test`, then `sbt package`. Dev's full gate on 2026-12-09: 1361 tests, zero failed, canceled, ignored or pending, every headline identical to the direct run, green on its first run; Dev's `sbt package` the same day: `target/scala-2.13/draco_2.13-0.1.0-beta.1-SNAPSHOT.jar`, 836 entries under `draco/`, 0 outside `draco/` and `META-INF/`. The baseline stays 1361 / 98. Record
+`git-record-2026-12-08-1303`. NOT CHANGED, none accepted: `logback-classic`'s scope; the release itself. The journal is current
+through chapter 155; uncovered is what follows Dev's acceptance of that update. EgoActor and scripts/inspect-type.scala observed
+only; activation and .dcon deferred; PON suspended; #11 paused.

@@ -18,6 +18,9 @@ the block below.
 
 ## [Unreleased]
 
+- The build version is `0.1.0-beta.1-SNAPSHOT` (was `2.0.0-alpha.6`): a jar built in a clone is named
+  `draco_2.13-0.1.0-beta.1-SNAPSHOT.jar`, a build on the way to the `0.1.0-beta.1` release and not that release. No
+  source, definition or test change; no release cut.
 - Journal chapters 153–155 (documentation only): the build's dependency list trimmed, the older `org.nexonix` sources
   deleted, the release workflow's thin-jar check, Dev's decision that the thin jar is built in a clone, and the
   fresh-clone rehearsal, from the session's original record with an extract and audit.
