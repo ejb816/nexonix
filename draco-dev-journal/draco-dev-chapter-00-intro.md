@@ -1,6 +1,6 @@
 # Draco Dev Journal — Introduction
 
-This journal documents the collaborative development of Draco, a self-describing domain-driven rule engine, across 155 chapters of development sessions between March 22 and December 7, 2026. An earlier session predating the journal (where initial companion object consistency work began) is referenced in Chapter 2 but was not captured. The sessions record Dev (the framework's creator) working with Claude and, in the latest chapters, Codex, capturing not just the code changes but the reasoning, missteps, and discoveries along the way. Chapters disclose where missing dialogue requires a factual summary instead.
+This journal documents the collaborative development of Draco, a self-describing domain-driven rule engine, across 156 chapters of development sessions between March 22 and December 9, 2026. An earlier session predating the journal (where initial companion object consistency work began) is referenced in Chapter 2 but was not captured. The sessions record Dev (the framework's creator) working with Claude and, in the latest chapters, Codex, capturing not just the code changes but the reasoning, missteps, and discoveries along the way. Chapters disclose where missing dialogue requires a factual summary instead.
 
 ## Journal Conventions
 
@@ -10,6 +10,13 @@ chapters 105–112. Original records survive both observed compactions. A separa
 Claude extract closes the prior handoff boundary. The journal includes the initial premature
 handoff claim, Dev’s challenge and Codex’s correction; this repair’s final reply lies outside
 the frozen prefix. Bounded recoverability does not establish completeness beyond that prefix.
+
+**December 9 integrity checkpoint:** Chapter 156 continues the Claude Code session
+`4589052c-8807-4bd1-b4e9-7cce48fb784c` from the open turn of chapter 155 through three commits (7b3c63f, 05a3717,
+31b773a), from its original record: 17 records, 9 Dev-side (5 assertive, 4 responsive) and 8 final replies, 8 completed
+exchanges, Dev's acceptance of this update the open turn; one compaction boundary with originals on both sides; every
+record matched on uuid, timestamp and text hash. Extract and audit:
+[claude-2026-12-07-to-09-session-continued](sources/claude-2026-12-07-to-09-session-continued-audit.md).
 
 **December 7 integrity checkpoint:** Chapters 153–155 continue the Claude Code session
 `4589052c-8807-4bd1-b4e9-7cce48fb784c` from the open turn of chapter 152 through seven commits (a106059,
@@ -899,3 +906,7 @@ Nine old source files and the empty `TestRete` deleted, `circe-generic` out of t
 ### [Chapter 155 - The Release Workflow, Dev's Correction, and a Fresh-Clone Rehearsal](draco-dev-chapter-155.md)
 
 The release workflow attaches the thin jar (f9bd050); Dev corrects it — the thin jar is created in a clone in the service developer's environment, not supplied by a release — and the attachment is withdrawn (971faa7). Dev rehearses `sbt package` in a fresh GitHub clone and the steps go into the guide (9fb859f). Dev accepts a journal update.
+
+### [Chapter 156 - The Build Version and the Commit in the Manifest](draco-dev-chapter-156.md)
+
+The journal commit for chapters 153–155 (7b3c63f); the build version becomes `0.1.0-beta.1-SNAPSHOT`, naming the jar a clone builds (05a3717); `sbt package` writes `Draco-Commit` into the jar's manifest (31b773a), confirmed on the clean tree. Dev accepts a journal update.

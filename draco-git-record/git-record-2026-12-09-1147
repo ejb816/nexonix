@@ -1,0 +1,36 @@
+Journal chapter 156: the build version and the commit in the manifest
+
+OWNING ISSUE: none fits; no issue proposed or filed. This is not GitHub #11 work (#11 is open and PAUSED since
+2026-12-01). Nothing on the tracker was touched.
+
+WHY. After 31b773a (the packaged jar's manifest names its commit; committed and pushed by Dev on 2026-12-09,
+05a3717..31b773a) the session, compacted once since chapter 155, recommended the journal before anything further, and
+Dev answered "Accepted, build it".
+
+SHOWN AFTER 31b773a, folded here. Dev ran `sbt package` on the clean tree: `git rev-parse HEAD` printed
+31b773a6c8c41cd8a5e3decd3e709a14a8a73715 and the manifest read `Draco-Commit: 31b773a6c8c41cd8a5e3decd3e709a14a8a73715`,
+no `-dirty`. So sbt repackages when only the commit changes, the point the record of 31b773a left to show.
+
+WHAT.
+- draco-dev-journal/draco-dev-chapter-156.md: the range from the open turn of chapter 155 through Dev's acceptance of
+  this update, from the original record of session 4589052c-8807-4bd1-b4e9-7cce48fb784c, source lines 2079 through 2542:
+  17 records, 9 Dev-side (5 assertive, 4 responsive) and 8 final replies, 8 completed exchanges, the acceptance the open
+  turn. Three commits covered: 7b3c63f, 05a3717, 31b773a.
+- draco-dev-journal/sources/claude-2026-12-07-to-09-session-continued.jsonl and -audit.md: the bounded extract and its
+  audit. Prefix SHA-256 6ff20a665b69bd4af5691f41d2fee72a4342e3cb2f76d035a42f74bb4c6bed09. One compaction boundary
+  (source line 2232), originals on both sides; 17 of 17 records re-read from their source lines and matched on uuid,
+  timestamp and text hash. The two gate pastes compared line by line with the gate paste for 30544b3: identical.
+- draco-dev-journal/draco-dev-chapter-00-intro.md: 156 chapters, the December 9 checkpoint, the index entry.
+- DRACO.md, README.md: the `draco-docs-synced-through` markers advance to chapter 156, the chapter's Status read against
+  both; the §5 line folds 31b773a; the dated paragraph. DEVELOPMENT_HANDOFF.md: the checkpoint. CHANGELOG.md: the entry.
+Documentation only: no build, source, definition, test or workflow change. No sbt gate asked for; the baseline stays
+1361 tests / 98 suites.
+
+NOTED from the originals. Dev answered the journal commit of December 7 with a button and no paste, so 7b3c63f enters the
+record through the reply that read `git log`. The compaction summary said that update's closing message was unwritten;
+the original record holds it. Nothing in the range describes the CUI message domains.
+
+THE DEPENDENCY THREAD has nothing further recommended. Open, none accepted, both Dev's to call: the release itself;
+`logback-classic`'s scope.
+
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>

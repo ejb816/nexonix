@@ -18,6 +18,8 @@ the block below.
 
 ## [Unreleased]
 
+- Journal chapter 156 (documentation only): the build version and the commit in the packaged jar's manifest, from the
+  session's original record with an extract and audit; the clean-tree package run showing `Draco-Commit` equal to HEAD.
 - The packaged jar's manifest names the commit it was built from: a line `Draco-Commit:` with the full hash, `-dirty`
   when a tracked file differed, `unknown` when git could not answer. `build.sbt` alone; no source or test change.
 - The build version is `0.1.0-beta.1-SNAPSHOT` (was `2.0.0-alpha.6`): a jar built in a clone is named

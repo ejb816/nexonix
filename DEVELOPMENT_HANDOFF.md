@@ -15,7 +15,31 @@ and November 4 checkpoints below, which stay as written as the history of this h
 kept as written. Git records, commits and journal chapters retain their historical evidence. No
 destination session has been launched or messaged, and no private agent memory is required.
 
-## Current checkpoint — the packaged jar's manifest names its commit (Claude Code, December 9, 2026; `build.sbt` and the Scala guide; direct run 1361 / 99; Dev's gate 1361 green and the manifest line present on December 9; commit pending)
+## Current checkpoint — the journal is current through chapter 156 (Claude Code, December 9, 2026; documentation only; commit pending)
+
+Same session as the checkpoints below, all committed and pushed by Dev (… 05a3717, 31b773a: 05a3717..31b773a); the tree was
+clean before this update. The standing situation: #11 paused, PON suspended, activation and .dcon deferred, the CUI
+message domains never described here; THE DEPENDENCY IS `sbt package` IN A CLONE, never a release artifact (Dev,
+December 7). Baseline 1361 / 98. Build version `0.1.0-beta.1-SNAPSHOT`; the packaged jar's manifest carries `Draco-Commit`.
+
+- **Shown after 31b773a.** Dev's `sbt package` on the clean tree: `Draco-Commit: 31b773a6c8c41cd8a5e3decd3e709a14a8a73715`,
+  equal to HEAD, no `-dirty`. sbt repackages when only the commit changes.
+- **Accepted.** Dev, December 9: "Accepted, build it", on bringing the journal current (chapter 156).
+- **Written.** Chapter 156 from the original record of session `4589052c-8807-4bd1-b4e9-7cce48fb784c`, lines 2079 through
+  2542: 17 records, 8 completed exchanges, the acceptance the open turn; extract and audit
+  `draco-dev-journal/sources/claude-2026-12-07-to-09-session-continued`; one compaction boundary, originals on both sides,
+  17 of 17 matched on uuid, timestamp and text hash. Introduction, markers (chapter 156), DRACO.md, README updated.
+  Record `git-record-2026-12-09-1147`.
+- **Journal coverage.** Current through chapter 156. Uncovered: what follows Dev's "Accepted, build it" of December 9 to
+  the journal recommendation (source line 2542).
+- **The dependency thread.** Nothing further is recommended: the jar carries `draco/` only, its libraries are listed, it
+  is built in a clone, its name carries the pre-release version, its manifest names its commit.
+- **Open, none accepted.** The release itself and `logback-classic`'s scope, both Dev's to call; the ontology rules over
+  a composed `DomainOntology` from a consumer; a tracker comment on #11's pause. Not determined: whether the assembled
+  jar's manifest takes the `Draco-Commit` line.
+- **Not refreshed.** `DEVELOPMENT_RESUME_PROMPT.md` is the December 2 handoff's prompt; no new handoff has been directed.
+
+## Previous checkpoint — the packaged jar's manifest names its commit (Claude Code, December 9, 2026; `build.sbt` and the Scala guide; direct run 1361 / 99; Dev's gate 1361 green and the manifest line present on December 9; committed by Dev as 31b773a, pushed)
 
 Same session as the checkpoints below, all committed and pushed by Dev (… 7b3c63f, 05a3717: 7b3c63f..05a3717); the tree was
 clean before this increment. The standing situation: #11 paused, PON suspended, activation and .dcon deferred, the CUI

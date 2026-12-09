@@ -1433,12 +1433,12 @@ first fails the gate, the regeneration follows, the second is green).
 
 ## 5. Documentation status
 
-Current documentation was reconciled through journal chapter 155 on 2026-12-07.
+Current documentation was reconciled through journal chapter 156 on 2026-12-09.
 Dates below distinguish that reconciliation from earlier rewrites; always check
 claims against the code rather than treating a historical audit as permanent validation:
 
-- **`README.md`** — **rewritten and verified 2026-08-15, synced through journal chapter 155 on
-  2026-12-07.** The canonical architecture doc, written in draco's own vocabulary rather than any
+- **`README.md`** — **rewritten and verified 2026-08-15, synced through journal chapter 156 on
+  2026-12-09.** The canonical architecture doc, written in draco's own vocabulary rather than any
   target's, with a *Language-specific residues* table recording every place a host term still leaks.
 - **`GETTING_STARTED_TARGET_*.md`** — **rewritten 2026-08-17**, one guide per target:
   `SCALA` (realized), `HASKELL` and `TYPESCRIPT` (stubs holding structure and open
@@ -1487,7 +1487,8 @@ claims against the code rather than treating a historical audit as permanent val
   After it, documentation only: the dependency's build rehearsed by Dev in a fresh GitHub clone (jar identical by entry list) and its steps in the Scala guide (record `git-record-2026-12-07-1050`; committed by Dev as 9fb859f, pushed).
   After it, documentation only: journal chapters 153–155 (record `git-record-2026-12-07-1103`; committed by Dev as 7b3c63f on 2026-12-08, pushed).
   After it: the build version set to `0.1.0-beta.1-SNAPSHOT` (record `git-record-2026-12-08-1303`; `build.sbt`, README, the Scala guide; direct run 1361 green; Dev's gate 1361 green and `sbt package` naming the jar as stated on 2026-12-09; committed by Dev as 05a3717, pushed).
-  After it: the packaged jar's manifest names its commit, `Draco-Commit` (record `git-record-2026-12-09-1037`; `build.sbt`, the Scala guide; direct run 1361 green; Dev's gate 1361 green and the manifest line present on 2026-12-09; commit pending).
+  After it: the packaged jar's manifest names its commit, `Draco-Commit` (record `git-record-2026-12-09-1037`; `build.sbt`, the Scala guide; direct run 1361 green; Dev's gate 1361 green and the manifest line present on 2026-12-09; committed by Dev as 31b773a, pushed; a package run on the clean tree then showed the line equal to HEAD).
+  After it, documentation only: journal chapter 156 (record `git-record-2026-12-09-1147`; commit pending).
   Before it, 2026-11-10 after the single type-form renderer (record `git-record-2026-11-10-1714`, committed by Dev as e8dbd11 after his gate of 1200 green, pushed): the emitter's string-era type
   respelling removed, sentient Path authored `Primal([Waypoint])`, `TypeLeafTest` asserting every type leaf is a name, #11 open.
   Before it, the same day, after the definition-backed assembly of the drake surface (record `git-record-2026-11-10-1527`):
@@ -1718,7 +1719,7 @@ older quotations when extending an already-journaled task, but preserve historic
 Prefer a new development task at a verified increment boundary after the handoff is
 current, not solely because compaction occurred. No task is created automatically.
 
-<!-- draco-docs-synced-through: chapter 155 -->
+<!-- draco-docs-synced-through: chapter 156 -->
 
 **Role presence increment (2026-10-22, Codex; Dev verified 857 / 61).** Dev accepted Presence-typed
 rule/actor slots and their field-level encoding. Absent omits the key; Present writes its
@@ -3366,3 +3367,21 @@ and the manifest. Dev's full gate on 2026-12-09: 1361 tests, zero failed, cancel
 `git-record-2026-12-09-1037`. NOT CHANGED, none accepted: `logback-classic`'s scope; the release itself. The journal is current
 through chapter 155; uncovered is what follows Dev's acceptance of that update. EgoActor and scripts/inspect-type.scala observed
 only; activation and .dcon deferred; PON suspended; #11 paused.
+
+**The journal is current through chapter 156 (2026-12-09, Claude Code; Dev answered "Accepted, build it").** After 31b773a (the
+commit in the manifest; committed and pushed by Dev on 2026-12-09, 05a3717..31b773a) Dev ran `sbt package` on the clean tree: the
+manifest read `Draco-Commit: 31b773a6c8c41cd8a5e3decd3e709a14a8a73715`, equal to HEAD with no `-dirty` — so sbt repackages when
+only the commit changes, the one point the record of 31b773a left to show. The session, compacted once since chapter 155, then
+recommended the journal. Chapter 156 covers the range from the open turn of chapter 155 through Dev's acceptance of this update,
+from the original record of session `4589052c-…`: 17 records, 9 Dev-side (5 assertive, 4 responsive) and 8 final replies, 8
+completed exchanges, the acceptance itself the open turn, one compaction boundary with originals on both sides, every record
+matched on uuid, timestamp and text hash; one extract and audit under `draco-dev-journal/sources/`
+(`claude-2026-12-07-to-09-session-continued`). Three commits are covered: 7b3c63f, 05a3717, 31b773a. Nothing in the range
+describes the CUI message domains. The markers advance to chapter 156: the chapter's Status was read against this file and README,
+whose dated paragraphs already carry both increments. ONE THING the originals show: the compaction summary said the closing
+message for the previous journal update was unwritten, while the original record holds it — why a summary is never quoted.
+Documentation only (record `git-record-2026-12-09-1147`): no build, source, test or workflow change, no sbt, no tracker action;
+the baseline stays 1361 / 98. Uncovered is what follows that acceptance. THE DEPENDENCY THREAD has nothing further recommended:
+the jar carries `draco/` only, its libraries are listed, it is built in a clone, its name carries the pre-release version and its
+manifest names its commit. Open, none accepted, both Dev's to call: the release itself; `logback-classic`'s scope. EgoActor and
+scripts/inspect-type.scala observed only; activation and .dcon deferred; PON suspended; #11 paused.
