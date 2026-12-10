@@ -2,7 +2,7 @@ type Symbols
   globals
     fix spaced (Text -> Boolean) \text -> text.exists(\c -> c.isWhitespace)
     fix operand (Text -> Text) \text -> guard(spaced(text)).ifThenElse("(" ++ text ++ ")", text)
-    fix spellings [(Text, [Text] -> Text)] [("join", \args -> operand(args(1)) ++ ".mkString(" ++ args(0) ++ ")"), ("presence", \args -> "(" ++ args(0) ++ " match { case Some(v) => draco.drake.Present(v); case None => draco.drake.Absent() })"), ("progression", \args -> "LazyList.from(" ++ args(0) ++ ", " ++ args(1) ++ ")"), ("cons", \args -> "LazyList.cons(" ++ args(0) ++ ", LazyList.from(" ++ args(1) ++ "))"), ("add", \args -> args(0) ++ " += " ++ args(1)), ("guard", \args -> "(if (" ++ args(0) ++ ") draco.drake.Present[Unit](()) else draco.drake.Absent[Unit]())")]
+    fix spellings [(Text, [Text] -> Text)] [("join", \args -> operand(args(1)) ++ ".mkString(" ++ args(0) ++ ")"), ("presence", \args -> "(" ++ args(0) ++ " match { case Some(v) => draco.drake.Present(v); case None => draco.drake.Absent() })"), ("progression", \args -> "LazyList.from(" ++ args(0) ++ ", " ++ args(1) ++ ")"), ("cons", \args -> "LazyList.cons(" ++ args(0) ++ ", LazyList.from(" ++ args(1) ++ "))"), ("add", \args -> args(0) ++ " += " ++ args(1)), ("guard", \args -> "(if (" ++ args(0) ++ ") draco.drake.Present[Unit](()) else draco.drake.Absent[Unit]())"), ("empty", \args -> "scala.collection.mutable.ArrayBuffer()")]
     fix table {Text, [Text] -> Text} spellings.toMap
 uses [
   draco drake Text

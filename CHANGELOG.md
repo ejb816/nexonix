@@ -18,6 +18,12 @@ the block below.
 
 ## [Unreleased]
 
+- `draco.ProblemsOf`: the judgment of a whole ontology as a definition. `ProblemsOf.problems(ontology)` fires the six core
+  rules (Completeness, SelfDeclaration, DerivationResolvable, Uniqueness, FactDisjointness, CollectProblems) in a session
+  of its own over the ontology's domains, every definition and the ontology, and returns the Problems; none is acceptance.
+  Its Scala is generated from the trio. `scalatarget.Symbols` gains a seventh declared name, `empty` (a new, empty `+`
+  collection; Scala `scala.collection.mutable.ArrayBuffer()`), so the definition spells no `scala.` name. The Scala guide
+  §5 replaces its hand-written session with the one call.
 - Consumer rehearsal of ontology validation (documentation only): a stand-in consumer's domains loaded beside Draco's
   from the thin jar and judged by the six core rules — quiet when clean, five planted faults each refused by name. The
   Scala guide §5 carries the steps and the refusals. No source, definition, test or build change.

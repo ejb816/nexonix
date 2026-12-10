@@ -271,6 +271,17 @@
                   ]
                 }
               ]
+            },
+            {
+              "(,)": [
+                "\"empty\"",
+                {
+                  "\\": [
+                    "args",
+                    "\"scala.collection.mutable.ArrayBuffer()\""
+                  ]
+                }
+              ]
             }
           ]
         }

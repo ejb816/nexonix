@@ -205,6 +205,10 @@ EXPRESSIONS  (value expressions — normative JSON tree vs drake surface)
     add <xs> <x>       IN-PLACE add to a `+` collection (2026-09-20) — `add(received, emission)`. ScalaTarget:
                        `xs += x`, the same call on a Buffer and a mutable Set. Not `append`, which is
                        Haskell's `++`, concatenation, and not in place.
+    empty              a NEW, empty `+` collection (2026-12-10) — `fix found [Problem]+ empty()`, the
+                       collection `add` then fills; its element type is the slot's. ScalaTarget:
+                       `scala.collection.mutable.ArrayBuffer()`. Declared so that a definition outside the
+                       Scala domains spells no `scala.` name (Dev, 2026-12-10).
     join  <sep> <xs>   Haskell's intercalate, separator FIRST — `join(" ", _package)`; a compound xs (a `++`
                        run) is parenthesized by the ScalaTarget: `(namePackage ++ Seq(name)).mkString(".")`;
                        ScalaTarget renders xs.mkString(sep). Chosen over `intercalate` (obscure) and

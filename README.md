@@ -351,8 +351,8 @@ remain unsupported.
 `DomainLineOf` and `DomainLine` are retained as
 compatibility helpers, not the complete domain-aspect API. `GenScala` holds two members since 2026-11-29 — `TypeSpellingOf`, the Scala spelling of a type form, and `ValueSpellingOf`, the Scala spelling of a value tree with the minimal parentheses, both deriving `scalatarget.Spelling` — and nothing else yet;
 the two tables that expression renderer reads are definitions of the target since the same day
-(`scalatarget.Precedence`, the fourteen infix operators with Scala's level for each, and `scalatarget.Symbols`, the six
-declared names with their Scala spellings),
+(`scalatarget.Precedence`, the fourteen infix operators with Scala's level for each, and `scalatarget.Symbols`, the
+declared names with their Scala spellings — seven since 2026-12-10, `empty` the newest),
 and the six-way dispatch in `DracoGenerator` is its transform types, unwritten. `DrakeTarget` exists beside `Drake` so that what
 is learned targeting other languages can be turned on the definition language itself.
 

@@ -15,7 +15,41 @@ and November 4 checkpoints below, which stay as written as the history of this h
 kept as written. Git records, commits and journal chapters retain their historical evidence. No
 destination session has been launched or messaged, and no private agent memory is required.
 
-## Current checkpoint — ontology validation rehearsed from a consumer against the thin jar (Claude Code, December 9, 2026; the Scala guide; documentation only; commit pending)
+## Current checkpoint — the ontology judgment as the definition `draco.ProblemsOf`, and no `scala.` name outside the Scala domains (Claude Code, December 10, 2026; direct run 1371 / 100; Dev's gate 1371 green and `sbt package` listing clean on December 10; commit pending)
+
+Same session as the checkpoints below, all committed and pushed by Dev (… 341f5e1, b33a47a: 341f5e1..b33a47a); the tree was
+clean before this increment. The standing situation: #11 paused, PON suspended, activation and .dcon deferred, the CUI
+message domains never described here; THE DEPENDENCY IS `sbt package` IN A CLONE, never a release artifact (Dev,
+December 7). Baseline 1371 / 99, Dev's gate of December 10. Build version `0.1.0-beta.1-SNAPSHOT`.
+
+- **How it was decided.** Recommended first as a hand-written `DomainBuilder.problems`. Dev: "Is there something we can do
+  within the type definition scope that would allow us to generate the Scala code you propose rather than write it
+  directly?" — withdrawn for a definition. Dev: "I would suggest that any referenced type name that contains the term
+  "scala", should be a definition in the GenScala (or is it ScalaGen?) domain." — read as: no definition outside the Scala
+  domains spells a `scala.…` name; placed in `scalatarget.Symbols` rather than `genscala`. Dev: "Accepted, build it".
+- **Built.** `scalatarget.Symbols` gains `empty` (seventh declared name; drake.dlt SYMBOLS). `draco.ProblemsOf`, one new
+  trio listed by Draco: `ProblemsOf.problems(ontology): [Problem]` fires the six core rules in a knowledge and session of
+  its own. All Scala generated; no engine change. `ProblemsOfTest` (5) is the 99th suite; SymbolsTest restated.
+- **Evidence.** `DrakeCLI check` drift 0 over main and mods; three trios stable. Direct run 1371 tests / 100 suites
+  including discovery, green on its first run; parse scope 138 + 73, surface losses 0 across 211 types, GenDrake 136 of
+  136, host text 21 leaves in the 11 seams and 0 outside; every other headline as before but for corpus counts. The
+  stand-in consumer rerun through `ProblemsOf.problems` on a hand-built jar of the changed classes: same results as
+  December 9.
+- **Written.** The Scala guide §5 (the one call), README (seven symbols), CHANGELOG, DRACO.md. Record
+  `git-record-2026-12-10-1515`, which folds b33a47a.
+- **Dev's gate, December 10.** 1371 tests, zero failed, canceled, ignored or pending, every headline identical to the
+  direct run; `sbt package`: 840 entries under `draco/`, four of them ProblemsOf's, 0 outside. DRACO.md §1 carries the
+  baseline.
+- **Open, none accepted.** The four existing `scala.collection.mutable.ArrayBuffer()` sites (Editor, Initialization) onto
+  `empty()`; six other `scala.` spellings in five definitions, each a seam decision; `ActivationMode.CONTINUOUS`; the
+  Editor calling ProblemsOf; Dev's larger question — how dreams should serve AI-assisted users now that drake is the
+  authoring path — raised on December 10 and not yet discussed. Also still Dev's to call: the release,
+  `logback-classic`'s scope, a tracker comment on #11's pause.
+- **Journal coverage.** Current through chapter 156. Uncovered: what follows source line 2542 of session `4589052c-…`,
+  the rehearsal increment and this one included.
+- **Not refreshed.** `DEVELOPMENT_RESUME_PROMPT.md`.
+
+## Previous checkpoint — ontology validation rehearsed from a consumer against the thin jar (Claude Code, December 9, 2026; the Scala guide; documentation only; committed by Dev as b33a47a, pushed)
 
 Same session as the checkpoints below, all committed and pushed by Dev (… 31b773a, 341f5e1: 31b773a..341f5e1); the tree was
 clean before this update. The standing situation: #11 paused, PON suspended, activation and .dcon deferred, the CUI

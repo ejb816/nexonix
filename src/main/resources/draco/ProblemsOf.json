@@ -1,0 +1,232 @@
+{
+  "typeName": {
+    "name": "ProblemsOf",
+    "namePackage": [
+      "draco"
+    ]
+  },
+  "uses": [
+    {
+      "name": "Knowledge",
+      "namePackage": [
+        "draco",
+        "rete"
+      ]
+    },
+    {
+      "name": "StatefulSession",
+      "namePackage": [
+        "draco",
+        "rete"
+      ]
+    }
+  ],
+  "dracoAspect": {
+    "globalElements": [
+      {
+        "kind": "Dynamic",
+        "name": "problems",
+        "valueType": {
+          "[]": [
+            "Problem"
+          ]
+        },
+        "parameters": [
+          {
+            "kind": "Parameter",
+            "name": "ontology",
+            "valueType": "DomainOntology"
+          }
+        ],
+        "body": [
+          {
+            "kind": "Fixed",
+            "name": "rules",
+            "valueType": "Knowledge",
+            "value": {
+              "()": [
+                "Rule.knowledgeService.newKnowledge",
+                "\"ProblemsOf\""
+              ]
+            }
+          },
+          {
+            "kind": "Monadic",
+            "value": {
+              "()": [
+                "Completeness.ruleType.pattern",
+                "rules"
+              ]
+            }
+          },
+          {
+            "kind": "Monadic",
+            "value": {
+              "()": [
+                "SelfDeclaration.ruleType.pattern",
+                "rules"
+              ]
+            }
+          },
+          {
+            "kind": "Monadic",
+            "value": {
+              "()": [
+                "DerivationResolvable.ruleType.pattern",
+                "rules"
+              ]
+            }
+          },
+          {
+            "kind": "Monadic",
+            "value": {
+              "()": [
+                "Uniqueness.ruleType.pattern",
+                "rules"
+              ]
+            }
+          },
+          {
+            "kind": "Monadic",
+            "value": {
+              "()": [
+                "FactDisjointness.ruleType.pattern",
+                "rules"
+              ]
+            }
+          },
+          {
+            "kind": "Monadic",
+            "value": {
+              "()": [
+                "CollectProblems.ruleType.pattern",
+                "rules"
+              ]
+            }
+          },
+          {
+            "kind": "Fixed",
+            "name": "definitions",
+            "valueType": {
+              "[]": [
+                "TypeDefinition"
+              ]
+            },
+            "value": {
+              "()": [
+                "ontology.keys.toSeq.flatMap",
+                {
+                  "\\": [
+                    "domain",
+                    {
+                      "()": [
+                        "domain.typeDictionary.elementTypes.prepended",
+                        "domain.typeDefinition"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "kind": "Fixed",
+            "name": "found",
+            "valueType": {
+              "[]+": [
+                "Problem"
+              ]
+            },
+            "value": {
+              "()": [
+                "empty"
+              ]
+            }
+          },
+          {
+            "kind": "Fixed",
+            "name": "session",
+            "valueType": "StatefulSession",
+            "value": {
+              "()": [
+                "rules.newStatefulSession",
+                "org.evrete.api.ActivationMode.CONTINUOUS"
+              ]
+            }
+          },
+          {
+            "kind": "Monadic",
+            "value": {
+              "()": [
+                "session.set",
+                "\"problems\"",
+                "found"
+              ]
+            }
+          },
+          {
+            "kind": "Monadic",
+            "value": {
+              "()": [
+                "session.insert",
+                "ontology.keys.toSeq: _*"
+              ]
+            }
+          },
+          {
+            "kind": "Monadic",
+            "value": {
+              "()": [
+                "session.insert",
+                "definitions.toSeq: _*"
+              ]
+            }
+          },
+          {
+            "kind": "Monadic",
+            "value": {
+              "()": [
+                "session.insert",
+                "Seq(ontology): _*"
+              ]
+            }
+          },
+          {
+            "kind": "Monadic",
+            "value": {
+              "()": [
+                "session.fire"
+              ]
+            }
+          },
+          {
+            "kind": "Monadic",
+            "value": {
+              "()": [
+                "session.close"
+              ]
+            }
+          },
+          {
+            "kind": "Fixed",
+            "name": "value",
+            "valueType": {
+              "[]": [
+                "Problem"
+              ]
+            },
+            "value": "found.toSeq"
+          }
+        ]
+      }
+    ]
+  },
+  "domainAspect": {
+    "typeName": {
+      "name": "Draco",
+      "namePackage": [
+        "draco"
+      ]
+    }
+  }
+}

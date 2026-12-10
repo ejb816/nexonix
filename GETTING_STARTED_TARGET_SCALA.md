@@ -299,27 +299,22 @@ Three rules a consumer meets:
   holds is refused as defined at two roots. The jar occupies `draco` alone.
 
 **Validating a consumer ontology.** The loaded ontology is judged by Draco's six core rules, fired in
-one session over its domains, every definition and the ontology itself — what the dreams Editor does per
-request, written out, since the jar offers no single operation for it:
+one session over its domains, every definition and the ontology itself. Since 2026-12-10 that judgment is
+one call, the definition `draco.ProblemsOf`:
 
 ```text
-val ontology    = DomainBuilder.load(DomainBuilder.canonical ++ own, HostBindings.vocabulary)
-val domains     = ontology.keys.toSeq
-val definitions = domains.flatMap(d => d.typeDictionary.elementTypes.prepended(d.typeDefinition))
-val rules       = Rule.knowledgeService.newKnowledge("Validation")
-Completeness.ruleType.pattern(rules);         SelfDeclaration.ruleType.pattern(rules)
-DerivationResolvable.ruleType.pattern(rules); Uniqueness.ruleType.pattern(rules)
-FactDisjointness.ruleType.pattern(rules);     CollectProblems.ruleType.pattern(rules)
-val problems    = scala.collection.mutable.ArrayBuffer.empty[Problem]
-val session     = rules.newStatefulSession(org.evrete.api.ActivationMode.CONTINUOUS)
-session.set("problems", problems)
-session.insert(domains: _*); session.insert(definitions: _*); session.insert(Seq(ontology): _*)
-session.fire(); session.close()                // problems.isEmpty is acceptance
+val ontology = DomainBuilder.load(DomainBuilder.canonical ++ own, HostBindings.vocabulary)
+val problems = ProblemsOf.problems(ontology)     // Seq[Problem]; empty is acceptance
 ```
+
+Each `Problem` carries a `subject` (the TypeName it is about) and a `message`. Every call builds a knowledge
+and a session of its own and closes the session; the ontology is not changed. (`DomainBuilder.validate` is
+the older check of ONE domain against the classpath, not this judgment.)
 
 Rehearsed on 2026-12-09 with a stand-in of three domains (an inbound and an outbound message domain and a
 transform domain between them, two rules) against the jar built at `31b773a` and the libraries of the
-table above, no others: 21 domains, 169 definitions, no problems. Five planted faults, each refused by name:
+table above, no others, the session then written by hand: 21 domains, 169 definitions, no problems; rerun
+on 2026-12-10 through `ProblemsOf.problems` with the same results. Five planted faults, each refused by name:
 
 | fault | refused by | what it says |
 |---|---|---|

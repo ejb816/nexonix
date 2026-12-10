@@ -1,0 +1,58 @@
+The judgment of a whole ontology is the definition draco.ProblemsOf, and its Scala is generated
+
+Owning issue: none fits; surfaced in conversation, none filed. Not GitHub #11 work (paused).
+
+WHY. The consumer rehearsal of December 9 (b33a47a) showed that a project holding DRACO as a binary dependency can load
+its ontology in one call and must then write the validation session by hand: only the dreams Editor's actor fires the six
+core rules. The first recommendation was a hand-written DomainBuilder.problems in mods. Dev asked whether the Scala could
+be generated from a type definition instead of written directly; it can, and the hand-written form was withdrawn. Dev then
+suggested that any referenced type name containing "scala" should be a definition in the GenScala domain. Read back and
+accepted ("Accepted, build it") as: no definition outside the Scala domains spells a scala.… name, the Scala spelling
+living in scalatarget.Symbols, the target's vocabulary, rather than in genscala, which holds transforms.
+
+BUILT.
+- scalatarget.Symbols gains a seventh declared name, `empty`: a new, empty `+` collection, spelled for Scala as
+  scala.collection.mutable.ArrayBuffer(). drake.dlt SYMBOLS declares it.
+- draco.ProblemsOf, one new trio listed by Draco: the global `dyn problems [Problem]` over `par ontology DomainOntology`
+  builds a knowledge of its own, registers Completeness, SelfDeclaration, DerivationResolvable, Uniqueness,
+  FactDisjointness and CollectProblems, inserts the ontology's domains, every definition and the ontology into a fresh
+  session, fires, closes and returns the Problems. None is acceptance. Its one mutable collection is `empty()`.
+- JSON is DrakeCLI parse of each surface, Scala is GeneratorCLI generate of each JSON; Symbols was compiled before
+  ProblemsOf was generated (DRACO.md §6). No engine change.
+- ProblemsOfTest (5), the 99th suite; SymbolsTest restated for seven rows.
+- The Scala guide §5 replaces its hand-written session with the one call; README, CHANGELOG, DRACO.md and the handoff
+  updated, b33a47a folded in.
+
+EVIDENCE.
+- DrakeCLI check: surface drift 0, json drift 0 over main and over mods. Regeneration of the three trios: stable.
+- The three points flagged unprobed at the recommendation held on the first generation: a bodied global dyn on a plain
+  type, rule registration inside a method body, HostTextTest (21 leaves in the 11 named seams, 0 outside).
+- Direct run of every discovered suite on compiled classes with current main, mods and test resources on the loader
+  roots: 1371 tests / 100 suites including discovery, zero failed, canceled, ignored, pending or aborted, green on its
+  first run. Headlines: parse scope 138 draco + 73 mods, 0 held back; surface losses 0 across 211 types; GenDrake 136 of
+  136; aspect probes 138 complete; example gate 48 match / 0 differ; scenario 23 clean; PON 42 and 7 as suspended; the
+  rete finding categorical. The ten new tests are ProblemsOfTest's five and the new type's five per-type gates.
+- The stand-in consumer of December 9 rerun against a jar built by hand from the changed classes, its driver now
+  ProblemsOf.problems(DomainBuilder.load(...)): clean, 0 problems; a dangling parent refused by the loader; an
+  unauthored member by Completeness; a doubly owned member by Uniqueness, twice; related fact types by
+  FactDisjointness. As on December 9.
+- sbt was not run by the agent. Dev's gate: the full sbt test, then sbt package. Expected baseline 1371 tests / 99
+  suites; the packaged jar is expected to gain the definition's entries.
+
+NOT CHANGED, AND LEFT OPEN (none accepted).
+- Ten scala.… spellings in seven other definitions: ArrayBuffer four times (Editor, Initialization), scala.io.Source
+  four times (CLI, SourceContent, TypeLoader), scala.util.Try (DefinitionPath), NonFatal (TransformBinding).
+- org.evrete.api.ActivationMode.CONTINUOUS, which ProblemsOf names as Draco and Editor do.
+- The Editor still carries its own session; DomainBuilder.validate, the six rules and Uniqueness's once-per-owner
+  repeat are untouched.
+- Dev's larger question of December 10, how dreams should serve AI-assisted users now that drake is the authoring
+  path, is not yet discussed.
+
+GATE RESULT (added before the commit). Dev's full sbt test on 2026-12-10: 1371 tests succeeded, zero failed, canceled,
+ignored or pending, green on its first run, every headline identical to the direct run (parse scope 138 + 73, surface
+losses 0 across 211 types, GenDrake 136 of 136, host text 21 leaves of 3754 in the 11 named seams and 0 outside, example
+gate 48 / 0, scenario 23 clean, PON 42 and 7, the rete finding categorical). Dev's sbt package the same day: 840 entries
+under draco/ (836 and the new definition's four), 0 outside draco/ and META-INF/. The agent had predicted 842, a miscount.
+The baseline is 1371 tests / 99 suites; DRACO.md §1 carries it.
+
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>

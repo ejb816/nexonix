@@ -47,6 +47,7 @@ domain draco Draco
     Pattern
     Primal
     Problem
+    ProblemsOf
     REPL
     Rule
     RuleAspect

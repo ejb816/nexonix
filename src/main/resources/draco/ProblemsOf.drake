@@ -1,0 +1,29 @@
+type ProblemsOf
+  globals
+    dyn problems [Problem] [
+      parameters
+        par ontology DomainOntology
+      body
+        fix rules Knowledge Rule.knowledgeService.newKnowledge("ProblemsOf")
+        mon Completeness.ruleType.pattern(rules)
+        mon SelfDeclaration.ruleType.pattern(rules)
+        mon DerivationResolvable.ruleType.pattern(rules)
+        mon Uniqueness.ruleType.pattern(rules)
+        mon FactDisjointness.ruleType.pattern(rules)
+        mon CollectProblems.ruleType.pattern(rules)
+        fix definitions [TypeDefinition] ontology.keys.toSeq.flatMap(\domain -> domain.typeDictionary.elementTypes.prepended(domain.typeDefinition))
+        fix found [Problem]+ empty()
+        fix session StatefulSession rules.newStatefulSession(org.evrete.api.ActivationMode.CONTINUOUS)
+        mon session.set("problems", found)
+        mon session.insert(ontology.keys.toSeq: _*)
+        mon session.insert(definitions.toSeq: _*)
+        mon session.insert(Seq(ontology): _*)
+        mon session.fire()
+        mon session.close()
+        fix value [Problem] found.toSeq
+    ]
+uses [
+  draco rete Knowledge
+  draco rete StatefulSession
+]
+domain draco Draco

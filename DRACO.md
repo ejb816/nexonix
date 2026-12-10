@@ -64,7 +64,10 @@ real defects in one August session were caught only by reading a headline that m
 new corpus data quietly adding to a known tail. See GitHub #62 for the enforced non-PON gates and the suspended remainder. A green
 suite does not mean nothing regressed.
 
-**The baselines, originating at `87a2bb9` (2026-08-31).** The current baseline is **1361 tests / 98 suites**, verified by Dev on 2026-12-07 (record
+**The baselines, originating at `87a2bb9` (2026-08-31).** The current baseline is **1371 tests / 99 suites**, verified by Dev on 2026-12-10 (record
+`git-record-2026-12-10-1515`): `draco.ProblemsOf`, the judgment of a whole ontology as a definition, and `empty`, the seventh declared name of `scalatarget.Symbols`; ten tests added
+(ProblemsOfTest's five, the 99th suite, and the five per-type gates of the one new corpus type); parse scope 138 + 73, surface losses 0 across 211 types, 138 aspect sections, GenDrake 136 of 136,
+no new grep line; its direct run 1371 / 100 including discovery, green on its first run. First full Dev gate green. Before it: **1361 tests / 98 suites**, verified by Dev on 2026-12-07 (record
 `git-record-2026-12-07-0857`): the empty `TestRete` was deleted with the older `org.nexonix` sources it named, one test and one suite fewer, every headline unchanged.
 Before it, Dev's full gate on 2026-12-02 for `DomainBuilder.canonical`
 (record `git-record-2026-12-02-0934`; no test added, every headline unchanged), passed the same 1362 tests. The last verified full-suite baseline is
@@ -1489,7 +1492,8 @@ claims against the code rather than treating a historical audit as permanent val
   After it: the build version set to `0.1.0-beta.1-SNAPSHOT` (record `git-record-2026-12-08-1303`; `build.sbt`, README, the Scala guide; direct run 1361 green; Dev's gate 1361 green and `sbt package` naming the jar as stated on 2026-12-09; committed by Dev as 05a3717, pushed).
   After it: the packaged jar's manifest names its commit, `Draco-Commit` (record `git-record-2026-12-09-1037`; `build.sbt`, the Scala guide; direct run 1361 green; Dev's gate 1361 green and the manifest line present on 2026-12-09; committed by Dev as 31b773a, pushed; a package run on the clean tree then showed the line equal to HEAD).
   After it, documentation only: journal chapter 156 (record `git-record-2026-12-09-1147`; committed by Dev as 341f5e1, pushed).
-  After it, documentation only: ontology validation rehearsed from a stand-in consumer against the clone-built jar, its steps and refusals in the Scala guide (record `git-record-2026-12-09-1919`; no sbt gate asked for; commit pending).
+  After it, documentation only: ontology validation rehearsed from a stand-in consumer against the clone-built jar, its steps and refusals in the Scala guide (record `git-record-2026-12-09-1919`; no sbt gate asked for; committed by Dev as b33a47a, pushed).
+  After it: the judgment of a whole ontology as the definition `draco.ProblemsOf`, and `empty` the seventh declared name of `scalatarget.Symbols` (record `git-record-2026-12-10-1515`; direct run 1371 green; Dev's gate 1371 green and `sbt package` listing clean on 2026-12-10; commit pending).
   Before it, 2026-11-10 after the single type-form renderer (record `git-record-2026-11-10-1714`, committed by Dev as e8dbd11 after his gate of 1200 green, pushed): the emitter's string-era type
   respelling removed, sentient Path authored `Primal([Waypoint])`, `TypeLeafTest` asserting every type leaf is a name, #11 open.
   Before it, the same day, after the definition-backed assembly of the drake surface (record `git-record-2026-11-10-1527`):
@@ -3415,3 +3419,42 @@ no parameterized type, no codec payload; the driver is temporary, in the session
 guide carries. NOT CHANGED, none accepted: a validation operation in `DomainBuilder`; the release itself; `logback-classic`'s
 scope. The journal is current through chapter 156; uncovered is what follows Dev's acceptance of that update. EgoActor and
 scripts/inspect-type.scala observed only; activation and .dcon deferred; PON suspended; #11 paused.
+
+**The judgment of a whole ontology is a definition: `draco.ProblemsOf`; a definition outside the Scala domains spells no
+`scala.` name (2026-12-10, Claude Code; no owning issue, surfaced in conversation, none filed).** The next related point after
+b33a47a (the validation rehearsal; committed and pushed by Dev on 2026-12-10, 341f5e1..b33a47a), whose record had observed that
+the jar offers no single operation for the six-rule judgment. THE RECOMMENDATION CHANGED TWICE on Dev's words. First recommended:
+a hand-written `DomainBuilder.problems(ontology)` in mods. Dev asked: "Is there something we can do within the type definition
+scope that would allow us to generate the Scala code you propose rather than write it directly?" — and the hand-written form was
+withdrawn for a definition, the Editor's `dyn judge` global of 2026-10-14 (f4336a4) being the precedent. Dev then said: "I would
+suggest that any referenced type name that contains the term "scala", should be a definition in the GenScala (or is it ScalaGen?)
+domain." Read back as: no definition outside the Scala domains spells a `scala.…` name; the Scala spelling belongs to a Scala
+domain's definition — recommended in `scalatarget.Symbols` (target vocabulary) rather than `genscala` (transforms), and Dev
+accepted "Accepted, build it". BUILT, nothing written by hand but the surfaces and the tests: `scalatarget.Symbols` gains a
+seventh row, `empty` — a new, empty `+` collection, Scala `scala.collection.mutable.ArrayBuffer()` — declared in drake.dlt
+SYMBOLS; `draco.ProblemsOf`, one new trio listed by Draco, carries the one global `dyn problems [Problem]` with `par ontology
+DomainOntology`: a knowledge of its own, the six registrations (`Completeness.ruleType.pattern(rules)` … `CollectProblems`), the
+definitions of every domain, `fix found [Problem]+ empty()`, a CONTINUOUS session with `problems` set, the domains, definitions
+and ontology inserted, fired, closed, `found.toSeq` returned. JSON is `DrakeCLI parse` of each surface and Scala `GeneratorCLI
+generate` of each JSON, the §6 order followed (Symbols compiled before ProblemsOf was generated), all three trios stable;
+`DrakeCLI check` reads drift 0 over main and mods. THE THREE POINTS flagged unprobed all held on the first generation: a bodied
+global `dyn` on a plain type keeps its effect lines in order; rule registration works inside a method body; HostTextTest passes
+(21 leaves in the 11 named seams, 0 outside). No engine change. WHAT THE RULE DOES NOT YET COVER, measured and left: ten `scala.…`
+spellings in seven other definitions (ArrayBuffer 4 in Editor and Initialization; `scala.io.Source` 4 in CLI, SourceContent,
+TypeLoader; `scala.util.Try` in DefinitionPath; `NonFatal` in TransformBinding), and `org.evrete.api.ActivationMode.CONTINUOUS`,
+which ProblemsOf names as Draco and Editor do — Dev's rule says "scala". NOT CHANGED: the Editor, which still carries its own
+session; the six rules; `DomainBuilder.validate`; Uniqueness's once-per-owner repeat. `ProblemsOfTest` (5) is the 99th suite: the
+trio and its scala-free surface; DRACO's eighteen domains loaded in two stages judged quiet, twice; an unauthored member and a
+dangling parent; a doubly owned member and related fact types; a domain that does not self-declare, the ontology unchanged.
+SymbolsTest restated for seven rows. One corpus type added: parse scope 138 + 73, surface losses 0 across 211 types, 138 aspect
+sections, GenDrake 136 of 136; no new grep line. Direct run: 1371 tests / 100 suites including discovery, zero failed, canceled,
+ignored, pending or aborted, green on its first run; the ten new tests are ProblemsOfTest's five and the five per-type gates;
+the tree afterwards held the intended changes only. THE CONSUMER REHEARSAL rerun against a jar of the changed classes, its
+driver now two lines (`ProblemsOf.problems(DomainBuilder.load(...))`): clean 0 problems, and the loader, Completeness,
+Uniqueness (twice) and FactDisjointness refusals exactly as on December 9. Dev's first full gate on 2026-12-10: 1371 tests, zero failed, canceled, ignored or pending, every headline identical to the
+direct run, green on its first run; Dev's `sbt package` the same day: 840 entries under `draco/` (836 and the definition's four),
+0 outside `draco/` and `META-INF/` — the agent had predicted 842, a miscount; the baseline is 1371 / 99 (§1). Record `git-record-2026-12-10-1515`. OPEN, none accepted: re-authoring the four existing `ArrayBuffer()` sites onto
+`empty()`; the other six `scala.` spellings, each a seam decision; the Editor calling ProblemsOf; and the larger question Dev
+raised, how dreams should serve AI-assisted users now that drake is the authoring path — not discussed yet. The journal is
+current through chapter 156. EgoActor and scripts/inspect-type.scala observed only; activation and .dcon deferred; PON
+suspended; #11 paused.
