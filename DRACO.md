@@ -1488,7 +1488,8 @@ claims against the code rather than treating a historical audit as permanent val
   After it, documentation only: journal chapters 153–155 (record `git-record-2026-12-07-1103`; committed by Dev as 7b3c63f on 2026-12-08, pushed).
   After it: the build version set to `0.1.0-beta.1-SNAPSHOT` (record `git-record-2026-12-08-1303`; `build.sbt`, README, the Scala guide; direct run 1361 green; Dev's gate 1361 green and `sbt package` naming the jar as stated on 2026-12-09; committed by Dev as 05a3717, pushed).
   After it: the packaged jar's manifest names its commit, `Draco-Commit` (record `git-record-2026-12-09-1037`; `build.sbt`, the Scala guide; direct run 1361 green; Dev's gate 1361 green and the manifest line present on 2026-12-09; committed by Dev as 31b773a, pushed; a package run on the clean tree then showed the line equal to HEAD).
-  After it, documentation only: journal chapter 156 (record `git-record-2026-12-09-1147`; commit pending).
+  After it, documentation only: journal chapter 156 (record `git-record-2026-12-09-1147`; committed by Dev as 341f5e1, pushed).
+  After it, documentation only: ontology validation rehearsed from a stand-in consumer against the clone-built jar, its steps and refusals in the Scala guide (record `git-record-2026-12-09-1919`; no sbt gate asked for; commit pending).
   Before it, 2026-11-10 after the single type-form renderer (record `git-record-2026-11-10-1714`, committed by Dev as e8dbd11 after his gate of 1200 green, pushed): the emitter's string-era type
   respelling removed, sentient Path authored `Primal([Waypoint])`, `TypeLeafTest` asserting every type leaf is a name, #11 open.
   Before it, the same day, after the definition-backed assembly of the drake surface (record `git-record-2026-11-10-1527`):
@@ -3384,4 +3385,33 @@ Documentation only (record `git-record-2026-12-09-1147`): no build, source, test
 the baseline stays 1361 / 98. Uncovered is what follows that acceptance. THE DEPENDENCY THREAD has nothing further recommended:
 the jar carries `draco/` only, its libraries are listed, it is built in a clone, its name carries the pre-release version and its
 manifest names its commit. Open, none accepted, both Dev's to call: the release itself; `logback-classic`'s scope. EgoActor and
+scripts/inspect-type.scala observed only; activation and .dcon deferred; PON suspended; #11 paused.
+
+**Ontology validation is rehearsed from a consumer against the thin jar (2026-12-09, Claude Code; no owning issue, surfaced in
+conversation, none filed).** The next related point after 341f5e1 (journal chapter 156; committed and pushed by Dev on 2026-12-09,
+31b773a..341f5e1), and the one item the consumer rehearsal of December 2 had named as not yet rehearsed: the core rules over a
+`DomainOntology` composed from a consumer's domains. Dev accepted "Accepted, build it". THE REHEARSAL, outside the repository and
+with no sensitive content: a stand-in of three domains (`relay.inbound.Inbound` with two types, `relay.outbound.Outbound` with one,
+the transform domain `relay.transform.Relay` with source, target and two rules; 8 definitions), authored in drake and parsed with
+the jar's own `DrakeCLI` (`check` clean), against the thin jar of Dev's package run on the clean tree (`Draco-Commit` 31b773a) and
+the libraries of the Scala guide's table with their own transitive dependencies, no others; a 40-line driver compiled against the
+jar calls `DomainBuilder.load(DomainBuilder.canonical ++ own, HostBindings.vocabulary)`, registers Completeness, SelfDeclaration,
+DerivationResolvable, Uniqueness, FactDisjointness and CollectProblems in one knowledge and inserts the domains, every definition
+and the ontology, as the Editor does. RESULTS: clean — 21 domains, 169 definitions, 171 derivations, 0 problems, each consumer
+domain depending on Draco. Five planted faults, each in a copy of the stand-in, each refused by name: a parent nothing defines, by
+the LOADER (`Unknown type 'relay.outbound.Envelope' in the supplied ontology and bindings`), before any rule; a listed member with
+no definition, by Completeness; a second domain listing a member another owns, by Uniqueness; two rules of one domain declaring a
+type and its parent as facts, by FactDisjointness, naming the pair; a member whose cross-domain parent's domain is removed with
+`excluding`, by DerivationResolvable. NO GAP FOUND; nothing in the framework changed. THREE OBSERVATIONS, none acted on: through
+`load` a dangling parent never reaches DerivationResolvable, strict resolution refusing it first — the rule judges an ontology
+composed or changed afterwards; Uniqueness reports a duplicated identity once per owning domain, the definition being a fact in
+each owner's dictionary, so the same message appears twice; and the jar offers no single operation for this judgment — only the
+dreams Editor fires the six rules, so a consumer writes the session itself (about fifteen lines). A FOURTH, a consequence for a
+transform: an outbound type deriving from an inbound type is refused in the transform between them, whose rules declare both as
+facts. BUILT: `GETTING_STARTED_TARGET_SCALA.md` §5 gains "Validating a consumer ontology" (the steps, the five refusals, the two
+consequences). Documentation only (record `git-record-2026-12-09-1919`): no build, source, definition or test change, no sbt gate
+asked for; the baseline stays 1361 / 98. LIMITS: the stand-in is small and its types are plain records and two rules — no actor,
+no parameterized type, no codec payload; the driver is temporary, in the session scratchpad, and its essential lines are what the
+guide carries. NOT CHANGED, none accepted: a validation operation in `DomainBuilder`; the release itself; `logback-classic`'s
+scope. The journal is current through chapter 156; uncovered is what follows Dev's acceptance of that update. EgoActor and
 scripts/inspect-type.scala observed only; activation and .dcon deferred; PON suspended; #11 paused.

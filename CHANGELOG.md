@@ -18,6 +18,9 @@ the block below.
 
 ## [Unreleased]
 
+- Consumer rehearsal of ontology validation (documentation only): a stand-in consumer's domains loaded beside Draco's
+  from the thin jar and judged by the six core rules — quiet when clean, five planted faults each refused by name. The
+  Scala guide §5 carries the steps and the refusals. No source, definition, test or build change.
 - Journal chapter 156 (documentation only): the build version and the commit in the packaged jar's manifest, from the
   session's original record with an extract and audit; the clean-tree package run showing `Draco-Commit` equal to HEAD.
 - The packaged jar's manifest names the commit it was built from: a line `Draco-Commit:` with the full hash, `-dirty`

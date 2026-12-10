@@ -1,0 +1,57 @@
+Ontology validation is rehearsed from a stand-in consumer against the thin jar, and its steps are in the Scala guide
+
+OWNING ISSUE: none fits; no issue proposed or filed. This is not GitHub #11 work (#11 is open and PAUSED since
+2026-12-01). Nothing on the tracker was touched.
+
+WHY. After 341f5e1 (journal chapter 156; committed and pushed by Dev on 2026-12-09, 31b773a..341f5e1) the dependency
+thread had nothing further recommended, and one item of the December 2 consumer rehearsal stood as not yet rehearsed:
+the core rules over a `DomainOntology` composed from a consumer's domains. That rehearsal had taken a stand-in through
+parse, generation, compilation, `DomainBuilder.define` / `validate` and a run; the ontology-level judgment had been
+exercised only by this repository's tests and the dreams Editor. Dev accepted "Accepted, build it".
+
+THE REHEARSAL, by the agent, outside the repository, with no sensitive content. A stand-in of three domains:
+`relay.inbound.Inbound` (Reading, Degrees), `relay.outbound.Outbound` (Report) and the transform domain
+`relay.transform.Relay` (source Inbound, target Outbound; the rules ReadingToReport and ReportMade) — 8 definitions,
+authored in drake, their JSON `DrakeCLI parse` from the jar, `DrakeCLI check` drift 0. Classpath: the thin jar of Dev's
+package run on the clean tree (`Draco-Commit: 31b773a6c8c41cd8a5e3decd3e709a14a8a73715`) and the libraries of the
+Scala guide's table with their own transitive dependencies, no others (no logging backend, no test kit, no JeroMQ). A
+40-line driver compiled against the jar: `DomainBuilder.load(DomainBuilder.canonical ++ own, HostBindings.vocabulary)`,
+then Completeness, SelfDeclaration, DerivationResolvable, Uniqueness, FactDisjointness and CollectProblems registered in
+one knowledge, the domains, every definition and the ontology inserted, fired — the Editor's judgment, written out.
+
+RESULTS.
+- Clean: 21 domains, 169 definitions, 171 derivations; each consumer domain depends on draco.Draco; 0 problems.
+- A member deriving from a type nothing defines: refused by the LOADER before any rule,
+  `Unknown type 'relay.outbound.Envelope' in the supplied ontology and bindings`.
+- A listed member with no definition: Completeness, `member Receipt is declared but unauthored (no JSON on disk)`.
+- A second domain in the package listing Report: Uniqueness, `name relay.outbound.Report is owned by more than one
+  domain`, reported twice.
+- A type and its parent declared as facts by two rules of Relay: FactDisjointness, naming the domain and
+  `relay.inbound.Amended derives relay.inbound.Reading`.
+- Report deriving from relay.inbound.Reading, then Inbound removed with `excluding`: DerivationResolvable,
+  `member Report derives from a type the ontology does not define`. (Before the removal the same variant is refused by
+  FactDisjointness, the transform's rules declaring Reading and Report as facts.)
+No gap found; nothing in the framework changed.
+
+OBSERVED, none acted on.
+- Through `load` a dangling parent never reaches DerivationResolvable: strict resolution refuses it first. The rule
+  judges an ontology composed or changed afterwards.
+- Uniqueness reports a duplicated identity once per owning domain: the definition is a fact in each owner's dictionary.
+- The jar offers no single operation for the judgment; only the dreams Editor fires the six rules, so a consumer writes
+  the session itself.
+- An outbound type deriving from an inbound type is refused in the transform between them.
+
+WHAT.
+- GETTING_STARTED_TARGET_SCALA.md §5: "Validating a consumer ontology" — the steps, the five refusals, two consequences.
+- CHANGELOG.md, DRACO.md, DEVELOPMENT_HANDOFF.md: the entry, the dated paragraph and §5 line, the checkpoint; they also
+  fold 341f5e1.
+Documentation only: no build, source, definition, test or workflow change. No sbt gate was asked for; the baseline stays
+1361 tests / 98 suites.
+
+LIMITS. The stand-in is small: plain record types and two rules, no actor, no parameterized type, no codec payload. The
+generated Scala was not produced or run this time (December 2 covered that path). The driver and definitions are in the
+session scratchpad, temporary; the earlier rehearsal's files had been cleared from it, so the stand-in was authored anew.
+
+NOT CHANGED, none accepted: a validation operation in `DomainBuilder`; the release itself; `logback-classic`'s scope.
+
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>

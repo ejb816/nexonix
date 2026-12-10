@@ -15,7 +15,38 @@ and November 4 checkpoints below, which stay as written as the history of this h
 kept as written. Git records, commits and journal chapters retain their historical evidence. No
 destination session has been launched or messaged, and no private agent memory is required.
 
-## Current checkpoint — the journal is current through chapter 156 (Claude Code, December 9, 2026; documentation only; commit pending)
+## Current checkpoint — ontology validation rehearsed from a consumer against the thin jar (Claude Code, December 9, 2026; the Scala guide; documentation only; commit pending)
+
+Same session as the checkpoints below, all committed and pushed by Dev (… 31b773a, 341f5e1: 31b773a..341f5e1); the tree was
+clean before this update. The standing situation: #11 paused, PON suspended, activation and .dcon deferred, the CUI
+message domains never described here; THE DEPENDENCY IS `sbt package` IN A CLONE, never a release artifact (Dev,
+December 7). Baseline 1361 / 98. Build version `0.1.0-beta.1-SNAPSHOT`; the packaged jar's manifest carries `Draco-Commit`.
+
+- **Accepted.** Dev, December 9: "Accepted, build it", on rehearsing ontology-level validation from a stand-in consumer
+  against the clone-built thin jar.
+- **The rehearsal.** A non-sensitive stand-in (`relay.inbound.Inbound`, `relay.outbound.Outbound`, the transform domain
+  `relay.transform.Relay`; 8 definitions, two rules), authored outside the repository, parsed with the jar's `DrakeCLI`,
+  loaded with `DomainBuilder.load(DomainBuilder.canonical ++ own, HostBindings.vocabulary)` and judged by the six core
+  rules in one session, on the jar at `Draco-Commit` 31b773a and the guide's library table alone. Clean: 21 domains, 169
+  definitions, 0 problems. Five planted faults, each refused by name: a parent nothing defines (the loader, before any
+  rule), an unauthored member (Completeness), a doubly owned member (Uniqueness), related fact types (FactDisjointness),
+  a member orphaned by `excluding` (DerivationResolvable).
+- **No gap found; nothing in the framework changed.** Observed, not acted on: `load` refuses a dangling parent before
+  DerivationResolvable can; Uniqueness says the same thing once per owning domain; the jar has no single operation for
+  the judgment, so a consumer writes the session itself; an outbound type deriving from an inbound type is refused in
+  the transform between them.
+- **Written.** `GETTING_STARTED_TARGET_SCALA.md` §5 "Validating a consumer ontology"; CHANGELOG, DRACO.md. Record
+  `git-record-2026-12-09-1919`. No sbt gate asked for.
+- **Where it lives.** The session scratchpad (`…/scratchpad/ontology`), temporary; the earlier rehearsal's files were
+  already cleared from the scratchpad by the system, so this stand-in was authored anew. The guide carries the steps.
+- **Journal coverage.** Current through chapter 156. Uncovered: what follows Dev's "Accepted, build it" of December 9 to
+  the journal recommendation (source line 2542), this increment included.
+- **Open, none accepted.** A validation operation in `DomainBuilder`; the release itself and `logback-classic`'s scope,
+  both Dev's to call; a tracker comment on #11's pause. Not determined: whether the assembled jar's manifest takes the
+  `Draco-Commit` line.
+- **Not refreshed.** `DEVELOPMENT_RESUME_PROMPT.md` is the December 2 handoff's prompt; no new handoff has been directed.
+
+## Previous checkpoint — the journal is current through chapter 156 (Claude Code, December 9, 2026; documentation only; committed by Dev as 341f5e1, pushed)
 
 Same session as the checkpoints below, all committed and pushed by Dev (… 05a3717, 31b773a: 05a3717..31b773a); the tree was
 clean before this update. The standing situation: #11 paused, PON suspended, activation and .dcon deferred, the CUI

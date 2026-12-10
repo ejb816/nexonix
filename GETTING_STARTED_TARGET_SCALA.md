@@ -298,6 +298,43 @@ Three rules a consumer meets:
 - **One root per definition.** A consumer definition whose name and package the jar already
   holds is refused as defined at two roots. The jar occupies `draco` alone.
 
+**Validating a consumer ontology.** The loaded ontology is judged by Draco's six core rules, fired in
+one session over its domains, every definition and the ontology itself — what the dreams Editor does per
+request, written out, since the jar offers no single operation for it:
+
+```text
+val ontology    = DomainBuilder.load(DomainBuilder.canonical ++ own, HostBindings.vocabulary)
+val domains     = ontology.keys.toSeq
+val definitions = domains.flatMap(d => d.typeDictionary.elementTypes.prepended(d.typeDefinition))
+val rules       = Rule.knowledgeService.newKnowledge("Validation")
+Completeness.ruleType.pattern(rules);         SelfDeclaration.ruleType.pattern(rules)
+DerivationResolvable.ruleType.pattern(rules); Uniqueness.ruleType.pattern(rules)
+FactDisjointness.ruleType.pattern(rules);     CollectProblems.ruleType.pattern(rules)
+val problems    = scala.collection.mutable.ArrayBuffer.empty[Problem]
+val session     = rules.newStatefulSession(org.evrete.api.ActivationMode.CONTINUOUS)
+session.set("problems", problems)
+session.insert(domains: _*); session.insert(definitions: _*); session.insert(Seq(ontology): _*)
+session.fire(); session.close()                // problems.isEmpty is acceptance
+```
+
+Rehearsed on 2026-12-09 with a stand-in of three domains (an inbound and an outbound message domain and a
+transform domain between them, two rules) against the jar built at `31b773a` and the libraries of the
+table above, no others: 21 domains, 169 definitions, no problems. Five planted faults, each refused by name:
+
+| fault | refused by | what it says |
+|---|---|---|
+| a member deriving from a type nothing defines | the loader, before any rule | `Unknown type '<path>' in the supplied ontology and bindings` |
+| a listed member with no definition | `Completeness` | `member <Name> is declared but unauthored` |
+| a second domain listing a member another domain owns | `Uniqueness` | `name <path> is owned by more than one domain` (once per owner) |
+| two rules of one domain whose fact types are related by derivation | `FactDisjointness` | names the domain and the pair |
+| a domain removed (`ontology.excluding`) that another's member derives from | `DerivationResolvable` | `member <Name> derives from a type the ontology does not define` |
+
+Two things worth knowing from it. Through `DomainBuilder.load` a dangling parent never reaches
+`DerivationResolvable`: resolution is strict and refuses it first; the rule judges an ontology composed
+or changed afterwards (`including`, `excluding`). And a target message type that derives from a source
+message type is refused in the transform between them, its rules declaring both as facts — keep the two
+sides' message types unrelated by derivation.
+
 ---
 
 ## 6. Command reference
