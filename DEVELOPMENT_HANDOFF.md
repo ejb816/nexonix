@@ -15,7 +15,25 @@ and November 4 checkpoints below, which stay as written as the history of this h
 kept as written. Git records, commits and journal chapters retain their historical evidence. No
 destination session has been launched or messaged, and no private agent memory is required.
 
-## Current checkpoint — the four remaining `ArrayBuffer()` values authored `empty()` (Claude Code, December 10, 2026; three dreams trios, Scala byte-identical; direct run 1371 / 100; Dev's gate 1371 green on December 10; commit pending)
+## Current checkpoint — the journal is current through chapter 158 (Claude Code, December 10, 2026; documentation only; commit pending)
+
+Same session; HEAD e8ef07f, pushed (9b020ff..e8ef07f), the tree clean before this update. Standing situation as below.
+Baseline 1371 / 99. Dev answered "Accepted, build it" to the journal recommendation on December 10.
+
+- **Written.** Chapters 157 (the validation rehearsal; records 1–8) and 158 (the judgment as a definition, `empty`; records
+  9–25), the extract and audit `draco-dev-journal/sources/claude-2026-12-09-to-10-session-continued`, the introduction's count, checkpoint and index, the
+  markers in DRACO.md and README (chapter 158), CHANGELOG. Record `git-record-2026-12-10-1617`, which folds e8ef07f.
+- **Evidence.** 25 of 25 records re-read from their source lines and matched on uuid, timestamp and text hash; two
+  compaction boundaries with originals on both sides; nothing describing the CUI message domains.
+- **Journal coverage.** Current through chapter 158. Uncovered: what follows source line 3465 of session `4589052c-…`
+  (Dev's acceptance of this update).
+- **Open, none accepted.** The six other `scala.` spellings (`scala.io.Source` ×4, `Try`, `NonFatal`), each a seam
+  decision; a test asserting the rule; `ActivationMode.CONTINUOUS`; the Editor calling ProblemsOf; Dev's question on
+  dreams for AI-assisted users, raised December 10 and not yet discussed; the release, `logback-classic`'s scope, a
+  tracker comment on #11's pause.
+- **Not refreshed.** `DEVELOPMENT_RESUME_PROMPT.md`.
+
+## Previous checkpoint — the four remaining `ArrayBuffer()` values authored `empty()` (Claude Code, December 10, 2026; three dreams trios, Scala byte-identical; direct run 1371 / 100; Dev's gate 1371 green on December 10; committed by Dev as e8ef07f, pushed)
 
 Same session; HEAD 9b020ff, pushed (b33a47a..9b020ff), the tree clean before this increment. Standing situation as below.
 Baseline 1371 / 99, unchanged by this increment. Dev accepted "Accepted, build it" on December 10.

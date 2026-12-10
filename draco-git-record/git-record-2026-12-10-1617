@@ -1,0 +1,25 @@
+Journal chapters 157–158: ontology validation rehearsed, and the judgment as a generated definition
+
+Owning issue: none; documentation only. Not GitHub #11 work (paused).
+
+WHAT. The journal is brought current from chapter 156 through Dev's acceptance of this update, from the original record
+of session 4589052c-8807-4bd1-b4e9-7cce48fb784c, source lines 2542 to 3465.
+- Chapter 157, Ontology Validation Rehearsed from a Consumer (records 1–8): the journal commit 341f5e1; the stand-in
+  consumer's ontology judged by the six core rules against the thin jar; b33a47a.
+- Chapter 158, The Judgment as a Definition, and No Scala Name Outside the Scala Domains (records 9–25): Dev's question
+  whether the Scala could be generated from a type definition, Dev's rule for names containing "scala",
+  draco.ProblemsOf and the declared name `empty` (9b020ff), the four remaining ArrayBuffer() values (e8ef07f).
+- The bounded extract and its audit under draco-dev-journal/sources (claude-2026-12-09-to-10-session-continued).
+- The introduction's chapter count, integrity checkpoint and index; the draco-docs-synced-through markers in DRACO.md
+  and README.md advance to chapter 158; CHANGELOG; the handoff; e8ef07f folded into DRACO.md and the handoff.
+
+EVIDENCE. 25 original records: 13 Dev-side (7 assertive, 6 responsive) and 12 final replies; 12 completed exchanges and
+one open turn. Every record re-read from its physical source line and matched on uuid, timestamp and text hash (25 of
+25). Two compaction boundaries in the range, originals on both sides of each; no summary is quoted. Frozen prefix SHA-256
+25bb7fed684908685462e5dc2adf00c0976a86649ac65d14ab08744d8b7babaa. Nothing in the range describes the CUI message
+domains. The link checker passes.
+
+NOT CHANGED. No build, source, definition or test; no sbt gate asked for; no tracker action. The baseline stays 1371
+tests / 99 suites.
+
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>

@@ -18,6 +18,9 @@ the block below.
 
 ## [Unreleased]
 
+- Journal chapters 157–158 (documentation only): the consumer rehearsal of ontology validation, Dev's two messages that
+  turned a hand-written operation into the definition `draco.ProblemsOf` and placed the Scala spelling in
+  `scalatarget.Symbols`, and the `empty()` re-authoring, from the session's original record with an extract and audit.
 - The four remaining `scala.collection.mutable.ArrayBuffer()` values in definitions (dreams `Initialization`, `Editor`
   twice, `TransformBinding`) are authored `empty()`, the declared name; the Scala spelling now sits in
   `scalatarget.Symbols` alone. Three surfaces and their JSON change; the generated Scala is byte-identical.

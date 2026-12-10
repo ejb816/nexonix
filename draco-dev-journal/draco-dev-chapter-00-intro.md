@@ -1,6 +1,6 @@
 # Draco Dev Journal — Introduction
 
-This journal documents the collaborative development of Draco, a self-describing domain-driven rule engine, across 156 chapters of development sessions between March 22 and December 9, 2026. An earlier session predating the journal (where initial companion object consistency work began) is referenced in Chapter 2 but was not captured. The sessions record Dev (the framework's creator) working with Claude and, in the latest chapters, Codex, capturing not just the code changes but the reasoning, missteps, and discoveries along the way. Chapters disclose where missing dialogue requires a factual summary instead.
+This journal documents the collaborative development of Draco, a self-describing domain-driven rule engine, across 158 chapters of development sessions between March 22 and December 10, 2026. An earlier session predating the journal (where initial companion object consistency work began) is referenced in Chapter 2 but was not captured. The sessions record Dev (the framework's creator) working with Claude and, in the latest chapters, Codex, capturing not just the code changes but the reasoning, missteps, and discoveries along the way. Chapters disclose where missing dialogue requires a factual summary instead.
 
 ## Journal Conventions
 
@@ -10,6 +10,14 @@ chapters 105–112. Original records survive both observed compactions. A separa
 Claude extract closes the prior handoff boundary. The journal includes the initial premature
 handoff claim, Dev’s challenge and Codex’s correction; this repair’s final reply lies outside
 the frozen prefix. Bounded recoverability does not establish completeness beyond that prefix.
+
+**December 10 integrity checkpoint:** Chapters 157–158 continue the Claude Code session
+`4589052c-8807-4bd1-b4e9-7cce48fb784c` from the open turn of chapter 156 through four commits (341f5e1, b33a47a,
+9b020ff, e8ef07f), from its original record: 25 records, 13 Dev-side (7 assertive, 6 responsive) and 12 final replies, 12
+completed exchanges and one open turn; two compaction boundaries, originals on both sides of each; every record matched
+on uuid, timestamp and text hash. Two of Dev's messages are typed and change the recommendation. See the
+[extract](sources/claude-2026-12-09-to-10-session-continued.jsonl) and [audit](sources/claude-2026-12-09-to-10-session-continued-audit.md).
+Bounded recoverability does not establish completeness beyond that prefix.
 
 **December 9 integrity checkpoint:** Chapter 156 continues the Claude Code session
 `4589052c-8807-4bd1-b4e9-7cce48fb784c` from the open turn of chapter 155 through three commits (7b3c63f, 05a3717,
@@ -910,3 +918,11 @@ The release workflow attaches the thin jar (f9bd050); Dev corrects it — the th
 ### [Chapter 156 - The Build Version and the Commit in the Manifest](draco-dev-chapter-156.md)
 
 The journal commit for chapters 153–155 (7b3c63f); the build version becomes `0.1.0-beta.1-SNAPSHOT`, naming the jar a clone builds (05a3717); `sbt package` writes `Draco-Commit` into the jar's manifest (31b773a), confirmed on the clean tree. Dev accepts a journal update.
+
+### [Chapter 157 - Ontology Validation Rehearsed from a Consumer](draco-dev-chapter-157.md)
+
+The journal commit for chapter 156 (341f5e1); a stand-in consumer's ontology is loaded beside Draco's from the thin jar and judged by the six core rules — quiet when clean, five planted faults each refused by name — and the steps go into the Scala guide (b33a47a). A hand-written validation operation is recommended.
+
+### [Chapter 158 - The Judgment as a Definition, and No Scala Name Outside the Scala Domains](draco-dev-chapter-158.md)
+
+Dev asks whether the Scala can be generated from a type definition, then gives a rule for names containing “scala”; `draco.ProblemsOf` and the declared name `empty` are built with generated Scala (9b020ff; 1371 tests / 99 suites) and the four remaining `ArrayBuffer()` values are authored `empty()` (e8ef07f). Dev accepts a journal update.

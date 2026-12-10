@@ -1436,12 +1436,12 @@ first fails the gate, the regeneration follows, the second is green).
 
 ## 5. Documentation status
 
-Current documentation was reconciled through journal chapter 156 on 2026-12-09.
+Current documentation was reconciled through journal chapter 158 on 2026-12-10.
 Dates below distinguish that reconciliation from earlier rewrites; always check
 claims against the code rather than treating a historical audit as permanent validation:
 
-- **`README.md`** — **rewritten and verified 2026-08-15, synced through journal chapter 156 on
-  2026-12-09.** The canonical architecture doc, written in draco's own vocabulary rather than any
+- **`README.md`** — **rewritten and verified 2026-08-15, synced through journal chapter 158 on
+  2026-12-10.** The canonical architecture doc, written in draco's own vocabulary rather than any
   target's, with a *Language-specific residues* table recording every place a host term still leaks.
 - **`GETTING_STARTED_TARGET_*.md`** — **rewritten 2026-08-17**, one guide per target:
   `SCALA` (realized), `HASKELL` and `TYPESCRIPT` (stubs holding structure and open
@@ -1494,7 +1494,8 @@ claims against the code rather than treating a historical audit as permanent val
   After it, documentation only: journal chapter 156 (record `git-record-2026-12-09-1147`; committed by Dev as 341f5e1, pushed).
   After it, documentation only: ontology validation rehearsed from a stand-in consumer against the clone-built jar, its steps and refusals in the Scala guide (record `git-record-2026-12-09-1919`; no sbt gate asked for; committed by Dev as b33a47a, pushed).
   After it: the judgment of a whole ontology as the definition `draco.ProblemsOf`, and `empty` the seventh declared name of `scalatarget.Symbols` (record `git-record-2026-12-10-1515`; direct run 1371 green; Dev's gate 1371 green and `sbt package` listing clean on 2026-12-10; committed by Dev as 9b020ff, pushed).
-  After it: the four remaining `ArrayBuffer()` values in definitions authored `empty()` (record `git-record-2026-12-10-1554`; three dreams trios, Scala byte-identical; direct run 1371 green; Dev's gate 1371 green on 2026-12-10; commit pending).
+  After it: the four remaining `ArrayBuffer()` values in definitions authored `empty()` (record `git-record-2026-12-10-1554`; three dreams trios, Scala byte-identical; direct run 1371 green; Dev's gate 1371 green on 2026-12-10; committed by Dev as e8ef07f, pushed).
+  After it, documentation only: journal chapters 157–158 (record `git-record-2026-12-10-1617`; commit pending).
   Before it, 2026-11-10 after the single type-form renderer (record `git-record-2026-11-10-1714`, committed by Dev as e8dbd11 after his gate of 1200 green, pushed): the emitter's string-era type
   respelling removed, sentient Path authored `Primal([Waypoint])`, `TypeLeafTest` asserting every type leaf is a name, #11 open.
   Before it, the same day, after the definition-backed assembly of the drake surface (record `git-record-2026-11-10-1527`):
@@ -1725,7 +1726,7 @@ older quotations when extending an already-journaled task, but preserve historic
 Prefer a new development task at a verified increment boundary after the handoff is
 current, not solely because compaction occurred. No task is created automatically.
 
-<!-- draco-docs-synced-through: chapter 156 -->
+<!-- draco-docs-synced-through: chapter 158 -->
 
 **Role presence increment (2026-10-22, Codex; Dev verified 857 / 61).** Dev accepted Presence-typed
 rule/actor slots and their field-level encoding. Absent omits the key; Present writes its
@@ -3478,3 +3479,21 @@ the rule, none accepted, each a seam decision: `scala.io.Source` four times (CLI
 open: `ActivationMode.CONTINUOUS`; the Editor calling ProblemsOf; Dev's question on how dreams should serve AI-assisted users.
 The journal is current through chapter 156. EgoActor and scripts/inspect-type.scala observed only; activation and .dcon
 deferred; PON suspended; #11 paused.
+
+**The journal is current through chapter 158 (2026-12-10, Claude Code; Dev answered "Accepted, build it").** After e8ef07f (the
+four `ArrayBuffer()` values authored `empty()`; committed and pushed by Dev on 2026-12-10, 9b020ff..e8ef07f) the session,
+compacted twice since chapter 156, recommended the journal before anything further was built. Chapters 157–158 cover the range
+from the open turn of chapter 156 through Dev's acceptance of this update, from the original record of session `4589052c-…`: 25
+records, 13 Dev-side (7 assertive, 6 responsive) and 12 final replies, 12 completed exchanges, the acceptance itself the open
+turn, two compaction boundaries with originals on both sides of each, every record matched on uuid, timestamp and text hash; one
+extract and audit under `draco-dev-journal/sources/` (`claude-2026-12-09-to-10-session-continued`). Four commits are covered: 341f5e1, b33a47a, 9b020ff, e8ef07f.
+Nothing in the range describes the CUI message domains; the rehearsal's stand-in domains were invented for it. The markers
+advance to chapter 158: each chapter's Status was read against this file and README, whose dated paragraphs already carry every
+increment. WHAT THE ORIGINALS HOLD that no summary does: Dev's two TYPED messages of December 10 — the question whether the
+proposed Scala could be generated within the type-definition scope, with the remark that dreams predates drake and AI-assisted
+development, and the rule for names containing "scala" — each sent in place of a button; and, again, a summary saying a closing
+message was unwritten while the record holds it. Documentation only (record `git-record-2026-12-10-1617`): no build, source, definition
+or test change, no sbt, no tracker action; the baseline stays 1371 / 99. Uncovered is what follows that acceptance. Open, none
+accepted: the six other `scala.` spellings; a test asserting the rule; `ActivationMode.CONTINUOUS`; the Editor calling
+ProblemsOf; Dev's question on how dreams should serve AI-assisted users; the release; `logback-classic`'s scope. EgoActor and
+scripts/inspect-type.scala observed only; activation and .dcon deferred; PON suspended; #11 paused.
