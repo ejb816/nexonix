@@ -18,6 +18,9 @@ the block below.
 
 ## [Unreleased]
 
+- The four remaining `scala.collection.mutable.ArrayBuffer()` values in definitions (dreams `Initialization`, `Editor`
+  twice, `TransformBinding`) are authored `empty()`, the declared name; the Scala spelling now sits in
+  `scalatarget.Symbols` alone. Three surfaces and their JSON change; the generated Scala is byte-identical.
 - `draco.ProblemsOf`: the judgment of a whole ontology as a definition. `ProblemsOf.problems(ontology)` fires the six core
   rules (Completeness, SelfDeclaration, DerivationResolvable, Uniqueness, FactDisjointness, CollectProblems) in a session
   of its own over the ontology's domains, every definition and the ontology, and returns the Problems; none is acceptance.

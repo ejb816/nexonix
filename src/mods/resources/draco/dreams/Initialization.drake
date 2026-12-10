@@ -51,7 +51,7 @@ type Initialization
     body
       fix domains [Create] _domains
       fix initial DomainOntology DomainOntology()
-      fix responses [Response]+ scala.collection.mutable.ArrayBuffer()
+      fix responses [Response]+ empty()
       mut ontology DomainOntology initial
       fix note (Response -> ()) \r -> add(responses, r)
       fix keep (DomainOntology -> ()) \o -> ontology = o

@@ -589,7 +589,7 @@
             },
             "value": {
               "()": [
-                "scala.collection.mutable.ArrayBuffer"
+                "empty"
               ]
             }
           },

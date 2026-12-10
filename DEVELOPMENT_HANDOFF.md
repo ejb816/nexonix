@@ -15,7 +15,24 @@ and November 4 checkpoints below, which stay as written as the history of this h
 kept as written. Git records, commits and journal chapters retain their historical evidence. No
 destination session has been launched or messaged, and no private agent memory is required.
 
-## Current checkpoint — the ontology judgment as the definition `draco.ProblemsOf`, and no `scala.` name outside the Scala domains (Claude Code, December 10, 2026; direct run 1371 / 100; Dev's gate 1371 green and `sbt package` listing clean on December 10; commit pending)
+## Current checkpoint — the four remaining `ArrayBuffer()` values authored `empty()` (Claude Code, December 10, 2026; three dreams trios, Scala byte-identical; direct run 1371 / 100; Dev's gate 1371 green on December 10; commit pending)
+
+Same session; HEAD 9b020ff, pushed (b33a47a..9b020ff), the tree clean before this increment. Standing situation as below.
+Baseline 1371 / 99, unchanged by this increment. Dev accepted "Accepted, build it" on December 10.
+
+- **Built.** `Initialization`, `editor/Editor` (two values) and `editor/TransformBinding` under
+  `src/mods/resources/draco/dreams` author `empty()` where they spelled `scala.collection.mutable.ArrayBuffer()`; JSON
+  re-parsed; the generated Scala is byte-identical, so no Scala file is in the commit. Six files and the documents.
+- **Evidence.** `DrakeCLI check` drift 0 over mods; direct run 1371 / 100 including discovery, green on its first run,
+  every headline line identical to the run of 9b020ff.
+- **Record.** `git-record-2026-12-10-1554`, which folds 9b020ff.
+- **Open, none accepted.** The six other `scala.` spellings (`scala.io.Source` ×4, `Try`, `NonFatal`), each a seam
+  decision; a test asserting the rule; `ActivationMode.CONTINUOUS`; the Editor calling ProblemsOf; Dev's question on
+  dreams for AI-assisted users; the release, `logback-classic`'s scope, a tracker comment on #11's pause.
+- **Journal coverage.** Current through chapter 156; uncovered from source line 2542 of session `4589052c-…`: three
+  increments (b33a47a, 9b020ff, this one).
+
+## Previous checkpoint — the ontology judgment as the definition `draco.ProblemsOf`, and no `scala.` name outside the Scala domains (Claude Code, December 10, 2026; direct run 1371 / 100; Dev's gate 1371 green and `sbt package` listing clean on December 10; committed by Dev as 9b020ff, pushed)
 
 Same session as the checkpoints below, all committed and pushed by Dev (… 341f5e1, b33a47a: 341f5e1..b33a47a); the tree was
 clean before this increment. The standing situation: #11 paused, PON suspended, activation and .dcon deferred, the CUI

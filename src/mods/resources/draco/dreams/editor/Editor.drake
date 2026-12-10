@@ -56,8 +56,8 @@ actor
     now fix contents [TypeDefinition] msg.contents(accepted)
     now fix changing Boolean provisional != accepted
     fix definitions [TypeDefinition] provisional.keys.toSeq.flatMap(\domain -> domain.typeDictionary.elementTypes.prepended(domain.typeDefinition))
-    fix problems [Problem]+ scala.collection.mutable.ArrayBuffer()
-    fix responses [[Problem] -> Response]+ scala.collection.mutable.ArrayBuffer()
+    fix problems [Problem]+ empty()
+    fix responses [[Problem] -> Response]+ empty()
     fix session StatefulSession rules.newStatefulSession(org.evrete.api.ActivationMode.CONTINUOUS)
     mon session.set("problems", problems)
     mon session.set("transforms", transforms)

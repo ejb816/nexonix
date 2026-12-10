@@ -1493,7 +1493,8 @@ claims against the code rather than treating a historical audit as permanent val
   After it: the packaged jar's manifest names its commit, `Draco-Commit` (record `git-record-2026-12-09-1037`; `build.sbt`, the Scala guide; direct run 1361 green; Dev's gate 1361 green and the manifest line present on 2026-12-09; committed by Dev as 31b773a, pushed; a package run on the clean tree then showed the line equal to HEAD).
   After it, documentation only: journal chapter 156 (record `git-record-2026-12-09-1147`; committed by Dev as 341f5e1, pushed).
   After it, documentation only: ontology validation rehearsed from a stand-in consumer against the clone-built jar, its steps and refusals in the Scala guide (record `git-record-2026-12-09-1919`; no sbt gate asked for; committed by Dev as b33a47a, pushed).
-  After it: the judgment of a whole ontology as the definition `draco.ProblemsOf`, and `empty` the seventh declared name of `scalatarget.Symbols` (record `git-record-2026-12-10-1515`; direct run 1371 green; Dev's gate 1371 green and `sbt package` listing clean on 2026-12-10; commit pending).
+  After it: the judgment of a whole ontology as the definition `draco.ProblemsOf`, and `empty` the seventh declared name of `scalatarget.Symbols` (record `git-record-2026-12-10-1515`; direct run 1371 green; Dev's gate 1371 green and `sbt package` listing clean on 2026-12-10; committed by Dev as 9b020ff, pushed).
+  After it: the four remaining `ArrayBuffer()` values in definitions authored `empty()` (record `git-record-2026-12-10-1554`; three dreams trios, Scala byte-identical; direct run 1371 green; Dev's gate 1371 green on 2026-12-10; commit pending).
   Before it, 2026-11-10 after the single type-form renderer (record `git-record-2026-11-10-1714`, committed by Dev as e8dbd11 after his gate of 1200 green, pushed): the emitter's string-era type
   respelling removed, sentient Path authored `Primal([Waypoint])`, `TypeLeafTest` asserting every type leaf is a name, #11 open.
   Before it, the same day, after the definition-backed assembly of the drake surface (record `git-record-2026-11-10-1527`):
@@ -3458,3 +3459,22 @@ direct run, green on its first run; Dev's `sbt package` the same day: 840 entrie
 raised, how dreams should serve AI-assisted users now that drake is the authoring path — not discussed yet. The journal is
 current through chapter 156. EgoActor and scripts/inspect-type.scala observed only; activation and .dcon deferred; PON
 suspended; #11 paused.
+
+**The mutable-collection constructor is spelled in `scalatarget.Symbols` alone (2026-12-10, Claude Code; no owning issue, none
+filed).** The next related point after 9b020ff (`draco.ProblemsOf` and the symbol `empty`; committed and pushed by Dev on
+2026-12-10, b33a47a..9b020ff), applying Dev's rule of that day — no definition outside the Scala domains spells a `scala.…`
+name — to the one spelling the new symbol already covers. Dev accepted "Accepted, build it". MEASURED: four values, all in the
+staged dreams definitions: `Initialization` (`responses`), `editor/Editor` (`problems`, `responses`) and
+`editor/TransformBinding` (`received`) — a CORRECTION to the paragraph above, which placed all four in Editor and
+Initialization. BUILT: each is `empty()`; three surfaces edited, their JSON `DrakeCLI parse` of them (one leaf each,
+`"scala.collection.mutable.ArrayBuffer"` to `"empty"`), and the Scala `GeneratorCLI generate` produces is byte-identical to
+the three committed files, so no Scala file changes. `DrakeCLI check` reads drift 0 over mods. No engine, test or corpus-type
+change. Direct run: 1371 tests / 100 suites including discovery, zero failed, canceled, ignored, pending or aborted, green on
+its first run, every headline line identical to the direct run of 9b020ff; the tree afterwards held the six intended files
+only. Dev's first full gate on 2026-12-10: 1371 tests, zero failed, canceled, ignored or pending, every headline identical to
+the direct run, green on its first run; the baseline stays 1371 / 99. Record `git-record-2026-12-10-1554`. WHAT REMAINS of
+the rule, none accepted, each a seam decision: `scala.io.Source` four times (CLI, SourceContent, TypeLoader),
+`scala.util.Try` (DefinitionPath), `scala.util.control.NonFatal` (TransformBinding); and no test asserts the rule yet. Also
+open: `ActivationMode.CONTINUOUS`; the Editor calling ProblemsOf; Dev's question on how dreams should serve AI-assisted users.
+The journal is current through chapter 156. EgoActor and scripts/inspect-type.scala observed only; activation and .dcon
+deferred; PON suspended; #11 paused.

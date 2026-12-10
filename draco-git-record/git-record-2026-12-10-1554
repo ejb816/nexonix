@@ -1,0 +1,30 @@
+The four remaining ArrayBuffer() values in definitions are authored empty()
+
+Owning issue: none fits; surfaced in conversation, none filed. Not GitHub #11 work (paused).
+
+WHY. Dev's rule of December 10: no definition outside the Scala domains spells a scala.… name. 9b020ff declared the
+symbol `empty` for draco.ProblemsOf; four older values still spelled scala.collection.mutable.ArrayBuffer() by hand. Dev
+accepted "Accepted, build it".
+
+BUILT. In the staged dreams definitions under src/mods/resources/draco/dreams, each value is now `empty()`:
+Initialization (responses), editor/Editor (problems, responses), editor/TransformBinding (received). The JSON is
+DrakeCLI parse of each surface: one leaf per site. The generator's Scala for the three definitions is byte-identical to
+the committed files, so no Scala file changes. No engine, test or corpus-type change. The Scala spelling of the
+constructor now sits in scalatarget.Symbols alone. Documents updated, 9b020ff folded in; a count in yesterday's
+paragraph is corrected (one of the four sites is in TransformBinding, not Editor or Initialization).
+
+EVIDENCE.
+- DrakeCLI check over src/mods/resources: surface drift 0, json drift 0.
+- Direct run of every discovered suite on compiled classes with current main, mods and test resources on the loader
+  roots: 1371 tests / 100 suites including discovery, zero failed, canceled, ignored, pending or aborted, green on its
+  first run; every headline line identical to the direct run of 9b020ff.
+- sbt was not run by the agent. Dev's gate: the full sbt test. The baseline stays 1371 tests / 99 suites.
+
+LEFT OPEN (none accepted). scala.io.Source four times (CLI, SourceContent, TypeLoader), scala.util.Try (DefinitionPath),
+scala.util.control.NonFatal (TransformBinding), each a seam decision; no test asserts the rule yet.
+
+GATE RESULT (added before the commit). Dev's full sbt test on 2026-12-10: 1371 tests succeeded, zero failed, canceled,
+ignored or pending, green on its first run, every headline identical to the direct run and to the gate of 9b020ff. The
+baseline stays 1371 tests / 99 suites.
+
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
