@@ -1496,7 +1496,8 @@ claims against the code rather than treating a historical audit as permanent val
   After it: the judgment of a whole ontology as the definition `draco.ProblemsOf`, and `empty` the seventh declared name of `scalatarget.Symbols` (record `git-record-2026-12-10-1515`; direct run 1371 green; Dev's gate 1371 green and `sbt package` listing clean on 2026-12-10; committed by Dev as 9b020ff, pushed).
   After it: the four remaining `ArrayBuffer()` values in definitions authored `empty()` (record `git-record-2026-12-10-1554`; three dreams trios, Scala byte-identical; direct run 1371 green; Dev's gate 1371 green on 2026-12-10; committed by Dev as e8ef07f, pushed).
   After it, documentation only: journal chapters 157–158 (record `git-record-2026-12-10-1617`; committed by Dev as ee6c7f7, pushed).
-  After it, documentation only: the three target guides author in drake, and the Scala guide states what the beta offers ahead of dreams; Dev's decision "beta first" (record `git-record-2026-12-10-1858`; no sbt gate asked for; commit pending).
+  After it, documentation only: the three target guides author in drake, and the Scala guide states what the beta offers ahead of dreams; Dev's decision "beta first" (record `git-record-2026-12-10-1858`; no sbt gate asked for; committed by Dev as 5060e5b, pushed).
+  After it, documentation only: the release notes for 0.1.0-beta.1, ahead of the version change and the tag (record `git-record-2026-12-13-1624`; commit pending).
   Before it, 2026-11-10 after the single type-form renderer (record `git-record-2026-11-10-1714`, committed by Dev as e8dbd11 after his gate of 1200 green, pushed): the emitter's string-era type
   respelling removed, sentient Path authored `Primal([Waypoint])`, `TypeLeafTest` asserting every type leaf is a name, #11 open.
   Before it, the same day, after the definition-backed assembly of the drake surface (record `git-record-2026-11-10-1527`):
@@ -3525,3 +3526,19 @@ definition, test or build change, no sbt gate asked for; the baseline stays 1371
 Open, none accepted: the release steps; the six other `scala.` spellings and a test of the rule;
 `ActivationMode.CONTINUOUS`; the Editor calling ProblemsOf; `logback-classic`'s scope. The journal is current through chapter
 158. EgoActor and scripts/inspect-type.scala observed only; activation and .dcon deferred; PON suspended; #11 paused.
+
+**The release notes for 0.1.0-beta.1 are written (2026-12-13, Claude Code; no owning issue, none filed).** The next point after
+5060e5b (the guides authoring in drake; committed and pushed by Dev on 2026-12-10, ee6c7f7..5060e5b), the first release step
+under "beta first". MEASURED: 198 commits since v2.0.0-alpha.6, an `[Unreleased]` block of about 1,200 lines, no notes file
+(the workflow refuses a tag without one), `build.sbt` at `0.1.0-beta.1-SNAPSHOT`. Dev accepted "Accepted, build it" on writing
+the notes as their own commit, so they can be read and corrected on the tree before anything is tagged. BUILT:
+`draco-git-record/release-notes-v0.1.0-beta.1.md`, 104 lines in the alpha.6 form — five highlights (drake as the authoring
+path; the surface written and refused by definitions; scoped names, two-stage loading and `uses`; the ontology and
+`ProblemsOf`; the thin-jar dependency), further changes, known limitations (experimental, one target, dreams not complete, the
+Scala generator mostly hand-written, no activation). It says why the number sorts below 2.0.0-alpha.6 only in Dev's own terms
+(an experimental beta pre-release); a reason the first draft invented was removed. Nothing in it concerns the consuming
+service. Documentation only, no sbt gate; the baseline stays 1371 / 99; NO RELEASE IS CUT. Record
+`git-record-2026-12-13-1624`. THE SECOND STEP, not accepted: `-SNAPSHOT` off `build.sbt`, `[Unreleased]` made the dated
+release block, the notes' coverage line finalized, the journal brought current, Dev's gate, the tag and its push. The journal
+is current through chapter 158. EgoActor and scripts/inspect-type.scala observed only; activation and .dcon deferred; PON
+suspended; #11 paused; completing dreams follows the beta.

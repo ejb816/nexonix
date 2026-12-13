@@ -1,0 +1,38 @@
+The release notes for 0.1.0-beta.1 are written, ahead of the version change and the tag
+
+OWNING ISSUE: none fits; no issue proposed or filed. This is not GitHub #11 work (#11 is open and PAUSED since
+2026-12-01). Nothing on the tracker was touched.
+
+WHY. After 5060e5b (the three target guides authoring in drake; committed and pushed by Dev on 2026-12-10,
+ee6c7f7..5060e5b) the next point under Dev's decision "Accepted, beta first" was the first release step. MEASURED,
+read-only: 198 commits since v2.0.0-alpha.6; an `[Unreleased]` changelog block of about 1,200 lines, 198 entries
+under four headings; no notes file, which the release workflow refuses a tag without; `build.sbt` at
+`0.1.0-beta.1-SNAPSHOT`, which the workflow refuses a tag against. Recommended: write the notes as their own
+documentation commit, since they are the one authored part of the release and become its public body, so that Dev
+can read and correct them on the tree before anything is tagged. Dev accepted "Accepted, build it".
+
+BUILT. `draco-git-record/release-notes-v0.1.0-beta.1.md`, 104 lines in the form of the alpha.6 notes: a lead
+paragraph; the coverage line (journal chapters 74–158, about two hundred commits); a paragraph on the version number
+sorting below 2.0.0-alpha.6; five highlights — drake as the authoring path, the drake surface written and refused by
+definitions, ontology-scoped names with two-stage loading and the `uses` record, the domain ontology and
+`ProblemsOf.problems`, Draco as a thin-jar dependency built in a clone; a list of further changes; the suite's count;
+known limitations — experimental, one target, dreams not complete, the Scala generator mostly hand-written, no
+activation, no shell wrapper for DrakeCLI, JDK 17. Nothing in it concerns the consuming service or its messages.
+CHANGELOG.md, DRACO.md and DEVELOPMENT_HANDOFF.md carry this increment and fold 5060e5b.
+
+ONE THING NOT WRITTEN. The first draft gave a reason for the new version line that Dev never stated; it was removed
+before this record. The notes say only what Dev said on December 1: an experimental beta pre-release, named
+0.1.0-beta.1.
+
+TO FINALIZE AT THE TAG, in the second step: the coverage line's chapter range and commit count, the suite's count if
+it moves, and the statement that the alpha.6 limitation on parse is closed stays as is. That step, NOT accepted
+here: `-SNAPSHOT` off `build.sbt`, `[Unreleased]` made the dated `[0.1.0-beta.1]` block, the two sentences naming
+the version, the journal brought current, Dev's gate, the tag and its push — the first real run of the workflow's
+thin-jar check.
+
+Documentation only: no source, definition, test, build or workflow change; no sbt gate asked for; the baseline
+stays 1371 tests / 99 suites. NO RELEASE IS CUT. Open, none accepted: the second release step; completing dreams,
+after the beta; the six other `scala.` spellings and a test of the rule; `ActivationMode.CONTINUOUS`; the Editor
+calling ProblemsOf; `logback-classic`'s scope. The journal is current through chapter 158.
+
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>

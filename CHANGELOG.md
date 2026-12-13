@@ -18,6 +18,8 @@ the block below.
 
 ## [Unreleased]
 
+- Release notes for 0.1.0-beta.1 written (`draco-git-record/release-notes-v0.1.0-beta.1.md`; documentation only): the
+  release body, ahead of the version change and the tag. No release is cut.
 - The three target guides author in drake (documentation only): section 0 of each says a definition is written as
   `X.drake` and parsed to `X.json`, never the reverse; the Scala guide's walkthrough is rewritten drake-first with full
   file paths, as rehearsed with the compiled tools, its command table corrected (`verify` checks a domain's member

@@ -15,7 +15,23 @@ and November 4 checkpoints below, which stay as written as the history of this h
 kept as written. Git records, commits and journal chapters retain their historical evidence. No
 destination session has been launched or messaged, and no private agent memory is required.
 
-## Current checkpoint — beta first; the guides author in drake (Claude Code, December 10, 2026; documentation only; commit pending)
+## Current checkpoint — the release notes for 0.1.0-beta.1 are written (Claude Code, December 13, 2026; documentation only; commit pending)
+
+Same session; HEAD 5060e5b, pushed (ee6c7f7..5060e5b), the tree clean before this update. Standing situation as below.
+Baseline 1371 / 99. Dev: "Accepted, beta first" (December 10), then "Accepted, build it" on the notes.
+
+- **Built.** `draco-git-record/release-notes-v0.1.0-beta.1.md`, the release body, in the alpha.6 form. Record
+  `git-record-2026-12-13-1624`, which folds 5060e5b. No release is cut.
+- **The second step, not accepted.** `-SNAPSHOT` off `build.sbt`; `[Unreleased]` made the dated `[0.1.0-beta.1]` block; the
+  version sentences in README and the Scala guide; the notes' coverage line (chapters, commit count) finalized; the
+  journal brought current; Dev's gate; the tag `v0.1.0-beta.1` and its push, the first real run of the workflow's
+  thin-jar check.
+- **Journal coverage.** Current through chapter 158. Uncovered: what follows source line 3465 of session `4589052c-…`.
+- **Open, none accepted.** Completing dreams (after the beta); the six other `scala.` spellings and a test of the rule;
+  `ActivationMode.CONTINUOUS`; the Editor calling ProblemsOf; `logback-classic`'s scope; a tracker comment on #11's pause.
+- **Not refreshed.** `DEVELOPMENT_RESUME_PROMPT.md`.
+
+## Previous checkpoint — beta first; the guides author in drake (Claude Code, December 10, 2026; documentation only; committed by Dev as 5060e5b, pushed)
 
 Same session; HEAD ee6c7f7, pushed (e8ef07f..ee6c7f7), the tree clean before this update. Standing situation as below.
 Baseline 1371 / 99.
