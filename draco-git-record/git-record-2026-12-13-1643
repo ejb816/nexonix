@@ -1,0 +1,51 @@
+Release 0.1.0-beta.1: the build version, the dated changelog block and the notes' coverage
+
+OWNING ISSUE: none fits; no issue proposed or filed. Not GitHub #11 work (#11 is open and PAUSED since 2026-12-01).
+Nothing on the tracker was touched.
+
+WHY. After 2e9cd3a (journal chapters 159–160; committed and pushed by Dev on 2026-12-13, c3e8e6a..2e9cd3a) the
+release notes were on the tree and the journal current; what stood between the tree and the tag was the version
+line, which the release workflow compares with the tag, and the changelog. Under Dev's decision "Accepted, beta
+first" of December 10, the commit that makes the tree the release was recommended, the tag left to Dev. Dev
+accepted "Accepted, build it".
+
+BUILT.
+- `build.sbt` line 2: `0.1.0-beta.1-SNAPSHOT` becomes `0.1.0-beta.1`. A clone at this commit packages
+  `draco_2.13-0.1.0-beta.1.jar`; the assembled jar is `draco-0.1.0-beta.1.jar`.
+- `CHANGELOG.md`: the block that was `[Unreleased]` is `[0.1.0-beta.1] - 2026-12-13`, with a two-line lead and this
+  commit's entry; a new empty `[Unreleased]` opens above it.
+- `README.md` and `GETTING_STARTED_TARGET_SCALA.md` §5: the sentences that named the snapshot name the release
+  version; the guide says to check out the tag `v0.1.0-beta.1` to build the release's dependency and that a later
+  commit on `main` may carry the same version.
+- `draco-git-record/release-notes-v0.1.0-beta.1.md`: the coverage line reads chapters 74–160 and 201 commits since
+  alpha.6 (200 before this commit, counted with `git log v2.0.0-alpha.6..HEAD`).
+- DRACO.md and DEVELOPMENT_HANDOFF.md carry this increment and fold 2e9cd3a.
+No source, definition, test or workflow change. One historical sentence in README's journal-coverage paragraph
+still names the snapshot, as what chapter 156 covered; it is left.
+
+EVIDENCE, AND ITS LIMIT. Direct run of every discovered suite on the compiled classes, with main, mods and test
+resources on the loader roots: 1371 tests / 100 suites including discovery, zero failed, canceled, ignored,
+pending or aborted, green on its first run; the 31 headline lines identical to the direct run of e8ef07f. No
+source has changed since e8ef07f. A direct run does not read `build.sbt`: that sbt accepts the version and names
+the jar as stated is shown only by Dev's gate, the full `sbt test`, then `sbt package`.
+
+GATE RESULT. Dev's full gate on 2026-12-13: 1371 tests succeeded, 0 failed, canceled, ignored or pending, every
+headline identical to the direct run, green on its first run. Dev's `sbt package` the same day:
+`target/scala-2.13/draco_2.13-0.1.0-beta.1.jar`, 840 entries under `draco/`, 0 outside `draco/` and `META-INF/`,
+manifest `Draco-Commit: 2e9cd3a…-dirty` (the tree held this uncommitted change). The baseline stays 1371 / 99.
+
+THE TAG IS DEV'S. This commit cuts no release. The release is cut by pushing the tag `v0.1.0-beta.1` on this
+commit, which starts the workflow: tag against `build.sbt`, the notes file, `sbt test`, `sbt assembly`,
+`sbt package`, the thin-jar contents check, then the release with `draco-0.1.0-beta.1.jar` attached and marked a
+pre-release. That is the first real run of the workflow's thin-jar check. If it fails, nothing is published.
+
+FLAGGED. After the tag, `main` stays at `0.1.0-beta.1` until a further commit moves it to the next snapshot; until
+then a clone of `main` at a later commit builds a jar with the release's name (its manifest still names its
+commit). That is the next point. The changelog block is dated December 13; a tag pushed on a later day gives the
+release a later date.
+
+Open, none accepted: the next snapshot version; completing dreams, after the beta; the six other `scala.`
+spellings and a test of the rule; `ActivationMode.CONTINUOUS`; the Editor calling ProblemsOf; `logback-classic`'s
+scope. The journal is current through chapter 160.
+
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>

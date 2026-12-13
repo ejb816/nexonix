@@ -1498,7 +1498,8 @@ claims against the code rather than treating a historical audit as permanent val
   After it, documentation only: journal chapters 157–158 (record `git-record-2026-12-10-1617`; committed by Dev as ee6c7f7, pushed).
   After it, documentation only: the three target guides author in drake, and the Scala guide states what the beta offers ahead of dreams; Dev's decision "beta first" (record `git-record-2026-12-10-1858`; no sbt gate asked for; committed by Dev as 5060e5b, pushed).
   After it, documentation only: the release notes for 0.1.0-beta.1, ahead of the version change and the tag (record `git-record-2026-12-13-1624`; committed by Dev as c3e8e6a, pushed).
-  After it, documentation only: journal chapters 159–160 (record `git-record-2026-12-13-1629`; commit pending).
+  After it, documentation only: journal chapters 159–160 (record `git-record-2026-12-13-1629`; committed by Dev as 2e9cd3a, pushed).
+  After it: release 0.1.0-beta.1 prepared — the build version, the dated changelog block, the notes' coverage line (record `git-record-2026-12-13-1643`; `build.sbt`, CHANGELOG, README, the Scala guide, the notes; direct run 1371 green; Dev's gate 1371 green and `sbt package` naming the jar `draco_2.13-0.1.0-beta.1.jar` on 2026-12-13; commit and tag pending).
   Before it, 2026-11-10 after the single type-form renderer (record `git-record-2026-11-10-1714`, committed by Dev as e8dbd11 after his gate of 1200 green, pushed): the emitter's string-era type
   respelling removed, sentient Path authored `Primal([Waypoint])`, `TypeLeafTest` asserting every type leaf is a name, #11 open.
   Before it, the same day, after the definition-backed assembly of the drake surface (record `git-record-2026-11-10-1527`):
@@ -3561,3 +3562,20 @@ acceptance. THE SECOND RELEASE STEP, not accepted: `-SNAPSHOT` off `build.sbt`, 
 the two sentences naming the version, the notes' coverage line finalized (chapters 74–160), Dev's gate, the tag and its push.
 EgoActor and scripts/inspect-type.scala observed only; activation and .dcon deferred; PON suspended; #11 paused; completing
 dreams follows the beta.
+
+**Release 0.1.0-beta.1 is prepared; the tag is Dev's (2026-12-13, Claude Code; no owning issue, none filed).** The next point
+after 2e9cd3a (journal chapters 159–160; committed and pushed by Dev on 2026-12-13, c3e8e6a..2e9cd3a). Dev accepted "Accepted,
+build it" on one commit that makes the tree the release. BUILT: `build.sbt` reads `0.1.0-beta.1`; the changelog block that was
+`[Unreleased]` is `[0.1.0-beta.1] - 2026-12-13` under a new empty `[Unreleased]`; README and the Scala guide name the release
+version, the guide saying to check out the tag to build the release's dependency; the notes' coverage line reads chapters
+74–160 and 201 commits since alpha.6. No source, definition, test or workflow change. EVIDENCE, and its limit: direct run 1371
+tests / 100 suites including discovery, green on its first run, the 31 headline lines identical to the run of e8ef07f; a
+direct run does not read `build.sbt`, so the version and the jar's name (`draco_2.13-0.1.0-beta.1.jar`) are shown only by
+Dev's gate, the full `sbt test`, then `sbt package`. THE RELEASE IS CUT BY THE TAG, which is Dev's alone: pushing
+`v0.1.0-beta.1` on this commit starts the workflow, the first real run of its thin-jar check; if it fails, nothing is
+published. FLAGGED: after the tag `main` stays at `0.1.0-beta.1` until a commit moves it to the next snapshot — the next
+point. Dev's full gate on 2026-12-13: 1371 tests, zero failed, canceled, ignored or pending, every headline identical to the direct
+run, green on its first run; Dev's `sbt package` the same day: `draco_2.13-0.1.0-beta.1.jar`, 840 entries under `draco/`, 0
+outside `draco/` and `META-INF/`. Record `git-record-2026-12-13-1643`. The baseline stays 1371 / 99. The journal is current through chapter 160. EgoActor
+and scripts/inspect-type.scala observed only; activation and .dcon deferred; PON suspended; #11 paused; completing dreams
+follows the beta.

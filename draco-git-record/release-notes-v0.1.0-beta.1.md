@@ -6,7 +6,7 @@ to be written and refused by definitions rather than by hand, and the framework 
 into something another project can build against: a thin jar holding Draco's own classes
 and definitions and nothing else.
 
-Covers dev-journal chapters 74–158 and about two hundred commits since alpha.6.
+Covers dev-journal chapters 74–160 and 201 commits since alpha.6.
 
 **About the version number.** `0.1.0-beta.1` sorts *below* `2.0.0-alpha.6`. The alpha
 releases were numbered `2.0.0`; this release starts a new line at `0.1.0`, as an experimental

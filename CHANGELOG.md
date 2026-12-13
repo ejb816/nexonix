@@ -18,6 +18,13 @@ the block below.
 
 ## [Unreleased]
 
+## [0.1.0-beta.1] - 2026-12-13
+
+The first beta, an experimental pre-release. Notes: `draco-git-record/release-notes-v0.1.0-beta.1.md`. The version
+number starts a new line and sorts below `2.0.0-alpha.6`.
+
+- Release 0.1.0-beta.1: the build version loses its `-SNAPSHOT` suffix, so a clone at the tag packages
+  `draco_2.13-0.1.0-beta.1.jar`; this block is dated; README and the Scala guide name the release version.
 - Journal chapters 159–160 (documentation only): Dev's correction that an AI model uses the same dreams service a
   person would, the decision "beta first", the drake-first guides and the release notes, from the session's original
   record with an extract and audit.

@@ -15,7 +15,27 @@ and November 4 checkpoints below, which stay as written as the history of this h
 kept as written. Git records, commits and journal chapters retain their historical evidence. No
 destination session has been launched or messaged, and no private agent memory is required.
 
-## Current checkpoint — the journal is current through chapter 160 (Claude Code, December 13, 2026; documentation only; commit pending)
+## Current checkpoint — release 0.1.0-beta.1 is prepared; the tag is Dev's (Claude Code, December 13, 2026; Dev's gate green; commit and tag pending)
+
+Same session; HEAD 2e9cd3a, pushed (c3e8e6a..2e9cd3a), the tree clean before this update. Standing situation as below.
+Baseline 1371 / 99. Dev: "Accepted, build it" on the release commit.
+
+- **Built.** `build.sbt` at `0.1.0-beta.1`; CHANGELOG's `[0.1.0-beta.1] - 2026-12-13` block under a new empty
+  `[Unreleased]`; the version sentences in README and the Scala guide; the notes' coverage line (chapters 74–160, 201
+  commits). Record `git-record-2026-12-13-1643`, which folds 2e9cd3a.
+- **Verified.** Direct run 1371 / 100 including discovery, green, headlines identical to e8ef07f's run. Dev's gate on
+  December 13: 1371 tests green; `sbt package` names the jar `draco_2.13-0.1.0-beta.1.jar`, 840 entries under `draco/`,
+  0 outside `draco/` and `META-INF/`.
+- **The tag is Dev's.** After the gate, commit and push: `git tag v0.1.0-beta.1` on that commit and `git push origin
+  v0.1.0-beta.1` start the release workflow, the first real run of its thin-jar check. Check the Actions run and the
+  release page afterwards.
+- **Next point, not accepted.** The next snapshot version on `main` after the tag.
+- **Journal coverage.** Current through chapter 160. Uncovered: what follows source line 4222 of session `4589052c-…`.
+- **Open, none accepted.** Completing dreams (after the beta); the six other `scala.` spellings and a test of the rule;
+  `ActivationMode.CONTINUOUS`; the Editor calling ProblemsOf; `logback-classic`'s scope; a tracker comment on #11's pause.
+- **Not refreshed.** `DEVELOPMENT_RESUME_PROMPT.md`.
+
+## Previous checkpoint — the journal is current through chapter 160 (Claude Code, December 13, 2026; documentation only; committed by Dev as 2e9cd3a, pushed)
 
 Same session; HEAD c3e8e6a, pushed (5060e5b..c3e8e6a), the tree clean before this update. Standing situation as below.
 Baseline 1371 / 99. Dev: "Accepted, build it" on the journal ahead of the release commit.
