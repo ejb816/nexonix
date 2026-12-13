@@ -1,0 +1,38 @@
+Journal chapters 159–160: one service for a person and a model, beta first, and the release notes
+
+OWNING ISSUE: none fits; no issue proposed or filed. Not GitHub #11 work (#11 is open and PAUSED since 2026-12-01).
+Nothing on the tracker was touched.
+
+WHY. After c3e8e6a (the release notes for 0.1.0-beta.1; committed and pushed by Dev on 2026-12-13, 5060e5b..c3e8e6a)
+the journal stood at chapter 158 and the session had been compacted twice since. Recommended ahead of the release
+commit, so that the tagged commit changes only what the release needs and the notes' coverage line can name the
+final chapter. Dev accepted "Accepted, build it".
+
+WRITTEN, from the original record of session 4589052c-8807-4bd1-b4e9-7cce48fb784c, physical lines 3465–4222 (the
+file held 4293 lines when read; prefix SHA-256 6ae72bdc4fb5646221e54d4cb6d2c243c70beaa80333d1332d1d2de401806a8d):
+- Chapter 159, records 1–12: the journal commit ee6c7f7; Dev's typed correction that drake is linguistic support for
+  incremental authoring and that an AI model can use the same service a human user would; Dev's typed question,
+  complete dreams or supply the beta first, and the decision "Accepted, beta first"; the three target guides made
+  drake-first.
+- Chapter 160, records 13–19: the guide commit 5060e5b; the first release step measured; the release notes written
+  as their own commit, c3e8e6a; Dev's acceptance of this update, the open turn.
+- `draco-dev-journal/sources/claude-2026-12-10-to-13-session-continued.jsonl` and its `-audit.md`: 19 records, 10
+  Dev-side (7 assertive, 3 responsive) and 9 final replies, 9 completed exchanges and one open turn; 2 compaction
+  boundaries (source lines 3637 and 4151) with originals on both sides of each; 5 intermediate texts and 2
+  replacement summaries excluded; every record re-read from its source line and matched on uuid, timestamp and text
+  hash (19 of 19). Four of Dev's assertive messages are button replies; three are typed and reproduced exactly.
+- The introduction's chapter count, integrity checkpoint and index; the `draco-docs-synced-through` markers in
+  DRACO.md and README, advanced to chapter 160 after each chapter's Status was read against both; README's coverage
+  sentence; CHANGELOG; DRACO.md §5 and its dated paragraph; DEVELOPMENT_HANDOFF.md. These fold c3e8e6a.
+
+SENSITIVE CONTENT. Nothing in the range describes the service's message domains. The extract names the subject in
+three replies, each a statement that nothing is described or written; it was searched and read after it was written.
+
+Documentation only: no build, source, definition, test or workflow change; no sbt; the baseline stays 1371 tests /
+99 suites. NO RELEASE IS CUT. Uncovered is what follows Dev's acceptance at source line 4222. The second release
+step is NOT accepted: `-SNAPSHOT` off `build.sbt`, `[Unreleased]` made the dated release block, the two version
+sentences, the notes' coverage line (chapters 74–160), Dev's gate, the tag and its push. Open besides, none
+accepted: completing dreams, after the beta; the six other `scala.` spellings and a test of the rule;
+`ActivationMode.CONTINUOUS`; the Editor calling ProblemsOf; `logback-classic`'s scope.
+
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>

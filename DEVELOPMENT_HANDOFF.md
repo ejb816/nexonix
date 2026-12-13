@@ -15,7 +15,23 @@ and November 4 checkpoints below, which stay as written as the history of this h
 kept as written. Git records, commits and journal chapters retain their historical evidence. No
 destination session has been launched or messaged, and no private agent memory is required.
 
-## Current checkpoint — the release notes for 0.1.0-beta.1 are written (Claude Code, December 13, 2026; documentation only; commit pending)
+## Current checkpoint — the journal is current through chapter 160 (Claude Code, December 13, 2026; documentation only; commit pending)
+
+Same session; HEAD c3e8e6a, pushed (5060e5b..c3e8e6a), the tree clean before this update. Standing situation as below.
+Baseline 1371 / 99. Dev: "Accepted, build it" on the journal ahead of the release commit.
+
+- **Written.** Chapters 159 (one service for a person and a model, beta first, the drake-first guides; records 1–12) and
+  160 (the release notes; records 13–19), the extract and audit `claude-2026-12-10-to-13-session-continued`, the index,
+  the markers in DRACO.md and README (chapter 160), CHANGELOG. Record `git-record-2026-12-13-1629`, which folds c3e8e6a.
+- **Journal coverage.** Current through chapter 160. Uncovered: what follows source line 4222 of session `4589052c-…`.
+- **The second release step, not accepted.** `-SNAPSHOT` off `build.sbt`; `[Unreleased]` made the dated `[0.1.0-beta.1]`
+  block; the version sentences in README and the Scala guide; the notes' coverage line (chapters 74–160, the commit
+  count); Dev's gate; the tag `v0.1.0-beta.1` and its push, the first real run of the workflow's thin-jar check.
+- **Open, none accepted.** Completing dreams (after the beta); the six other `scala.` spellings and a test of the rule;
+  `ActivationMode.CONTINUOUS`; the Editor calling ProblemsOf; `logback-classic`'s scope; a tracker comment on #11's pause.
+- **Not refreshed.** `DEVELOPMENT_RESUME_PROMPT.md`.
+
+## Previous checkpoint — the release notes for 0.1.0-beta.1 are written (Claude Code, December 13, 2026; documentation only; committed by Dev as c3e8e6a, pushed)
 
 Same session; HEAD 5060e5b, pushed (ee6c7f7..5060e5b), the tree clean before this update. Standing situation as below.
 Baseline 1371 / 99. Dev: "Accepted, beta first" (December 10), then "Accepted, build it" on the notes.

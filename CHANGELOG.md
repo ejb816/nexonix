@@ -18,6 +18,9 @@ the block below.
 
 ## [Unreleased]
 
+- Journal chapters 159–160 (documentation only): Dev's correction that an AI model uses the same dreams service a
+  person would, the decision "beta first", the drake-first guides and the release notes, from the session's original
+  record with an extract and audit.
 - Release notes for 0.1.0-beta.1 written (`draco-git-record/release-notes-v0.1.0-beta.1.md`; documentation only): the
   release body, ahead of the version change and the tag. No release is cut.
 - The three target guides author in drake (documentation only): section 0 of each says a definition is written as
