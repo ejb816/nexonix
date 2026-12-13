@@ -1,0 +1,64 @@
+The three target guides author in drake, and the Scala guide says what the beta offers ahead of dreams
+
+OWNING ISSUE: none fits; no issue proposed or filed. This is not GitHub #11 work (#11 is open and PAUSED since
+2026-12-01). Nothing on the tracker was touched.
+
+WHY. After ee6c7f7 (journal chapters 157–158; committed and pushed by Dev on 2026-12-10, e8ef07f..ee6c7f7) the
+question Dev raised that day was discussed: how dreams should be used by AI-assisted users now that drake is the
+authoring path. The model's reading — the file-and-CLI route as the primary path for an AI-assisted user, the Editor a
+second client of the same judgment — was CORRECTED by Dev: "The drake language is linguistic support for human users to
+incrementally add definitions to domains and domains to ontologies. As each increment is added there is the opportunity
+for the domain rules to fire  to yield guidance for what the next increment should be: creation, read, update or
+deletion. This can work the same for an AI model representing the user or assisting along side the user. You can supply
+a reason for why the AI model should not use the same service that would be used by a human user only, beyond the fact
+that dreams is not yet completely implemented." The model had no such reason and said so: drake is how an increment is
+written, the dreams service is where it is judged and where the rules answer, and a person and a model are the same
+kind of user. The model observed that the rules answer with refusals (Problems) only today. Dev then asked: "The
+guidance you mention requires dreams be complete per human user, which we have declared is not. So my question back to
+you, should we go next to trying to complete dreams to return more than Problems from the rule execution, or proceed to
+supply the draco beta to  human (plus AI model) users before dreams is complete?" Recommended: the beta first — the
+priority Dev set on December 1, the dependency being ready as far as measured, and guidance being a design question
+with no user evidence yet. Dev: "Accepted, beta first".
+
+MEASURED, read-only, for what stands before the release `draco-0.1.0-beta.1`. The release itself needs a notes file
+(`draco-git-record/release-notes-v0.1.0-beta.1.md`, which the workflow refuses a tag without), the `[Unreleased]` block
+of CHANGELOG.md (about 1,200 lines, everything since alpha.6) made the release's block, and `-SNAPSHOT` off line 2 of
+build.sbt in the tagged commit. None of that is done or accepted here. And one thing that should come first:
+GETTING_STARTED_TARGET_SCALA.md, the first document a new user reads, still told them to author JSON by hand (section
+0's diagram, section 4's walkthrough, Troubleshooting) — wrong since parse became the authoring path, noted as a
+documentation point on 2026-11-08 and left. The Haskell and TypeScript guides carried the same section-0 diagram. Dev
+accepted "Accepted, build it" on correcting it before any release step, with one paragraph stating the interim.
+
+THE WALKTHROUGH WAS REHEARSED before it was written, on a scratch copy of the tree with the compiled classes of the
+last direct run: `Celsius.drake` (five lines) parsed with `DrakeCLI parse` gives exactly the JSON the guide used to tell
+the reader to write by hand; `GeneratorCLI generate` of it gives a companion with the factory, the derived codec and
+Null; `Celsius` added to `Base.drake`'s `types` list, parsed and generated, changes one line of `Base.scala`;
+`GeneratorCLI verify` on Base.json reports 10 member names in sync; `DrakeCLI check` reads surface drift 0, json drift
+0. TWO ERRORS in the old walkthrough besides the JSON-first order, found by running it: the tools take FILE paths, so
+`draco/base/Celsius.json` does not resolve from the project root; and `verify` checks a DOMAIN definition's member list
+against its package siblings — on a type's JSON it exits 2 ("not a domain JSON") — where the guide and its command
+table said it projects and diffs one type.
+
+BUILT. Documentation only.
+- GETTING_STARTED_TARGET_SCALA.md: section 0's diagram and sentence are drake-first (author X.drake, parse to X.json,
+  project, register in the domain's types list); section 4 is the rehearsed walkthrough, with full file paths and the
+  three verification commands; section 5 gains "What this beta offers, and what it does not yet" — the file-and-CLI
+  route is what works today for a person and an AI model alike and is not the design; the design is the dreams service,
+  one increment at a time as a create, read, update or delete request against a held ontology, the rules answering;
+  dreams is not complete in this beta and answers with refusals only; section 6's rows for `verify`, `emit` and `parse`
+  say what the commands do; Troubleshooting's last line starts from X.drake.
+- GETTING_STARTED_TARGET_HASKELL.md, GETTING_STARTED_TARGET_TYPESCRIPT.md: the same section-0 diagram and sentence,
+  nothing else.
+- CHANGELOG.md, DRACO.md, DEVELOPMENT_HANDOFF.md: this increment, and ee6c7f7 folded in.
+No source, definition, test or build change; no sbt gate asked for; the baseline stays 1371 tests / 99 suites.
+
+LIMITS. The rehearsal ran the CLIs from class directories, not through `bin/draco-gen` and the assembled jar the guide
+names, and did not run the walkthrough's final `sbt test`; the guide says so. README was read for the same error and
+already says drake is authored first.
+
+NOT CHANGED, none accepted: the release steps above; completing dreams (guidance beyond Problems), which Dev placed
+after the beta; the six other `scala.` spellings and a test of that rule; `ActivationMode.CONTINUOUS`; the Editor
+calling ProblemsOf; `logback-classic`'s scope. The journal is current through chapter 158; uncovered is what follows
+Dev's acceptance of that update, this exchange included.
+
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>

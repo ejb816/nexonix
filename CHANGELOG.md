@@ -18,6 +18,11 @@ the block below.
 
 ## [Unreleased]
 
+- The three target guides author in drake (documentation only): section 0 of each says a definition is written as
+  `X.drake` and parsed to `X.json`, never the reverse; the Scala guide's walkthrough is rewritten drake-first with full
+  file paths, as rehearsed with the compiled tools, its command table corrected (`verify` checks a domain's member
+  list), and it states that the file-and-CLI route is what the beta offers ahead of the dreams service, which is not
+  complete.
 - Journal chapters 157–158 (documentation only): the consumer rehearsal of ontology validation, Dev's two messages that
   turned a hand-written operation into the definition `draco.ProblemsOf` and placed the Scala spelling in
   `scalatarget.Symbols`, and the `empty()` re-authoring, from the session's original record with an extract and audit.

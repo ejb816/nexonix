@@ -15,16 +15,17 @@ target-specific.**
 
 ## 0. What is the same for every target
 
-Authoring is target-independent. You write a **definition**; a **target** projects it.
+Authoring is target-independent. You write a **definition** in drake; a **target** projects it. The JSON is never
+written by hand: it is the parser's reading of the drake source.
 
 ```text
-  author X.json          the definition — normative, the only form loaded at runtime
+  author X.drake         the source — the definition, written in drake
      |
-     +-- X.drake         the surface — the same content, written for humans
+     +-- parse --------> X.json   the normative form, the only one loaded at runtime
      |
      +-- project ------> X.<target>   source in a programming language
      |
-  register X in its domain's elementTypeNames
+  register X in its domain's types list (the domain's own .drake, parsed again)
      |
   verify                 the gates hold definition, surface and projection together
 ```
@@ -153,48 +154,48 @@ Build the JAR once, and again after any source change:
 sbt assembly        # -> target/scala-2.13/draco-<version>.jar
 ```
 
-Then the smallest end-to-end loop — a new measurement type in the `Base` domain.
+Then the smallest end-to-end loop — a new measurement type in the `Base` domain. Every step
+but the final `sbt test` was run on 2026-12-10 on a scratch copy of the tree, with the compiled classes rather
+than the assembled jar.
 
-**Write the definition** at `src/main/resources/draco/base/Celsius.json`:
+**Write the definition**, in drake, at `src/main/resources/draco/base/Celsius.drake`:
 
-```json
-{
-  "typeName": { "name": "Celsius", "namePackage": ["draco", "base"] },
-  "dracoAspect": {
-    "derivation": [
-      { "name": "Cardinal", "namePackage": ["draco", "base"], "typeParameters": ["Double"] }
-    ],
-    "factory": {
-      "kind": "Factory",
-      "valueType": "Celsius",
-      "parameters": [ { "kind": "Parameter", "name": "value", "valueType": "Double" } ]
-    }
-  },
-  "domainAspect": { "typeName": { "name": "Base", "namePackage": ["draco", "base"] } }
-}
+```text
+type Celsius from Cardinal(Double)
+  factory
+    parameters
+      par value Double
+domain draco base Base
+```
+
+**Parse it** to the normative JSON (`DrakeCLI` has no `bin/` wrapper yet). The JSON is the
+parser's output and is never edited by hand:
+
+```bash
+java -cp target/scala-2.13/draco-*.jar draco.DrakeCLI parse src/main/resources/draco/base/Celsius.drake > src/main/resources/draco/base/Celsius.json
 ```
 
 **Project it:**
 
 ```bash
-bin/draco-gen generate draco/base/Celsius.json > src/main/scala/draco/base/Celsius.scala
+bin/draco-gen generate src/main/resources/draco/base/Celsius.json > src/main/scala/draco/base/Celsius.scala
 ```
 
-**Emit the surface** (`DrakeCLI` has no `bin/` wrapper yet):
-
-```bash
-java -cp target/scala-2.13/draco-*.jar draco.DrakeCLI emit src/main/resources --write
-```
-
-**Register it** by adding `"Celsius"` to `Base.json`'s `domainAspect.elementTypeNames`,
-then re-projecting `Base` the same way.
+**Register it** in its domain: add the line `Celsius` to the `types [ … ]` list of
+`src/main/resources/draco/base/Base.drake`, after `Cardinal`, then parse and project `Base`
+the same way (`Base.drake` to `Base.json`, `Base.json` to `Base.scala`; one line of
+`Base.scala` changes, its list of member names).
 
 **Verify:**
 
 ```bash
-bin/draco-gen verify draco/base/Celsius.json    # one type
-sbt test                                        # all three gates
+bin/draco-gen verify src/main/resources/draco/base/Base.json                       # the domain lists exactly its package siblings
+java -cp target/scala-2.13/draco-*.jar draco.DrakeCLI check src/main/resources     # every surface and its JSON agree: drift 0
+sbt test                                                                           # all three gates
 ```
+
+Both tools take file paths relative to where they are run, and `verify` checks a DOMAIN's
+definition, not a single type's.
 
 ### What the Scala projection looks like
 
@@ -298,6 +299,17 @@ Three rules a consumer meets:
 - **One root per definition.** A consumer definition whose name and package the jar already
   holds is refused as defined at two roots. The jar occupies `draco` alone.
 
+**What this beta offers, and what it does not yet.** The route this guide describes is files
+and command-line tools: definitions authored in drake, parsed, loaded, judged by
+`ProblemsOf.problems` and projected. It is what works today, for a person and for an AI model
+assisting or representing one alike, and it is NOT Draco's design for authoring. The design is
+the dreams service (`draco.dreams`): a user adds one increment at a time — a definition to a
+domain, a domain to the ontology — as a create, read, update or delete request; the service
+holds the accepted ontology, judges each increment against it, and the domain rules answer.
+Dreams is not complete in this beta: its definitions are staged, nothing runs it as a service,
+and its rules answer with refusals (`Problem`s) only, not with guidance toward the next
+increment. Until it is, the caller holds its own ontology between runs and judges it itself.
+
 **Validating a consumer ontology.** The loaded ontology is judged by Draco's six core rules, fired in
 one session over its domains, every definition and the ontology itself. Since 2026-12-10 that judgment is
 one call, the definition `draco.ProblemsOf`:
@@ -343,14 +355,14 @@ sides' message types unrelated by derivation.
 | `compile <path>` / `compile-multi <paths…>` | project and compile, reporting errors |
 | `inspect <path>` | show the loaded definition |
 | `discover <path>` | rebuild a domain's member list from its directory |
-| `verify <path>` | project and diff against the checked-in source |
+| `verify <path>` | check that a DOMAIN definition lists exactly its package siblings |
 
 **`draco.DrakeCLI`** — surface CLI, no wrapper yet:
 
 | Command | Does |
 |---|---|
-| `emit <root> [--write]` | emit `.drake` surfaces for every definition under a root |
-| `parse <path>` | parse one surface back to a definition |
+| `emit <root> [--write]` | re-render every `.drake` under a root from its JSON (drift report; writes only with `--write`) |
+| `parse <path>` | parse one drake source to its definition JSON, on stdout — the authoring step |
 | `check <root>` | round-trip every surface under a root |
 
 **`bin/draco-sc`** — runs a script from `src/mods/scala/scripts/` via scala-cli against
@@ -379,7 +391,7 @@ bin/draco-sc who-extends DracoType
 - **sbt can't find a JDK** — set `JAVA_HOME`, ensure `java` is on `PATH`, open a fresh
   terminal.
 - **A gate fails after you edit one file** — a definition is three artifacts. Change
-  `X.json`, and `X.drake` and `X.scala` must follow. That is what the gate is telling you.
+  `X.drake`, then parse it to `X.json` and project `X.scala` again. That is what the gate is telling you.
 
 ---
 

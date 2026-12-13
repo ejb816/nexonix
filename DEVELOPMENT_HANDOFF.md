@@ -15,7 +15,29 @@ and November 4 checkpoints below, which stay as written as the history of this h
 kept as written. Git records, commits and journal chapters retain their historical evidence. No
 destination session has been launched or messaged, and no private agent memory is required.
 
-## Current checkpoint — the journal is current through chapter 158 (Claude Code, December 10, 2026; documentation only; commit pending)
+## Current checkpoint — beta first; the guides author in drake (Claude Code, December 10, 2026; documentation only; commit pending)
+
+Same session; HEAD ee6c7f7, pushed (e8ef07f..ee6c7f7), the tree clean before this update. Standing situation as below.
+Baseline 1371 / 99.
+
+- **Dev's decisions, December 10.** An AI model uses the SAME dreams service a human user would: drake is how an
+  increment is written, the service is where it is judged and where the rules answer (Dev's words are in DRACO.md's dated
+  paragraph and the record). And "Accepted, beta first": the beta is supplied before dreams is completed; completing
+  dreams (guidance beyond Problems) follows it.
+- **Built.** Section 0 of the three target guides drake-first; the Scala guide's section 4 walkthrough rewritten as
+  rehearsed, its command table corrected, and a paragraph in section 5 stating what the beta offers ahead of dreams.
+  Record `git-record-2026-12-10-1858`, which folds ee6c7f7.
+- **Evidence, and its limit.** The walkthrough run on a scratch copy with the compiled classes (parse, generate,
+  register, `verify` in sync, `DrakeCLI check` drift 0); not through `bin/draco-gen` and the assembled jar, and its
+  `sbt test` not run. No sbt gate asked for.
+- **Before the release, none done or accepted.** The notes file `draco-git-record/release-notes-v0.1.0-beta.1.md`; the
+  `[Unreleased]` changelog block made the release's; `-SNAPSHOT` off `build.sbt` in the tagged commit.
+- **Journal coverage.** Current through chapter 158. Uncovered: what follows source line 3465 of session `4589052c-…`.
+- **Open, none accepted.** The six other `scala.` spellings and a test of the rule; `ActivationMode.CONTINUOUS`; the
+  Editor calling ProblemsOf; `logback-classic`'s scope; a tracker comment on #11's pause.
+- **Not refreshed.** `DEVELOPMENT_RESUME_PROMPT.md`.
+
+## Previous checkpoint — the journal is current through chapter 158 (Claude Code, December 10, 2026; documentation only; committed by Dev as ee6c7f7, pushed)
 
 Same session; HEAD e8ef07f, pushed (9b020ff..e8ef07f), the tree clean before this update. Standing situation as below.
 Baseline 1371 / 99. Dev answered "Accepted, build it" to the journal recommendation on December 10.

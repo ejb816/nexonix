@@ -13,16 +13,17 @@ target.
 
 ## 0. What is the same for every target
 
-Authoring is target-independent. You write a **definition**; a **target** projects it.
+Authoring is target-independent. You write a **definition** in drake; a **target** projects it. The JSON is never
+written by hand: it is the parser's reading of the drake source.
 
 ```text
-  author X.json          the definition — normative, the only form loaded at runtime
+  author X.drake         the source — the definition, written in drake
      |
-     +-- X.drake         the surface — the same content, written for humans
+     +-- parse --------> X.json   the normative form, the only one loaded at runtime
      |
      +-- project ------> X.hs        source in a programming language
      |
-  register X in its domain's elementTypeNames
+  register X in its domain's types list (the domain's own .drake, parsed again)
      |
   verify                 the gates hold definition, surface and projection together
 ```

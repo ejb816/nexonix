@@ -1495,7 +1495,8 @@ claims against the code rather than treating a historical audit as permanent val
   After it, documentation only: ontology validation rehearsed from a stand-in consumer against the clone-built jar, its steps and refusals in the Scala guide (record `git-record-2026-12-09-1919`; no sbt gate asked for; committed by Dev as b33a47a, pushed).
   After it: the judgment of a whole ontology as the definition `draco.ProblemsOf`, and `empty` the seventh declared name of `scalatarget.Symbols` (record `git-record-2026-12-10-1515`; direct run 1371 green; Dev's gate 1371 green and `sbt package` listing clean on 2026-12-10; committed by Dev as 9b020ff, pushed).
   After it: the four remaining `ArrayBuffer()` values in definitions authored `empty()` (record `git-record-2026-12-10-1554`; three dreams trios, Scala byte-identical; direct run 1371 green; Dev's gate 1371 green on 2026-12-10; committed by Dev as e8ef07f, pushed).
-  After it, documentation only: journal chapters 157–158 (record `git-record-2026-12-10-1617`; commit pending).
+  After it, documentation only: journal chapters 157–158 (record `git-record-2026-12-10-1617`; committed by Dev as ee6c7f7, pushed).
+  After it, documentation only: the three target guides author in drake, and the Scala guide states what the beta offers ahead of dreams; Dev's decision "beta first" (record `git-record-2026-12-10-1858`; no sbt gate asked for; commit pending).
   Before it, 2026-11-10 after the single type-form renderer (record `git-record-2026-11-10-1714`, committed by Dev as e8dbd11 after his gate of 1200 green, pushed): the emitter's string-era type
   respelling removed, sentient Path authored `Primal([Waypoint])`, `TypeLeafTest` asserting every type leaf is a name, #11 open.
   Before it, the same day, after the definition-backed assembly of the drake surface (record `git-record-2026-11-10-1527`):
@@ -3497,3 +3498,30 @@ or test change, no sbt, no tracker action; the baseline stays 1371 / 99. Uncover
 accepted: the six other `scala.` spellings; a test asserting the rule; `ActivationMode.CONTINUOUS`; the Editor calling
 ProblemsOf; Dev's question on how dreams should serve AI-assisted users; the release; `logback-classic`'s scope. EgoActor and
 scripts/inspect-type.scala observed only; activation and .dcon deferred; PON suspended; #11 paused.
+
+**Beta first; the guides author in drake (2026-12-10, Claude Code; no owning issue, surfaced in conversation, none filed).**
+The next point after ee6c7f7 (journal chapters 157–158; committed and pushed by Dev on 2026-12-10, e8ef07f..ee6c7f7): Dev's
+question of that day, how dreams should be used by AI-assisted users. The model's reading — the file-and-CLI route as an
+AI-assisted user's primary path, the Editor a second client — was CORRECTED by Dev: "The drake language is linguistic support
+for human users to incrementally add definitions to domains and domains to ontologies. As each increment is added there is the
+opportunity for the domain rules to fire  to yield guidance for what the next increment should be: creation, read, update or
+deletion. This can work the same for an AI model representing the user or assisting along side the user." Invited to give a
+reason why a model should not use the same service a human would, beyond dreams being incomplete, the model had none. So drake
+and dreams are NOT two paths: drake is how an increment is written, the dreams service is where it is judged against a held
+ontology and where the rules answer, and a person and a model are the same kind of user. OBSERVED: the rules answer with
+refusals (Problems) only today. Dev then asked whether to complete dreams first or supply the beta first; recommended the beta,
+and Dev decided: "Accepted, beta first". COMPLETING DREAMS (guidance beyond Problems) FOLLOWS THE BETA; nothing under it is
+recommended until then. MEASURED before the release: it needs a notes file (`release-notes-v0.1.0-beta.1.md`), the
+`[Unreleased]` changelog block made the release's, and `-SNAPSHOT` off `build.sbt` in the tagged commit — none done or accepted;
+and the Scala guide still told a new user to author JSON by hand. Dev accepted "Accepted, build it" on correcting that first.
+BUILT, documentation only: section 0 of the three target guides is drake-first; the Scala guide's section 4 walkthrough is
+rewritten as REHEARSED on a scratch copy with the compiled classes (`Celsius.drake` parsed gives exactly the JSON the guide
+used to have written by hand; registration in `Base.drake`; `verify` 10 names in sync; `DrakeCLI check` drift 0), its command
+table corrected, and section 5 states the interim — the file-and-CLI route with `ProblemsOf` is what the beta offers for a
+person and a model alike and is not the design; the dreams service is, and is not complete. TWO ERRORS the rehearsal found in
+the old walkthrough: the tools take file paths, and `verify` checks a DOMAIN's member list, exiting 2 on a type's JSON. LIMITS:
+run from class directories, not through `bin/draco-gen` and the assembled jar; the walkthrough's `sbt test` not run. No source,
+definition, test or build change, no sbt gate asked for; the baseline stays 1371 / 99. Record `git-record-2026-12-10-1858`.
+Open, none accepted: the release steps; the six other `scala.` spellings and a test of the rule;
+`ActivationMode.CONTINUOUS`; the Editor calling ProblemsOf; `logback-classic`'s scope. The journal is current through chapter
+158. EgoActor and scripts/inspect-type.scala observed only; activation and .dcon deferred; PON suspended; #11 paused.
