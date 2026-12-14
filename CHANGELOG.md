@@ -18,6 +18,9 @@ the block below.
 
 ## [Unreleased]
 
+- The build version on `main` is `0.1.0-beta.2-SNAPSHOT` after the release of 0.1.0-beta.1; the tag `v0.1.0-beta.1`
+  builds the release's jar, a clone of `main` builds `draco_2.13-0.1.0-beta.2-SNAPSHOT.jar`.
+
 ## [0.1.0-beta.1] - 2026-12-13
 
 The first beta, an experimental pre-release. Notes: `draco-git-record/release-notes-v0.1.0-beta.1.md`. The version

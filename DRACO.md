@@ -1499,7 +1499,8 @@ claims against the code rather than treating a historical audit as permanent val
   After it, documentation only: the three target guides author in drake, and the Scala guide states what the beta offers ahead of dreams; Dev's decision "beta first" (record `git-record-2026-12-10-1858`; no sbt gate asked for; committed by Dev as 5060e5b, pushed).
   After it, documentation only: the release notes for 0.1.0-beta.1, ahead of the version change and the tag (record `git-record-2026-12-13-1624`; committed by Dev as c3e8e6a, pushed).
   After it, documentation only: journal chapters 159–160 (record `git-record-2026-12-13-1629`; committed by Dev as 2e9cd3a, pushed).
-  After it: release 0.1.0-beta.1 prepared — the build version, the dated changelog block, the notes' coverage line (record `git-record-2026-12-13-1643`; `build.sbt`, CHANGELOG, README, the Scala guide, the notes; direct run 1371 green; Dev's gate 1371 green and `sbt package` naming the jar `draco_2.13-0.1.0-beta.1.jar` on 2026-12-13; commit and tag pending).
+  After it: release 0.1.0-beta.1 prepared — the build version, the dated changelog block, the notes' coverage line (record `git-record-2026-12-13-1643`; `build.sbt`, CHANGELOG, README, the Scala guide, the notes; direct run 1371 green; Dev's gate 1371 green and `sbt package` naming the jar `draco_2.13-0.1.0-beta.1.jar` on 2026-12-13; committed by Dev as 8684d3e, pushed, tagged `v0.1.0-beta.1`; the release workflow succeeded and the release was published the same day).
+  After it: the build version on `main` set to `0.1.0-beta.2-SNAPSHOT` (record `git-record-2026-12-13-1658`; `build.sbt`, README, the Scala guide; direct run 1371 green; Dev's gate and commit pending).
   Before it, 2026-11-10 after the single type-form renderer (record `git-record-2026-11-10-1714`, committed by Dev as e8dbd11 after his gate of 1200 green, pushed): the emitter's string-era type
   respelling removed, sentient Path authored `Primal([Waypoint])`, `TypeLeafTest` asserting every type leaf is a name, #11 open.
   Before it, the same day, after the definition-backed assembly of the drake surface (record `git-record-2026-11-10-1527`):
@@ -3579,3 +3580,17 @@ run, green on its first run; Dev's `sbt package` the same day: `draco_2.13-0.1.0
 outside `draco/` and `META-INF/`. Record `git-record-2026-12-13-1643`. The baseline stays 1371 / 99. The journal is current through chapter 160. EgoActor
 and scripts/inspect-type.scala observed only; activation and .dcon deferred; PON suspended; #11 paused; completing dreams
 follows the beta.
+
+**v0.1.0-beta.1 is released; `main` moves to 0.1.0-beta.2-SNAPSHOT (2026-12-13, Claude Code; no owning issue, none filed).** Dev
+committed the release commit as 8684d3e and pushed it (2e9cd3a..8684d3e), then tagged it `v0.1.0-beta.1` and pushed the tag. The
+release workflow (run 49168882883) succeeded on every step, its thin-jar check on its first real run, and the release was
+published at 2026-12-13T21:56:32Z: a pre-release with the assembled `draco-0.1.0-beta.1.jar` as its one attachment (read with
+`gh`; the rendered page was not opened). THE NEXT POINT, accepted with "Accepted, build it": `main` still read `0.1.0-beta.1`, so
+a later clone of `main` would package a jar with the release's name. BUILT: `build.sbt` reads `0.1.0-beta.2-SNAPSHOT` — the
+number the agent's assumption that the next release is a second beta; README names the release and the snapshot; the Scala guide
+§5 says the tag builds the release's dependency and `main` builds `draco_2.13-0.1.0-beta.2-SNAPSHOT.jar`. No source, definition,
+test or workflow change. Direct run 1371 tests / 100 suites including discovery, green, headlines identical; that sbt accepts the
+version is shown only by Dev's gate. Record `git-record-2026-12-13-1658`. The baseline stays 1371 / 99. WITH THE BETA SUPPLIED,
+completing dreams — guidance beyond Problems, Dev's order of December 10 — is the next subject; nothing under it is accepted.
+The journal is current through chapter 160; uncovered are 2e9cd3a, the release and this commit. EgoActor and
+scripts/inspect-type.scala observed only; activation and .dcon deferred; PON suspended; #11 paused.

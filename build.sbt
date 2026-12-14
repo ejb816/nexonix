@@ -1,5 +1,5 @@
 ThisBuild / organization := "org.nexonix"
-ThisBuild / version := "0.1.0-beta.1"
+ThisBuild / version := "0.1.0-beta.2-SNAPSHOT"
 ThisBuild / scalaVersion := "2.13.16"
 publishMavenStyle := true
 

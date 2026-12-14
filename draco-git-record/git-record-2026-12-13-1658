@@ -1,0 +1,35 @@
+After the release: the build version on main is 0.1.0-beta.2-SNAPSHOT
+
+OWNING ISSUE: none fits; no issue proposed or filed. Not GitHub #11 work (#11 is open and PAUSED since 2026-12-01).
+Nothing on the tracker was touched.
+
+THE RELEASE, recorded here because this is the first record after it. Dev committed the release commit as 8684d3e
+on 2026-12-13 after the gate (1371 tests green; `draco_2.13-0.1.0-beta.1.jar`, 840 entries under `draco/`, 0
+outside `draco/` and `META-INF/`) and pushed it (2e9cd3a..8684d3e); Dev then tagged it `v0.1.0-beta.1` and pushed
+the tag. The release workflow (run 49168882883) succeeded on every step: the tag against `build.sbt`, the notes
+file, the tests, the assembled jar, the thin jar, "Thin JAR must carry draco only" — its first real run — and the
+release. Release v0.1.0-beta.1 was published at 2026-12-13T21:56:32Z, a pre-release, not a draft, with
+`draco-0.1.0-beta.1.jar` (45,728,506 bytes), the assembled jar, as its one attachment. Read with `gh run view` and
+`gh release view`; the rendered release page was not opened.
+
+WHY THIS COMMIT. After the tag `main` still read `0.1.0-beta.1`, so a clone of `main` at any later commit would
+package a jar with the release's name; the manifest would name its true commit, the file name would not. Dev
+accepted "Accepted, build it" on moving `main` to the next snapshot. THE NUMBER is the agent's assumption, stated
+at the recommendation: it presumes the next release is a second beta.
+
+BUILT. `build.sbt` line 2: `0.1.0-beta.2-SNAPSHOT`. README's version sentence names the release and the snapshot on
+`main`; the Scala guide §5 says the tag builds the release's dependency and a clone of `main` yields
+`draco_2.13-0.1.0-beta.2-SNAPSHOT.jar`. CHANGELOG `[Unreleased]`, DRACO.md and DEVELOPMENT_HANDOFF.md carry this
+increment and fold 8684d3e, the tag and the workflow result. No source, definition, test or workflow change.
+
+EVIDENCE, AND ITS LIMIT. Direct run of every discovered suite on the compiled classes: 1371 tests / 100 suites
+including discovery, zero failed, canceled, ignored, pending or aborted, green on its first run, the 31 headline
+lines identical to the run before the release commit. A direct run does not read `build.sbt`: that sbt accepts
+the version and names the jar as stated is shown only by Dev's gate, the full `sbt test`, then `sbt package`.
+
+Open, none accepted: completing dreams, which Dev placed after the beta and which is now the next subject; the six
+other `scala.` spellings and a test of the rule; `ActivationMode.CONTINUOUS`; the Editor calling ProblemsOf;
+`logback-classic`'s scope. The journal is current through chapter 160; uncovered are the journal commit 2e9cd3a,
+the release and this commit.
+
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>

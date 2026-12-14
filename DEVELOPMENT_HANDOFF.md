@@ -15,7 +15,24 @@ and November 4 checkpoints below, which stay as written as the history of this h
 kept as written. Git records, commits and journal chapters retain their historical evidence. No
 destination session has been launched or messaged, and no private agent memory is required.
 
-## Current checkpoint — release 0.1.0-beta.1 is prepared; the tag is Dev's (Claude Code, December 13, 2026; Dev's gate green; commit and tag pending)
+## Current checkpoint — v0.1.0-beta.1 is released; main moves to 0.1.0-beta.2-SNAPSHOT (Claude Code, December 13, 2026; Dev's gate and commit pending)
+
+Same session; HEAD 8684d3e, pushed (2e9cd3a..8684d3e) and tagged `v0.1.0-beta.1`. Baseline 1371 / 99.
+
+- **Released.** Workflow run 49168882883 succeeded on every step, the thin-jar check on its first real run; release
+  v0.1.0-beta.1 published 2026-12-13T21:56:32Z, a pre-release, `draco-0.1.0-beta.1.jar` (assembled) attached. The
+  rendered release page was not opened by the agent.
+- **Built, uncommitted.** `build.sbt` at `0.1.0-beta.2-SNAPSHOT` (the number is the agent's assumption of a second
+  beta); README and the Scala guide §5 sentences. Record `git-record-2026-12-13-1658`. Direct run 1371 / 100 green.
+  Owed: Dev's gate (`sbt test`, `sbt package` naming `draco_2.13-0.1.0-beta.2-SNAPSHOT.jar`), commit, push.
+- **Next subject, nothing accepted.** Completing dreams: guidance beyond Problems (Dev, December 10: after the beta).
+- **Journal coverage.** Current through chapter 160. Uncovered: what follows source line 4222 of session `4589052c-…`
+  (2e9cd3a, the release, this commit).
+- **Open, none accepted.** The six other `scala.` spellings and a test of the rule; `ActivationMode.CONTINUOUS`; the
+  Editor calling ProblemsOf; `logback-classic`'s scope; a tracker comment on #11's pause.
+- **Not refreshed.** `DEVELOPMENT_RESUME_PROMPT.md`.
+
+## Previous checkpoint — release 0.1.0-beta.1 prepared (Claude Code, December 13, 2026; committed by Dev as 8684d3e, pushed and tagged)
 
 Same session; HEAD 2e9cd3a, pushed (c3e8e6a..2e9cd3a), the tree clean before this update. Standing situation as below.
 Baseline 1371 / 99. Dev: "Accepted, build it" on the release commit.

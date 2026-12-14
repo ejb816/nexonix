@@ -728,9 +728,10 @@ bin/draco-sc who-extends DracoType              # runtime query against the JAR
 DRAKE has a CLI (`emit | parse | check`) reachable through the assembled JAR; it has no
 `bin/` wrapper yet.
 
-Current build version is `0.1.0-beta.1`, the first beta, an experimental pre-release (the release before it is
-`v2.0.0-alpha.6`; the new number sorts below it). Releases are published on tag push, and the workflow refuses a tag
-that does not equal the build version.
+The current release is `v0.1.0-beta.1` (2026-12-13), the first beta, an experimental pre-release (the release before it is
+`v2.0.0-alpha.6`; the new number sorts below it). The build version on `main` is `0.1.0-beta.2-SNAPSHOT`: a build after
+that release, not a release. Releases are published on tag push, and the workflow refuses a tag that does not equal the
+build version, so the suffix comes off in the commit that is tagged.
 
 ## Getting started
 
