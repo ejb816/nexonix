@@ -18,6 +18,9 @@ the block below.
 
 ## [Unreleased]
 
+- Journal chapter 161 (documentation only): the release of 0.1.0-beta.1 — the release commit, Dev's gate and tag, the
+  workflow run and the published pre-release — and the next snapshot version, from the session's original record with
+  an extract and audit.
 - The build version on `main` is `0.1.0-beta.2-SNAPSHOT` after the release of 0.1.0-beta.1; the tag `v0.1.0-beta.1`
   builds the release's jar, a clone of `main` builds `draco_2.13-0.1.0-beta.2-SNAPSHOT.jar`.
 

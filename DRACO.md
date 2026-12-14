@@ -1436,11 +1436,11 @@ first fails the gate, the regeneration follows, the second is green).
 
 ## 5. Documentation status
 
-Current documentation was reconciled through journal chapter 160 on 2026-12-13.
+Current documentation was reconciled through journal chapter 161 on 2026-12-13.
 Dates below distinguish that reconciliation from earlier rewrites; always check
 claims against the code rather than treating a historical audit as permanent validation:
 
-- **`README.md`** — **rewritten and verified 2026-08-15, synced through journal chapter 160 on
+- **`README.md`** — **rewritten and verified 2026-08-15, synced through journal chapter 161 on
   2026-12-13.** The canonical architecture doc, written in draco's own vocabulary rather than any
   target's, with a *Language-specific residues* table recording every place a host term still leaks.
 - **`GETTING_STARTED_TARGET_*.md`** — **rewritten 2026-08-17**, one guide per target:
@@ -1500,7 +1500,8 @@ claims against the code rather than treating a historical audit as permanent val
   After it, documentation only: the release notes for 0.1.0-beta.1, ahead of the version change and the tag (record `git-record-2026-12-13-1624`; committed by Dev as c3e8e6a, pushed).
   After it, documentation only: journal chapters 159–160 (record `git-record-2026-12-13-1629`; committed by Dev as 2e9cd3a, pushed).
   After it: release 0.1.0-beta.1 prepared — the build version, the dated changelog block, the notes' coverage line (record `git-record-2026-12-13-1643`; `build.sbt`, CHANGELOG, README, the Scala guide, the notes; direct run 1371 green; Dev's gate 1371 green and `sbt package` naming the jar `draco_2.13-0.1.0-beta.1.jar` on 2026-12-13; committed by Dev as 8684d3e, pushed, tagged `v0.1.0-beta.1`; the release workflow succeeded and the release was published the same day).
-  After it: the build version on `main` set to `0.1.0-beta.2-SNAPSHOT` (record `git-record-2026-12-13-1658`; `build.sbt`, README, the Scala guide; direct run 1371 green; Dev's gate and commit pending).
+  After it: the build version on `main` set to `0.1.0-beta.2-SNAPSHOT` (record `git-record-2026-12-13-1658`; `build.sbt`, README, the Scala guide; direct run 1371 green; Dev's gate 1371 green and `sbt package` naming `draco_2.13-0.1.0-beta.2-SNAPSHOT.jar` on 2026-12-13; committed by Dev as b20a359, pushed).
+  After it, documentation only: journal chapter 161 (record `git-record-2026-12-13-2126`; commit pending).
   Before it, 2026-11-10 after the single type-form renderer (record `git-record-2026-11-10-1714`, committed by Dev as e8dbd11 after his gate of 1200 green, pushed): the emitter's string-era type
   respelling removed, sentient Path authored `Primal([Waypoint])`, `TypeLeafTest` asserting every type leaf is a name, #11 open.
   Before it, the same day, after the definition-backed assembly of the drake surface (record `git-record-2026-11-10-1527`):
@@ -1731,7 +1732,7 @@ older quotations when extending an already-journaled task, but preserve historic
 Prefer a new development task at a verified increment boundary after the handoff is
 current, not solely because compaction occurred. No task is created automatically.
 
-<!-- draco-docs-synced-through: chapter 160 -->
+<!-- draco-docs-synced-through: chapter 161 -->
 
 **Role presence increment (2026-10-22, Codex; Dev verified 857 / 61).** Dev accepted Presence-typed
 rule/actor slots and their field-level encoding. Absent omits the key; Present writes its
@@ -3594,3 +3595,19 @@ version is shown only by Dev's gate. Record `git-record-2026-12-13-1658`. The ba
 completing dreams — guidance beyond Problems, Dev's order of December 10 — is the next subject; nothing under it is accepted.
 The journal is current through chapter 160; uncovered are 2e9cd3a, the release and this commit. EgoActor and
 scripts/inspect-type.scala observed only; activation and .dcon deferred; PON suspended; #11 paused.
+
+**The journal is current through chapter 161 (2026-12-13, Claude Code; Dev answered "Accepted, build it").** After b20a359 (the
+build version on `main`; committed and pushed by Dev on 2026-12-13, 8684d3e..b20a359, after the gate: 1371 tests green, every
+headline identical to the direct run, `draco_2.13-0.1.0-beta.2-SNAPSHOT.jar` with 840 entries under `draco/` and none outside
+`draco/` and `META-INF/` — a result that commit's own record does not carry, having gone in before it was added) the journal
+was recommended before the subject changes to dreams. Chapter 161 covers the range from the open turn of chapter 160 through
+Dev's acceptance of this update, from the original record of session `4589052c-…`: 18 records, 9 Dev-side (5 assertive, 4
+responsive) and 9 final replies, 8 completed exchanges, one reply answering an automated event (the background watch on the
+release workflow) and the acceptance as the open turn; no compaction boundary in the range; every record matched on uuid,
+timestamp and text hash; one extract and audit under `draco-dev-journal/sources/` (`claude-2026-12-13-session-continued`).
+Three commits and the release are covered: 2e9cd3a, 8684d3e with its tag and workflow run, b20a359. Nothing in the range
+describes the CUI message domains. The markers advance to chapter 161: the chapter's Status was read against this file and
+README, whose dated paragraphs already carry the release. Documentation only (record `git-record-2026-12-13-2126`): no build, source,
+definition or test change, no sbt, no tracker action; the baseline stays 1371 / 99. Uncovered is what follows that acceptance.
+NEXT SUBJECT, nothing accepted: completing dreams, guidance beyond Problems. EgoActor and scripts/inspect-type.scala observed
+only; activation and .dcon deferred; PON suspended; #11 paused.

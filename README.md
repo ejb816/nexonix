@@ -846,7 +846,8 @@ link checker are version-controlled alongside these documents. Either agent can
 read the skill directly from the checkout; automatic discovery is not required.
 Other `.draco` contents, including local settings and worktrees, remain ignored.
 
-Journal coverage reaches chapter 160 (December 13, 2026): chapters 159–160 continue the same session through Dev's
+Journal coverage reaches chapter 161 (December 13, 2026): chapter 161 continues the same session through the release of
+v0.1.0-beta.1 (8684d3e, tagged and published) and the next snapshot version on `main` (b20a359). Before that: journal coverage reached chapter 160 (December 13, 2026): chapters 159–160 continue the same session through Dev's
 correction that an AI model uses the same dreams service a person would, the decision "beta first", the drake-first target
 guides (5060e5b) and the release notes for 0.1.0-beta.1 (c3e8e6a). Before that: journal coverage reached chapter 158 (December 10, 2026): chapters 157–158 continue the same session through the consumer
 rehearsal of ontology validation (b33a47a), `draco.ProblemsOf` with the declared name `empty` (9b020ff) and the four remaining
@@ -917,7 +918,7 @@ figure unchanged: Create and Update as verbs over the abstract Latent shape, and
 moved into four Editor-domain rules over an Accepted fact, the actor thinned to a membrane and codec
 eligibility made transitive.
 
-<!-- draco-docs-synced-through: chapter 160 -->
+<!-- draco-docs-synced-through: chapter 161 -->
 
 Role slots now carry `Presence(RuleAspect)` and `Presence(ActorAspect)`. The containing
 record omits an Absent field and writes a Present aspect directly as its existing JSON

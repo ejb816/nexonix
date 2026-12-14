@@ -15,7 +15,22 @@ and November 4 checkpoints below, which stay as written as the history of this h
 kept as written. Git records, commits and journal chapters retain their historical evidence. No
 destination session has been launched or messaged, and no private agent memory is required.
 
-## Current checkpoint — v0.1.0-beta.1 is released; main moves to 0.1.0-beta.2-SNAPSHOT (Claude Code, December 13, 2026; Dev's gate and commit pending)
+## Current checkpoint — the journal is current through chapter 161 (Claude Code, December 13, 2026; documentation only; commit pending)
+
+Same session; HEAD b20a359, pushed (8684d3e..b20a359), the tree clean before this update. v0.1.0-beta.1 is released
+(tag on 8684d3e); `main` is at `0.1.0-beta.2-SNAPSHOT`. Baseline 1371 / 99, Dev's gate on b20a359's tree green.
+
+- **Written.** Chapter 161 (the release; records 1–18), the extract and audit `claude-2026-12-13-session-continued`, the
+  index, the markers in DRACO.md and README (chapter 161), CHANGELOG. Record `git-record-2026-12-13-2126`, which folds b20a359 and
+  carries its gate result.
+- **Journal coverage.** Current through chapter 161. Uncovered: what follows source line 4688 of session `4589052c-…`.
+- **Next subject, nothing accepted.** Completing dreams: guidance beyond Problems (Dev, December 10: after the beta). To
+  open with a measurement of what the Editor's rules can say today.
+- **Open, none accepted.** The six other `scala.` spellings and a test of the rule; `ActivationMode.CONTINUOUS`; the
+  Editor calling ProblemsOf; `logback-classic`'s scope; a tracker comment on #11's pause.
+- **Not refreshed.** `DEVELOPMENT_RESUME_PROMPT.md`.
+
+## Previous checkpoint — v0.1.0-beta.1 is released; main moves to 0.1.0-beta.2-SNAPSHOT (Claude Code, December 13, 2026; committed by Dev as b20a359, pushed)
 
 Same session; HEAD 8684d3e, pushed (2e9cd3a..8684d3e) and tagged `v0.1.0-beta.1`. Baseline 1371 / 99.
 

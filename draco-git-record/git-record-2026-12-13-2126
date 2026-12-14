@@ -1,0 +1,40 @@
+Journal chapter 161: the first beta is released
+
+OWNING ISSUE: none fits; no issue proposed or filed. Not GitHub #11 work (#11 is open and PAUSED since 2026-12-01).
+Nothing on the tracker was touched.
+
+WHY. After b20a359 (the build version on `main`, `0.1.0-beta.2-SNAPSHOT`; committed and pushed by Dev on
+2026-12-13, 8684d3e..b20a359) the journal stood at chapter 160, three commits and the release behind.
+Recommended before the subject changes to dreams; Dev accepted "Accepted, build it".
+
+GATE RESULT FOR b20a359, which its own record does not carry (the commit went in before the result was added).
+Dev's full gate on 2026-12-13 with `build.sbt` at `0.1.0-beta.2-SNAPSHOT`: 1371 tests succeeded, 0 failed,
+canceled, ignored or pending, every headline identical to the direct run and to the gate of 8684d3e. Dev's
+`sbt package`: `target/scala-2.13/draco_2.13-0.1.0-beta.2-SNAPSHOT.jar`, 840 entries under `draco/`, 0 outside
+`draco/` and `META-INF/`, manifest `Draco-Commit: 8684d3e…-dirty` (the tree held the uncommitted change).
+
+WRITTEN, from the original record of session 4589052c-8807-4bd1-b4e9-7cce48fb784c, physical lines 4222–4688 (the
+file held 4708 lines when read; prefix SHA-256 9329d8101c048badc1af610f700f18a0b16d7a5e82c49ad62535ccbfd47b7291):
+- Chapter 161, records 1–18: the journal commit 2e9cd3a; the release commit 8684d3e with Dev's gate, package run,
+  commit, push and tag; the workflow run 49168882883 succeeding on every step and the published pre-release;
+  the snapshot commit b20a359 with Dev's gate; Dev's acceptance of this update, the open turn.
+- `draco-dev-journal/sources/claude-2026-12-13-session-continued.jsonl` and its `-audit.md`: 18 records, 9 Dev-side
+  (5 assertive, 4 responsive) and 9 final replies; 8 completed exchanges, one reply answering an automated event
+  and one open turn; no compaction boundary; 4 intermediate texts and one task notification excluded; every record
+  re-read from its source line and matched on uuid, timestamp and text hash (18 of 18).
+- ONE DEPARTURE from the selection rule, stated in the audit: Dev's request to report the workflow result was
+  answered twice, once at once ("still running") and once after the background watch's notification; both replies
+  ended a turn and both are selected, the chapter saying which message the second does not answer.
+- The introduction's chapter count, integrity checkpoint and index; the `draco-docs-synced-through` markers in
+  DRACO.md and README, advanced to chapter 161 after the chapter's Status was read against both; README's coverage
+  sentence; CHANGELOG; DRACO.md §5 and its dated paragraph; DEVELOPMENT_HANDOFF.md. These fold b20a359.
+
+SENSITIVE CONTENT. Nothing in the range describes the service's message domains; the extract names the subject
+once, a statement that nothing is described. It was searched and read after it was written.
+
+Documentation only: no build, source, definition, test or workflow change; no sbt; the baseline stays 1371 tests /
+99 suites. Uncovered is what follows Dev's acceptance at source line 4688. NEXT SUBJECT, nothing accepted:
+completing dreams, guidance beyond Problems. Open besides, none accepted: the six other `scala.` spellings and a
+test of the rule; `ActivationMode.CONTINUOUS`; the Editor calling ProblemsOf; `logback-classic`'s scope.
+
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
