@@ -1,5 +1,58 @@
 Continue Draco development in /Users/edwardburke/IdeaProjects/nexonix.
 
+This is a December 13, 2026 handoff for a NEW CLAUDE CODE SESSION, prepared by Claude Code at my direction. First read
+AGENTS.md/CLAUDE.md (both link to DRACO.md), DEVELOPMENT_HANDOFF.md (its current checkpoint) and the shared documentation
+skill at .draco/skills/update-draco-docs/SKILL.md. Inspect git status/log and preserve any uncommitted documentation. No
+private agent memory is required.
+
+STATE: v0.1.0-beta.1 is RELEASED (tag on 8684d3e, published December 13 as a pre-release; the release workflow passed
+every step). main is at build version 0.1.0-beta.2-SNAPSHOT. The last commit before this handoff is 8a580b8 (journal
+chapter 161), pushed; on top of it ONE documentation commit was handed to me, its message
+draco-git-record/git-record-2026-12-13-2136 (this handoff). CHECK FIRST with `git status -sb` and `git log --oneline -3`
+whether that commit and its push happened; if not, settle that with me before anything else. The baseline is 1371 tests /
+99 suites, my gate of December 13. The gate grep is the one in DRACO.md section 1.
+
+WHERE WE ARE: the beta is supplied, so by my decision of December 10 ("Accepted, beta first") the next subject is
+COMPLETING DREAMS. My design, in my words of December 10: "The drake language is linguistic support for human users to
+incrementally add definitions to domains and domains to ontologies. As each increment is added there is the opportunity
+for the domain rules to fire  to yield guidance for what the next increment should be: creation, read, update or
+deletion. This can work the same for an AI model representing the user or assisting along side the user." A person and
+an AI model use the SAME dreams service; do not treat files and command-line tools as the AI user's path.
+
+ONE POINT IS OPEN AND UNANSWERED — I saved it for this session. The previous session read the Editor (ran nothing) and
+found: every rule answers with a Problem; any Problem refuses the whole request; Completeness reports a listed member
+with no definition as a Problem, so an unfinished domain is refused and nothing of it is held; Create and Update carry a
+whole domain, and no request adds one definition to a held domain. It recommended, as a principle before any building,
+two kinds of answer: a REFUSAL for an increment that contradicts what is held (not held), and GUIDANCE for an increment
+that is consistent but unfinished (held, the answer naming the next step and its verb). It was unsure how I would class
+a parent that nothing defines yet. I have NOT accepted this. Restate it to me as one point for accept-or-correct, after
+verifying the findings against the tree; propose no types, rule changes or build order until I answer.
+
+STANDING: GitHub #11 is PAUSED (December 1) — bring nothing under it. PON is suspended. Activation and .dcon are
+deferred. A service is being built elsewhere against DRACO as a binary dependency; its message domains are CUI: never
+ask me to describe them here, and record nothing about them. That dependency is a THIN jar built by `sbt package` in a
+read-only clone (at the tag v0.1.0-beta.1 for the release), not supplied by the GitHub release; do not propose
+publishing or release-artifact work for it. No definition outside the Scala domains spells a `scala.` name (my rule of
+December 10); six such spellings remain and are open. Prefer generating Scala from definitions over hand-writing it.
+
+THE JOURNAL is current through chapter 161. Uncovered: what follows source line 4688 of the session record
+~/.claude/projects/-Users-edwardburke-IdeaProjects-nexonix/4589052c-8807-4bd1-b4e9-7cce48fb784c.jsonl — two completed
+exchanges (the commit of chapter 161 and the dreams point above) and the handoff exchange. Offer to journal them with
+your first documentation commit.
+
+RULES: one design point per reply, one recommendation with accept-or-correct, and build only what I accept. Do not run
+sbt, commit or push; hand over path-scoped commands and wait for my results. Every command block you hand me must begin
+with cd /Users/edwardburke/IdeaProjects/nexonix &&, since I often run it from a fresh terminal, and every commit block
+is followed by a separate push block. Use grep in my shell, where rg is unavailable. New issues require my explicit
+approval; touch nothing on the tracker before I decide. Before handing over a gate, run every discovered suite on
+compiled classes with current main, mods and test resources on loader roots, and inspect every report-only headline.
+After each verified commit, bring the next related point. Preserve historical Status sections; do not invent dialogue;
+keep the shared handoff current.
+
+Everything below this line is HISTORY, kept as written: the handoff prompt of December 2, 2026 and what it preserved.
+
+Continue Draco development in /Users/edwardburke/IdeaProjects/nexonix.
+
 This is a December 2, 2026 handoff for a NEW CLAUDE CODE SESSION, prepared by Claude Code at my direction after my gate
 passed. First read AGENTS.md/CLAUDE.md (both link to DRACO.md), DEVELOPMENT_HANDOFF.md (its current checkpoint) and the
 shared documentation skill at .draco/skills/update-draco-docs/SKILL.md. Inspect git status/log and preserve any

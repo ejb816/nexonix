@@ -18,6 +18,8 @@ the block below.
 
 ## [Unreleased]
 
+- Handoff to a new session (documentation only): `DEVELOPMENT_HANDOFF.md` and `DEVELOPMENT_RESUME_PROMPT.md` carry
+  the state after the release and one open, unaccepted point on dreams — refusal against guidance.
 - Journal chapter 161 (documentation only): the release of 0.1.0-beta.1 — the release commit, Dev's gate and tag, the
   workflow run and the published pre-release — and the next snapshot version, from the session's original record with
   an extract and audit.

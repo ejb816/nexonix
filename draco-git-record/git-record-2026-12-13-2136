@@ -1,0 +1,29 @@
+Handoff to a new Claude Code session: the beta is released, dreams is next, one point open
+
+OWNING ISSUE: none fits; no issue proposed or filed. Not GitHub #11 work (#11 is open and PAUSED since 2026-12-01).
+Nothing on the tracker was touched.
+
+WHY. After 8a580b8 (journal chapter 161; committed and pushed by Dev on 2026-12-13, b20a359..8a580b8) the first
+dreams point was brought, and Dev answered: "Let's save the dreams point for a new session.  Do anything that needs
+to be done for the hand-off, and respond with the initial prompt for the new session."
+
+WRITTEN. DEVELOPMENT_HANDOFF.md: a new opening paragraph and a new current checkpoint — the state (v0.1.0-beta.1
+released, `main` at `0.1.0-beta.2-SNAPSHOT`, baseline 1371 tests / 99 suites, 22 issues open), the next subject,
+the open point with its findings and its recommendation marked NOT accepted, journal coverage, open items and
+standing constraints. DEVELOPMENT_RESUME_PROMPT.md, unrefreshed since December 2: its head is the prompt for the
+new session, the December 2 prompt kept beneath it as history. DRACO.md §5 and a dated paragraph; CHANGELOG. These
+fold 8a580b8.
+
+THE OPEN POINT, preserved and NOT accepted. Read from the definitions, nothing run: every rule the Editor fires
+inserts a Problem; Response carries problems and accepted only; any Problem refuses the whole request; Completeness
+makes an unfinished domain a refusal; Create and Update carry a whole domain. Recommended as a principle: a refusal
+for an increment that contradicts what is held, guidance for one that is consistent but unfinished, held, with the
+next step and its verb. Unsure: a parent nothing defines yet.
+
+JOURNAL. Current through chapter 161. Uncovered: what follows source line 4688 of session 4589052c-…: two completed
+exchanges and the handoff exchange.
+
+Documentation only: no build, source, definition, test or workflow change; no sbt; the baseline stays 1371 tests /
+99 suites. No destination session was launched or messaged.
+
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>

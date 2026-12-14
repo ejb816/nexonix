@@ -1501,7 +1501,8 @@ claims against the code rather than treating a historical audit as permanent val
   After it, documentation only: journal chapters 159–160 (record `git-record-2026-12-13-1629`; committed by Dev as 2e9cd3a, pushed).
   After it: release 0.1.0-beta.1 prepared — the build version, the dated changelog block, the notes' coverage line (record `git-record-2026-12-13-1643`; `build.sbt`, CHANGELOG, README, the Scala guide, the notes; direct run 1371 green; Dev's gate 1371 green and `sbt package` naming the jar `draco_2.13-0.1.0-beta.1.jar` on 2026-12-13; committed by Dev as 8684d3e, pushed, tagged `v0.1.0-beta.1`; the release workflow succeeded and the release was published the same day).
   After it: the build version on `main` set to `0.1.0-beta.2-SNAPSHOT` (record `git-record-2026-12-13-1658`; `build.sbt`, README, the Scala guide; direct run 1371 green; Dev's gate 1371 green and `sbt package` naming `draco_2.13-0.1.0-beta.2-SNAPSHOT.jar` on 2026-12-13; committed by Dev as b20a359, pushed).
-  After it, documentation only: journal chapter 161 (record `git-record-2026-12-13-2126`; commit pending).
+  After it, documentation only: journal chapter 161 (record `git-record-2026-12-13-2126`; committed by Dev as 8a580b8, pushed).
+  After it, documentation only: a HANDOFF TO A NEW CLAUDE CODE SESSION at Dev's direction, the beta released and one dreams point open (record `git-record-2026-12-13-2136`; commit pending).
   Before it, 2026-11-10 after the single type-form renderer (record `git-record-2026-11-10-1714`, committed by Dev as e8dbd11 after his gate of 1200 green, pushed): the emitter's string-era type
   respelling removed, sentient Path authored `Primal([Waypoint])`, `TypeLeafTest` asserting every type leaf is a name, #11 open.
   Before it, the same day, after the definition-backed assembly of the drake surface (record `git-record-2026-11-10-1527`):
@@ -3611,3 +3612,17 @@ README, whose dated paragraphs already carry the release. Documentation only (re
 definition or test change, no sbt, no tracker action; the baseline stays 1371 / 99. Uncovered is what follows that acceptance.
 NEXT SUBJECT, nothing accepted: completing dreams, guidance beyond Problems. EgoActor and scripts/inspect-type.scala observed
 only; activation and .dcon deferred; PON suspended; #11 paused.
+
+**Handoff checkpoint (2026-12-13).** Prepared by Claude Code at Dev's direction: "Let's save the dreams point for a new
+session.  Do anything that needs to be done for the hand-off, and respond with the initial prompt for the new session." HEAD
+8a580b8, pushed (journal chapter 161). v0.1.0-beta.1 is released (tag on 8684d3e); `main` is at `0.1.0-beta.2-SNAPSHOT`;
+the baseline is 1371 tests / 99 suites; 22 issues open, the tracker untouched. NEXT SUBJECT: completing dreams. ONE POINT IS
+OPEN, recommended and NOT accepted, read from the definitions with nothing run: every rule the Editor fires answers with a
+Problem and any Problem refuses the whole request, so an unfinished domain (Completeness) is refused and nothing of it is
+held, and Create and Update carry a whole domain; recommended as a principle before any building, a REFUSAL for an increment
+that contradicts what is held and GUIDANCE for one that is consistent but unfinished, held, with the next step and its verb;
+unsure how Dev would class a parent nothing defines yet. The receiving session verifies the findings and restates the point.
+DEVELOPMENT_HANDOFF.md carries the checkpoint and DEVELOPMENT_RESUME_PROMPT.md the prompt. Journal coverage reaches chapter
+161; uncovered is what follows source line 4688 of session `4589052c-…`, two completed exchanges and the handoff exchange.
+Documentation only (record `git-record-2026-12-13-2136`). EgoActor and scripts/inspect-type.scala observed only; activation and .dcon
+deferred; PON suspended; #11 paused.

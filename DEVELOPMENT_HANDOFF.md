@@ -1,5 +1,11 @@
 # Development Handoff
 
+**Prepared December 13, 2026 by Claude Code, at Dev's direction, for a NEW CLAUDE CODE SESSION.** The current checkpoint
+below is the handoff: v0.1.0-beta.1 is released, `main` is at `0.1.0-beta.2-SNAPSHOT`, the next subject is completing
+dreams, and ONE dreams point is open and unanswered, saved by Dev for the new session. The prompt for that session is the
+head of `DEVELOPMENT_RESUME_PROMPT.md`. Everything under the current checkpoint is history, kept as written, beginning
+with the opening of the December 2 handoff:
+
 **Prepared December 2, 2026 by Claude Code, at Dev's direction, for a NEW CLAUDE CODE SESSION.** The current checkpoint
 below is the handoff: GitHub #11 is paused, the work is DRACO as a binary dependency for a service whose message domains
 are CUI and are never described here, and one commit (record `git-record-2026-12-02-0934`) was handed to Dev after a green
@@ -15,7 +21,44 @@ and November 4 checkpoints below, which stay as written as the history of this h
 kept as written. Git records, commits and journal chapters retain their historical evidence. No
 destination session has been launched or messaged, and no private agent memory is required.
 
-## Current checkpoint — the journal is current through chapter 161 (Claude Code, December 13, 2026; documentation only; commit pending)
+## Current checkpoint — HANDOFF TO A NEW CLAUDE CODE SESSION: the beta is released, dreams is next (Claude Code, December 13, 2026; documentation only; commit pending)
+
+HEAD 8a580b8, pushed (b20a359..8a580b8), the tree clean before this update. Dev: "Let's save the dreams point for a new
+session.  Do anything that needs to be done for the hand-off, and respond with the initial prompt for the new session."
+
+- **State.** v0.1.0-beta.1 released (tag on 8684d3e; workflow run 49168882883 passed every step; published
+  2026-12-13T21:56:32Z, a pre-release, the assembled jar attached; the rendered release page was not opened by the
+  agent). `main` at `0.1.0-beta.2-SNAPSHOT` (b20a359). Baseline 1371 tests / 99 suites, Dev's gate of December 13.
+  22 issues open; nothing on the tracker was touched in this session.
+- **Next subject.** Completing dreams, by Dev's decision of December 10 ("Accepted, beta first"). A person and an AI
+  model use the same dreams service; drake is how an increment is written.
+- **THE OPEN POINT, recommended and NOT accepted.** Read from the definitions on December 13, nothing run: every rule
+  the Editor fires (five intent rules, six core rules) inserts a `Problem`; `Response` carries `problems` and
+  `accepted` only; the Editor swaps its held ontology only when no Problem was inserted, so any Problem refuses the
+  whole request; `Completeness` reports a listed member with no definition as a Problem, so an unfinished domain is
+  refused and nothing of it is held; `Create` and `Update` carry a whole domain (definition and members), and no
+  request adds one definition to a held domain. RECOMMENDED as a principle before any building: two kinds of answer — a
+  REFUSAL for an increment that contradicts what is held (a second definition of a name, a domain that does not
+  self-declare, related fact types in one domain; not held), and GUIDANCE for an increment that is consistent but
+  unfinished (a listed member not yet written; held, the answer naming the next step and its verb: create, read, update
+  or delete). UNSURE: how Dev would class a parent nothing defines yet. No types, rule changes or build order were
+  proposed. OBSERVED for a later point: the whole-domain unit of Create and Update. The receiving session verifies
+  these findings against the tree and restates the point to Dev for accept-or-correct.
+- **Journal coverage.** Current through chapter 161. Uncovered: what follows source line 4688 of session
+  `4589052c-8807-4bd1-b4e9-7cce48fb784c` — two completed exchanges (the commit of chapter 161, the dreams point) and
+  the handoff exchange. The record is on this machine under `~/.claude/projects/-Users-edwardburke-IdeaProjects-nexonix/`.
+- **Written for this handoff.** This checkpoint; `DEVELOPMENT_RESUME_PROMPT.md`, its head the prompt for the new
+  session and the December 2 prompt kept beneath it as history; DRACO.md §5 and a dated paragraph; CHANGELOG. Record
+  `git-record-2026-12-13-2136`, which folds 8a580b8.
+- **Open, none accepted.** The six other `scala.` spellings (`scala.io.Source` four times, `scala.util.Try`,
+  `scala.util.control.NonFatal`) and a test of the rule; `ActivationMode.CONTINUOUS`; the Editor calling ProblemsOf
+  (unmeasured: its session also fires the five intent rules); Uniqueness reporting once per owner; `logback-classic`'s
+  scope; a tracker comment on #11's pause; whether the assembled jar's manifest takes `Draco-Commit`.
+- **Standing.** #11 paused; PON suspended; activation and .dcon deferred; the service's message domains are CUI and are
+  never described here; the dependency is the thin jar built in a clone, not a release artifact. EgoActor and
+  scripts/inspect-type.scala observed only.
+
+## Previous checkpoint — the journal is current through chapter 161 (Claude Code, December 13, 2026; documentation only; committed by Dev as 8a580b8, pushed)
 
 Same session; HEAD b20a359, pushed (8684d3e..b20a359), the tree clean before this update. v0.1.0-beta.1 is released
 (tag on 8684d3e); `main` is at `0.1.0-beta.2-SNAPSHOT`. Baseline 1371 / 99, Dev's gate on b20a359's tree green.
