@@ -1,6 +1,6 @@
 # Draco Dev Journal — Introduction
 
-This journal documents the collaborative development of Draco, a self-describing domain-driven rule engine, across 161 chapters of development sessions between March 22 and December 13, 2026. An earlier session predating the journal (where initial companion object consistency work began) is referenced in Chapter 2 but was not captured. The sessions record Dev (the framework's creator) working with Claude and, in the latest chapters, Codex, capturing not just the code changes but the reasoning, missteps, and discoveries along the way. Chapters disclose where missing dialogue requires a factual summary instead.
+This journal documents the collaborative development of Draco, a self-describing domain-driven rule engine, across 163 chapters of development sessions between March 22 and December 13, 2026. An earlier session predating the journal (where initial companion object consistency work began) is referenced in Chapter 2 but was not captured. The sessions record Dev (the framework's creator) working with Claude and, in the latest chapters, Codex, capturing not just the code changes but the reasoning, missteps, and discoveries along the way. Chapters disclose where missing dialogue requires a factual summary instead.
 
 ## Journal Conventions
 
@@ -10,6 +10,15 @@ chapters 105–112. Original records survive both observed compactions. A separa
 Claude extract closes the prior handoff boundary. The journal includes the initial premature
 handoff claim, Dev’s challenge and Codex’s correction; this repair’s final reply lies outside
 the frozen prefix. Bounded recoverability does not establish completeness beyond that prefix.
+
+**December 13 integrity checkpoint, the handoff and the dev branch:** Chapters 162–163 come from two Claude Code
+sessions: chapter 162 closes `4589052c-8807-4bd1-b4e9-7cce48fb784c` from the open turn of chapter 161 through the
+handoff (8a580b8, ccbe7ac), the session's last record; chapter 163 opens `a235244f-e210-44ed-85b7-14020818fc66`, the
+session that received it, through Dev's decision for a `dev` branch. 11 records, 6 Dev-side (5 assertive, 1 responsive)
+and 5 final replies, 5 completed exchanges and one open turn; no compaction boundary in either range; every record matched
+on uuid, timestamp and text hash. See the [extract](sources/claude-2026-12-13-two-sessions-handoff-and-dev-branch.jsonl)
+and [audit](sources/claude-2026-12-13-two-sessions-handoff-and-dev-branch-audit.md). Bounded recoverability does not
+establish completeness beyond those prefixes.
 
 **December 13 integrity checkpoint, the release:** Chapter 161 continues the Claude Code session
 `4589052c-8807-4bd1-b4e9-7cce48fb784c` from the open turn of chapter 160 through three commits (2e9cd3a, 8684d3e,
@@ -955,3 +964,11 @@ The guide commit (5060e5b); the first release step is measured and the release n
 ### [Chapter 161 - The First Beta Is Released](draco-dev-chapter-161.md)
 
 The journal commit for chapters 159–160 (2e9cd3a); the release commit (8684d3e), gated, tagged `v0.1.0-beta.1` and pushed by Dev; the release workflow succeeds on every step and the release is published; `main` moves to `0.1.0-beta.2-SNAPSHOT` (b20a359). Dev accepts a journal update ahead of dreams.
+
+### [Chapter 162 - The Dreams Point Is Saved for a New Session](draco-dev-chapter-162.md)
+
+The journal commit for chapter 161 (8a580b8); the first dreams point — every Editor rule answers with a Problem and any Problem refuses the whole request — with a two-answer principle, refusal against guidance, recommended and not accepted; Dev saves the point for a new session and asks for the handoff, written with the initial prompt (ccbe7ac). The session ends.
+
+### [Chapter 163 - The Handoff Is Received, and Development Moves to a dev Branch](draco-dev-chapter-163.md)
+
+A new session receives the handoff, verifies the Editor findings against the definitions and restates the two-answer point for accept-or-correct; Dev asks first for a `dev` branch off `main`, snapshots there and a merge at a release; recommended with one rule, `main` receiving only fast-forward merges from `dev`, and accepted. The dreams point stays open.

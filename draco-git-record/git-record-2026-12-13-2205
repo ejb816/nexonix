@@ -1,0 +1,48 @@
+The dev branch: main receives fast-forward merges only; journal chapters 162–163
+
+OWNING ISSUE: none fits; no issue proposed or filed. Not GitHub #11 work (#11 is open and PAUSED since 2026-12-01).
+Nothing on the tracker was touched.
+
+WHY. The new Claude Code session received the December 13 handoff (ccbe7ac, found committed and pushed), verified the
+Editor findings against the definitions and restated the two-answer dreams point for accept-or-correct. Dev answered
+with a different point first, typed: "Before we do anymore development work, I want you to create a branch off main
+called dev. When we want to make the next release, we can do the snapshots on the dev branch first, and then merge into
+main when we know we want to make a new release. If there are problems you anticipate from doing that, please suggest
+a better alternative."
+
+THE DECISION. Recommended, with no better alternative: the branch with ONE RULE — `main` receives nothing but
+fast-forward merges from `dev`. The release commit (taking `-SNAPSHOT` off `build.sbt`) lands on `dev` after its gate;
+`dev` is fast-forwarded into `main`; `main` is tagged, and the tag starts the release workflow (tag-driven,
+branch-agnostic); the next snapshot bump goes on `dev`, never on `main`. Dev: "Accept". Dev then ran the two handed-over
+blocks (`git switch -c dev main`, `git push -u origin dev`): `dev` tracks `origin/dev`, and this is the first commit on
+it. ANTICIPATED AND PRICED: version conflicts on `build.sbt` line 2 if `main` ever took its own commits (the rule avoids
+them); two documentation sentences (README, the Scala guide) that said a clone of `main` builds the snapshot; the
+handed-over push blocks, `git push origin dev` until a release; Dev's user-level session hook, which names `main` for
+worktrees only, harmless and Dev's to edit. UNCHANGED: the release workflow, the `Draco-Commit` manifest line, the
+consuming service's clone at the tag, GitHub's default branch (`main`). ONE CORRECTION to the recommendation's wording,
+stated in the documents: `main` "always equals the last release" holds FROM THE NEXT RELEASE ON — today `main` stands at
+ccbe7ac, three documentation commits past the tag `v0.1.0-beta.1`, reading `0.1.0-beta.2-SNAPSHOT`; nothing is reset.
+
+WRITTEN. README (the version sentences; the coverage sentence; the marker), GETTING_STARTED_TARGET_SCALA.md §5 (which
+branch builds what), DRACO.md (§1: the branch rule; §5; the marker; a dated paragraph), DEVELOPMENT_HANDOFF.md (a new
+current checkpoint, the handoff checkpoint marked committed), CHANGELOG, this record. DEVELOPMENT_RESUME_PROMPT.md is not
+refreshed (it is refreshed at a handoff).
+
+JOURNAL. Chapters 162–163 from two original session records, with one extract and audit under
+draco-dev-journal/sources/ (claude-2026-12-13-two-sessions-handoff-and-dev-branch): 11 records, 6 Dev-side (5
+assertive, 1 responsive) and 5 final replies, 5 completed exchanges, Dev's "Accept" the open turn; no compaction
+boundary in either range; every record matched on uuid, timestamp and text hash. Chapter 162 (session 4589052c,
+records 1–6, the session closed): the journal commit 8a580b8, the first dreams point recommended and not accepted,
+Dev's "Let's save the dreams point for a new session", the handoff with its initial prompt; ccbe7ac stated from git.
+Chapter 163 (session a235244f, records 7–11): the handoff received, the findings verified, the point restated, the dev
+branch. Nothing in the range describes the CUI message domains. The markers advance to chapter 163; the introduction's
+count, checkpoint and index are updated.
+
+THE DREAMS POINT stays open for Dev's accept-or-correct: a REFUSAL for an increment that contradicts what is held,
+GUIDANCE for one that is consistent but unfinished, held, with the next step and its verb; the agent's lean on a parent
+nothing defines yet is guidance.
+
+Documentation only: no build, source, definition, test or workflow change; no sbt; the baseline stays 1371 tests /
+99 suites.
+
+Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>

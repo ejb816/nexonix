@@ -1,5 +1,11 @@
 # Development Handoff
 
+**Refreshed December 13, 2026 by Claude Code in the session that RECEIVED the handoff below and did its first two tasks:**
+the handoff commit (ccbe7ac) was found committed and pushed; the Editor findings were verified and the dreams point restated,
+still open; Dev decided that development moves to a `dev` branch, `main` receiving fast-forward merges only; the journal is
+current through chapter 163 (see the current checkpoint). The checkpoint that follows this paragraph's section was prepared
+earlier the same day by the previous session and is kept as written:
+
 **Prepared December 13, 2026 by Claude Code, at Dev's direction, for a NEW CLAUDE CODE SESSION.** The current checkpoint
 below is the handoff: v0.1.0-beta.1 is released, `main` is at `0.1.0-beta.2-SNAPSHOT`, the next subject is completing
 dreams, and ONE dreams point is open and unanswered, saved by Dev for the new session. The prompt for that session is the
@@ -21,7 +27,40 @@ and November 4 checkpoints below, which stay as written as the history of this h
 kept as written. Git records, commits and journal chapters retain their historical evidence. No
 destination session has been launched or messaged, and no private agent memory is required.
 
-## Current checkpoint — HANDOFF TO A NEW CLAUDE CODE SESSION: the beta is released, dreams is next (Claude Code, December 13, 2026; documentation only; commit pending)
+## Current checkpoint — the dev branch, and journal chapters 162–163 (Claude Code, December 13, 2026; documentation only; the first commit on `dev`, pending)
+
+Branch `dev`, created by Dev from `main` at ccbe7ac on December 13 and pushed with its upstream (`origin/dev`); `main` at
+ccbe7ac, pushed, the tree clean before this update. v0.1.0-beta.1 is released (tag on 8684d3e); `build.sbt` reads
+`0.1.0-beta.2-SNAPSHOT` on both branches. Baseline 1371 tests / 99 suites, Dev's gate of December 13. 22 issues open; the
+tracker untouched.
+
+- **Dev's decision, December 13 (typed, then "Accept").** Development happens on `dev`; `main` receives nothing but
+  fast-forward merges from `dev`, at a release. The release commit lands on `dev` after its gate, `dev` is fast-forwarded
+  into `main`, `main` is tagged, the tag starts the workflow; the next snapshot bump goes on `dev`. From the next release on
+  `main` equals the last release; today it is three documentation commits past the tag. Every handed-over push block is
+  `git push origin dev` until a release. DRACO.md §1 carries the rule.
+- **The dreams point, verified and restated, STILL OPEN.** Every finding of the previous checkpoint holds against the
+  definitions (nothing run): every Editor rule inserts a Problem; any Problem refuses the whole request; a listed member not
+  supplied is a placeholder Completeness reports (EditorTest pins it); Create and Update carry a whole domain and drop an
+  unlisted member silently. Restated for accept-or-correct: a REFUSAL for an increment that contradicts what is held, GUIDANCE
+  for one that is consistent but unfinished, held, with the next step and its verb; the agent's lean on a parent nothing
+  defines yet is guidance. Dev has not answered; propose no types, rule changes or build order until Dev does.
+- **Written.** Chapters 162–163 with the extract and audit `claude-2026-12-13-two-sessions-handoff-and-dev-branch`
+  (11 records, 6 Dev-side, 5 final replies, 5 completed exchanges, "Accept" the open turn, no compaction boundary); the
+  introduction's count, checkpoint and index; the markers in DRACO.md and README (chapter 163); README's and the Scala
+  guide's sentences on which branch builds what; DRACO.md §1 and §5 and a dated paragraph; CHANGELOG; record
+  `git-record-2026-12-13-2205`. `DEVELOPMENT_RESUME_PROMPT.md` is not refreshed.
+- **Journal coverage.** Current through chapter 163. Uncovered: what follows source line 216 of session
+  `a235244f-e210-44ed-85b7-14020818fc66` (this update's own turn).
+- **Open, none accepted.** The dreams point above; the six other `scala.` spellings (`scala.io.Source` four times,
+  `scala.util.Try`, `scala.util.control.NonFatal`) and a test of the rule; `ActivationMode.CONTINUOUS`; the Editor
+  calling ProblemsOf; Uniqueness reporting once per owner; `logback-classic`'s scope; a tracker comment on #11's pause;
+  whether the assembled jar's manifest takes `Draco-Commit`; Dev's user-level session hook still naming `main`.
+- **Standing.** #11 paused; PON suspended; activation and .dcon deferred; the service's message domains are CUI and are
+  never described here; the dependency is the thin jar built in a clone (at the tag for a release), not a release artifact.
+  EgoActor and scripts/inspect-type.scala observed only.
+
+## Previous checkpoint — HANDOFF TO A NEW CLAUDE CODE SESSION: the beta is released, dreams is next (Claude Code, December 13, 2026; documentation only; committed by Dev as ccbe7ac, pushed)
 
 HEAD 8a580b8, pushed (b20a359..8a580b8), the tree clean before this update. Dev: "Let's save the dreams point for a new
 session.  Do anything that needs to be done for the hand-off, and respond with the initial prompt for the new session."

@@ -250,11 +250,13 @@ git clone https://github.com/ejb816/nexonix.git && cd nexonix && sbt package
 ```
 
 Check out the commit or tag you mean to build before `sbt package`; the default branch is
-`main`. The jar is `target/scala-2.13/draco_2.13-<version>.jar`, the version being the one in
+`main`. Since 2026-12-13 development is on the `dev` branch and `main` receives nothing but fast-forward
+merges from it, at a release, so from the next release on a clone of `main` builds the released jar. The jar is `target/scala-2.13/draco_2.13-<version>.jar`, the version being the one in
 `build.sbt` at that commit, so two commits under one version produce jars of the same name.
 At the release tag `v0.1.0-beta.1` that version is `0.1.0-beta.1` and the jar is `draco_2.13-0.1.0-beta.1.jar`;
-check out the tag to build the release's dependency. After the release `main` reads `0.1.0-beta.2-SNAPSHOT`, so a clone
-of `main` yields `draco_2.13-0.1.0-beta.2-SNAPSHOT.jar`: a build after the release, not a release. The name alone
+check out the tag to build the release's dependency. After the release `dev` reads `0.1.0-beta.2-SNAPSHOT`, and so does
+`main` until the next release (it stands three documentation commits past the tag), so a clone of either yields
+`draco_2.13-0.1.0-beta.2-SNAPSHOT.jar`: a build after the release, not a release. The name alone
 does not identify the commit, so since 2026-12-09 the jar's manifest does: `unzip -p <jar> META-INF/MANIFEST.MF`
 shows a line `Draco-Commit:` with the full hash of the commit packaged, `-dirty` appended when a tracked file
 differed from it, or `unknown` when git could not answer.

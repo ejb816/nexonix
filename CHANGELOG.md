@@ -18,6 +18,12 @@ the block below.
 
 ## [Unreleased]
 
+- Development moves to the `dev` branch (Dev, 2026-12-13): `main` receives only fast-forward merges from `dev`, at a
+  release, so from the next release on a clone of `main` builds the released jar and a clone of `dev` the snapshot. README,
+  the Scala guide and DRACO.md say so; no build or source change.
+- Journal chapters 162–163 (documentation only): the first dreams point and the December 13 handoff, then the receiving
+  session's verification of the findings and the `dev` branch decision, from two sessions' original records with one
+  extract and audit.
 - Handoff to a new session (documentation only): `DEVELOPMENT_HANDOFF.md` and `DEVELOPMENT_RESUME_PROMPT.md` carry
   the state after the release and one open, unaccepted point on dreams — refusal against guidance.
 - Journal chapter 161 (documentation only): the release of 0.1.0-beta.1 — the release commit, Dev's gate and tag, the

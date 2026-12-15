@@ -21,6 +21,15 @@ These are the rules that do not change with the architecture. Read them first.
 IDE. Hand over a command block instead. `git status`, `git log`, `git show` and other
 read-only git are fine.
 
+**Development is on the `dev` branch; `main` receives only fast-forward merges from it (Dev, 2026-12-13).**
+Snapshots, gates and commits happen on `dev`. The release commit (the one that takes `-SNAPSHOT` off `build.sbt`) lands
+on `dev` after its gate; `dev` is fast-forwarded into `main` (`git merge --ff-only dev`), `main` is tagged, and the tag
+starts the release workflow, which is tag-driven and branch-agnostic; the next snapshot bump goes on `dev`, never on
+`main`. So `main` never takes a commit of its own and, from the next release on, always equals the last release (today it
+stands at ccbe7ac, three documentation commits past `v0.1.0-beta.1`, reading `0.1.0-beta.2-SNAPSHOT`; nothing was reset).
+Every handed-over push block is `git push origin dev` until a release. Dev created the branch on 2026-12-13
+(`git switch -c dev main`, `git push -u origin dev`).
+
 **A new GitHub issue requires Dev's explicit approval, every time.** When work is scoped
 out, a decision is deferred, or a bug is noticed in passing, *surface it in conversation*
 — batched and prioritised — and file only if Dev says so. Commenting on an existing issue
@@ -1436,7 +1445,7 @@ first fails the gate, the regeneration follows, the second is green).
 
 ## 5. Documentation status
 
-Current documentation was reconciled through journal chapter 161 on 2026-12-13.
+Current documentation was reconciled through journal chapter 163 on 2026-12-13.
 Dates below distinguish that reconciliation from earlier rewrites; always check
 claims against the code rather than treating a historical audit as permanent validation:
 
@@ -1502,7 +1511,8 @@ claims against the code rather than treating a historical audit as permanent val
   After it: release 0.1.0-beta.1 prepared — the build version, the dated changelog block, the notes' coverage line (record `git-record-2026-12-13-1643`; `build.sbt`, CHANGELOG, README, the Scala guide, the notes; direct run 1371 green; Dev's gate 1371 green and `sbt package` naming the jar `draco_2.13-0.1.0-beta.1.jar` on 2026-12-13; committed by Dev as 8684d3e, pushed, tagged `v0.1.0-beta.1`; the release workflow succeeded and the release was published the same day).
   After it: the build version on `main` set to `0.1.0-beta.2-SNAPSHOT` (record `git-record-2026-12-13-1658`; `build.sbt`, README, the Scala guide; direct run 1371 green; Dev's gate 1371 green and `sbt package` naming `draco_2.13-0.1.0-beta.2-SNAPSHOT.jar` on 2026-12-13; committed by Dev as b20a359, pushed).
   After it, documentation only: journal chapter 161 (record `git-record-2026-12-13-2126`; committed by Dev as 8a580b8, pushed).
-  After it, documentation only: a HANDOFF TO A NEW CLAUDE CODE SESSION at Dev's direction, the beta released and one dreams point open (record `git-record-2026-12-13-2136`; commit pending).
+  After it, documentation only: a HANDOFF TO A NEW CLAUDE CODE SESSION at Dev's direction, the beta released and one dreams point open (record `git-record-2026-12-13-2136`; committed by Dev as ccbe7ac, pushed, the last commit on `main`).
+  After it, documentation only, the first commit on `dev`: the `dev` branch at Dev's direction, `main` receiving fast-forward merges only, and journal chapters 162–163 (record `git-record-2026-12-13-2205`; commit pending).
   Before it, 2026-11-10 after the single type-form renderer (record `git-record-2026-11-10-1714`, committed by Dev as e8dbd11 after his gate of 1200 green, pushed): the emitter's string-era type
   respelling removed, sentient Path authored `Primal([Waypoint])`, `TypeLeafTest` asserting every type leaf is a name, #11 open.
   Before it, the same day, after the definition-backed assembly of the drake surface (record `git-record-2026-11-10-1527`):
@@ -1733,7 +1743,7 @@ older quotations when extending an already-journaled task, but preserve historic
 Prefer a new development task at a verified increment boundary after the handoff is
 current, not solely because compaction occurred. No task is created automatically.
 
-<!-- draco-docs-synced-through: chapter 161 -->
+<!-- draco-docs-synced-through: chapter 163 -->
 
 **Role presence increment (2026-10-22, Codex; Dev verified 857 / 61).** Dev accepted Presence-typed
 rule/actor slots and their field-level encoding. Absent omits the key; Present writes its
@@ -3624,5 +3634,34 @@ that contradicts what is held and GUIDANCE for one that is consistent but unfini
 unsure how Dev would class a parent nothing defines yet. The receiving session verifies the findings and restates the point.
 DEVELOPMENT_HANDOFF.md carries the checkpoint and DEVELOPMENT_RESUME_PROMPT.md the prompt. Journal coverage reaches chapter
 161; uncovered is what follows source line 4688 of session `4589052c-…`, two completed exchanges and the handoff exchange.
-Documentation only (record `git-record-2026-12-13-2136`). EgoActor and scripts/inspect-type.scala observed only; activation and .dcon
+Documentation only (record `git-record-2026-12-13-2136`; committed and pushed by Dev as ccbe7ac, the last commit on `main`). EgoActor and scripts/inspect-type.scala observed only; activation and .dcon
 deferred; PON suspended; #11 paused.
+
+**The handoff received; development moves to the `dev` branch (2026-12-13, Claude Code; no owning issue, none filed).** The
+new session found ccbe7ac committed and pushed, the tree clean, and VERIFIED the findings behind the open dreams point against
+the definitions with nothing run: every rule the Editor fires inserts a Problem (the five intent rules, the five judging core
+rules, CollectProblems gathering them); the Editor swaps its held ontology only when the collected list is empty, so any
+Problem refuses the whole request; a listed member not supplied becomes a name-only placeholder in `TypeDictionary` and
+Completeness reports the stub (EditorTest pins it, "a Completeness problem — not accepted"); Create and Update build
+`accepted.including(Domain(definition, members))`, no request adds one definition to a held domain, and a supplied member the
+domain does not list is dropped silently. The two-answer principle was RESTATED for accept-or-correct — a REFUSAL for an
+increment that contradicts what is held, GUIDANCE for one that is consistent but unfinished, held, with the next step and its
+verb; the agent's lean on a parent nothing defines yet is guidance — and is STILL OPEN: Dev raised the branch first, typed:
+"Before we do anymore development work, I want you to create a branch off main called dev. When we want to make the next
+release, we can do the snapshots on the dev branch first, and then merge into main when we know we want to make a new release.
+If there are problems you anticipate from doing that, please suggest a better alternative." Recommended with no better
+alternative: the branch with the one rule §1 now carries, `main` receiving nothing but fast-forward merges from `dev`;
+anticipated and priced: version conflicts on `build.sbt` if `main` ever took its own commits (avoided by the rule), the two
+documentation sentences that said a clone of `main` builds the snapshot (reworded in this commit), the push blocks (`dev`
+until a release), Dev's user-level session hook naming `main` for worktrees (harmless, Dev's to edit); unchanged: the
+tag-driven workflow, the `Draco-Commit` line, the consumer's clone at the tag, GitHub's default branch. Dev: "Accept", and
+ran the two blocks; this is the first commit on `dev`. ONE CORRECTION to the recommendation's wording: `main` equals the
+last release from the NEXT release on, not today (ccbe7ac is three documentation commits past the tag). THE JOURNAL is
+current through chapter 163 in the same commit: chapters 162–163 from two original session records (the closed session
+`4589052c-…` from the open turn of chapter 161 through the handoff, and the receiving session `a235244f-…` through "Accept"),
+11 records, 6 Dev-side (5 assertive, 1 responsive) and 5 final replies, 5 completed exchanges, the acceptance the open turn,
+no compaction boundary, every record matched on uuid, timestamp and text hash; one extract and audit under
+`draco-dev-journal/sources/` (`claude-2026-12-13-two-sessions-handoff-and-dev-branch`); the markers advance to chapter 163.
+Documentation only (record `git-record-2026-12-13-2205`): no build, source, definition or test change, no sbt, no tracker
+action; the baseline stays 1371 / 99. NEXT: the dreams point, for Dev's accept-or-correct. EgoActor and
+scripts/inspect-type.scala observed only; activation and .dcon deferred; PON suspended; #11 paused.
