@@ -1,0 +1,4 @@
+# Check out every text file with LF on every platform (2026-12-17): the gates compare
+# committed sources byte for byte, and the generator's templates carry their line ends
+# into generated code, so a CRLF checkout on Windows fails the suite.
+* text=auto eol=lf
