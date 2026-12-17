@@ -72,7 +72,7 @@ object GeneratorCLI {
       System.err.println(s"error: not a regular file: $path")
       sys.exit(2)
     }
-    val jsonText = new String(Files.readAllBytes(p))
+    val jsonText = new String(Files.readAllBytes(p), "UTF-8")
     parser.parse(jsonText) match {
       case Left(err) =>
         System.err.println(s"error: JSON parse failure in $path: ${err.message}")
@@ -228,7 +228,7 @@ object GeneratorCLI {
 
     val newJsonText = canonicalJsonPrinter.print(updated.asJson) + "\n"
     val jsonP       = Paths.get(path)
-    val existing    = new String(Files.readAllBytes(jsonP))
+    val existing    = new String(Files.readAllBytes(jsonP), "UTF-8")
     if (existing == newJsonText) {
       println(s"unchanged  $path  (${newElements.size} elementTypeNames)")
       return
@@ -239,7 +239,7 @@ object GeneratorCLI {
       System.err.println(s"   recovery after --force: git checkout -- $path")
       sys.exit(4)
     }
-    Files.write(jsonP, newJsonText.getBytes)
+    Files.write(jsonP, newJsonText.getBytes("UTF-8"))
     println(s"OK  $path  (${newElements.size} elementTypeNames; recovery: git checkout -- $path)")
   }
 

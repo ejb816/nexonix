@@ -54,7 +54,7 @@ object DrakeCLI {
   }
 
   private def read(path: Path): String =
-    if (Files.isRegularFile(path)) new String(Files.readAllBytes(path))
+    if (Files.isRegularFile(path)) new String(Files.readAllBytes(path), "UTF-8")
     else fail(s"not a file: $path", 2)
 
   private def definitionAt(path: Path): TypeDefinition =
@@ -91,7 +91,7 @@ object DrakeCLI {
       attempt(Drake.emit(definitionAt(json))) match {
         case Left(why) => skipped += 1; println(s"skip   $drake — $why")
         case Right(rendered) =>
-          val existing = if (Files.isRegularFile(drake)) Some(new String(Files.readAllBytes(drake))) else None
+          val existing = if (Files.isRegularFile(drake)) Some(new String(Files.readAllBytes(drake), "UTF-8")) else None
           if (existing.contains(rendered)) ()
           else {
             changed += 1

@@ -15,7 +15,7 @@ object TypeLoader extends App with DracoType {
   lazy val dracoType: Type[TypeLoader] = Type[TypeLoader] (typeDefinition)
   lazy val domainType: Domain[Draco] = Domain[Draco] (typeDefinition)
 
-  def readDefinition(url: URL): Presence[TypeDefinition] = ({ val s = scala.io.Source.fromURL(url); try io.circe.parser.parse(s.mkString).flatMap(_.as[TypeDefinition]).toOption finally s.close() } match { case Some(v) => draco.drake.Present(v); case None => Absent() })
+  def readDefinition(url: URL): Presence[TypeDefinition] = ({ val s = scala.io.Source.fromURL(url, "UTF-8"); try io.circe.parser.parse(s.mkString).flatMap(_.as[TypeDefinition]).toOption finally s.close() } match { case Some(v) => draco.drake.Present(v); case None => Absent() })
   def loadFromResource(_resourcePath: => String): Presence[TypeDefinition] = {
     lazy val resourcePath: String = _resourcePath
     DefinitionPath.default.source(resourcePath).fold(Absent(), readDefinition)

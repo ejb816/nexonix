@@ -34,7 +34,8 @@
                 {
                   "()": [
                     "scala.io.Source.fromFile",
-                    "path"
+                    "path",
+                    "\"UTF-8\""
                   ]
                 },
                 {

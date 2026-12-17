@@ -12,7 +12,7 @@ object CLI extends DracoType {
 
   def load(_path: => String): TypeDefinition = {
     lazy val path: String = _path
-    lazy val text: String = { val s = scala.io.Source.fromFile(path); try s.mkString finally s.close() }
+    lazy val text: String = { val s = scala.io.Source.fromFile(path, "UTF-8"); try s.mkString finally s.close() }
     io.circe.parser.parse(text).flatMap(_.as[TypeDefinition]).getOrElse(TypeDefinition.Null)
   }
   def version: Unit = println("Draco 2.0.0-alpha.1")

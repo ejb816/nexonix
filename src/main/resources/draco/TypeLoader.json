@@ -67,7 +67,8 @@
                     {
                       "()": [
                         "scala.io.Source.fromURL",
-                        "url"
+                        "url",
+                        "\"UTF-8\""
                       ]
                     },
                     {
