@@ -84,6 +84,13 @@ lazy val root = (project in file("."))
      Compile / unmanagedSourceDirectories += baseDirectory.value / "src" / "mods" / "scala" / "domains",
      Compile / unmanagedResourceDirectories += baseDirectory.value / "src" / "mods" / "resources",
 
+     // Dot files stay off the classpath on every platform (2026-12-17). sbt's default filter
+     // is HiddenFileFilter, which on Windows asks for the hidden attribute rather than a leading
+     // dot, so src/main/resources/.json and .drake (the nameless domain's anchor) were copied
+     // there and loadType(TypeName.Null) found a file instead of the identity definition.
+     Compile / unmanagedResources / excludeFilter := HiddenFileFilter || ".*",
+     Test / unmanagedResources / excludeFilter := HiddenFileFilter || ".*",
+
      // The packaged (thin) jar carries draco.* only. The example tier above is compiled
      // and tested here but is not shipped: a consumer has no use for it, and it would
      // occupy the top-level package `domains`, where a consumer definition of the same

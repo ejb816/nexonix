@@ -41,7 +41,7 @@ class ResolutionRecordTest extends AnyFunSuite {
       "draco/Monadic", "draco/Pattern", "draco/Action", "draco/Condition", "draco/Variable", "draco/Factory", "draco/Local", "draco/Case",
       "draco/drake/Presence", "draco/drake/Present", "draco/drake/Absent")
     val all = java.nio.file.Files.walk(Paths.get("src/main/resources/draco")).iterator().asScala
-      .filter(_.toString.endsWith(".json")).map(p => Paths.get("src/main/resources").relativize(p).toString.stripSuffix(".json")).toSeq.sorted
+      .filter(_.toString.endsWith(".json")).map(p => Paths.get("src/main/resources").relativize(p).toString.replace('\\', '/').stripSuffix(".json")).toSeq.sorted
     assert(all.size >= 110)
     all.foreach { stem =>
       val td = load(stem)
@@ -98,7 +98,7 @@ class ResolutionRecordTest extends AnyFunSuite {
     val definitions = roots.flatMap { root =>
       Files.walk(Paths.get(root)).iterator().asScala
         .filter(p => p.toString.endsWith(".json") && p.getFileName.toString != ".json") // the nameless domain's anchor is no definition
-        .map(p => root -> Paths.get(root).relativize(p).toString.stripSuffix(".json")).toSeq
+        .map(p => root -> Paths.get(root).relativize(p).toString.replace('\\', '/').stripSuffix(".json")).toSeq
     }.sorted
     assert(definitions.size >= 183, s"the corpus holds ${definitions.size} definitions; 183 on 2026-11-01")
     definitions.foreach { case (root, stem) =>

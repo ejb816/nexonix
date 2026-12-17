@@ -83,7 +83,7 @@ class HostTextTest extends AnyFunSuite with PersistentTestLog {
     val definitions = roots.flatMap { root =>
       Files.walk(Paths.get(root)).iterator().asScala
         .filter(p => p.toString.endsWith(".json") && p.getFileName.toString != ".json") // the nameless domain's anchor
-        .map(_.toString).toSeq
+        .map(_.toString.replace('\\', '/')).toSeq
     }.sorted
     assert(definitions.size >= 184, s"the corpus walk found only ${definitions.size} definitions")
 
@@ -135,7 +135,7 @@ class HostTextTest extends AnyFunSuite with PersistentTestLog {
     val definitions = roots.flatMap { root =>
       Files.walk(Paths.get(root)).iterator().asScala
         .filter(p => p.toString.endsWith(".json") && p.getFileName.toString != ".json") // the nameless domain's anchor
-        .map(_.toString).toSeq
+        .map(_.toString.replace('\\', '/')).toSeq
     }.sorted
     assert(definitions.size >= 198, s"the corpus walk found only ${definitions.size} definitions")
 
