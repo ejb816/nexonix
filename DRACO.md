@@ -1445,7 +1445,7 @@ first fails the gate, the regeneration follows, the second is green).
 
 ## 5. Documentation status
 
-Current documentation was reconciled through journal chapter 163 on 2026-12-13.
+Current documentation was reconciled through journal chapter 166 on 2026-12-19.
 Dates below distinguish that reconciliation from earlier rewrites; always check
 claims against the code rather than treating a historical audit as permanent validation:
 
@@ -1512,7 +1512,8 @@ claims against the code rather than treating a historical audit as permanent val
   After it: the build version on `main` set to `0.1.0-beta.2-SNAPSHOT` (record `git-record-2026-12-13-1658`; `build.sbt`, README, the Scala guide; direct run 1371 green; Dev's gate 1371 green and `sbt package` naming `draco_2.13-0.1.0-beta.2-SNAPSHOT.jar` on 2026-12-13; committed by Dev as b20a359, pushed).
   After it, documentation only: journal chapter 161 (record `git-record-2026-12-13-2126`; committed by Dev as 8a580b8, pushed).
   After it, documentation only: a HANDOFF TO A NEW CLAUDE CODE SESSION at Dev's direction, the beta released and one dreams point open (record `git-record-2026-12-13-2136`; committed by Dev as ccbe7ac, pushed, the last commit on `main`).
-  After it, documentation only, the first commit on `dev`: the `dev` branch at Dev's direction, `main` receiving fast-forward merges only, and journal chapters 162–163 (record `git-record-2026-12-13-2205`; commit pending).
+  After it, documentation only, the first commit on `dev`: the `dev` branch at Dev's direction, `main` receiving fast-forward merges only, and journal chapters 162–163 (record `git-record-2026-12-13-2205`; committed by Dev as dab1d30 on 2026-12-15, pushed, the first commit on `dev`).
+  After it, documentation only: the dreams layout refined conceptually on Dev's words, nothing authored, and journal chapters 164–166 (record `git-record-2026-12-19-1803`; commit pending).
   Before it, 2026-11-10 after the single type-form renderer (record `git-record-2026-11-10-1714`, committed by Dev as e8dbd11 after his gate of 1200 green, pushed): the emitter's string-era type
   respelling removed, sentient Path authored `Primal([Waypoint])`, `TypeLeafTest` asserting every type leaf is a name, #11 open.
   Before it, the same day, after the definition-backed assembly of the drake surface (record `git-record-2026-11-10-1527`):
@@ -1743,7 +1744,7 @@ older quotations when extending an already-journaled task, but preserve historic
 Prefer a new development task at a verified increment boundary after the handoff is
 current, not solely because compaction occurred. No task is created automatically.
 
-<!-- draco-docs-synced-through: chapter 163 -->
+<!-- draco-docs-synced-through: chapter 166 -->
 
 **Role presence increment (2026-10-22, Codex; Dev verified 857 / 61).** Dev accepted Presence-typed
 rule/actor slots and their field-level encoding. Absent omits the key; Present writes its
@@ -3664,4 +3665,55 @@ no compaction boundary, every record matched on uuid, timestamp and text hash; o
 `draco-dev-journal/sources/` (`claude-2026-12-13-two-sessions-handoff-and-dev-branch`); the markers advance to chapter 163.
 Documentation only (record `git-record-2026-12-13-2205`): no build, source, definition or test change, no sbt, no tracker
 action; the baseline stays 1371 / 99. NEXT: the dreams point, for Dev's accept-or-correct. EgoActor and
+scripts/inspect-type.scala observed only; activation and .dcon deferred; PON suspended; #11 paused.
+
+**The dreams layout is refined conceptually, on Dev's words, and nothing is authored; the journal is current through chapter 166
+(2026-12-15 to 2026-12-19, Claude Code; GitHub #12, the owning issue, untouched).** After dab1d30 (the first commit on `dev`,
+run by Dev on 2026-12-15) the two-answer principle of chapter 163 was ACCEPTED (“Yes, that distinction”) and its first concrete
+point, `draco.Guidance` as a CORE type beside `draco.Problem`, was recommended and WITHDRAWN on Dev's correction, typed: “the
+draco.Problem type cannot, and should not reference type definitions in dreams. The dreams type definitions should be the ones that
+support the execution of the CRUD commands by executing the rules in draco.dreams.Dreams domain. The draco.Problem tyoe is to
+prevent the Draco domain from being changed in ways that prevent it from generating framework source code from the framework type
+definitions.” So `draco.Problem` and the five core rules guard the framework's generability and never name a dreams type; the
+answer forms and the judging rules for CRUD are dreams'. DEV'S LAYOUT, typed with “Let's discuss and refine this conceptually
+before creating any new type definitions for dreams”: `draco.dreams.Dreams` holding Create, Read, Update, Delete;
+`draco.dreams.editor.Editor`, an actor processing commands sent from the User domain; `draco.dreams.user.User`, an actor
+processing command results sent from the Editor domain, with `draco.dreams.user.UserCLI` the interface between a human or AI
+model and the User actor. SETTLED, each on Dev's word, one point per reply: (1) the ANSWERS live in Dreams beside the commands, so
+Editor and User depend on Dreams alone. (2) THE OUTCOME MODEL, Dev's, replacing a recommended three-kind answer: `create`
+establishes just the type name as present in the target ontology (its domain dictionaries keyed by `draco.TypeName`), a name
+already present yielding a Problem that references it for a subsequent read, update, delete or no action; `update` supplies
+“syntactically well-formed drake aspect fragments, either new or replacement of existing fragments”, DENIED (“preferred over
+Refused”) when Problems arise, else ACCEPTED with a reference to the updated definition; “Problem creation rules are owned by the
+target domain ontology” — the Editor fires the target's rules, and draco's five are the draco ontology's own, so a created
+placeholder name is a Problem only where the target's rules say so. (3) TWO RULE SETS per command: Dreams' COMMAND rules (name
+present for `create`, absent for the rest, a fragment that does not parse; today's CreateHeld, UpdateUnheld, ReadUnheld and
+DeleteUnheld, to move into Dreams) and the TARGET's PROBLEM rules over the provisional ontology after the command is applied; one
+Denied if either speaks. (4) THE BINDING: the target's Problem rules reach the Editor as definition-and-executable pairs supplied
+by the minting caller, the `TransformBinding` form of Generate reused; a pair the ontology does not own is a Problem at minting;
+supplying a pair is what makes a rule a Problem rule. (5) THE BOOTSTRAP, Dev's: “the draco rules are in effect when introducing
+new Problem rules into the target ontology until a bridge rule is introduced that can switch the target ontology to using it's
+own rules” — the bridge a rule deriving one abstract Dreams type, the Editor's mark `holds` over derivation edges, “switch” as
+REPLACE (“Let's try it”). (6) THE FRAGMENT: one keyword-headed section of the drake surface, the header included, parsed by the
+parser's existing section reader and MERGED by replacing the held definition's slot (an unmentioned slot kept, `elements []`
+clearing one); the one parser change is parsing from the held definition; a fragment that does not parse is a command-rule
+Problem; element-level fragments deferred. (7) `read`: Accepted with the held definition, Denied with a Problem naming an absent
+one, nothing fires; a domain's name reads the domain's own definition. (8) `delete`, Dev's form: “removing the type definition
+key/value from it domain's type dictionary by updating the list of types in domain type definition, plus adding a "." at the
+beginning of the filename of the drake and json type definition where ever those files are stored in the archive of the target
+ontology” — one command, dependents still judged by the target's rules, the pair hidden and kept (sbt and the loader never see a
+dotfile). (9) THE WORDS: the “User actor”, part of dreams, and the “acting user”, “either a human or AI model agent interacting
+with the User actor”; the USER ACTOR is “responsible for the persistence of all the type definition data for the target
+ontology”, intercepting an Accepted delete to add the dot; “The acting user has no need to know about how delete is handled by
+the framework.” The Editor holds and judges and writes nothing. LEFT for discussion while building: UserCLI; the User actor's
+message side beyond persistence; `Generate`'s fate. THE FIRST INCREMENT, recommended and NOT accepted: the Dreams command
+vocabulary — an abstract `Command` head (checked free across the corpus) and `Create` (`name TypeName`), `Read`, `Update`
+(`name`, `sections [Text]`), `Delete` in `draco.dreams.Dreams`, nothing wired, the User request family left in place until the
+Editor is rewired. Dev DEFERRED it until the journal carries the discussion: chapters 164–166 from the session's original record
+(31 records, 16 Dev-side, 15 final replies, 15 completed exchanges, the request the open turn; two compaction boundaries with
+originals on both sides; every record matched on uuid, timestamp and text hash; one extract and audit under
+`draco-dev-journal/sources/`, `claude-2026-12-13-to-19-dreams-discussion`); the markers advance to chapter 166. Documentation
+only (record `git-record-2026-12-19-1803`): no build, source, definition or test change, no sbt, no tracker action; the baseline stays
+1371 / 99. NEXT: the Dreams command vocabulary, for Dev's accept-or-correct. The §3 paragraphs on the Request family, Read, Delete
+and the Editor's rules describe the code as it stands; what is settled here is not yet built. EgoActor and
 scripts/inspect-type.scala observed only; activation and .dcon deferred; PON suspended; #11 paused.

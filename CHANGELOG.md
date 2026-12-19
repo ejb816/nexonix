@@ -18,6 +18,12 @@ the block below.
 
 ## [Unreleased]
 
+- Journal chapters 164–166 (documentation only): the first commit on `dev` (dab1d30), the two-answer principle accepted and
+  its core carrier withdrawn, and the conceptual refinement of the dreams layout on Dev's words — commands and answers in
+  `draco.dreams.Dreams`, `create` a type name and `update` drake sections, Accepted or Denied with Problems, Problem rules owned
+  by the target ontology with draco's five until a bridge rule, `delete` hiding the archive files by a dot, the User actor owning
+  persistence — from the session's original record with one extract and audit. Nothing authored; the Dreams command vocabulary
+  is recommended and deferred.
 - Development moves to the `dev` branch (Dev, 2026-12-13): `main` receives only fast-forward merges from `dev`, at a
   release, so from the next release on a clone of `main` builds the released jar and a clone of `dev` the snapshot. README,
   the Scala guide and DRACO.md say so; no build or source change.

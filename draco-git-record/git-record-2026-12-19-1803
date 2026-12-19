@@ -1,0 +1,54 @@
+Journal chapters 164–166: the dreams layout refined conceptually, nothing authored
+
+OWNING ISSUE: GitHub #12 (Dreams), the owning issue of the dreams thread named on 2026-12-15; nothing on the tracker was
+touched. Not GitHub #11 work (#11 is open and PAUSED since 2026-12-01).
+
+WHY. Dev asked on 2026-12-19: "This is a good point to make sure that the discussion in this session gets into
+draco-dev-journal as close to verbatim as possible (allowing for possible compaction of the context), while also deferring
+building the Dreams command vocabulary until the journal text is updated." The session had been compacted twice since
+chapter 163 and the discussion of December 15–19 settled, on Dev's words, the shape of the dreams service before any type is
+authored; the journal is the record of those words.
+
+WHAT THE RANGE SETTLES (chapters 164–166 quote every message). dab1d30, the first commit on `dev`, run and pushed by Dev on
+2026-12-15. The two-answer principle accepted ("Yes, that distinction"); its first concrete point, `draco.Guidance` as a CORE
+type beside `draco.Problem`, WITHDRAWN on Dev's correction: `draco.Problem` and the five core rules guard the framework's
+generability and never name a dreams type; the CRUD answers and judging rules are dreams'. Dev's layout: `draco.dreams.Dreams`
+holding Create, Read, Update, Delete; `editor.Editor` an actor over commands; `user.User` an actor over answers;
+`user.UserCLI` between the acting user and the User actor — "Let's discuss and refine this conceptually before creating any
+new type definitions for dreams." Settled one point per reply: the answers in Dreams beside the commands; Dev's outcome
+model (`create` establishes a type name only; `update` supplies "syntactically well-formed drake aspect fragments"; outcomes
+Accepted or Denied, "preferred over Refused", with Problems; "Problem creation rules are owned by the target domain
+ontology"); Dreams' command rules and the target's Problem rules as two sets; the target's rules reaching the Editor as
+definition-and-executable pairs supplied by the minting caller; Dev's bridge rule, draco's rules applying "until a bridge
+rule is introduced that can switch the target ontology to using it's own rules", the bridge a rule deriving one abstract
+Dreams type and switch meaning replace ("Let's try it"); the update fragment as one keyword-headed section merged by
+replacing the held definition's slot; `read` Accepted with the held definition or Denied; Dev's `delete`, one command
+dropping the name from the domain's `types` list and dictionary and adding a "." to the archive's drake and json filenames;
+the "User actor" (dreams) distinguished from the "acting user" (a human or AI model), the User actor "responsible for the
+persistence of all the type definition data for the target ontology". NOTHING AUTHORED. The first increment, the Dreams
+command vocabulary (an abstract `Command` head, `Create`/`Read`/`Delete` with `name TypeName`, `Update` with `name` and
+`sections [Text]`, in `draco.dreams.Dreams`, nothing wired), is RECOMMENDED and NOT accepted, deferred for this update.
+
+JOURNAL. Chapters 164–166 from the session's original record (`a235244f-e210-44ed-85b7-14020818fc66`, source lines 216–1046),
+with one extract and audit under draco-dev-journal/sources/ (claude-2026-12-13-to-19-dreams-discussion): 31 records, 16
+Dev-side (15 assertive, 1 responsive) and 15 final replies, 15 completed exchanges, Dev's journal request the open turn;
+record 1 repeats the previous extract's open turn so its exchange is complete; two compaction boundaries in chapter 164's
+range with originals on both sides, no summary quoted; every record re-read from its source line and matched on uuid,
+timestamp and text hash, every quoted text checked verbatim against its chapter; Dev's typed messages reproduced as typed,
+spelling and spacing included. Chapter 164 (records 1–8, December 13–15): the dev commit, the principle, the carrier
+withdrawn. Chapter 165 (records 9–20, December 15–18): the layout, the vocabulary, the outcome model, whose rules, the pairs,
+the bridge. Chapter 166 (records 21–31, December 19): the bridge confirmed, the fragment, read and delete, the User actor and
+the acting user, the first increment recommended and deferred. Nothing in the range describes the CUI message domains. The
+markers advance to chapter 166; the introduction's count, checkpoint, Dreams bullet and index are updated.
+
+WRITTEN. The three chapters, the extract and the audit; the journal introduction; DRACO.md (§5: dab1d30 folded into the
+previous entry and this record added; the marker; a dated paragraph); README (the coverage sentence; the marker);
+DEVELOPMENT_HANDOFF.md (a new current checkpoint, the previous one marked committed); CHANGELOG; this record.
+DEVELOPMENT_RESUME_PROMPT.md is not refreshed (it is refreshed at a handoff).
+
+NEXT: the Dreams command vocabulary, for Dev's accept-or-correct.
+
+Documentation only: no build, source, definition, test or workflow change; no sbt; the baseline stays 1371 tests /
+99 suites.
+
+Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>

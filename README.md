@@ -848,7 +848,12 @@ link checker are version-controlled alongside these documents. Either agent can
 read the skill directly from the checkout; automatic discovery is not required.
 Other `.draco` contents, including local settings and worktrees, remain ignored.
 
-Journal coverage reaches chapter 163 (December 13, 2026): chapter 162 closes session 4589052c with the journal commit
+Journal coverage reaches chapter 166 (December 19, 2026): chapters 164–166 continue the receiving session through the first
+commit on `dev` (dab1d30) and the conceptual refinement of the dreams layout on Dev's words — commands and answers in
+`draco.dreams.Dreams`, `create` a type name and `update` drake sections, Accepted or Denied with Problems, Problem rules owned
+by the target ontology with draco's five until a bridge rule, `delete` hiding the archive files by a dot, the User actor owning
+persistence — with the Dreams command vocabulary recommended as the first increment and deferred for the journal; nothing
+authored. Before that: journal coverage reached chapter 163 (December 13, 2026): chapter 162 closes session 4589052c with the journal commit
 8a580b8, the first dreams point (recommended, not accepted) and the handoff (ccbe7ac); chapter 163 opens the receiving
 session, which verifies the findings, restates the point and takes Dev's decision for a `dev` branch, `main` receiving
 fast-forward merges only. Before that: journal coverage reached chapter 161 (December 13, 2026): chapter 161 continues the same session through the release of
@@ -923,7 +928,7 @@ figure unchanged: Create and Update as verbs over the abstract Latent shape, and
 moved into four Editor-domain rules over an Accepted fact, the actor thinned to a membrane and codec
 eligibility made transitive.
 
-<!-- draco-docs-synced-through: chapter 163 -->
+<!-- draco-docs-synced-through: chapter 166 -->
 
 Role slots now carry `Presence(RuleAspect)` and `Presence(ActorAspect)`. The containing
 record omits an Absent field and writes a Present aspect directly as its existing JSON

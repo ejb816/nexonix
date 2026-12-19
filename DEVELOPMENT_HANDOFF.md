@@ -1,5 +1,9 @@
 # Development Handoff
 
+**Refreshed December 19, 2026 by Claude Code in the same session, after the dreams layout was refined conceptually with Dev
+over December 15–19 and before anything is authored:** the journal is current through chapter 166 (see the current checkpoint);
+the first commit on `dev` is dab1d30. The paragraph that follows and everything under it are kept as written:
+
 **Refreshed December 13, 2026 by Claude Code in the session that RECEIVED the handoff below and did its first two tasks:**
 the handoff commit (ccbe7ac) was found committed and pushed; the Editor findings were verified and the dreams point restated,
 still open; Dev decided that development moves to a `dev` branch, `main` receiving fast-forward merges only; the journal is
@@ -27,7 +31,47 @@ and November 4 checkpoints below, which stay as written as the history of this h
 kept as written. Git records, commits and journal chapters retain their historical evidence. No
 destination session has been launched or messaged, and no private agent memory is required.
 
-## Current checkpoint — the dev branch, and journal chapters 162–163 (Claude Code, December 13, 2026; documentation only; the first commit on `dev`, pending)
+## Current checkpoint — the dreams layout refined conceptually, nothing authored; journal chapters 164–166 (Claude Code, December 19, 2026; documentation only; commit pending)
+
+Branch `dev` at dab1d30 (the first commit on it, run and pushed by Dev on December 15, ccbe7ac..dab1d30), the tree clean before
+this update; `main` at ccbe7ac. v0.1.0-beta.1 is released (tag on 8684d3e); `build.sbt` reads `0.1.0-beta.2-SNAPSHOT`. Baseline
+1371 tests / 99 suites, Dev's gate of December 13. 22 issues open; the owning issue for the dreams thread is GitHub #12; the
+tracker untouched.
+
+- **Dev's decisions, December 15–19, each on his word (chapters 164–166 quote them).** The two-answer principle accepted, then
+  its core carrier (`draco.Guidance` beside `draco.Problem`) WITHDRAWN: `draco.Problem` and the five core rules guard the
+  framework's generability and never name a dreams type; the CRUD answers and judging rules are dreams'. THE LAYOUT:
+  `draco.dreams.Dreams` holds Create, Read, Update, Delete AND the answers; `editor.Editor` an actor over commands; `user.User`
+  an actor over answers, with `user.UserCLI` between the acting user (a human or AI model) and the User actor. THE OUTCOME
+  MODEL: `create` establishes a type name only (a present name → a Problem referencing it); `update` supplies drake aspect
+  fragments = one keyword-headed section each, merged by replacing the held definition's slot; every outcome ACCEPTED or DENIED
+  (not Refused) with Problems; Problem creation rules are OWNED BY THE TARGET ONTOLOGY — Dreams' command rules (name present /
+  absent, a fragment that does not parse) and the target's Problem rules are two sets; the target's rules reach the Editor as
+  definition-and-executable pairs supplied by the minting caller (the TransformBinding form); draco's five rules apply until the
+  target holds a BRIDGE rule (deriving one abstract Dreams type; switch = replace). `read`: Accepted with the held definition or
+  Denied. `delete`: one command dropping the name from the domain's `types` list and dictionary, dependents still judged, and
+  the archive's `.drake` and `.json` hidden by a leading dot. THE USER ACTOR owns persistence of the target ontology's
+  definitions; the Editor holds and judges and never writes; the acting user never learns how delete is handled.
+- **Nothing authored.** No definition, source, test or build change in this range. The first increment, the Dreams command
+  vocabulary (an abstract `Command` head, `Create`/`Read`/`Delete` with `name TypeName`, `Update` with `name` and
+  `sections [Text]`, in `draco.dreams.Dreams`, nothing wired, the User request family left in place), is RECOMMENDED and NOT
+  accepted: Dev deferred it until the journal carries the discussion. Left for discussion while building: UserCLI; the User
+  actor's message side beyond persistence; `Generate`'s fate when the Editor is rewired.
+- **Written.** Chapters 164–166 with the extract and audit `claude-2026-12-13-to-19-dreams-discussion` (31 records, 16 Dev-side,
+  15 final replies, 15 completed exchanges, the journal request the open turn, two compaction boundaries with originals on both
+  sides, every record matched on uuid, timestamp and text hash); the introduction's count, checkpoint, Dreams bullet and index;
+  the markers in DRACO.md and README (chapter 166); README's coverage sentence; DRACO.md §5 (dab1d30 folded in) and a dated
+  paragraph; CHANGELOG; record `git-record-2026-12-19-1803`. `DEVELOPMENT_RESUME_PROMPT.md` is not refreshed.
+- **Journal coverage.** Current through chapter 166. Uncovered: what follows source line 1046 of session
+  `a235244f-e210-44ed-85b7-14020818fc66` (this update's own turn).
+- **Open, none accepted.** The Dreams command vocabulary above; the six other `scala.` spellings and a test of the rule;
+  `ActivationMode.CONTINUOUS`; the Editor calling ProblemsOf; Uniqueness reporting once per owner; `logback-classic`'s scope; a
+  tracker comment on #11's pause; whether the assembled jar's manifest takes `Draco-Commit`; Dev's user-level session hook still
+  naming `main`.
+- **Standing.** #11 paused; PON suspended; activation and .dcon deferred; the service's message domains are CUI and are never
+  described here; the dependency is the thin jar built in a clone (at the tag for a release), not a release artifact.
+
+## Previous checkpoint — the dev branch, and journal chapters 162–163 (Claude Code, December 13, 2026; documentation only; the first commit on `dev`, committed by Dev as dab1d30 on December 15 and pushed)
 
 Branch `dev`, created by Dev from `main` at ccbe7ac on December 13 and pushed with its upstream (`origin/dev`); `main` at
 ccbe7ac, pushed, the tree clean before this update. v0.1.0-beta.1 is released (tag on 8684d3e); `build.sbt` reads
