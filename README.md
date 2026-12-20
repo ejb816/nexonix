@@ -857,12 +857,16 @@ unwired, is the answers: `Answer`, the abstract head naming the type the command
 as held and `Denied` carrying the Problems, so every outcome is one of two kinds; the third is the command rules: `Held`,
 the held ontology as a Dreams fact, and `CreateTaken`, `ReadUnknown`, `UpdateUnknown`, `DeleteUnknown`, each denying a
 command against what is held (`defines`: a domain or a member, by name and package), generated rule companions nothing fires
-yet. The old request
+yet; and each command's `proposal(held)` is the ontology it asks for — a `create` writes the type in its initial form, `type X`
+and its domain line (draco.Source's shape, complete from the first command), onto the domain its package names, the first name in
+a package being the domain itself; an `update` applies drake sections to the held definition through the parser's
+`Drake.update(held, sections)`, each section replacing its slot; a `delete` takes the name off its domain's `types` list and
+dictionary; a `read` proposes what is held. The old request
 family in `draco.dreams.user` still drives the Editor and retires when the Editor is rewired; while both exist their four
 shared simple names are not unique across the ontology, so the five definitions that named the old four bare spell them in
 full (`draco.dreams.user.Create`), the convention for a non-unique name, and the six editor bodies that named the held-ontology
 fact `Accepted` bare spell it `draco.dreams.editor.Accepted`. Settled conceptually and not yet built: `create`
-establishes a type name, `update` merges sections by replacing the held definition's slot, every outcome is Accepted or
+establishes a type name in its initial form, `update` merges sections by replacing the held definition's slot, every outcome is Accepted or
 Denied with Problems, Problem rules are owned by the target ontology (draco's five until a bridge rule), `delete` hides the
 archive's files by a leading dot, and the User actor owns persistence.
 

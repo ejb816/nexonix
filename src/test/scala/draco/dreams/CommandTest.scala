@@ -50,16 +50,17 @@ class CommandTest extends AnyFunSuite {
     }
   }
 
-  test("Command is the abstract head: no elements, no factory; the four commands derive it and name a type") {
+  test("Command is the abstract head: one bodiless proposal, no factory; the four commands derive it and name a type") {
     val head = Command.typeDefinition
-    assert(head.dracoAspect.elements.isEmpty && head.dracoAspect.factory.valueType.isNull)
+    assert(head.dracoAspect.elements.map(_.name) == Seq("proposal") && head.dracoAspect.factory.valueType.isNull)
+    assert(head.dracoAspect.elements.head.body.isEmpty, "the head declares proposal and leaves its body to each command")
     assert(DracoAspect.parents(definitionAt("draco/dreams/Command").dracoAspect).isEmpty, "no authored parent: the head is rooted implicitly")
     Seq(Create, Read, Update, Delete).foreach { c =>
       assert(DracoAspect.parents(c.typeDefinition.dracoAspect) == Seq(head.typeName))
       assert(c.typeDefinition.dracoAspect.elements.map(_.name).head == "name")
       assert(TypeForm.text(c.typeDefinition.dracoAspect.elements.head.valueType.json) == "TypeName")
     }
-    assert(Update.typeDefinition.dracoAspect.elements.map(_.name) == Seq("name", "sections"))
+    assert(Update.typeDefinition.dracoAspect.elements.map(_.name) == Seq("name", "sections", "proposal"))
     assert(TypeForm.text(Update.typeDefinition.dracoAspect.elements(1).valueType.json) == "[Text]")
   }
 
@@ -78,7 +79,7 @@ class CommandTest extends AnyFunSuite {
     assert(create.name == target && create.name == target)
     assert(evaluations == 1)
     assert(Read(target).name == target && Delete(target).name == target)
-    val update = Update(target, Seq("elements [ fix degrees Double ]", "domain acme weather Weather"))
+    val update = Update(target, Seq("elements\n  fix degrees Double", "domain acme weather Weather"))
     assert(update.name == target && update.sections.size == 2)
     assert(Create.Null.name == null && Update.Null.sections.isEmpty)
   }
@@ -90,8 +91,8 @@ class CommandTest extends AnyFunSuite {
     assert(roundTrip(Create(target)).name == target)
     assert(roundTrip(Read(target)).name == target)
     assert(roundTrip(Delete(target)).name == target)
-    val update = roundTrip(Update(target, Seq("elements [ fix degrees Double ]")))
-    assert(update.name == target && update.sections == Seq("elements [ fix degrees Double ]"))
+    val update = roundTrip(Update(target, Seq("elements\n  fix degrees Double")))
+    assert(update.name == target && update.sections == Seq("elements\n  fix degrees Double"))
     val bare = io.circe.parser.parse(s"""{"name": ${target.asJson.noSpaces}}""").flatMap(_.as[Update])
       .fold(error => fail(error.toString), identity)
     assert(bare.name == target && bare.sections.isEmpty)

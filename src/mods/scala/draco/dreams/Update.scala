@@ -7,6 +7,10 @@ import io.circe.syntax.EncoderOps
 trait Update extends Command {
   val name: draco.TypeName
   val sections: Seq[String]
+  def proposal(_held: => draco.DomainOntology): draco.DomainOntology = {
+    lazy val held: draco.DomainOntology = _held
+    Command.updating(held, name, sections)
+  }
 }
 
 object Update extends App with DracoType {

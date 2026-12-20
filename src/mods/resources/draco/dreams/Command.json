@@ -6,6 +6,647 @@
       "dreams"
     ]
   },
+  "uses": [
+    {
+      "name": "Domain",
+      "namePackage": [
+        "draco"
+      ]
+    },
+    {
+      "name": "DomainAspect",
+      "namePackage": [
+        "draco"
+      ]
+    },
+    {
+      "name": "DomainOntology",
+      "namePackage": [
+        "draco"
+      ]
+    },
+    {
+      "name": "DomainType",
+      "namePackage": [
+        "draco"
+      ]
+    },
+    {
+      "name": "TypeDefinition",
+      "namePackage": [
+        "draco"
+      ]
+    },
+    {
+      "name": "TypeName",
+      "namePackage": [
+        "draco"
+      ]
+    },
+    {
+      "name": "Presence",
+      "namePackage": [
+        "draco",
+        "drake"
+      ]
+    },
+    {
+      "name": "Text",
+      "namePackage": [
+        "draco",
+        "drake"
+      ]
+    }
+  ],
+  "dracoAspect": {
+    "elements": [
+      {
+        "kind": "Dynamic",
+        "name": "proposal",
+        "valueType": "DomainOntology",
+        "parameters": [
+          {
+            "kind": "Parameter",
+            "name": "held",
+            "valueType": "DomainOntology"
+          }
+        ]
+      }
+    ],
+    "globalElements": [
+      {
+        "kind": "Dynamic",
+        "name": "owner",
+        "valueType": {
+          "()": [
+            "Presence",
+            "DomainType"
+          ]
+        },
+        "parameters": [
+          {
+            "kind": "Parameter",
+            "name": "held",
+            "valueType": "DomainOntology"
+          },
+          {
+            "kind": "Parameter",
+            "name": "name",
+            "valueType": "TypeName"
+          }
+        ],
+        "body": [
+          {
+            "kind": "Fixed",
+            "name": "value",
+            "valueType": {
+              "()": [
+                "Presence",
+                "DomainType"
+              ]
+            },
+            "value": {
+              "()": [
+                "presence",
+                {
+                  "()": [
+                    "held.keys.find",
+                    {
+                      "\\": [
+                        "d",
+                        {
+                          "==": [
+                            "d.typeDefinition.typeName.namePackage",
+                            "name.namePackage"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "kind": "Dynamic",
+        "name": "initial",
+        "valueType": "TypeDefinition",
+        "parameters": [
+          {
+            "kind": "Parameter",
+            "name": "name",
+            "valueType": "TypeName"
+          },
+          {
+            "kind": "Parameter",
+            "name": "domain",
+            "valueType": "TypeName"
+          }
+        ],
+        "body": [
+          {
+            "kind": "Fixed",
+            "name": "value",
+            "valueType": "TypeDefinition",
+            "value": {
+              "()": [
+                "TypeDefinition",
+                "name",
+                {
+                  "=": [
+                    "domainAspect",
+                    {
+                      "()": [
+                        "DomainAspect",
+                        "domain"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "kind": "Dynamic",
+        "name": "listing",
+        "valueType": "TypeDefinition",
+        "parameters": [
+          {
+            "kind": "Parameter",
+            "name": "definition",
+            "valueType": "TypeDefinition"
+          },
+          {
+            "kind": "Parameter",
+            "name": "member",
+            "valueType": "Text"
+          }
+        ],
+        "body": [
+          {
+            "kind": "Fixed",
+            "name": "value",
+            "valueType": "TypeDefinition",
+            "value": {
+              "()": [
+                "TypeDefinition",
+                "definition.typeName",
+                "definition.uses",
+                "definition.dracoAspect",
+                {
+                  "()": [
+                    "DomainAspect",
+                    "definition.domainAspect.typeName",
+                    {
+                      "++": [
+                        "definition.domainAspect.elementTypeNames",
+                        {
+                          "[]": [
+                            "member"
+                          ]
+                        }
+                      ]
+                    },
+                    "definition.domainAspect.source",
+                    "definition.domainAspect.target"
+                  ]
+                },
+                "definition.ruleAspect",
+                "definition.actorAspect",
+                "definition.codecAspect"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "kind": "Dynamic",
+        "name": "delisting",
+        "valueType": "TypeDefinition",
+        "parameters": [
+          {
+            "kind": "Parameter",
+            "name": "definition",
+            "valueType": "TypeDefinition"
+          },
+          {
+            "kind": "Parameter",
+            "name": "member",
+            "valueType": "Text"
+          }
+        ],
+        "body": [
+          {
+            "kind": "Fixed",
+            "name": "value",
+            "valueType": "TypeDefinition",
+            "value": {
+              "()": [
+                "TypeDefinition",
+                "definition.typeName",
+                "definition.uses",
+                "definition.dracoAspect",
+                {
+                  "()": [
+                    "DomainAspect",
+                    "definition.domainAspect.typeName",
+                    {
+                      "()": [
+                        "definition.domainAspect.elementTypeNames.filter",
+                        {
+                          "\\": [
+                            "listed",
+                            {
+                              "!=": [
+                                "listed",
+                                "member"
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    "definition.domainAspect.source",
+                    "definition.domainAspect.target"
+                  ]
+                },
+                "definition.ruleAspect",
+                "definition.actorAspect",
+                "definition.codecAspect"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "kind": "Dynamic",
+        "name": "creating",
+        "valueType": "DomainOntology",
+        "parameters": [
+          {
+            "kind": "Parameter",
+            "name": "held",
+            "valueType": "DomainOntology"
+          },
+          {
+            "kind": "Parameter",
+            "name": "name",
+            "valueType": "TypeName"
+          }
+        ],
+        "body": [
+          {
+            "kind": "Fixed",
+            "name": "value",
+            "valueType": "DomainOntology",
+            "value": {
+              "()": [
+                {
+                  ".": [
+                    {
+                      "()": [
+                        "owner",
+                        "held",
+                        "name"
+                      ]
+                    },
+                    "fold"
+                  ]
+                },
+                {
+                  "()": [
+                    "held.including",
+                    {
+                      "()": [
+                        "Domain",
+                        {
+                          "()": [
+                            "initial",
+                            "name",
+                            "name"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "\\": [
+                    "d",
+                    {
+                      "()": [
+                        "held.including",
+                        {
+                          "()": [
+                            "Domain",
+                            {
+                              "()": [
+                                "listing",
+                                "d.typeDefinition",
+                                "name.name"
+                              ]
+                            },
+                            {
+                              "++": [
+                                "d.typeDictionary.elementTypes",
+                                {
+                                  "[]": [
+                                    {
+                                      "()": [
+                                        "initial",
+                                        "name",
+                                        "d.typeDefinition.typeName"
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "kind": "Dynamic",
+        "name": "updating",
+        "valueType": "DomainOntology",
+        "parameters": [
+          {
+            "kind": "Parameter",
+            "name": "held",
+            "valueType": "DomainOntology"
+          },
+          {
+            "kind": "Parameter",
+            "name": "name",
+            "valueType": "TypeName"
+          },
+          {
+            "kind": "Parameter",
+            "name": "sections",
+            "valueType": {
+              "[]": [
+                "Text"
+              ]
+            }
+          }
+        ],
+        "body": [
+          {
+            "kind": "Fixed",
+            "name": "value",
+            "valueType": "DomainOntology",
+            "value": {
+              "()": [
+                {
+                  ".": [
+                    {
+                      "()": [
+                        "guard",
+                        {
+                          "()": [
+                            "held.holds",
+                            "name"
+                          ]
+                        }
+                      ]
+                    },
+                    "ifThenElse"
+                  ]
+                },
+                {
+                  "()": [
+                    {
+                      ".": [
+                        {
+                          "()": [
+                            "held.holding",
+                            "name"
+                          ]
+                        },
+                        "fold"
+                      ]
+                    },
+                    "held",
+                    {
+                      "\\": [
+                        "d",
+                        {
+                          "()": [
+                            "held.including",
+                            {
+                              "()": [
+                                "Domain",
+                                {
+                                  "()": [
+                                    "draco.Drake.update",
+                                    "d.typeDefinition",
+                                    "sections"
+                                  ]
+                                },
+                                "d.typeDictionary.elementTypes"
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "()": [
+                    {
+                      ".": [
+                        {
+                          "()": [
+                            "owner",
+                            "held",
+                            "name"
+                          ]
+                        },
+                        "fold"
+                      ]
+                    },
+                    "held",
+                    {
+                      "\\": [
+                        "d",
+                        {
+                          "()": [
+                            "held.including",
+                            {
+                              "()": [
+                                "Domain",
+                                "d.typeDefinition",
+                                {
+                                  "()": [
+                                    "d.typeDictionary.elementTypes.map",
+                                    {
+                                      "\\": [
+                                        "td",
+                                        {
+                                          "()": [
+                                            {
+                                              ".": [
+                                                {
+                                                  "()": [
+                                                    "guard",
+                                                    {
+                                                      "==": [
+                                                        "td.typeName.name",
+                                                        "name.name"
+                                                      ]
+                                                    }
+                                                  ]
+                                                },
+                                                "ifThenElse"
+                                              ]
+                                            },
+                                            {
+                                              "()": [
+                                                "draco.Drake.update",
+                                                "td",
+                                                "sections"
+                                              ]
+                                            },
+                                            "td"
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "kind": "Dynamic",
+        "name": "deleting",
+        "valueType": "DomainOntology",
+        "parameters": [
+          {
+            "kind": "Parameter",
+            "name": "held",
+            "valueType": "DomainOntology"
+          },
+          {
+            "kind": "Parameter",
+            "name": "name",
+            "valueType": "TypeName"
+          }
+        ],
+        "body": [
+          {
+            "kind": "Fixed",
+            "name": "value",
+            "valueType": "DomainOntology",
+            "value": {
+              "()": [
+                {
+                  ".": [
+                    {
+                      "()": [
+                        "guard",
+                        {
+                          "()": [
+                            "held.holds",
+                            "name"
+                          ]
+                        }
+                      ]
+                    },
+                    "ifThenElse"
+                  ]
+                },
+                {
+                  "()": [
+                    "held.excluding",
+                    "name"
+                  ]
+                },
+                {
+                  "()": [
+                    {
+                      ".": [
+                        {
+                          "()": [
+                            "owner",
+                            "held",
+                            "name"
+                          ]
+                        },
+                        "fold"
+                      ]
+                    },
+                    "held",
+                    {
+                      "\\": [
+                        "d",
+                        {
+                          "()": [
+                            "held.including",
+                            {
+                              "()": [
+                                "Domain",
+                                {
+                                  "()": [
+                                    "delisting",
+                                    "d.typeDefinition",
+                                    "name.name"
+                                  ]
+                                },
+                                {
+                                  "()": [
+                                    "d.typeDictionary.elementTypes.filter",
+                                    {
+                                      "\\": [
+                                        "td",
+                                        {
+                                          "!=": [
+                                            "td.typeName.name",
+                                            "name.name"
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
   "domainAspect": {
     "typeName": {
       "name": "Dreams",

@@ -1,10 +1,17 @@
 type Delete from Command
   elements
     fix name TypeName
+    dyn proposal DomainOntology [
+      parameters
+        par held DomainOntology
+      body
+        fix value DomainOntology Command.deleting(held, name)
+    ]
   factory
     parameters
       par name TypeName
 uses [
+  draco DomainOntology
   draco TypeName
 ]
 domain draco dreams Dreams

@@ -1,5 +1,10 @@
 # Development Handoff
 
+**Refreshed December 19, 2026 by Claude Code in the same session, after the fourth dreams increment was built:** a command is
+applied by its own `proposal`, the parser applies sections to a held definition, nothing is wired to the Editor; the direct run is
+1450 green; Dev's gate is pending (see the current checkpoint). The paragraph that follows and everything under it are kept as
+written:
+
 **Refreshed December 19, 2026 by Claude Code in the same session, after the third dreams increment was built:** the Dreams
 command rules exist over a held-ontology fact and nothing fires them; the direct run is 1446 green; Dev's gate is pending (see
 the current checkpoint). The paragraph that follows and everything under it are kept as written:
@@ -43,7 +48,45 @@ and November 4 checkpoints below, which stay as written as the history of this h
 kept as written. Git records, commits and journal chapters retain their historical evidence. No
 destination session has been launched or messaged, and no private agent memory is required.
 
-## Current checkpoint — the Dreams command rules, nothing firing them (Claude Code, December 19, 2026; commit pending, Dev's gate pending)
+## Current checkpoint — a command applied by its proposal; Drake.update (Claude Code, December 19, 2026; commit pending, Dev's gate pending)
+
+Branch `dev` at 6f555e9 (the command rules, Dev's gate 1446 green, committed and pushed by Dev on December 19); `main` at ccbe7ac.
+Baseline after this increment's direct run: 1450 tests / 103 suites (Dev's gate pending; before it 1446 / 102, Dev's gate of
+December 19). 22 issues open; the owning issue is GitHub #12; the tracker untouched.
+
+- **Dev's two points that shaped it (typed).** A created type is COMPLETE in its initial form — `type X` and its domain line, as
+  `draco.Source` and `draco.Target` are — and stays complete under consistently ordered updates, which the Problem rules enforce;
+  so the recommendation to drop Completeness from the bootstrap set was WITHDRAWN and the rule set is unchanged. And a `create`
+  updates the type's domain as `delete` does: one command puts the name on the domain's `types` list and brings the definition
+  into being; the first name in a package IS the domain (self-declaring), domain before members.
+- **Built, as accepted ("Accepted, build it").** `Drake.update(held, sections)` in `src/mods/scala/draco/Drake.scala`
+  (`parseDefinition` takes an optional held definition; slots start as the held one's; the header is read only when the section
+  is the header fragment; the bare keyword `elements` clears a slot). `Command` declares `dyn proposal DomainOntology [par held]`
+  bodiless and carries the globals `owner`, `initial`, `listing`, `delisting`, `creating`, `updating`, `deleting`; `Read`
+  proposes `held`, the other three call the globals. Five JSON re-parsed, five Scala regenerated in the §6 order, every file
+  stable, `DrakeCLI check` drift 0. NOTHING WIRED: the Editor still applies the user family's `proposal(accepted)`.
+- **Tests.** `ProposalTest` (4), the 103rd suite (the parser; create; update, with Completeness naming a member listed before it
+  is created and quiet once it is; delete and read); CommandTest's head pin restated. Direct run of every discovered suite on
+  compiled classes with current main, mods and test resources on the loader roots, the engine recompiled into the overlay:
+  1450 / 104 including discovery, zero failed, canceled, ignored, pending or aborted, green on its first run. Headlines: Element
+  1348 (1639 lines), Expression 817, Slot 1324, TypeForm 2541, type leaves 1963, host text 21 of 3901, Uses 117, Definition 224
+  from 612 sections; parse scope 138 + 86 and every other headline unchanged. The overlay is `target/scala-2.13/dv-classes` and
+  `dv-test`.
+- **Dev's gate.** The full `sbt test` with the §1 grep; expected 1450 tests, every headline as above. This increment changes the
+  ENGINE (Drake.scala), so sbt recompiles it; the direct run compiled the same source.
+- **Journal coverage.** Current through chapter 166. Uncovered: what follows source line 1046 of session
+  `a235244f-e210-44ed-85b7-14020818fc66` (the journal commit's exchange and the four increments of December 19).
+- **The rewiring order.** Command rules (6f555e9); the application (this); next, none accepted: the fifth command rule (a section
+  that does not parse), then the Editor itself (message type `Command`, answers as `Answer`s through a consumer, the command rules
+  over `Held`, the proposal judged by the target's rules as caller-supplied pairs with draco's five until a bridge), then the old
+  user family retired.
+- **Open besides, none accepted.** The six other `scala.` spellings and a test of the rule; `ActivationMode.CONTINUOUS`; the
+  Editor calling ProblemsOf; Uniqueness reporting once per owner; `logback-classic`'s scope; a tracker comment on #11's pause;
+  whether the assembled jar's manifest takes `Draco-Commit`; Dev's user-level session hook still naming `main`.
+- **Standing.** #11 paused; PON suspended; activation and .dcon deferred; the service's message domains are CUI and are never
+  described here; the dependency is the thin jar built in a clone (at the tag for a release), not a release artifact.
+
+## Previous checkpoint — the Dreams command rules, nothing firing them (Claude Code, December 19, 2026; Dev's gate 1446 green, committed by Dev as 6f555e9, pushed)
 
 Branch `dev` at 6f3f88b (the answer vocabulary, Dev's gate 1419 green, committed and pushed by Dev on December 19); `main` at
 ccbe7ac. Baseline after this increment's direct run: 1446 tests / 102 suites (Dev's gate pending; before it 1419 / 101, Dev's

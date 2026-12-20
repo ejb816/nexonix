@@ -6,6 +6,10 @@ import io.circe.syntax.EncoderOps
 
 trait Create extends Command {
   val name: draco.TypeName
+  def proposal(_held: => draco.DomainOntology): draco.DomainOntology = {
+    lazy val held: draco.DomainOntology = _held
+    Command.creating(held, name)
+  }
 }
 
 object Create extends App with DracoType {

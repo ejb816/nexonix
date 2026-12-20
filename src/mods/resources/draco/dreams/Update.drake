@@ -2,11 +2,18 @@ type Update from Command
   elements
     fix name TypeName
     fix sections [Text]
+    dyn proposal DomainOntology [
+      parameters
+        par held DomainOntology
+      body
+        fix value DomainOntology Command.updating(held, name, sections)
+    ]
   factory
     parameters
       par name TypeName
       par sections [Text]
 uses [
+  draco DomainOntology
   draco TypeName
   draco drake Text
 ]

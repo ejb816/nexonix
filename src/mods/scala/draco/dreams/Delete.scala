@@ -6,6 +6,10 @@ import io.circe.syntax.EncoderOps
 
 trait Delete extends Command {
   val name: draco.TypeName
+  def proposal(_held: => draco.DomainOntology): draco.DomainOntology = {
+    lazy val held: draco.DomainOntology = _held
+    Command.deleting(held, name)
+  }
 }
 
 object Delete extends App with DracoType {

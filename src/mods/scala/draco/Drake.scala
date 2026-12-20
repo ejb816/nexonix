@@ -889,23 +889,39 @@ object Drake {
 
   def parse(source: String): TypeDefinition = parseDefinition(source, contextual = false)
 
-  private def parseDefinition(source: String, contextual: Boolean): TypeDefinition = {
+  /** Apply drake SECTIONS to a held definition (Dev, 2026-12-19): each section is one keyword-headed
+    * fragment of a surface, the header `type X from Parent` included, read by the section reader
+    * `parse` uses and assigned to the held definition's slot, replacing what was there; a slot no
+    * section names is kept, and `elements []` clears one. The one parser entry point that starts
+    * from a definition instead of from nothing; `draco.dreams.Update.proposal` applies it. */
+  def update(held: TypeDefinition, sections: Seq[String]): TypeDefinition =
+    sections.foldLeft(held)((td, section) => parseDefinition(section, contextual = false, Some(td)))
+
+  private def parseDefinition(source: String, contextual: Boolean, held: Option[TypeDefinition] = None): TypeDefinition = {
     val c = new Cursor (source, lex (source))
+    require(!c.exhausted, held.fold("Drake.parse: an empty source")(h => s"Drake.update: an empty section for ${h.typeName.name}"))
     // A definition whose first word is `domain` is the NAMELESS domain's anchor (draco's
     // default package, 2026-09-20): no header, no name, the empty path its whole identity.
-    val nameless = c.at ("domain")
-    if (!nameless) c.expect ("type")
+    val nameless = held.isEmpty && c.at ("domain")
+    // A SECTION applied to a held definition (2026-12-19) carries the header only when it IS the
+    // header fragment; otherwise the name and formals are the held definition's.
+    val hasHeader = held.isEmpty || c.at ("type")
+    if (!nameless && hasHeader) c.expect ("type")
     // The header's parameters are the definition's FORMALS (Dev, 2026-10-21): TypeParameter records —
     // a name with optional bounds as type-form trees, as a method's formals are — held by the
     // DracoAspect; the definition's own name carries none, a TypeName's parameters being ACTUALS.
-    val (name, typeParameterTexts) = if (nameless) ("", Seq.empty[String]) else splitApplied (c.takeText ())
-    val typeParameters = typeParameterTexts.map (parseMethodFormal)
+    val (name, typeParameterTexts) =
+      if (nameless) ("", Seq.empty[String])
+      else if (hasHeader) splitApplied (c.takeText ())
+      else (held.get.typeName.name, Seq.empty[String])
+    held.foreach (h => require(name == h.typeName.name, s"Drake.update: a section names $name, the held definition is ${h.typeName.name}"))
+    val typeParameters = if (hasHeader) typeParameterTexts.map (parseMethodFormal) else held.get.dracoAspect.typeParameters
     require(typeParameters.map(_.name).distinct.size == typeParameters.size, s"Drake.parse: duplicate formal in $name")
     // A parent is a NAME (a draco type, resolved against the domain once it is read) or a
     // TYPE FORM (a foreign parent, outside every draco domain — Dictionary's `{K, V}`), and the
     // carrier holds each as what it is (2026-09-20); order is kept.
     val derivation = Seq.newBuilder[Either[TypeName, Json]]
-    if (c.at ("from")) {
+    if (hasHeader && c.at ("from")) {
       c.take ()
       // Each reference may carry package words. The case rule bounds the SEQUENCE as
       // well as each member: lower-case words are package, the first upper-case token
@@ -915,34 +931,35 @@ object Drake {
         derivation += (if (c.peek.exists (opensTypeExpression)) Right (typeForm (c.takeText ())) else Left (takeQualifiedRef (c)))
     }
 
-    var modules          = Seq.empty[TypeName]
-    var extensible       = TypeName.Null
-    var elements         = Seq.empty[TypeElement]
-    var factory          = Factory.Null
-    var globalElements   = Seq.empty[BodyElement]
-    var superDomain      = TypeName.Null
-    var domainName       = TypeName.Null
-    var elementTypeNames = Seq.empty[String]
-    var domainSource     = TypeName.Null
-    var domainTarget     = TypeName.Null
+    // Every slot starts as the held definition's when a section is applied, empty otherwise.
+    var modules          = held.map (_.dracoAspect.modules).getOrElse (Seq.empty[TypeName])
+    var extensible       = held.map (_.dracoAspect.extensible).getOrElse (TypeName.Null)
+    var elements         = held.map (_.dracoAspect.elements).getOrElse (Seq.empty[TypeElement])
+    var factory          = held.map (_.dracoAspect.factory).getOrElse (Factory.Null)
+    var globalElements   = held.map (_.dracoAspect.globalElements).getOrElse (Seq.empty[BodyElement])
+    var superDomain      = held.map (_.dracoAspect.superDomain).getOrElse (TypeName.Null)
+    var domainName       = held.map (_.domainAspect.typeName).getOrElse (TypeName.Null)
+    var elementTypeNames = held.map (_.domainAspect.elementTypeNames).getOrElse (Seq.empty[String])
+    var domainSource     = held.map (_.domainAspect.source).getOrElse (TypeName.Null)
+    var domainTarget     = held.map (_.domainAspect.target).getOrElse (TypeName.Null)
     // The role aspects. `rule` / `actor` are read as FLAGS rather than as recursive
     // sections: each of their sub-sections carries a reserved head of its own
     // (pattern / variables / conditions / action; messageType / start / message /
     // signal), so the flat loop below bounds them exactly as it bounds domain / super
     // / types. What the head keyword contributes is presence — a rule with a wholly
     // default pattern and action is still a rule.
-    var isRule           = false
-    var isActor          = false
-    var variables        = Seq.empty[Variable]
-    var conditions       = Seq.empty[Condition]
-    var action           = Action.Null
-    var messageType      = TypeName.Null
-    var start            = Action.Null
-    var message          = Action.Null
-    var signal           = Action.Null
-    var payload          = Seq.empty[String]
+    var isRule           = held.exists (_.ruleAspect.fold (false, _ => true))
+    var isActor          = held.exists (_.actorAspect.fold (false, _ => true))
+    var variables        = held.map (_.ruleAspect.fold (Seq.empty[Variable], _.pattern.variables)).getOrElse (Seq.empty[Variable])
+    var conditions       = held.map (_.ruleAspect.fold (Seq.empty[Condition], _.pattern.conditions)).getOrElse (Seq.empty[Condition])
+    var action           = held.map (_.ruleAspect.fold (Action.Null, _.action)).getOrElse (Action.Null)
+    var messageType      = held.map (_.actorAspect.fold (TypeName.Null, _.messageType)).getOrElse (TypeName.Null)
+    var start            = held.map (_.actorAspect.fold (Action.Null, _.start)).getOrElse (Action.Null)
+    var message          = held.map (_.actorAspect.fold (Action.Null, _.message)).getOrElse (Action.Null)
+    var signal           = held.map (_.actorAspect.fold (Action.Null, _.signal)).getOrElse (Action.Null)
+    var payload          = held.map (_.codecAspect.payload).getOrElse (Seq.empty[String])
     var hasCodec         = false
-    var uses             = Seq.empty[TypeName]
+    var uses             = held.map (_.uses).getOrElse (Seq.empty[TypeName])
 
     def actionBody (admits: Set[String] = actionKeywords) : Action = {
       val body = parseBlock (c, admits).map (_.asInstanceOf[BodyElement])   // sequenced: by-name parameter
@@ -1016,6 +1033,11 @@ object Drake {
       if (contextual || tn.name.isEmpty || tn.namePackage.nonEmpty) tn
       else TypeName (tn.name, domainName.namePackage, tn.typeParameters)
 
+    // The header fragment replaces the derivation whole; without one the held derivation stands.
+    val derivationTrees: Seq[Json] =
+      if (hasHeader) derivation.result ().map { case Left (tn) => TypeName.encoder (resolved (tn)); case Right (form) => form }
+      else held.get.dracoAspect.derivation.map (_.json)
+
     TypeDefinition (
       _typeName = TypeName (name, domainName.namePackage),
       _uses = uses,
@@ -1024,7 +1046,7 @@ object Drake {
         _superDomain    = superDomain,
         _modules        = modules.map (resolved),
         _extensible     = extensible,
-        _derivation     = derivation.result ().map { case Left (tn) => TypeName.encoder (resolved (tn)); case Right (form) => form },
+        _derivation     = derivationTrees,
         _elements       = elements,
         _factory        = factory,
         _globalElements = globalElements),

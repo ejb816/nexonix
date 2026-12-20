@@ -1,0 +1,78 @@
+A command is applied by its own proposal: Command's application globals, proposal on the five commands, Drake.update(held, sections)
+
+OWNING ISSUE: GitHub #12 (Dreams), the owning issue of the dreams thread; nothing on the tracker was touched. Not GitHub #11
+work (#11 is open and PAUSED since 2026-12-01).
+
+WHY. The second step of the rewiring order (command rules, 6f555e9; the application; the Editor; the retirement). Recommended
+after Dev's gate on 6f555e9 (1446 green, every headline identical to the direct run, committed and pushed by Dev on
+2026-12-19), reshaped by two of Dev's points, and accepted: "Accepted, build it".
+
+WHAT DEV SETTLED FIRST. (1) A recommendation WITHDRAWN: the record of 6f555e9 had proposed that the target's Problem rules fire
+after update and delete only and that Completeness leave the bootstrap set, reasoning that a create leaves a stub. Dev, typed:
+"Look at draco.Source and draco.Target. Those are actual type definitions that can be specified by just a type name. Given that
+any type definition can be updated by adding aspect sections and elements, that type definition in its initial form, is complete
+and can incrementally remain complete with consistently ordered updates." `type Source` / `domain draco Draco` is complete and
+`TypeDefinition.isStub` agrees (a domain line is not emptiness); so a create writes the INITIAL FORM, name and domain line, every
+definition stays complete under consistently ordered updates, the Problem rules enforce the order (Completeness names a member
+listed before it is created; DerivationResolvable a parent nothing defines), the rule set is unchanged and the target's rules fire
+after every command that changes what is held. (2) Dev asked whether create should update the type's domain as delete does. Yes:
+a create is the inverse of the settled delete, one command that puts the name on its domain's `types` list and brings the
+definition into being; with the domain found by the created name's PACKAGE, the first create in a package has no domain to join
+and IS the domain, self-declaring — domain before members, the consistent order, no rule needed; a mistyped package makes an
+empty domain, held, complete and harmless, which a delete removes.
+
+BUILT. THE PARSER (src/mods/scala/draco/Drake.scala, the one engine change): `Drake.update(held: TypeDefinition, sections:
+Seq[String]): TypeDefinition` folds each section into the held definition through `parseDefinition(source, contextual, held)`,
+which now takes an optional held definition — every slot starts as the held one's, the header is read only when the section IS
+the header fragment (`type X from Parent`: derivation and formals replaced, the name required to equal the held one's), the
+section loop is unchanged, an empty section is refused. A block section carries no brackets on the surface, so the bare keyword
+`elements` clears a slot (the record of 8d2ab5d had written `elements []`). `parse` is unchanged in behavior: DrakeParseTest's 447
+and every corpus gate pass on the recompiled engine. THE COMMANDS: `Command` declares `dyn proposal DomainOntology` with `par held
+DomainOntology`, bodiless, the form `draco.dreams.user.Request` took on 2026-10-15, and carries seven GLOBALS: `owner(held, name)`
+(the held domain whose package is the name's, a Presence(DomainType) through `presence`), `initial(name, domain)`
+(`TypeDefinition(name, domainAspect: DomainAspect(domain))`, Source's shape), `listing(definition, member)` and `delisting`
+(the domain definition with the member on or off `elementTypeNames`), `creating(held, name)` (no owner: `held.including(Domain(
+initial(name, name)))`; an owner: re-included with the name listed and the initial definition among its members),
+`updating(held, name, sections)` (a held domain's own name: its definition replaced by `draco.Drake.update(d.typeDefinition,
+sections)`; a member: the owner's member of that name replaced; an unknown name: `held`), `deleting(held, name)` (`excluding` a
+domain's own name; a member delisted and dropped from the owner's members; unknown: `held`). `Create`, `Update` and `Delete`
+implement `proposal` as one call each; `Read` proposes `held`. `draco.Drake` is HostBindings' engine binding already (CLI names
+`draco.Drake.emit`). Five JSON `DrakeCLI parse` (Command's surface taken from the emitter, which writes `domainAspect:DomainAspect`
+unspaced), five Scala `GeneratorCLI generate` on the recompiled engine in the §6 order, every file stable on regeneration,
+`DrakeCLI check` drift 0 over main and mods; HostTextTest unchanged at 21 leaves (the engine call is not host syntax). NOTHING IS
+WIRED: the Editor still applies the user family's `msg.proposal(accepted)`.
+
+TESTS. `ProposalTest` (4), the 103rd suite, under src/test/scala/draco/dreams: `Drake.update` — a named slot replaced, an unnamed
+one kept, a second `elements` section replacing the first, the bare keyword clearing, the header fragment replacing the derivation
+and keeping the elements, sections applied in order, the result round-tripping through emit and parse, a section naming another
+type refused ("the held definition is Source"), an empty section refused; `create` — `acme.weather.Weather` a self-declaring domain
+whose surface is `type Weather` / `domain acme weather Weather`, not a stub, the held ontology untouched; `acme.weather.Celsius`
+then a member listed by Weather in Source's shape; `ProblemsOf.problems` empty over domain-then-member; `update` — two sections
+on Celsius (elements, factory), the domain line kept, the domain's own definition untouched, ProblemsOf quiet; Weather's `types`
+listing Kelvin before it exists — ProblemsOf names Kelvin (Completeness, the order) — then quiet once Kelvin is created; an
+unknown name proposes what is held; `delete` — Celsius off Weather's list and dictionary, ProblemsOf quiet; Weather's own name
+excludes the domain; an unknown name a no-op; `read` the held ontology itself (eq); every command proposing through the one head.
+CommandTest's head pin restated: `Command` declares `proposal` with no body and no factory; Update's elements are name, sections,
+proposal. Two corrections before the suite was green, both in the test: section texts first written with brackets (`elements [ …
+]`), which a block never carries; a round trip first compared by `==` on instances, now by JSON.
+
+MEASURED. No corpus type added; the bodies move the counts: Element 1348 elements in 224 definitions (1639 lines); Expression 817
+values (614 trees, 203 leaves); Slot 1324 slots (108 arrows); TypeForm 2541 forms (578 trees, 1963 leaves); type leaves 1963;
+host text 21 leaves of 3901 in the 11 named seams, 0 outside; Uses 117 records; Definition 224 surfaces from 612 sections.
+Unchanged: Drake.parse scope 138 + 86, 0 held back; surface losses 0 across 224 types; RuleAspect 28, ActorAspect 15, CodecAspect
+4, Formal 36; Refusal 224 (4 carrying a payload), 0 refused; DomainAspect and DracoAspect 138; GenDrake 136 of 136; the example
+gate 48 / 0; scenario 23 clean; the PON pair 42 and 7 as suspended; the rete finding categorical. No new grep line.
+
+DIRECT RUN of every discovered suite on compiled classes (target/scala-2.13/dv-classes, dv-test; Drake.scala recompiled into the
+overlay with scalac) with current main, mods and test resources on the loader roots, test classes on the runpath: 1450 tests /
+104 suites including discovery, zero failed, canceled, ignored, pending or aborted, green on its first run; the tree afterwards
+held the intended changes only. DEV'S GATE PENDING: the full `sbt test` with the §1 grep; expected 1450 tests. This increment
+changes the engine, so sbt recompiles Drake.scala.
+
+NEXT on this thread, none accepted: the fifth command rule, a section that does not parse; then the Editor itself — message type
+`Command`, answers as `Answer`s through a consumer, the command rules registered over `Held`, the proposal judged by the target's
+Problem rules as caller-supplied pairs with draco's five until a bridge — and the old user family retiring with it.
+
+One engine change (Drake.scala); no build change; no sbt; nothing on the tracker.
+
+Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>

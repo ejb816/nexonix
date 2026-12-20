@@ -18,6 +18,12 @@ the block below.
 
 ## [Unreleased]
 
+- A Dreams command is applied by its own `proposal(held)`: `Command` declares it and `Create`, `Read`, `Update`, `Delete`
+  implement it through application globals on `Command` — a create writes the type in its initial form (name and domain line) onto
+  the domain its package names, the first name in a package being a self-declaring domain; an update applies drake sections; a
+  delete takes the name off its domain's `types` list and dictionary. The parser gains `Drake.update(held, sections)`, the one
+  entry point that starts from a held definition. Nothing is wired to the Editor yet. `ProposalTest` (4) is new; 1450 tests /
+  103 suites.
 - The Dreams command rules: `draco.dreams.Held`, the held ontology as a Dreams fact, and `CreateTaken`, `ReadUnknown`,
   `UpdateUnknown`, `DeleteUnknown`, rule members of `draco.dreams.Dreams` that deny a command whose type the held ontology
   already defines (create) or does not define (the other three); nothing fires them yet. `CommandRulesTest` (12) is new;
