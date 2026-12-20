@@ -73,8 +73,12 @@ real defects in one August session were caught only by reading a headline that m
 new corpus data quietly adding to a known tail. See GitHub #62 for the enforced non-PON gates and the suspended remainder. A green
 suite does not mean nothing regressed.
 
-**The baselines, originating at `87a2bb9` (2026-08-31).** The current baseline is **1400 tests / 100 suites**, the direct run of 2026-12-19 for the Dreams command vocabulary (record
-`git-record-2026-12-19-1838`; Dev's gate pending): `draco.dreams.Command` and the four commands `Create`, `Read`, `Update`, `Delete` in `draco.dreams.Dreams`, nothing wired, the five definitions that
+**The baselines, originating at `87a2bb9` (2026-08-31).** The current baseline is **1419 tests / 101 suites**, the direct run of 2026-12-19 for the Dreams answer vocabulary (record
+`git-record-2026-12-19-1930`; Dev's gate pending): `draco.dreams.Answer` and the two answers `Accepted` and `Denied` in `draco.dreams.Dreams`, nothing wired, the six editor bodies that named
+the held-ontology fact `Accepted` bare re-spelled in full; 19 tests added (AnswerTest's 10, the 101st suite, and the DrakeGenTest and DrakeParseTest gates of the three new mods
+definitions); parse scope 138 + 81, surface losses 0 across 219 types, 138 aspect sections, GenDrake 136 of 136, Uses 111 records, no new grep line; its direct run 1419 / 102 including
+discovery, green on its first run. Before it: **1400 tests / 100 suites**, verified by Dev on 2026-12-19 for the Dreams command vocabulary (record
+`git-record-2026-12-19-1838`, committed as 67a7e15, pushed; Dev's gate 1400 green, every headline identical to the direct run): `draco.dreams.Command` and the four commands `Create`, `Read`, `Update`, `Delete` in `draco.dreams.Dreams`, nothing wired, the five definitions that
 spelled the old user family's four names bare re-spelled in full; 29 tests added (CommandTest's 14, the 100th suite, and the DrakeGenTest and DrakeParseTest gates of the five new mods
 definitions); parse scope 138 + 78, surface losses 0 across 216 types, 138 aspect sections, GenDrake 136 of 136, Uses 108 records, no new grep line; its direct run 1400 / 101 including
 discovery, green on its second run (the first failed one DreamsTest pin on the generate map, restated). Before it: **1371 tests / 99 suites**, verified by Dev on 2026-12-10 (record
@@ -1518,7 +1522,8 @@ claims against the code rather than treating a historical audit as permanent val
   After it, documentation only: a HANDOFF TO A NEW CLAUDE CODE SESSION at Dev's direction, the beta released and one dreams point open (record `git-record-2026-12-13-2136`; committed by Dev as ccbe7ac, pushed, the last commit on `main`).
   After it, documentation only, the first commit on `dev`: the `dev` branch at Dev's direction, `main` receiving fast-forward merges only, and journal chapters 162–163 (record `git-record-2026-12-13-2205`; committed by Dev as dab1d30 on 2026-12-15, pushed, the first commit on `dev`).
   After it, documentation only: the dreams layout refined conceptually on Dev's words, nothing authored, and journal chapters 164–166 (record `git-record-2026-12-19-1803`; committed by Dev as 8d2ab5d on 2026-12-19, pushed).
-  After it: the Dreams command vocabulary — `Command`, `Create`, `Read`, `Update`, `Delete` in `draco.dreams.Dreams`, nothing wired — and the old user family's four names spelled in full where bodies named them bare (record `git-record-2026-12-19-1838`; direct run 1400 green; commit pending, Dev's gate pending).
+  After it: the Dreams command vocabulary — `Command`, `Create`, `Read`, `Update`, `Delete` in `draco.dreams.Dreams`, nothing wired — and the old user family's four names spelled in full where bodies named them bare (record `git-record-2026-12-19-1838`; direct run 1400 green; Dev's gate 1400 green on 2026-12-19, every headline identical; committed by Dev as 67a7e15, pushed).
+  After it: the Dreams answer vocabulary — `Answer`, `Accepted`, `Denied` in `draco.dreams.Dreams`, nothing wired — and the editor's held-ontology fact spelled in full at its six bare sites (record `git-record-2026-12-19-1930`; direct run 1419 green; commit pending, Dev's gate pending).
   Before it, 2026-11-10 after the single type-form renderer (record `git-record-2026-11-10-1714`, committed by Dev as e8dbd11 after his gate of 1200 green, pushed): the emitter's string-era type
   respelling removed, sentient Path authored `Primal([Waypoint])`, `TypeLeafTest` asserting every type leaf is a name, #11 open.
   Before it, the same day, after the definition-backed assembly of the drake surface (record `git-record-2026-11-10-1527`):
@@ -3760,3 +3765,35 @@ pending or aborted; the tree afterwards held the intended changes only. Dev's ga
 `git-record-2026-12-19-1838`. NEXT on this thread, none accepted: the Dreams ANSWERS (Accepted, Denied with Problems) beside the commands;
 then the Editor rewired to Dreams, the old family retiring. EgoActor and scripts/inspect-type.scala observed only; activation and
 .dcon deferred; PON suspended; #11 paused.
+
+**The Dreams answer vocabulary is authored; the editor's `Accepted` fact is spelled in full where bodies name it (2026-12-19, Claude
+Code; GitHub #12, the owning issue, untouched).** The second increment of the dreams layout, recommended after Dev's gate on
+67a7e15 (1400 green, every headline identical to the direct run) and accepted "Accepted, build it": three definitions in
+`draco.dreams.Dreams`, authored in drake, NOTHING WIRED to them — `Answer`, the abstract head, one element `fix name TypeName` (the
+type the command named) and no factory, as `Response` is shaped; `Accepted from Answer` with `fix definition TypeDefinition`, the
+definition as now held after a create or update, as held for a read, as it was for a delete; `Denied from Answer` with `fix
+problems [Problem]`, what the command rules or the target ontology's rules said — core's `Problem` read from mods, the allowed
+direction. The generator carries the inherited `name` into each factory and codec, as Actual carries Response's `problems` since
+2026-10-12. Dreams lists nine members. JSON `DrakeCLI parse`, Scala `GeneratorCLI generate` in the §6 order (Answer compiled before
+its two referrers), every file stable, `DrakeCLI check` drift 0. THE COLLISION, measured before recommending this time: `Answer`
+and `Denied` were free across the corpus; `Accepted` is the Editor's held-ontology fact `draco.dreams.editor.Accepted`, named bare
+at six sites — `var a Accepted` in CreateHeld, ReadUnheld, UpdateUnheld, DeleteUnheld and GenerateRequested, and the construction
+`Accepted(accepted)` in Editor's start block — so the six spell `draco.dreams.editor.Accepted` in full, the same scaffolding as the
+command increment's, their `uses` unchanged (the fact is in their own package) and their Scala regenerated with the type in full;
+the fact keeps its name and retires or is renamed when the Editor is rewired. REJECTED for now: renaming the fact (`Held`), a
+change to the old family's meaning while it still runs the Editor. `AnswerTest` (10) is the 101st suite: the three trios, the
+head's one element and no factory with the two derivations and the carried `name`, Dreams' nine members loaded without a stub and
+validating clean, an answer naming its command's type with by-name arguments evaluated once, a receiver reading `name` from the head
+over both kinds, the codecs (a Denied with no `problems` decodes to none). DreamsTest's three pins restated for nine members;
+CommandTest's Dreams pin restated to contain the five rather than equal a list. Three corpus types added, all mods: parse scope
+138 + 81, surface losses 0 across 219 types, Uses 111 records, Definition 219 surfaces from 592 sections, Element 1287 elements
+(1543 lines), Slot 1270 slots (108 arrows), TypeForm 2482 forms (575 trees, 1907 leaves), type leaves 1907; Expression 798 and host
+text 21 of 3754 unchanged (no bodies); the main-corpus headlines unchanged (138 aspect sections, GenDrake 136 of 136, 48 / 0,
+scenario 23 clean, PON 42 and 7 as suspended, the rete finding categorical); no new grep line. No engine change. Direct run of every
+discovered suite on compiled classes with current main, mods and test resources on the loader roots: 1419 tests / 102 suites
+including discovery, zero failed, canceled, ignored, pending or aborted, green on its first run; the tree afterwards held the
+intended changes only. Dev's gate pending: the full `sbt test`. Record `git-record-2026-12-19-1930`. WITH THIS the Dreams vocabulary is
+complete in both directions and nothing reads it yet. NEXT on this thread, none accepted: the Editor rewired to Dreams — its message
+type a Dreams `Command`, its answers Dreams `Answer`s through a consumer, the command rules moved up into Dreams, the target's
+Problem rules as caller-supplied pairs with draco's five until a bridge — and the old user family retiring with it. EgoActor and
+scripts/inspect-type.scala observed only; activation and .dcon deferred; PON suspended; #11 paused.

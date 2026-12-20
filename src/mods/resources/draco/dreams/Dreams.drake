@@ -1,9 +1,12 @@
 type Dreams
 domain draco dreams Dreams
   types [
+    Accepted
+    Answer
     Command
     Create
     Delete
+    Denied
     Initialization
     Read
     Update

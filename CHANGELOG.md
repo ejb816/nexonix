@@ -18,6 +18,10 @@ the block below.
 
 ## [Unreleased]
 
+- The Dreams answer vocabulary: `draco.dreams.Answer`, the abstract head naming the type a command named, and `Accepted`
+  (the definition as held) and `Denied` (the Problems) deriving it, in the `draco.dreams.Dreams` domain; nothing is wired to
+  them yet. The six editor bodies that named the held-ontology fact `Accepted` bare spell it in full. `AnswerTest` (10) is
+  new; 1419 tests / 101 suites.
 - The Dreams command vocabulary: `draco.dreams.Command`, the abstract head, and `Create`, `Read`, `Update`, `Delete` in the
   `draco.dreams.Dreams` domain, each naming a type and `Update` carrying drake `sections`; nothing is wired to them yet. The
   five definitions that named the old `draco.dreams.user` family's four verbs bare now spell them in full, since the simple names

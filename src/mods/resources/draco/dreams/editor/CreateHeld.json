@@ -37,7 +37,7 @@
         {
           "kind": "Variable",
           "name": "a",
-          "valueType": "Accepted"
+          "valueType": "draco.dreams.editor.Accepted"
         }
       ],
       "conditions": [

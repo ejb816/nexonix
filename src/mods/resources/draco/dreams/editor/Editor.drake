@@ -63,7 +63,7 @@ actor
     mon session.set("transforms", transforms)
     mon session.set("responses", responses)
     mon session.insert(Seq(msg): _*)
-    mon session.insert(Seq(Accepted(accepted)): _*)
+    mon session.insert(Seq(draco.dreams.editor.Accepted(accepted)): _*)
     mon session.insert(provisional.keys.toSeq: _*)
     mon session.insert(definitions.toSeq: _*)
     mon session.insert(Seq(provisional): _*)

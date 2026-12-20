@@ -852,10 +852,13 @@ The dreams service is being re-laid on Dev's layout of December 15, 2026 (journa
 holds the COMMAND vocabulary and will hold the answers; `editor.Editor` is the actor over commands and `user.User` will be the
 actor over answers, with `user.UserCLI` between the acting user (a person or an AI model) and the User actor. The first
 increment is authored and nothing is wired to it: `Command`, the abstract head, and `Create`, `Read`, `Delete` (each naming a
-type) and `Update` (a type's name and its drake `sections`, each one keyword-headed section of a surface). The old request
+type) and `Update` (a type's name and its drake `sections`, each one keyword-headed section of a surface); the second, also
+unwired, is the answers: `Answer`, the abstract head naming the type the command named, `Accepted` carrying the definition
+as held and `Denied` carrying the Problems, so every outcome is one of two kinds. The old request
 family in `draco.dreams.user` still drives the Editor and retires when the Editor is rewired; while both exist their four
 shared simple names are not unique across the ontology, so the five definitions that named the old four bare spell them in
-full (`draco.dreams.user.Create`), the convention for a non-unique name. Settled conceptually and not yet built: `create`
+full (`draco.dreams.user.Create`), the convention for a non-unique name, and the six editor bodies that named the held-ontology
+fact `Accepted` bare spell it `draco.dreams.editor.Accepted`. Settled conceptually and not yet built: `create`
 establishes a type name, `update` merges sections by replacing the held definition's slot, every outcome is Accepted or
 Denied with Problems, Problem rules are owned by the target ontology (draco's five until a bridge rule), `delete` hides the
 archive's files by a leading dot, and the User actor owns persistence.

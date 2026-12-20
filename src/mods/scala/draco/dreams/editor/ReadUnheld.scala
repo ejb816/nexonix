@@ -10,10 +10,10 @@ object ReadUnheld extends App with DracoType {
   override lazy val typeDefinition: TypeDefinition = TypeLoader.loadType(TypeName ("ReadUnheld", _namePackage = Seq ("draco", "dreams", "editor")))
   lazy val dracoType: Type[ReadUnheld] = Type[ReadUnheld] (typeDefinition)
   lazy val domainType: Domain[Editor] = Domain[Editor] (typeDefinition)
-  def w0(r: draco.dreams.user.Read, a: Accepted): Boolean = !a.ontology.holds(r.domain)
+  def w0(r: draco.dreams.user.Read, a: draco.dreams.editor.Accepted): Boolean = !a.ontology.holds(r.domain)
   private lazy val action: RhsContext => Unit = (ctx: RhsContext) => {
       val r: draco.dreams.user.Read = ctx.get[draco.dreams.user.Read]("$r")
-      val a: Accepted = ctx.get[Accepted]("$a")
+      val a: draco.dreams.editor.Accepted = ctx.get[draco.dreams.editor.Accepted]("$a")
       ctx.insert(draco.Problem(r.domain, s"domain ${r.domain.name} is not in the accepted ontology"))
   }
 
@@ -23,7 +23,7 @@ object ReadUnheld extends App with DracoType {
     .newRule ("draco.dreams.editor.ReadUnheld")
     .forEach (
       "$r", classOf[draco.dreams.user.Read],
-      "$a", classOf[Accepted]
+      "$a", classOf[draco.dreams.editor.Accepted]
     )
     .where("draco.dreams.editor.ReadUnheld.w0($r, $a)")
     .execute (action(_))

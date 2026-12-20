@@ -7,7 +7,7 @@ rule
   pattern
     variables
       var r draco.dreams.user.Read
-      var a Accepted
+      var a draco.dreams.editor.Accepted
     conditions
       con !a.ontology.holds(r.domain)
   action

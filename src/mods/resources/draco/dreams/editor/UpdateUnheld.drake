@@ -7,7 +7,7 @@ rule
   pattern
     variables
       var u draco.dreams.user.Update
-      var a Accepted
+      var a draco.dreams.editor.Accepted
     conditions
       con !a.ontology.holds(u.definition.typeName)
   action

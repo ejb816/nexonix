@@ -55,12 +55,12 @@ class DreamsTest extends AnyFunSuite {
     }
   }
 
-  test("Dreams is the constructing layer: the Initialization client and the command vocabulary, no rule, actor or codec of its own") {
+  test("Dreams is the constructing layer: the Initialization client and the command and answer vocabularies, no rule, actor or codec of its own") {
     val td = Dreams.typeDefinition
     assert(td.typeName == TypeName("Dreams", Seq("draco", "dreams")))
     assert(td.domainAspect.typeName == td.typeName)
-    assert(Dreams.elementTypeNames == Seq("Command", "Create", "Delete", "Initialization", "Read", "Update"))
-    assert(Dreams.domainType.typeDictionary.size == 6)
+    assert(Dreams.elementTypeNames == Seq("Accepted", "Answer", "Command", "Create", "Delete", "Denied", "Initialization", "Read", "Update"))
+    assert(Dreams.domainType.typeDictionary.size == 9)
     assert(DracoAspect.isEmpty(definitionAt("draco/dreams/Dreams").dracoAspect))
     assert(td.ruleAspect.fold(true, _ => false) && td.actorAspect.fold(true, _ => false) && CodecAspect.isEmpty(td.codecAspect))
     val loaded = DomainBuilder.define("Dreams", Seq("draco", "dreams"))
@@ -68,7 +68,7 @@ class DreamsTest extends AnyFunSuite {
     assert(loaded.typeDictionary.elementTypes.forall(m => !TypeDefinition.isStub(m)))
     assert(DomainBuilder.validate(loaded).isEmpty)
     assert(DomainBuilder.generate("Dreams", Seq("draco", "dreams")).keySet ==
-      Set(td.typeName) ++ Seq("Initialization", "Command", "Create", "Read", "Update", "Delete").map(TypeName(_, Seq("draco", "dreams"))))
+      Set(td.typeName) ++ Seq("Initialization", "Command", "Create", "Read", "Update", "Delete", "Answer", "Accepted", "Denied").map(TypeName(_, Seq("draco", "dreams"))))
   }
 
   test("User is the request domain: the Request family as verbs (Create, Update, Read, Delete) over the Latent shape, and Response") {
@@ -124,7 +124,7 @@ class DreamsTest extends AnyFunSuite {
     val ontology = DomainBuilder.ontology(all: _*)
     assert(ontology.size == 5)
     assert(ontology.keys.map(_.typeDefinition.typeName).toSet == all.map(_.typeDefinition.typeName).toSet)
-    assert(ontology.get(dreams).exists(_.size == 6))
+    assert(ontology.get(dreams).exists(_.size == 9))
     assert(!core.typeDictionary.contains(dreams.typeDefinition.typeName))
     assert(!service.typeDictionary.contains(dreams.typeDefinition.typeName))
     assert(ontology.get(user).exists(_.size == 8))

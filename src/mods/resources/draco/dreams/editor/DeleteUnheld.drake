@@ -7,7 +7,7 @@ rule
   pattern
     variables
       var d draco.dreams.user.Delete
-      var a Accepted
+      var a draco.dreams.editor.Accepted
     conditions
       con !a.ontology.holds(d.domain)
   action

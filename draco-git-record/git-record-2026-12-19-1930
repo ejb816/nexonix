@@ -1,0 +1,58 @@
+The Dreams answer vocabulary: Answer, Accepted, Denied in draco.dreams, nothing wired; the editor's Accepted fact spelled in full
+
+OWNING ISSUE: GitHub #12 (Dreams), the owning issue of the dreams thread; nothing on the tracker was touched. Not GitHub #11
+work (#11 is open and PAUSED since 2026-12-01).
+
+WHY. The second increment of Dev's dreams layout (journal chapters 165–166): the answers belong in Dreams beside the commands
+(Dev, 2026-12-15), and every outcome is Accepted or Denied with Problems (Dev's outcome model, 2026-12-18). Recommended after
+Dev's gate on 67a7e15 (the command vocabulary: 1400 green, every headline identical to the direct run, committed and pushed by
+Dev on 2026-12-19) and accepted: "Accepted, build it".
+
+BUILT. Three definitions in src/mods/resources/draco/dreams, authored in drake: `Answer`, the abstract head, one element
+`fix name TypeName` (the type the command named) and no factory, the shape of `Response`; `Accepted from Answer`,
+`fix definition TypeDefinition` — the definition as now held after a create or update, as held for a read, as it was for a
+delete; `Denied from Answer`, `fix problems [Problem]` — what the command rules or the target ontology's rules said (core's
+Problem read from mods, the allowed direction; nothing in core names dreams). Each factory takes `name` and its own element; the
+generator carries the inherited `name` into each factory and codec as Actual carries Response's `problems` (2026-10-12). Dreams
+lists nine members. JSON is `DrakeCLI parse` of each surface; Scala `GeneratorCLI generate` on the compiled classes, Answer
+compiled before its two referrers (the §6 order); every generated file stable on regeneration; `DrakeCLI check` drift 0 over
+main and mods. NOTHING IS WIRED: no rule inserts an answer and the Editor still answers through `draco.dreams.user.Response`.
+
+THE COLLISION, MEASURED BEFORE RECOMMENDING. `Answer` and `Denied` were free across the corpus. `Accepted` is the Editor's
+held-ontology fact `draco.dreams.editor.Accepted`, named bare at six sites: `var a Accepted` in CreateHeld, ReadUnheld,
+UpdateUnheld, DeleteUnheld and GenerateRequested, and `Accepted(accepted)` in Editor's start block. Under the resolver's unique
+lookup (no own-package precedence) those would be ambiguous once `draco.dreams.Accepted` exists, so the six spell
+`draco.dreams.editor.Accepted` in full — the same scaffolding as the command increment's full spellings of the user family —
+their `uses` unchanged (the fact is in their own package, so no record entry), six JSON re-parsed, six Scala regenerated with the
+type in full. The fact keeps its name; it retires or is renamed when the Editor is rewired. REJECTED for now: renaming the fact
+(`Held`), a change to the old family's meaning while it still runs the Editor.
+
+TESTS. `AnswerTest` (10), the 101st suite, under src/test/scala/draco/dreams: the three trios (drake and JSON canonical mutual
+projections; Scala generated under the canonical scope equal to the committed file; the companion's name); the head's one
+element and no factory, no authored parent, the two derivations, the carried `name` in each factory; Dreams' nine members loaded
+without a stub and validating clean; an answer naming its command's type, the by-name definition evaluated once on first read,
+Null, a receiver reading `name` from the head over both kinds; the codecs round-trip and a Denied with no `problems` decodes to
+none. DreamsTest's three pins (the member list, the peers ontology, the generate map) restated for nine members; CommandTest's
+Dreams pin restated to contain the five commands rather than equal the whole list.
+
+MEASURED. Three corpus types added, all mods: Drake.parse scope 138 draco + 81 mods, 0 held back; drake surface losses 0 across
+219 types; Uses 219 definitions, 111 records; Definition 219 surfaces from 592 sections; Element 1287 elements in 219 definitions
+(1543 lines); Slot 1270 slots (108 arrows); TypeForm 2482 forms (575 trees, 1907 leaves); type leaves 1907; Refusal 219 (4
+carrying a payload), 0 refused; Expression 798 values and host text 21 leaves of 3754 UNCHANGED (the three carry no bodies).
+Main-corpus headlines unchanged: DomainAspect and DracoAspect 138 complete sections; GenDrake 136 of 136; example gate 48 match /
+0 differ; scenario 23 clean; RuleAspect 24, ActorAspect 15, CodecAspect 4, Formal 36; the PON pair 42 and 7 as suspended; the
+rete finding categorical. No new grep line. No engine change.
+
+DIRECT RUN of every discovered suite on compiled classes (target/scala-2.13/dv-classes, dv-test) with current main, mods and test
+resources on the loader roots, test classes on the runpath: 1419 tests / 102 suites including discovery, zero failed, canceled,
+ignored, pending or aborted, green on its first run; the tree afterwards held the intended changes only. DEV'S GATE PENDING: the
+full `sbt test` with the §1 grep; expected 1419 tests.
+
+WITH THIS the Dreams vocabulary is complete in both directions, commands and answers, and nothing reads it yet. NEXT on this
+thread, none accepted: the Editor rewired to Dreams — its message type a Dreams `Command`, its answers Dreams `Answer`s through
+a consumer, the command rules moved into Dreams, the target's Problem rules as caller-supplied pairs with draco's five until a
+bridge — and the old user family retiring with it.
+
+No build or engine change; no sbt; nothing on the tracker.
+
+Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>

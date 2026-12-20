@@ -1,5 +1,9 @@
 # Development Handoff
 
+**Refreshed December 19, 2026 by Claude Code in the same session, after the second dreams increment was built:** the Dreams
+vocabulary is complete in both directions, commands and answers, and nothing reads it yet; the direct run is 1419 green; Dev's
+gate is pending (see the current checkpoint). The paragraph that follows and everything under it are kept as written:
+
 **Refreshed December 19, 2026 by Claude Code in the same session, after the first dreams increment was built:** the Dreams
 command vocabulary is authored and nothing is wired to it; the direct run is 1400 green; Dev's gate is pending (see the current
 checkpoint). The paragraph that follows and everything under it are kept as written:
@@ -35,7 +39,39 @@ and November 4 checkpoints below, which stay as written as the history of this h
 kept as written. Git records, commits and journal chapters retain their historical evidence. No
 destination session has been launched or messaged, and no private agent memory is required.
 
-## Current checkpoint — the Dreams command vocabulary, nothing wired (Claude Code, December 19, 2026; commit pending, Dev's gate pending)
+## Current checkpoint — the Dreams answer vocabulary, nothing wired (Claude Code, December 19, 2026; commit pending, Dev's gate pending)
+
+Branch `dev` at 67a7e15 (the command vocabulary, Dev's gate 1400 green, committed and pushed by Dev on December 19); `main` at
+ccbe7ac. Baseline after this increment's direct run: 1419 tests / 101 suites (Dev's gate pending; before it 1400 / 100, Dev's gate
+of December 19). 22 issues open; the owning issue is GitHub #12; the tracker untouched.
+
+- **Built, as accepted ("Accepted, build it").** Three trios in `src/mods/{resources,scala}/draco/dreams`: `Answer` (abstract
+  head, `fix name TypeName`, no factory), `Accepted from Answer` (`fix definition TypeDefinition`), `Denied from Answer`
+  (`fix problems [Problem]`); the inherited `name` carried into each factory and codec. Dreams lists nine members. JSON by
+  `DrakeCLI parse`, Scala by `GeneratorCLI generate` in the §6 order, every file stable, `DrakeCLI check` drift 0. NOTHING
+  WIRED: no rule inserts an answer; the Editor still answers through `draco.dreams.user.Response`.
+- **The collision, measured before recommending.** `Accepted` is also the Editor's held-ontology fact; its six bare sites (the
+  five rules' `var a Accepted`, Editor's `Accepted(accepted)`) spell `draco.dreams.editor.Accepted` in full, `uses` unchanged,
+  Scala regenerated. Renaming the fact was rejected for now.
+- **Tests.** `AnswerTest` (10), the 101st suite; DreamsTest's three pins and CommandTest's Dreams pin restated. Direct run of
+  every discovered suite on compiled classes with current main, mods and test resources on the loader roots: 1419 / 102
+  including discovery, zero failed, canceled, ignored, pending or aborted, green on its first run. Headlines: parse scope
+  138 + 81, surface losses 0 across 219 types, Uses 111, Definition 219 surfaces from 592 sections, Element 1287 (1543 lines),
+  Slot 1270, TypeForm 2482 (575 trees, 1907 leaves), type leaves 1907, Expression 798 and host text 21 of 3754 unchanged; the
+  main-corpus headlines unchanged. No engine change. The overlay is `target/scala-2.13/dv-classes` and `dv-test`.
+- **Dev's gate.** The full `sbt test` with the §1 grep; expected 1419 tests, every headline as above.
+- **Journal coverage.** Current through chapter 166. Uncovered: what follows source line 1046 of session
+  `a235244f-e210-44ed-85b7-14020818fc66` (the journal commit's exchange and the two increments of December 19).
+- **Next on the thread, none accepted.** The Editor rewired to Dreams: message type a Dreams `Command`, answers as Dreams
+  `Answer`s through a consumer, the command rules moved into Dreams, the target's Problem rules as caller-supplied pairs with
+  draco's five until a bridge; the old user family retiring with it (`Latent`, `Request`, `Response`, `Actual`; `Generate` open).
+- **Open besides, none accepted.** The six other `scala.` spellings and a test of the rule; `ActivationMode.CONTINUOUS`; the
+  Editor calling ProblemsOf; Uniqueness reporting once per owner; `logback-classic`'s scope; a tracker comment on #11's pause;
+  whether the assembled jar's manifest takes `Draco-Commit`; Dev's user-level session hook still naming `main`.
+- **Standing.** #11 paused; PON suspended; activation and .dcon deferred; the service's message domains are CUI and are never
+  described here; the dependency is the thin jar built in a clone (at the tag for a release), not a release artifact.
+
+## Previous checkpoint — the Dreams command vocabulary, nothing wired (Claude Code, December 19, 2026; Dev's gate 1400 green, committed by Dev as 67a7e15, pushed)
 
 Branch `dev` at 8d2ab5d (journal chapters 164–166, committed and pushed by Dev on December 19); `main` at ccbe7ac. Baseline after
 this increment's direct run: 1400 tests / 100 suites (Dev's gate pending; before it 1371 / 99, Dev's gate of December 13). 22

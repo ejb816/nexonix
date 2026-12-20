@@ -15,9 +15,12 @@
       ]
     },
     "elementTypeNames": [
+      "Accepted",
+      "Answer",
       "Command",
       "Create",
       "Delete",
+      "Denied",
       "Initialization",
       "Read",
       "Update"

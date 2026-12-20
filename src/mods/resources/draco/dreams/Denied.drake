@@ -1,0 +1,12 @@
+type Denied from Answer
+  elements
+    fix problems [Problem]
+  factory
+    parameters
+      par name TypeName
+      par problems [Problem]
+uses [
+  draco Problem
+  draco TypeName
+]
+domain draco dreams Dreams

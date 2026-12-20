@@ -1,0 +1,74 @@
+{
+  "typeName": {
+    "name": "Denied",
+    "namePackage": [
+      "draco",
+      "dreams"
+    ]
+  },
+  "uses": [
+    {
+      "name": "Problem",
+      "namePackage": [
+        "draco"
+      ]
+    },
+    {
+      "name": "TypeName",
+      "namePackage": [
+        "draco"
+      ]
+    }
+  ],
+  "dracoAspect": {
+    "derivation": [
+      {
+        "name": "Answer",
+        "namePackage": [
+          "draco",
+          "dreams"
+        ]
+      }
+    ],
+    "elements": [
+      {
+        "kind": "Fixed",
+        "name": "problems",
+        "valueType": {
+          "[]": [
+            "Problem"
+          ]
+        }
+      }
+    ],
+    "factory": {
+      "kind": "Factory",
+      "valueType": "Denied",
+      "parameters": [
+        {
+          "kind": "Parameter",
+          "name": "name",
+          "valueType": "TypeName"
+        },
+        {
+          "kind": "Parameter",
+          "name": "problems",
+          "valueType": {
+            "[]": [
+              "Problem"
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "domainAspect": {
+    "typeName": {
+      "name": "Dreams",
+      "namePackage": [
+        "draco",
+        "dreams"
+      ]
+    }
+  }
+}
