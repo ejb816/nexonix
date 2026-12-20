@@ -1,0 +1,13 @@
+type Update from Command
+  elements
+    fix name TypeName
+    fix sections [Text]
+  factory
+    parameters
+      par name TypeName
+      par sections [Text]
+uses [
+  draco TypeName
+  draco drake Text
+]
+domain draco dreams Dreams

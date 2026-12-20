@@ -1,0 +1,80 @@
+{
+  "typeName": {
+    "name": "Update",
+    "namePackage": [
+      "draco",
+      "dreams"
+    ]
+  },
+  "uses": [
+    {
+      "name": "TypeName",
+      "namePackage": [
+        "draco"
+      ]
+    },
+    {
+      "name": "Text",
+      "namePackage": [
+        "draco",
+        "drake"
+      ]
+    }
+  ],
+  "dracoAspect": {
+    "derivation": [
+      {
+        "name": "Command",
+        "namePackage": [
+          "draco",
+          "dreams"
+        ]
+      }
+    ],
+    "elements": [
+      {
+        "kind": "Fixed",
+        "name": "name",
+        "valueType": "TypeName"
+      },
+      {
+        "kind": "Fixed",
+        "name": "sections",
+        "valueType": {
+          "[]": [
+            "Text"
+          ]
+        }
+      }
+    ],
+    "factory": {
+      "kind": "Factory",
+      "valueType": "Update",
+      "parameters": [
+        {
+          "kind": "Parameter",
+          "name": "name",
+          "valueType": "TypeName"
+        },
+        {
+          "kind": "Parameter",
+          "name": "sections",
+          "valueType": {
+            "[]": [
+              "Text"
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "domainAspect": {
+    "typeName": {
+      "name": "Dreams",
+      "namePackage": [
+        "draco",
+        "dreams"
+      ]
+    }
+  }
+}

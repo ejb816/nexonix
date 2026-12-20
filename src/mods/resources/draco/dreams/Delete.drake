@@ -1,0 +1,10 @@
+type Delete from Command
+  elements
+    fix name TypeName
+  factory
+    parameters
+      par name TypeName
+uses [
+  draco TypeName
+]
+domain draco dreams Dreams

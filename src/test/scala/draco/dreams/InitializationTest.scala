@@ -44,7 +44,7 @@ class InitializationTest extends AnyFunSuite {
     assert(!Files.exists(Paths.get(s"src/main/scala/$stem.scala")), "duplicate main-tier scaffold")
     assert(Initialization.typeDefinition.typeName == definition.typeName)
     assert(Initialization.typeDefinition.domainAspect.typeName == Dreams.typeDefinition.typeName)
-    assert(Dreams.elementTypeNames == Seq("Initialization"))
+    assert(Dreams.elementTypeNames.contains("Initialization"))
   }
 
   // --- the canonical domains, supplied in an order the computation must undo ---

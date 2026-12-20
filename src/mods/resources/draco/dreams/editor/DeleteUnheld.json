@@ -13,14 +13,6 @@
       "namePackage": [
         "draco"
       ]
-    },
-    {
-      "name": "Delete",
-      "namePackage": [
-        "draco",
-        "dreams",
-        "user"
-      ]
     }
   ],
   "domainAspect": {
@@ -40,7 +32,7 @@
         {
           "kind": "Variable",
           "name": "d",
-          "valueType": "Delete"
+          "valueType": "draco.dreams.user.Delete"
         },
         {
           "kind": "Variable",

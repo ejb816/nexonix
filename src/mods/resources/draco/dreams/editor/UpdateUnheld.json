@@ -13,14 +13,6 @@
       "namePackage": [
         "draco"
       ]
-    },
-    {
-      "name": "Update",
-      "namePackage": [
-        "draco",
-        "dreams",
-        "user"
-      ]
     }
   ],
   "domainAspect": {
@@ -40,7 +32,7 @@
         {
           "kind": "Variable",
           "name": "u",
-          "valueType": "Update"
+          "valueType": "draco.dreams.user.Update"
         },
         {
           "kind": "Variable",

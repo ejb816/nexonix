@@ -15,7 +15,12 @@
       ]
     },
     "elementTypeNames": [
-      "Initialization"
+      "Command",
+      "Create",
+      "Delete",
+      "Initialization",
+      "Read",
+      "Update"
     ]
   }
 }

@@ -18,6 +18,10 @@ the block below.
 
 ## [Unreleased]
 
+- The Dreams command vocabulary: `draco.dreams.Command`, the abstract head, and `Create`, `Read`, `Update`, `Delete` in the
+  `draco.dreams.Dreams` domain, each naming a type and `Update` carrying drake `sections`; nothing is wired to them yet. The
+  five definitions that named the old `draco.dreams.user` family's four verbs bare now spell them in full, since the simple names
+  are no longer unique; the Editor still runs on the old family. `CommandTest` (14) is new; 1400 tests / 100 suites.
 - Journal chapters 164–166 (documentation only): the first commit on `dev` (dab1d30), the two-answer principle accepted and
   its core carrier withdrawn, and the conceptual refinement of the dreams layout on Dev's words — commands and answers in
   `draco.dreams.Dreams`, `create` a type name and `update` drake sections, Accepted or Denied with Problems, Problem rules owned

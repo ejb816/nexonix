@@ -1,0 +1,67 @@
+The Dreams command vocabulary: Command, Create, Read, Update, Delete in draco.dreams, nothing wired; the old family's four names spelled in full
+
+OWNING ISSUE: GitHub #12 (Dreams), the owning issue of the dreams thread; nothing on the tracker was touched. Not GitHub #11
+work (#11 is open and PAUSED since 2026-12-01).
+
+WHY. The first increment of Dev's dreams layout (journal chapters 165–166), recommended after the conceptual pass and accepted
+after the journal commit 8d2ab5d: "Accepted, build it". Dev's layout puts the four commands in `draco.dreams.Dreams`, the shared
+vocabulary that will also hold the answers, so that Editor and User depend on Dreams alone.
+
+BUILT. Five definitions in src/mods/resources/draco/dreams, authored in drake: `Command`, the abstract head (no elements, no
+factory, rooted implicitly); `Create`, `Read`, `Delete`, each `fix name TypeName` with a one-parameter factory; `Update`,
+`name TypeName` and `sections [Text]`, each section one keyword-headed fragment of a drake surface, carried as text. Dreams
+lists the six members (Command, Create, Delete, Initialization, Read, Update). JSON is `DrakeCLI parse` of each surface; Scala
+is `GeneratorCLI generate` on the compiled classes of Dev's gate, Command compiled before its four referrers (the §6 order),
+every generated file stable on regeneration; `DrakeCLI check` drift 0 over main and mods. NOTHING IS WIRED to the new types:
+the Editor still runs on the `draco.dreams.user` request family, which retires when the Editor is rewired to Dreams.
+
+THE MEASUREMENT THE RECOMMENDATION MISSED, AND THE CORRECTION. The recommendation said the new bodies spell nothing bare that the
+old ones define; it overlooked that the OLD bodies spell the four names bare. With `draco.dreams.Create` in the ontology the
+resolver's unique lookup (no own-package precedence, §6) refused every bare `Create`, `Read`, `Update`, `Delete` in
+Initialization (twelve sites) and in CreateHeld, ReadUnheld, UpdateUnheld, DeleteUnheld (`var c Create` and its siblings); the
+first probe of the overlay failed eleven tests across DomainLoadingTest, ResolutionRecordTest, DreamsTest, InitializationTest and
+EditorTest on `Ambiguous type 'Create': draco.dreams.Create, draco.dreams.user.Create`. The correction was measured in the
+overlay before touching the tree and then put to Dev, who accepted: "Accepted, re-spell the five in full". The five definitions
+spell `draco.dreams.user.Create` (and Read, Update, Delete) in full, the convention for a non-unique simple name since the
+sentient surfaces of 2026-10-31 (Percept and Waypoint's `domains.sentient.Distance`); their `uses` entries for those names go,
+the record listing only what a body names short; five JSON re-parsed, five Scala regenerated, each losing one import and spelling
+the type in full — a change the generator makes with or without the re-spelling once two `Create` classes are on the classpath.
+Meaning does not move.
+
+DEV'S QUESTION, ANSWERED IN CONVERSATION: how the two families differ beyond their names, and whether both are permanent. The
+old Create and Update carry a WHOLE DOMAIN through Latent (definition, members); the old Read and Delete a DOMAIN's name; the old
+head Request declares proposal, subject and contents, so a request knows what it asks for (2026-10-15). The new four carry a
+TYPE's name, Update its sections, hold no definition, and the new head declares nothing: a command is data, applying and judging
+it the Editor's and the rules' business (Dev's correction of 2026-12-15). The new set is permanent; the old is not — it retires
+with the Editor's rewiring, Latent and Request with it, Response and Actual giving way to the Dreams answers, Generate the open
+question — and the full spellings are scaffolding that goes with it.
+
+TESTS. `CommandTest` (14), the 100th suite, under src/test/scala/draco/dreams: the five trios (drake and JSON canonical mutual
+projections; Scala generated under the canonical scope equal to the committed file; the companion's name); the abstract head
+(no elements, no factory, no authored parent) and the four derivations with `name TypeName` first and Update's `[Text]`;
+Dreams' six members loaded with no stub; a command carries the name it was given, the by-name argument evaluated once on first
+read, Null; the four codecs round-trip and an Update with no `sections` decodes to none. DreamsTest's two member-list pins and
+its generate-map pin, and InitializationTest's pin, are restated for six members. The generate-map pin's first restatement
+named the members through the companions in scope, which in DreamsTest are the USER family's (`import draco.dreams.user.{Create,
+…}`), and failed the first direct run (1399 / 1); it names them by package now.
+
+MEASURED. Five corpus types added, all mods: Drake.parse scope 138 draco + 78 mods, 0 held back; drake surface losses 0 across
+216 types; Uses over the corpus 216 definitions, 108 records; Definition over the corpus 216 surfaces from 583 sections;
+Element 1280 elements in 216 definitions (1536 lines); Expression 798 values (596 trees, 202 leaves); Slot 1261 slots (108
+arrows); TypeForm 2465 forms (573 trees, 1892 leaves); type leaves 1892; host text 21 leaves of 3754 in the 11 named seams, 0
+outside; Refusal 216 (4 carrying a payload), 0 refused. Main-corpus headlines unchanged: DomainAspect and DracoAspect 138
+complete sections; GenDrake 136 of 136; example gate 48 match / 0 differ; scenario 23 clean; RuleAspect 24, ActorAspect 15,
+CodecAspect 4, Formal 36 (33 lists, 7 bounded); the PON pair 42 and 7 as suspended; the rete finding categorical. No new grep
+line. No engine change.
+
+DIRECT RUN of every discovered suite on compiled classes (target/scala-2.13/dv-classes, dv-test) with current main, mods and test
+resources on the loader roots, test classes on the runpath: second run 1400 tests / 101 suites including discovery, zero failed,
+canceled, ignored, pending or aborted, every headline as above; the first run 1399 / 1 on the generate-map pin. The tree
+afterwards held the intended changes only. DEV'S GATE PENDING: the full `sbt test` with the §1 grep; expected 1400 tests.
+
+NEXT on this thread, none accepted: the Dreams answers (Accepted, Denied with Problems) beside the commands; then the Editor
+rewired to Dreams, the old family retiring.
+
+No build or engine change; no sbt; nothing on the tracker.
+
+Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>
