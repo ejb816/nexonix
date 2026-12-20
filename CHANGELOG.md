@@ -18,6 +18,9 @@ the block below.
 
 ## [Unreleased]
 
+- The fifth Dreams command rule, `UpdateMalformed`: an update whose drake sections the parser refuses against the held
+  definition is denied with one Problem per refused section. The parser gains `Drake.refusals(held, sections)`, its refusal as
+  data, and `Command` the globals `definitionOf` and `refusals`. Nothing fires it yet; 1456 tests / 103 suites.
 - A Dreams command is applied by its own `proposal(held)`: `Command` declares it and `Create`, `Read`, `Update`, `Delete`
   implement it through application globals on `Command` — a create writes the type in its initial form (name and domain line) onto
   the domain its package names, the first name in a package being a self-declaring domain; an update applies drake sections; a

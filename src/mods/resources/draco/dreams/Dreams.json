@@ -28,6 +28,7 @@
       "Read",
       "ReadUnknown",
       "Update",
+      "UpdateMalformed",
       "UpdateUnknown"
     ]
   }

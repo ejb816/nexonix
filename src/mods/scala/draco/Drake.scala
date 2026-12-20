@@ -897,6 +897,20 @@ object Drake {
   def update(held: TypeDefinition, sections: Seq[String]): TypeDefinition =
     sections.foldLeft(held)((td, section) => parseDefinition(section, contextual = false, Some(td)))
 
+  /** The parser's refusal of SECTIONS against a held definition, as data (2026-12-19): the message `update`
+    * would raise for each section that does not apply, in order, empty when every section applies. The
+    * parser's own failure form, kept where catching its own failure is the engine's business, so that
+    * `draco.dreams.UpdateMalformed` can be a rule and not an exception handler; the host's
+    * "requirement failed: " prefix is dropped, as the refusals of 2026-11-14 dropped it. A section that applies
+    * becomes the held definition for the next, as in `update`; one that does not is skipped. */
+  def refusals(held: TypeDefinition, sections: Seq[String]): Seq[String] = {
+    val (_, reasons) = sections.foldLeft((held, Seq.empty[String])) { case ((td, found), section) =>
+      try (parseDefinition(section, contextual = false, Some(td)), found)
+      catch { case e: RuntimeException => (td, found :+ Option(e.getMessage).getOrElse(e.toString).stripPrefix("requirement failed: ")) }
+    }
+    reasons
+  }
+
   private def parseDefinition(source: String, contextual: Boolean, held: Option[TypeDefinition] = None): TypeDefinition = {
     val c = new Cursor (source, lex (source))
     require(!c.exhausted, held.fold("Drake.parse: an empty source")(h => s"Drake.update: an empty section for ${h.typeName.name}"))

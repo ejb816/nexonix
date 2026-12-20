@@ -24,7 +24,8 @@ class CommandRulesTest extends AnyFunSuite {
     ("CreateTaken", () => CreateTaken.typeDefinition),
     ("ReadUnknown", () => ReadUnknown.typeDefinition),
     ("UpdateUnknown", () => UpdateUnknown.typeDefinition),
-    ("DeleteUnknown", () => DeleteUnknown.typeDefinition)
+    ("DeleteUnknown", () => DeleteUnknown.typeDefinition),
+    ("UpdateMalformed", () => UpdateMalformed.typeDefinition)
   )
 
   trios.foreach { case (name, companion) =>
@@ -47,16 +48,16 @@ class CommandRulesTest extends AnyFunSuite {
     }
   }
 
-  test("Held is the held ontology as a Dreams fact; the four command rules are rule members of Dreams, fourteen in all") {
+  test("Held is the held ontology as a Dreams fact; the five command rules are rule members of Dreams, fifteen in all") {
     assert(Held.typeDefinition.dracoAspect.elements.map(_.name) == Seq("ontology"))
     assert(Held.typeDefinition.ruleAspect.fold(true, _ => false), "a fact, not a rule")
-    Seq(CreateTaken, ReadUnknown, UpdateUnknown, DeleteUnknown).foreach { r =>
+    Seq(CreateTaken, ReadUnknown, UpdateUnknown, DeleteUnknown, UpdateMalformed).foreach { r =>
       assert(r.typeDefinition.ruleAspect.fold(false, _ => true), s"${r.typeDefinition.typeName.name} is a rule")
       assert(r.typeDefinition.ruleAspect.fold(Seq.empty[String], _.pattern.variables.map(_.name)) == Seq(r.typeDefinition.typeName.name.head.toLower.toString, "h"))
     }
-    assert(Dreams.elementTypeNames.size == 14 && Seq("Held", "CreateTaken", "ReadUnknown", "UpdateUnknown", "DeleteUnknown").forall(Dreams.elementTypeNames.contains))
+    assert(Dreams.elementTypeNames.size == 15 && Seq("Held", "CreateTaken", "ReadUnknown", "UpdateUnknown", "DeleteUnknown", "UpdateMalformed").forall(Dreams.elementTypeNames.contains))
     val loaded = DomainBuilder.define("Dreams", pkg)
-    assert(loaded.typeDictionary.size == 14)
+    assert(loaded.typeDictionary.size == 15)
     assert(loaded.typeDictionary.elementTypes.forall(m => !TypeDefinition.isStub(m)))
     assert(DomainBuilder.validate(loaded).isEmpty)
   }
@@ -87,5 +88,31 @@ class CommandRulesTest extends AnyFunSuite {
     assert(judged(Delete(fresh)).map(_.message) == Seq("type acme.weather.Celsius is not in the held ontology"), "DeleteUnknown")
     Seq(Read(typeName), Update(typeName, Seq.empty), Delete(typeName)).foreach(c => assert(judged(c).isEmpty, "a held name passes the command rules; what else may be said is the target's rules' judgment"))
     assert(judged(Create(TypeName("TypeName", Seq("acme")))).isEmpty, "held is by name AND package")
+  }
+
+  test("UpdateMalformed: a section the parser refuses against the held definition denies the update, one Problem per reason; a good one is silent") {
+    val knowledge = Rule.knowledgeService.newKnowledge("DreamsUpdateMalformedProbe")
+    Seq(UpdateMalformed.ruleType, UpdateUnknown.ruleType, CollectProblems.ruleType).foreach(_.pattern(knowledge))
+    val held = DomainBuilder.ontology(DomainBuilder.define("Draco", Seq("draco")))
+    def judged(command: Command): Seq[Problem] = {
+      val problems = scala.collection.mutable.ArrayBuffer.empty[Problem]
+      val session = knowledge.newStatefulSession(org.evrete.api.ActivationMode.CONTINUOUS)
+      session.set("problems", problems)
+      session.insert(Seq(command): _*)
+      session.insert(Seq(Held(held)): _*)
+      session.fire()
+      session.close()
+      problems.toSeq
+    }
+    val source = TypeName("Source", Seq("draco"))
+    assert(judged(Update(source, Seq("elements\n  fix degrees Double"))).isEmpty, "a section that parses is the target's rules' business")
+    val bad = judged(Update(source, Seq("nonsense here")))
+    assert(bad.map(_.subject) == Seq(source) && bad.map(_.message) == Seq("Drake.parse: unexpected section 'nonsense' in Source"))
+    assert(judged(Update(source, Seq("type Target"))).map(_.message) == Seq("Drake.update: a section names Target, the held definition is Source"))
+    assert(judged(Update(source, Seq("   "))).map(_.message) == Seq("Drake.update: an empty section for Source"))
+    val two = judged(Update(source, Seq("nonsense here", "elements\n  fix degrees Double", "type Target")))
+    assert(two.size == 2, "one Problem per refused section; the good one between them applies")
+    assert(judged(Update(TypeName("Nowhere", Seq("no", "such")), Seq("nonsense here"))).map(_.message) == Seq("type no.such.Nowhere is not in the held ontology"),
+      "an unknown name is UpdateUnknown's alone; its sections are not read")
   }
 }

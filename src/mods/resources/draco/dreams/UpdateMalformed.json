@@ -1,0 +1,125 @@
+{
+  "typeName": {
+    "name": "UpdateMalformed",
+    "namePackage": [
+      "draco",
+      "dreams"
+    ]
+  },
+  "uses": [
+    {
+      "name": "Problem",
+      "namePackage": [
+        "draco"
+      ]
+    },
+    {
+      "name": "Text",
+      "namePackage": [
+        "draco",
+        "drake"
+      ]
+    }
+  ],
+  "domainAspect": {
+    "typeName": {
+      "name": "Dreams",
+      "namePackage": [
+        "draco",
+        "dreams"
+      ]
+    }
+  },
+  "ruleAspect": {
+    "pattern": {
+      "kind": "Pattern",
+      "variables": [
+        {
+          "kind": "Variable",
+          "name": "u",
+          "valueType": "draco.dreams.Update"
+        },
+        {
+          "kind": "Variable",
+          "name": "h",
+          "valueType": "Held"
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "Condition",
+          "value": {
+            "&&": [
+              {
+                "()": [
+                  "h.ontology.defines",
+                  "u.name"
+                ]
+              },
+              {
+                ".": [
+                  {
+                    "()": [
+                      "!Command.refusals",
+                      "h.ontology",
+                      "u.name",
+                      "u.sections"
+                    ]
+                  },
+                  "isEmpty"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "action": {
+      "kind": "Action",
+      "body": [
+        {
+          "kind": "Local",
+          "name": "reasons",
+          "valueType": {
+            "[]": [
+              "Text"
+            ]
+          },
+          "value": {
+            "()": [
+              "Command.refusals",
+              "h.ontology",
+              "u.name",
+              "u.sections"
+            ]
+          }
+        },
+        {
+          "kind": "Monadic",
+          "value": {
+            "()": [
+              "reasons.foreach",
+              {
+                "\\": [
+                  "reason",
+                  {
+                    "()": [
+                      "ctx.insert",
+                      {
+                        "()": [
+                          "Problem",
+                          "u.name",
+                          "reason"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

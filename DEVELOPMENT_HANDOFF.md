@@ -1,5 +1,10 @@
 # Development Handoff
 
+**Refreshed December 19, 2026 by Claude Code in the same session, after the fifth dreams increment was built:** the Dreams side
+of the rewiring is complete — commands, answers, the held fact, five command rules, the application — and nothing reads it; the
+direct run is 1456 green; Dev's gate is pending (see the current checkpoint). The paragraph that follows and everything under it
+are kept as written:
+
 **Refreshed December 19, 2026 by Claude Code in the same session, after the fourth dreams increment was built:** a command is
 applied by its own `proposal`, the parser applies sections to a held definition, nothing is wired to the Editor; the direct run is
 1450 green; Dev's gate is pending (see the current checkpoint). The paragraph that follows and everything under it are kept as
@@ -48,7 +53,41 @@ and November 4 checkpoints below, which stay as written as the history of this h
 kept as written. Git records, commits and journal chapters retain their historical evidence. No
 destination session has been launched or messaged, and no private agent memory is required.
 
-## Current checkpoint — a command applied by its proposal; Drake.update (Claude Code, December 19, 2026; commit pending, Dev's gate pending)
+## Current checkpoint — the fifth command rule, UpdateMalformed; Drake.refusals (Claude Code, December 19, 2026; commit pending, Dev's gate pending)
+
+Branch `dev` at 5d1938c (the application, Dev's gate 1450 green, committed and pushed by Dev on December 19); `main` at ccbe7ac.
+Baseline after this increment's direct run: 1456 tests / 103 suites (Dev's gate pending; before it 1450 / 103, Dev's gate of
+December 19). 22 issues open; the owning issue is GitHub #12; the tracker untouched.
+
+- **Built, as accepted ("Accepted, build it").** `Drake.refusals(held, sections)` in `src/mods/scala/draco/Drake.scala`: the
+  parser's refusal of each section as a message, in order, the "requirement failed: " prefix dropped. On `Command` the globals
+  `definitionOf(held, name)` (a Presence(TypeDefinition)) and `refusals(held, name, sections)`. The rule `UpdateMalformed`
+  (`var u draco.dreams.Update`, `var h Held`; defined AND refusals non-empty; one Problem per reason naming the type). Dreams
+  lists fifteen members. JSON by `DrakeCLI parse`, Scala by `GeneratorCLI generate` in the §6 order, every file stable,
+  `DrakeCLI check` drift 0. NOTHING FIRES IT.
+- **Tests.** CommandRulesTest +1 and the trio's two; ProposalTest asserts `Drake.refusals`; DreamsTest's pins restated for
+  fifteen. Direct run of every discovered suite on compiled classes with current main, mods and test resources on the loader
+  roots, the engine recompiled into the overlay: 1456 / 104 including discovery, zero failed, canceled, ignored, pending or
+  aborted, green on its first run. Headlines: parse scope 138 + 87, surface losses 0 across 225 types, 29 rule sections, Uses 118,
+  Definition 225 from 616 sections, Element 1362, Expression 822, Slot 1336, TypeForm 2561, type leaves 1977, host text 21 of
+  3945; every other headline unchanged. The overlay is `target/scala-2.13/dv-classes` and `dv-test`.
+- **Dev's gate.** The full `sbt test` with the §1 grep; expected 1456 tests, every headline as above. The engine changed
+  (Drake.scala), so sbt recompiles it.
+- **Journal coverage.** Current through chapter 166. Uncovered: what follows source line 1046 of session
+  `a235244f-e210-44ed-85b7-14020818fc66` (the journal commit's exchange and the five increments of December 19). A journal
+  update is due before or with the Editor's rewiring; offer it.
+- **The rewiring order.** Command rules (6f555e9); the application (5d1938c); the fifth rule (this). NEXT, none accepted: the
+  Editor itself — message type `Command`, answers as `Answer`s through a consumer, the five command rules registered over
+  `Held`, each command's `proposal` judged by the target's Problem rules as caller-supplied pairs with draco's five until a
+  bridge — then the old user family retired (`Latent`, `Request`, `Response`, `Actual`, the five editor rules, `editor.Accepted`;
+  `Generate` open).
+- **Open besides, none accepted.** The six other `scala.` spellings and a test of the rule; `ActivationMode.CONTINUOUS`; the
+  Editor calling ProblemsOf; Uniqueness reporting once per owner; `logback-classic`'s scope; a tracker comment on #11's pause;
+  whether the assembled jar's manifest takes `Draco-Commit`; Dev's user-level session hook still naming `main`.
+- **Standing.** #11 paused; PON suspended; activation and .dcon deferred; the service's message domains are CUI and are never
+  described here; the dependency is the thin jar built in a clone (at the tag for a release), not a release artifact.
+
+## Previous checkpoint — a command applied by its proposal; Drake.update (Claude Code, December 19, 2026; Dev's gate 1450 green, committed by Dev as 5d1938c, pushed)
 
 Branch `dev` at 6f555e9 (the command rules, Dev's gate 1446 green, committed and pushed by Dev on December 19); `main` at ccbe7ac.
 Baseline after this increment's direct run: 1450 tests / 103 suites (Dev's gate pending; before it 1446 / 102, Dev's gate of

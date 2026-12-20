@@ -73,8 +73,13 @@ real defects in one August session were caught only by reading a headline that m
 new corpus data quietly adding to a known tail. See GitHub #62 for the enforced non-PON gates and the suspended remainder. A green
 suite does not mean nothing regressed.
 
-**The baselines, originating at `87a2bb9` (2026-08-31).** The current baseline is **1450 tests / 103 suites**, the direct run of 2026-12-19 for the application of a command (record
-`git-record-2026-12-19-2134`; Dev's gate pending): `proposal(held)` on the five Dreams commands, the application globals on `Command` and the parser's from-held entry point
+**The baselines, originating at `87a2bb9` (2026-08-31).** The current baseline is **1456 tests / 103 suites**, the direct run of 2026-12-19 for the fifth command rule (record
+`git-record-2026-12-19-2212`; Dev's gate pending): `draco.dreams.UpdateMalformed`, denying an update whose sections the parser refuses, over `Drake.refusals(held, sections)`, the parser's refusal
+as data, and `definitionOf` and `refusals` on `Command`; six tests added (one in CommandRulesTest and the trio's two, the DrakeGenTest and DrakeParseTest gates of the one new mods
+definition); no new suite; parse scope 138 + 87, surface losses 0 across 225 types, 29 rule sections, Uses 118, Element 1362 (1659 lines), Expression 822, Slot 1336, TypeForm 2561, type
+leaves 1977, host text 21 of 3945, Definition 225 from 616 sections, every other headline unchanged; its direct run 1456 / 104 including discovery, green on its first run. Before it:
+**1450 tests / 103 suites**, verified by Dev on 2026-12-19 for the application of a command (record `git-record-2026-12-19-2134`, committed as 5d1938c, pushed; Dev's gate 1450 green,
+every headline identical to the direct run): `proposal(held)` on the five Dreams commands, the application globals on `Command` and the parser's from-held entry point
 `Drake.update(held, sections)`, nothing wired to the Editor; four tests added (ProposalTest, the 103rd suite); no corpus type added, parse scope 138 + 86, surface losses 0 across 224
 types, Element 1348 elements (1639 lines), Expression 817 values, Slot 1324, TypeForm 2541, type leaves 1963, host text 21 of 3901, Uses 117, Definition 224 from 612 sections, every
 other headline unchanged; its direct run 1450 / 104 including discovery, green on its first run. Before it: **1446 tests / 102 suites**, verified by Dev on 2026-12-19 for the Dreams command
@@ -1533,7 +1538,8 @@ claims against the code rather than treating a historical audit as permanent val
   After it: the Dreams command vocabulary — `Command`, `Create`, `Read`, `Update`, `Delete` in `draco.dreams.Dreams`, nothing wired — and the old user family's four names spelled in full where bodies named them bare (record `git-record-2026-12-19-1838`; direct run 1400 green; Dev's gate 1400 green on 2026-12-19, every headline identical; committed by Dev as 67a7e15, pushed).
   After it: the Dreams answer vocabulary — `Answer`, `Accepted`, `Denied` in `draco.dreams.Dreams`, nothing wired — and the editor's held-ontology fact spelled in full at its six bare sites (record `git-record-2026-12-19-1930`; direct run 1419 green; Dev's gate 1419 green on 2026-12-19, every headline identical; committed by Dev as 6f3f88b, pushed).
   After it: the Dreams command rules — `Held`, the held ontology as a Dreams fact, and `CreateTaken`, `ReadUnknown`, `UpdateUnknown`, `DeleteUnknown`, nothing firing them (record `git-record-2026-12-19-2018`; direct run 1446 green; Dev's gate 1446 green on 2026-12-19, every headline identical; committed by Dev as 6f555e9, pushed).
-  After it: a command applied to the held ontology — `proposal(held)` on the five Dreams commands, the application globals on `Command`, the parser's `Drake.update(held, sections)` (record `git-record-2026-12-19-2134`; direct run 1450 green; commit pending, Dev's gate pending).
+  After it: a command applied to the held ontology — `proposal(held)` on the five Dreams commands, the application globals on `Command`, the parser's `Drake.update(held, sections)` (record `git-record-2026-12-19-2134`; direct run 1450 green; Dev's gate 1450 green on 2026-12-19, every headline identical; committed by Dev as 5d1938c, pushed).
+  After it: the fifth command rule, `UpdateMalformed`, over `Drake.refusals(held, sections)`, the parser's refusal as data (record `git-record-2026-12-19-2212`; direct run 1456 green; commit pending, Dev's gate pending).
   Before it, 2026-11-10 after the single type-form renderer (record `git-record-2026-11-10-1714`, committed by Dev as e8dbd11 after his gate of 1200 green, pushed): the emitter's string-era type
   respelling removed, sentient Path authored `Primal([Waypoint])`, `TypeLeafTest` asserting every type leaf is a name, #11 open.
   Before it, the same day, after the definition-backed assembly of the drake surface (record `git-record-2026-11-10-1527`):
@@ -3887,3 +3893,35 @@ accepted: the fifth command rule, a section that does not parse, and then the Ed
 `Answer`s through a consumer, the command rules registered over `Held`, the proposal judged by the target's rules as caller-supplied
 pairs with draco's five until a bridge — and the old user family retiring. EgoActor and scripts/inspect-type.scala observed only;
 activation and .dcon deferred; PON suspended; #11 paused.
+
+**The fifth command rule: a section the parser refuses denies the update; the parser's refusal is data (2026-12-19, Claude Code;
+GitHub #12, the owning issue, untouched).** Recommended after Dev's gate on 5d1938c (1450 green) and accepted "Accepted, build
+it". The four command rules judge a command by its name; an `update` carries text too, and a section that does not parse is the
+command's fault, not the ontology's, so it is Denied before the target's rules see anything. BUILT. THE ENGINE: `Drake.refusals(held,
+sections)` beside `Drake.update` in Drake.scala — the message the parser would raise for each section that does not apply against
+the held definition, in order, empty when every section applies; a section that applies becomes the held definition for the next,
+one that does not is skipped; the host's "requirement failed: " prefix dropped, as the refusals of 2026-11-14 dropped it. The
+parser's own failure form, kept where catching its own failure is the engine's business, so that the rule is a rule and not an
+exception handler. ON `Command`, two globals: `definitionOf(held, name)`, the held definition of a domain's own name or of the
+member its package's domain lists, a `Presence(TypeDefinition)` through `presence`; and `refusals(held, name, sections)`,
+`definitionOf(…).fold([], \td -> draco.Drake.refusals(td, sections))`. THE RULE `UpdateMalformed`: `var u draco.dreams.Update`,
+`var h Held`, `con h.ontology.defines(u.name) && !Command.refusals(h.ontology, u.name, u.sections).isEmpty`, action `loc reasons
+[Text]` then `reasons.foreach(\reason -> ctx.insert(Problem(u.name, reason)))` — one Problem per refused section, each naming the
+update's type; an update of a name the ontology does not define is `UpdateUnknown`'s alone, its sections never read, so the two
+never both speak. Dreams lists fifteen members. JSON `DrakeCLI parse`, Scala `GeneratorCLI generate` in the §6 order, every file
+stable, `DrakeCLI check` drift 0; HostTextTest unchanged at 21 leaves. NOTHING FIRES IT: the Editor is not rewired. CommandRulesTest
++1 (a section that parses is silent; "nonsense here" denied with the parser's message; a section naming another type denied; an
+empty section denied; three sections, two refused, two Problems and the good one applied between them; an unknown name
+UpdateUnknown's alone) and its trio; ProposalTest asserts `Drake.refusals` empty for good sections and the two messages for bad
+ones; the member-list pins restated for fifteen. The first focused run showed the prefix "requirement failed: " on a `require`
+message; stripped in the engine before the direct run. One corpus type added, mods: parse scope 138 + 87, surface losses 0 across
+225 types, 29 rule sections, Uses 118, Definition 225 surfaces from 616 sections, Element 1362 (1659 lines), Expression 822 values
+(619 trees, 203 leaves), Slot 1336, TypeForm 2561 (584 trees, 1977 leaves), type leaves 1977, host text 21 of 3945; every other
+headline unchanged; no new grep line. Direct run of every discovered suite on compiled classes with current main, mods and test
+resources on the loader roots, the engine recompiled into the overlay: 1456 tests / 104 suites including discovery, zero failed,
+canceled, ignored, pending or aborted, green on its first run; the tree afterwards held the intended changes only. Dev's gate
+pending. Record `git-record-2026-12-19-2212`. WITH THIS the Dreams side of the rewiring is complete: commands, answers, the held fact, the
+five command rules and the application; nothing reads them. NEXT on this thread, none accepted: the Editor itself — message type
+`Command`, answers as `Answer`s through a consumer, the command rules registered over `Held`, the proposal judged by the target's
+Problem rules as caller-supplied pairs with draco's five until a bridge — and the old user family retiring with it. EgoActor and
+scripts/inspect-type.scala observed only; activation and .dcon deferred; PON suspended; #11 paused.

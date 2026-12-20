@@ -1,0 +1,62 @@
+The fifth command rule: UpdateMalformed denies an update whose sections the parser refuses; Drake.refusals, the parser's refusal as data
+
+OWNING ISSUE: GitHub #12 (Dreams), the owning issue of the dreams thread; nothing on the tracker was touched. Not GitHub #11
+work (#11 is open and PAUSED since 2026-12-01).
+
+WHY. The four command rules (6f555e9) judge a command by its name alone. An update carries drake sections as well, and a
+section that does not parse is the command's fault, not the ontology's, so it belongs with the command rules and is Denied
+before the target's rules see anything. Until now only the parser knew a section was malformed, and it knew by raising; a rule
+cannot run on an exception. Recommended after Dev's gate on 5d1938c (the application: 1450 green, every headline identical to
+the direct run, committed and pushed by Dev on 2026-12-19) and accepted: "Accepted, build it".
+
+BUILT. THE ENGINE (src/mods/scala/draco/Drake.scala): `Drake.refusals(held: TypeDefinition, sections: Seq[String]): Seq[String]`
+beside `Drake.update` — the message `update` would raise for each section that does not apply against the held definition, in
+order, empty when every section applies; a section that applies becomes the held definition for the next, as in `update`, and
+one that does not is skipped; the host's "requirement failed: " prefix is dropped, as the refusals of 2026-11-14 dropped it.
+The parser's own failure form in data, kept in the engine where catching its own failure is the engine's business, so that the
+dreams rule is a rule and not an exception handler. ON `Command` (src/mods/resources/draco/dreams/Command.drake), two globals:
+`definitionOf(held, name)` — the held definition of a domain's own name, or of the member that the domain of the name's package
+lists, a `Presence(TypeDefinition)` through `presence` over the host's `find`/`map`/`orElse`/`flatMap`; and `refusals(held, name,
+sections)` — `definitionOf(held, name).fold([], \td -> draco.Drake.refusals(td, sections))`. THE RULE `UpdateMalformed`
+(UpdateMalformed.drake): `var u draco.dreams.Update`, `var h Held`, `con h.ontology.defines(u.name) && !Command.refusals(h.ontology,
+u.name, u.sections).isEmpty`; action `loc reasons [Text] Command.refusals(…)`, `mon reasons.foreach(\reason -> ctx.insert(Problem(
+u.name, reason)))` — one Problem per refused section, each naming the update's type. An update of a name the ontology does not
+define is `UpdateUnknown`'s alone and its sections are never read, so the two rules never both speak. Dreams lists fifteen
+members. JSON `DrakeCLI parse`; Scala `GeneratorCLI generate` on the recompiled engine, Command compiled before the rule (the §6
+order); every generated file stable on regeneration; `DrakeCLI check` drift 0 over main and mods; HostTextTest unchanged at 21
+leaves (the engine call and the host methods are not host syntax). NOTHING FIRES IT: the Editor is not rewired.
+
+TESTS. CommandRulesTest +1 (the 104th-suite count unchanged): in a bare session with UpdateMalformed, UpdateUnknown and
+CollectProblems over a Held of Draco — an update of draco.Source with a section that parses is silent; "nonsense here" is denied
+with the parser's message ("Drake.parse: unexpected section 'nonsense' in Source"); a section naming another type ("Drake.update:
+a section names Target, the held definition is Source"); an empty section ("Drake.update: an empty section for Source"); three
+sections of which two are refused give two Problems, the good one between them applied; an unknown name is UpdateUnknown's alone.
+The trio's two tests join the five others. ProposalTest asserts `Drake.refusals`: empty for two good sections, the two messages
+in order for a bad, a wrong-name and a good one. DreamsTest's three pins and CommandRulesTest's member pin restated for fifteen.
+The first focused run showed the host prefix "requirement failed: " on the `require` message; stripped in the engine before the
+direct run.
+
+MEASURED. One corpus type added, mods: Drake.parse scope 138 draco + 87 mods, 0 held back; drake surface losses 0 across 225
+types; RuleAspect 29 rule sections; Uses 118 records; Definition 225 surfaces from 616 sections; Element 1362 elements in 225
+definitions (1659 lines); Expression 822 values (619 trees, 203 leaves); Slot 1336 slots (108 arrows); TypeForm 2561 forms (584
+trees, 1977 leaves); type leaves 1977; host text 21 leaves of 3945 in the 11 named seams, 0 outside; Refusal 225 (4 carrying a
+payload), 0 refused. Main-corpus headlines unchanged: DomainAspect and DracoAspect 138; GenDrake 136 of 136; the example gate 48 /
+0; scenario 23 clean; ActorAspect 15, CodecAspect 4, Formal 36; the PON pair 42 and 7 as suspended; the rete finding categorical.
+No new grep line.
+
+DIRECT RUN of every discovered suite on compiled classes (target/scala-2.13/dv-classes, dv-test; Drake.scala recompiled into the
+overlay) with current main, mods and test resources on the loader roots, test classes on the runpath: 1456 tests / 104 suites
+including discovery, zero failed, canceled, ignored, pending or aborted, green on its first run; the tree afterwards held the
+intended changes only. DEV'S GATE PENDING: the full `sbt test` with the §1 grep; expected 1456 tests. The engine changed, so sbt
+recompiles Drake.scala.
+
+WITH THIS the Dreams side of the rewiring is complete — commands, answers, the held fact, five command rules, the application —
+and nothing reads it yet. NEXT on this thread, none accepted: the Editor itself — message type `Command`, answers as `Answer`s
+through a consumer, the five command rules registered over `Held`, each command's `proposal` judged by the target's Problem rules
+as caller-supplied pairs with draco's five until a bridge — and the old user family retiring with it. The journal is current
+through chapter 166; the five increments of December 19 are uncovered, and a journal update is due before or with the Editor's
+rewiring.
+
+One engine change (Drake.scala); no build change; no sbt; nothing on the tracker.
+
+Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>

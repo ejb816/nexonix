@@ -33,6 +33,21 @@ type Command
       body
         fix value TypeDefinition TypeDefinition(definition.typeName, definition.uses, definition.dracoAspect, DomainAspect(definition.domainAspect.typeName, definition.domainAspect.elementTypeNames.filter(\listed -> listed != member), definition.domainAspect.source, definition.domainAspect.target), definition.ruleAspect, definition.actorAspect, definition.codecAspect)
     ]
+    dyn definitionOf Presence(TypeDefinition) [
+      parameters
+        par held DomainOntology
+        par name TypeName
+      body
+        fix value Presence(TypeDefinition) presence(held.keys.find(\d -> d.typeDefinition.typeName.namePath == name.namePath).map(\d -> d.typeDefinition).orElse(held.keys.find(\d -> d.typeDefinition.typeName.namePackage == name.namePackage).flatMap(\d -> d.typeDictionary.elementTypes.find(\td -> td.typeName.name == name.name))))
+    ]
+    dyn refusals [Text] [
+      parameters
+        par held DomainOntology
+        par name TypeName
+        par sections [Text]
+      body
+        fix value [Text] definitionOf(held, name).fold([], \td -> draco.Drake.refusals(td, sections))
+    ]
     dyn creating DomainOntology [
       parameters
         par held DomainOntology

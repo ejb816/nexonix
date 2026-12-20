@@ -856,8 +856,9 @@ type) and `Update` (a type's name and its drake `sections`, each one keyword-hea
 unwired, is the answers: `Answer`, the abstract head naming the type the command named, `Accepted` carrying the definition
 as held and `Denied` carrying the Problems, so every outcome is one of two kinds; the third is the command rules: `Held`,
 the held ontology as a Dreams fact, and `CreateTaken`, `ReadUnknown`, `UpdateUnknown`, `DeleteUnknown`, each denying a
-command against what is held (`defines`: a domain or a member, by name and package), generated rule companions nothing fires
-yet; and each command's `proposal(held)` is the ontology it asks for — a `create` writes the type in its initial form, `type X`
+command against what is held (`defines`: a domain or a member, by name and package), and `UpdateMalformed`, denying an update
+whose sections the parser refuses (one Problem per section, through `Drake.refusals(held, sections)`, the parser's refusal as
+data), generated rule companions nothing fires yet; and each command's `proposal(held)` is the ontology it asks for — a `create` writes the type in its initial form, `type X`
 and its domain line (draco.Source's shape, complete from the first command), onto the domain its package names, the first name in
 a package being the domain itself; an `update` applies drake sections to the held definition through the parser's
 `Drake.update(held, sections)`, each section replacing its slot; a `delete` takes the name off its domain's `types` list and

@@ -33,6 +33,17 @@ object Command extends App with DracoType {
     lazy val member: String = _member
     draco.TypeDefinition(definition.typeName, definition.uses, definition.dracoAspect, draco.DomainAspect(definition.domainAspect.typeName, definition.domainAspect.elementTypeNames.filter(listed => listed != member), definition.domainAspect.source, definition.domainAspect.target), definition.ruleAspect, definition.actorAspect, definition.codecAspect)
   }
+  def definitionOf(_held: => draco.DomainOntology, _name: => draco.TypeName): Presence[draco.TypeDefinition] = {
+    lazy val held: draco.DomainOntology = _held
+    lazy val name: draco.TypeName = _name
+    (held.keys.find(d => d.typeDefinition.typeName.namePath == name.namePath).map(d => d.typeDefinition).orElse(held.keys.find(d => d.typeDefinition.typeName.namePackage == name.namePackage).flatMap(d => d.typeDictionary.elementTypes.find(td => td.typeName.name == name.name))) match { case Some(v) => draco.drake.Present(v); case None => draco.drake.Absent() })
+  }
+  def refusals(_held: => draco.DomainOntology, _name: => draco.TypeName, _sections: => Seq[String]): Seq[String] = {
+    lazy val held: draco.DomainOntology = _held
+    lazy val name: draco.TypeName = _name
+    lazy val sections: Seq[String] = _sections
+    definitionOf(held, name).fold(Seq.empty, td => draco.Drake.refusals(td, sections))
+  }
   def creating(_held: => draco.DomainOntology, _name: => draco.TypeName): draco.DomainOntology = {
     lazy val held: draco.DomainOntology = _held
     lazy val name: draco.TypeName = _name

@@ -41,6 +41,8 @@ class ProposalTest extends AnyFunSuite {
     assert(Drake.parse(Drake.emit(several)).asJson == several.asJson, "the result is a definition like any other: it round-trips")
     assert(intercept[IllegalArgumentException](Drake.update(source, Seq("type Target"))).getMessage.contains("the held definition is Source"))
     assert(intercept[IllegalArgumentException](Drake.update(source, Seq("   "))).getMessage.contains("an empty section"))
+    assert(Drake.refusals(source, Seq("elements\n  fix degrees Double", "factory\n  parameters\n    par degrees Double")).isEmpty, "refusals: the parser's failure form as data, empty when every section applies")
+    assert(Drake.refusals(source, Seq("nonsense here", "type Target", "elements\n  fix degrees Double")) == Seq("Drake.parse: unexpected section 'nonsense' in Source", "Drake.update: a section names Target, the held definition is Source"))
   }
 
   test("create: the first name in a package is a self-declaring domain in its initial form; the next is a member listed by it") {
