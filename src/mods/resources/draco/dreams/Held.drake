@@ -1,0 +1,10 @@
+type Held
+  elements
+    fix ontology DomainOntology
+  factory
+    parameters
+      par ontology DomainOntology
+uses [
+  draco DomainOntology
+]
+domain draco dreams Dreams

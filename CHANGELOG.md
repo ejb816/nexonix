@@ -18,6 +18,10 @@ the block below.
 
 ## [Unreleased]
 
+- The Dreams command rules: `draco.dreams.Held`, the held ontology as a Dreams fact, and `CreateTaken`, `ReadUnknown`,
+  `UpdateUnknown`, `DeleteUnknown`, rule members of `draco.dreams.Dreams` that deny a command whose type the held ontology
+  already defines (create) or does not define (the other three); nothing fires them yet. `CommandRulesTest` (12) is new;
+  1446 tests / 102 suites.
 - The Dreams answer vocabulary: `draco.dreams.Answer`, the abstract head naming the type a command named, and `Accepted`
   (the definition as held) and `Denied` (the Problems) deriving it, in the `draco.dreams.Dreams` domain; nothing is wired to
   them yet. The six editor bodies that named the held-ontology fact `Accepted` bare spell it in full. `AnswerTest` (10) is

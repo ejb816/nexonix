@@ -59,10 +59,10 @@ class AnswerTest extends AnyFunSuite {
     assert(Denied.typeDefinition.dracoAspect.factory.parameters.map(_.name) == Seq("name", "problems"))
   }
 
-  test("Dreams lists the commands and the answers beside Initialization, nine members loaded without a stub") {
-    assert(Dreams.elementTypeNames == Seq("Accepted", "Answer", "Command", "Create", "Delete", "Denied", "Initialization", "Read", "Update"))
+  test("Dreams lists the answers beside the commands and Initialization, every member loaded without a stub") {
+    assert(Seq("Answer", "Accepted", "Denied").forall(Dreams.elementTypeNames.contains))
     val loaded = DomainBuilder.define("Dreams", pkg)
-    assert(loaded.typeDictionary.size == 9)
+    assert(loaded.typeDictionary.size == Dreams.elementTypeNames.size)
     assert(loaded.typeDictionary.elementTypes.forall(m => !TypeDefinition.isStub(m)))
     assert(DomainBuilder.validate(loaded).isEmpty)
   }

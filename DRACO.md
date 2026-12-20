@@ -73,8 +73,12 @@ real defects in one August session were caught only by reading a headline that m
 new corpus data quietly adding to a known tail. See GitHub #62 for the enforced non-PON gates and the suspended remainder. A green
 suite does not mean nothing regressed.
 
-**The baselines, originating at `87a2bb9` (2026-08-31).** The current baseline is **1419 tests / 101 suites**, the direct run of 2026-12-19 for the Dreams answer vocabulary (record
-`git-record-2026-12-19-1930`; Dev's gate pending): `draco.dreams.Answer` and the two answers `Accepted` and `Denied` in `draco.dreams.Dreams`, nothing wired, the six editor bodies that named
+**The baselines, originating at `87a2bb9` (2026-08-31).** The current baseline is **1446 tests / 102 suites**, the direct run of 2026-12-19 for the Dreams command rules (record
+`git-record-2026-12-19-2018`; Dev's gate pending): `draco.dreams.Held`, the held ontology as a Dreams fact, and the four command rules `CreateTaken`, `ReadUnknown`, `UpdateUnknown`,
+`DeleteUnknown`, nothing firing them; 27 tests added (CommandRulesTest's 12, the 102nd suite, and the DrakeGenTest and DrakeParseTest gates of the five new mods definitions);
+parse scope 138 + 86, surface losses 0 across 224 types, 138 aspect sections, GenDrake 136 of 136, 28 rule sections, Uses 116 records, no new grep line; its direct run 1446 / 103
+including discovery, green on its first run. Before it: **1419 tests / 101 suites**, verified by Dev on 2026-12-19 for the Dreams answer vocabulary (record
+`git-record-2026-12-19-1930`, committed as 6f3f88b, pushed; Dev's gate 1419 green, every headline identical to the direct run): `draco.dreams.Answer` and the two answers `Accepted` and `Denied` in `draco.dreams.Dreams`, nothing wired, the six editor bodies that named
 the held-ontology fact `Accepted` bare re-spelled in full; 19 tests added (AnswerTest's 10, the 101st suite, and the DrakeGenTest and DrakeParseTest gates of the three new mods
 definitions); parse scope 138 + 81, surface losses 0 across 219 types, 138 aspect sections, GenDrake 136 of 136, Uses 111 records, no new grep line; its direct run 1419 / 102 including
 discovery, green on its first run. Before it: **1400 tests / 100 suites**, verified by Dev on 2026-12-19 for the Dreams command vocabulary (record
@@ -1523,7 +1527,8 @@ claims against the code rather than treating a historical audit as permanent val
   After it, documentation only, the first commit on `dev`: the `dev` branch at Dev's direction, `main` receiving fast-forward merges only, and journal chapters 162–163 (record `git-record-2026-12-13-2205`; committed by Dev as dab1d30 on 2026-12-15, pushed, the first commit on `dev`).
   After it, documentation only: the dreams layout refined conceptually on Dev's words, nothing authored, and journal chapters 164–166 (record `git-record-2026-12-19-1803`; committed by Dev as 8d2ab5d on 2026-12-19, pushed).
   After it: the Dreams command vocabulary — `Command`, `Create`, `Read`, `Update`, `Delete` in `draco.dreams.Dreams`, nothing wired — and the old user family's four names spelled in full where bodies named them bare (record `git-record-2026-12-19-1838`; direct run 1400 green; Dev's gate 1400 green on 2026-12-19, every headline identical; committed by Dev as 67a7e15, pushed).
-  After it: the Dreams answer vocabulary — `Answer`, `Accepted`, `Denied` in `draco.dreams.Dreams`, nothing wired — and the editor's held-ontology fact spelled in full at its six bare sites (record `git-record-2026-12-19-1930`; direct run 1419 green; commit pending, Dev's gate pending).
+  After it: the Dreams answer vocabulary — `Answer`, `Accepted`, `Denied` in `draco.dreams.Dreams`, nothing wired — and the editor's held-ontology fact spelled in full at its six bare sites (record `git-record-2026-12-19-1930`; direct run 1419 green; Dev's gate 1419 green on 2026-12-19, every headline identical; committed by Dev as 6f3f88b, pushed).
+  After it: the Dreams command rules — `Held`, the held ontology as a Dreams fact, and `CreateTaken`, `ReadUnknown`, `UpdateUnknown`, `DeleteUnknown`, nothing firing them (record `git-record-2026-12-19-2018`; direct run 1446 green; commit pending, Dev's gate pending).
   Before it, 2026-11-10 after the single type-form renderer (record `git-record-2026-11-10-1714`, committed by Dev as e8dbd11 after his gate of 1200 green, pushed): the emitter's string-era type
   respelling removed, sentient Path authored `Primal([Waypoint])`, `TypeLeafTest` asserting every type leaf is a name, #11 open.
   Before it, the same day, after the definition-backed assembly of the drake surface (record `git-record-2026-11-10-1527`):
@@ -3797,3 +3802,33 @@ complete in both directions and nothing reads it yet. NEXT on this thread, none 
 type a Dreams `Command`, its answers Dreams `Answer`s through a consumer, the command rules moved up into Dreams, the target's
 Problem rules as caller-supplied pairs with draco's five until a bridge — and the old user family retiring with it. EgoActor and
 scripts/inspect-type.scala observed only; activation and .dcon deferred; PON suspended; #11 paused.
+
+**The Dreams command rules are authored over a held-ontology fact; nothing fires them (2026-12-19, Claude Code; GitHub #12, the
+owning issue, untouched).** The first step of rewiring the Editor to Dreams, which is too large for one increment and goes in this
+order: the command rules as definitions, then how a command is applied, then the Editor itself, then the old family's retirement.
+Recommended after Dev's gate on 6f3f88b (1419 green) and accepted "Accepted, build it". BUILT, five definitions in
+`draco.dreams.Dreams`: `Held`, one element `fix ontology DomainOntology` with a factory — the Dreams form of the Editor's
+`editor.Accepted` fact, under a name free across the corpus, so nothing is re-spelled; and four rule members, each `var x
+draco.dreams.<Command>` with `var h Held`, inserting a `Problem` naming the command's type — `CreateTaken` when
+`h.ontology.defines(c.name)` ("type draco.TypeName is already in the held ontology", the reference an acting user reads, updates
+or deletes next), `ReadUnknown`, `UpdateUnknown` and `DeleteUnknown` when `!h.ontology.defines(…)` ("is not in the held
+ontology"). ONE CORRECTION while building: the recommendation said `holds`, which is a DOMAIN by identity; a command names any type,
+domain or member, so the rules read `defines` (a domain key or a member, by name and package, parameters free). The command type is
+spelled `draco.dreams.Create` in full inside Dreams' own bodies, the simple name not being unique while the user family stands.
+Dreams lists fourteen members. JSON `DrakeCLI parse`, Scala `GeneratorCLI generate` in the §6 order (Held compiled before the
+rules), every file stable, `DrakeCLI check` drift 0; the generated rule companions register through `ruleType.pattern` like every
+other, so the Editor can take them when it is rewired; NOTHING FIRES THEM YET. `CommandRulesTest` (12) is the 102nd suite: the five
+trios, Held a fact and the four rules rule members with their variables, Dreams' fourteen loaded without a stub and validating clean,
+and the rules fired in a bare session with CollectProblems over a `Held` of Draco and Base: a create of a held member or a held
+domain's own name denied with the subject and message, a fresh name free; a read, update or delete of a fresh name denied, of a held
+name silent; held is by name AND package. DreamsTest's three pins and AnswerTest's Dreams pin restated. Five corpus types added,
+all mods: parse scope 138 + 86, surface losses 0 across 224 types, 28 rule sections, Uses 116 records, Definition 224 surfaces from
+611 sections, Element 1305 (1561 lines), Expression 806 values (604 trees, 202 leaves), Slot 1281, TypeForm 2493 (575 trees, 1918
+leaves), type leaves 1918, host text 21 of 3778; the main-corpus headlines unchanged; no new grep line. No engine change. Direct
+run of every discovered suite on compiled classes with current main, mods and test resources on the loader roots: 1446 tests / 103
+suites including discovery, zero failed, canceled, ignored, pending or aborted, green on its first run; the tree afterwards held the
+intended changes only. Dev's gate pending. Record `git-record-2026-12-19-2018`. NEXT on this thread, none accepted: how a command is APPLIED
+to the held ontology — a create placing a name-only definition in the domain its package names, an update parsing its sections
+from the held definition (the one parser change), a delete dropping the name from the domain's `types` list and dictionary — and
+with it the fifth command rule, a section that does not parse. EgoActor and scripts/inspect-type.scala observed only; activation
+and .dcon deferred; PON suspended; #11 paused.

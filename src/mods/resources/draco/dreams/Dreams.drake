@@ -5,9 +5,14 @@ domain draco dreams Dreams
     Answer
     Command
     Create
+    CreateTaken
     Delete
+    DeleteUnknown
     Denied
+    Held
     Initialization
     Read
+    ReadUnknown
     Update
+    UpdateUnknown
   ]

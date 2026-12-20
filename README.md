@@ -854,7 +854,10 @@ actor over answers, with `user.UserCLI` between the acting user (a person or an 
 increment is authored and nothing is wired to it: `Command`, the abstract head, and `Create`, `Read`, `Delete` (each naming a
 type) and `Update` (a type's name and its drake `sections`, each one keyword-headed section of a surface); the second, also
 unwired, is the answers: `Answer`, the abstract head naming the type the command named, `Accepted` carrying the definition
-as held and `Denied` carrying the Problems, so every outcome is one of two kinds. The old request
+as held and `Denied` carrying the Problems, so every outcome is one of two kinds; the third is the command rules: `Held`,
+the held ontology as a Dreams fact, and `CreateTaken`, `ReadUnknown`, `UpdateUnknown`, `DeleteUnknown`, each denying a
+command against what is held (`defines`: a domain or a member, by name and package), generated rule companions nothing fires
+yet. The old request
 family in `draco.dreams.user` still drives the Editor and retires when the Editor is rewired; while both exist their four
 shared simple names are not unique across the ontology, so the five definitions that named the old four bare spell them in
 full (`draco.dreams.user.Create`), the convention for a non-unique name, and the six editor bodies that named the held-ontology

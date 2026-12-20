@@ -1,0 +1,14 @@
+type CreateTaken
+uses [
+  draco Problem
+]
+domain draco dreams Dreams
+rule
+  pattern
+    variables
+      var c draco.dreams.Create
+      var h Held
+    conditions
+      con h.ontology.defines(c.name)
+  action
+    mon ctx.insert(Problem(c.name, s"type ${c.name.namePath} is already in the held ontology"))

@@ -1,0 +1,59 @@
+The Dreams command rules: Held and CreateTaken, ReadUnknown, UpdateUnknown, DeleteUnknown in draco.dreams, nothing firing them
+
+OWNING ISSUE: GitHub #12 (Dreams), the owning issue of the dreams thread; nothing on the tracker was touched. Not GitHub #11
+work (#11 is open and PAUSED since 2026-12-01).
+
+WHY. Rewiring the Editor to Dreams is too large for one increment: the Editor's message type and answers, the command rules in
+Dreams, how a command is applied to the held ontology, and the retirement of the old family. The order that keeps each step
+small and gated is the command rules first, as definitions with nothing firing them; then how a command is applied; then the
+Editor; then the retirement. Recommended after Dev's gate on 6f3f88b (the answer vocabulary: 1419 green, every headline
+identical to the direct run, committed and pushed by Dev on 2026-12-19) and accepted: "Accepted, build it".
+
+BUILT. Five definitions in src/mods/resources/draco/dreams, authored in drake. `Held`: one element `fix ontology
+DomainOntology`, a factory — the Dreams form of what `draco.dreams.editor.Accepted` is to the Editor today, under a name free
+across the corpus (so nothing is re-spelled this time); Dreams must not depend on Editor, and the command rules need the held
+ontology as a fact in Dreams. Four rule members, the command rules of Dev's split of 2026-12-18 (they know nothing of any
+particular domain and judge a command against what is held alone): `CreateTaken` — `var c draco.dreams.Create`, `var h Held`,
+`con h.ontology.defines(c.name)`, inserting `Problem(c.name, "type <path> is already in the held ontology")`, the reference the
+acting user can read, update or delete next; `ReadUnknown`, `UpdateUnknown`, `DeleteUnknown` — the same shape with
+`!h.ontology.defines(…)` and "is not in the held ontology". The command type is spelled `draco.dreams.Create` in full inside
+Dreams' own bodies: its simple name is not unique while the user family stands (the §6 rule). Dreams lists fourteen members.
+JSON is `DrakeCLI parse` of each surface; Scala `GeneratorCLI generate` on the compiled classes, Held compiled before the
+rules (the §6 order); every generated file stable on regeneration; `DrakeCLI check` drift 0 over main and mods. The companions
+register through `ruleType.pattern` like every other rule, so the Editor can take them when it is rewired. NOTHING FIRES THEM
+YET: the Editor still registers its own five rules over `editor.Accepted` and the user family.
+
+ONE CORRECTION WHILE BUILDING. The recommendation wrote the condition with `holds`, which `DomainOntology` defines as a DOMAIN by
+identity; a command names any type, domain or member, so the rules read `defines` — a domain key or a member, by name and
+package, parameters free, the predicate `DerivationResolvable` used before the edges. Caught by the suite's probe before the
+first run: a create of a held MEMBER (draco.TypeName) must be denied.
+
+TESTS. `CommandRulesTest` (12), the 102nd suite, under src/test/scala/draco/dreams: the five trios (drake and JSON canonical
+mutual projections; Scala generated under the canonical scope equal to the committed file; the companion's name); Held a fact
+and not a rule, the four rules rule members whose variables are the command's binder and `h`, Dreams' fourteen members loaded
+without a stub and validating clean; the rules fired in a bare session with CollectProblems over a Held of Draco and Base — a
+create of a held member (draco.TypeName) and of a held domain's own name (draco.base.Base) denied with the subject and the
+message, a fresh name free; a read, update or delete of a fresh name denied, of a held name silent ("what else may be said is the
+target's rules' judgment"); held is by name AND package (acme.TypeName is free). DreamsTest's three pins (the member list, the
+peers ontology, the generate map) restated for fourteen members; AnswerTest's Dreams pin restated to contain rather than equal.
+
+MEASURED. Five corpus types added, all mods: Drake.parse scope 138 draco + 86 mods, 0 held back; drake surface losses 0 across
+224 types; RuleAspect 224 definitions, 28 rule sections; Uses 116 records; Definition 224 surfaces from 611 sections; Element
+1305 elements in 224 definitions (1561 lines); Expression 806 values (604 trees, 202 leaves); Slot 1281 slots (108 arrows);
+TypeForm 2493 forms (575 trees, 1918 leaves); type leaves 1918; host text 21 leaves of 3778 in the 11 named seams, 0 outside;
+Refusal 224 (4 carrying a payload), 0 refused. Main-corpus headlines unchanged: DomainAspect and DracoAspect 138 complete
+sections; GenDrake 136 of 136; example gate 48 match / 0 differ; scenario 23 clean; ActorAspect 15, CodecAspect 4, Formal 36;
+the PON pair 42 and 7 as suspended; the rete finding categorical. No new grep line. No engine change.
+
+DIRECT RUN of every discovered suite on compiled classes (target/scala-2.13/dv-classes, dv-test) with current main, mods and test
+resources on the loader roots, test classes on the runpath: 1446 tests / 103 suites including discovery, zero failed, canceled,
+ignored, pending or aborted, green on its first run; the tree afterwards held the intended changes only. DEV'S GATE PENDING: the
+full `sbt test` with the §1 grep; expected 1446 tests.
+
+NEXT on this thread, none accepted: how a command is APPLIED to the held ontology — a create placing a name-only definition in
+the domain its package names; an update parsing its sections from the held definition, the one parser change, with the fifth
+command rule for a section that does not parse; a delete dropping the name from the domain's `types` list and dictionary.
+
+No build or engine change; no sbt; nothing on the tracker.
+
+Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>

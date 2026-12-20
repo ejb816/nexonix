@@ -1,0 +1,14 @@
+type UpdateUnknown
+uses [
+  draco Problem
+]
+domain draco dreams Dreams
+rule
+  pattern
+    variables
+      var u draco.dreams.Update
+      var h Held
+    conditions
+      con !h.ontology.defines(u.name)
+  action
+    mon ctx.insert(Problem(u.name, s"type ${u.name.namePath} is not in the held ontology"))

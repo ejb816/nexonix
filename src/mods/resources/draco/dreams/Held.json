@@ -1,0 +1,46 @@
+{
+  "typeName": {
+    "name": "Held",
+    "namePackage": [
+      "draco",
+      "dreams"
+    ]
+  },
+  "uses": [
+    {
+      "name": "DomainOntology",
+      "namePackage": [
+        "draco"
+      ]
+    }
+  ],
+  "dracoAspect": {
+    "elements": [
+      {
+        "kind": "Fixed",
+        "name": "ontology",
+        "valueType": "DomainOntology"
+      }
+    ],
+    "factory": {
+      "kind": "Factory",
+      "valueType": "Held",
+      "parameters": [
+        {
+          "kind": "Parameter",
+          "name": "ontology",
+          "valueType": "DomainOntology"
+        }
+      ]
+    }
+  },
+  "domainAspect": {
+    "typeName": {
+      "name": "Dreams",
+      "namePackage": [
+        "draco",
+        "dreams"
+      ]
+    }
+  }
+}

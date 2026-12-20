@@ -1,5 +1,9 @@
 # Development Handoff
 
+**Refreshed December 19, 2026 by Claude Code in the same session, after the third dreams increment was built:** the Dreams
+command rules exist over a held-ontology fact and nothing fires them; the direct run is 1446 green; Dev's gate is pending (see
+the current checkpoint). The paragraph that follows and everything under it are kept as written:
+
 **Refreshed December 19, 2026 by Claude Code in the same session, after the second dreams increment was built:** the Dreams
 vocabulary is complete in both directions, commands and answers, and nothing reads it yet; the direct run is 1419 green; Dev's
 gate is pending (see the current checkpoint). The paragraph that follows and everything under it are kept as written:
@@ -39,7 +43,43 @@ and November 4 checkpoints below, which stay as written as the history of this h
 kept as written. Git records, commits and journal chapters retain their historical evidence. No
 destination session has been launched or messaged, and no private agent memory is required.
 
-## Current checkpoint — the Dreams answer vocabulary, nothing wired (Claude Code, December 19, 2026; commit pending, Dev's gate pending)
+## Current checkpoint — the Dreams command rules, nothing firing them (Claude Code, December 19, 2026; commit pending, Dev's gate pending)
+
+Branch `dev` at 6f3f88b (the answer vocabulary, Dev's gate 1419 green, committed and pushed by Dev on December 19); `main` at
+ccbe7ac. Baseline after this increment's direct run: 1446 tests / 102 suites (Dev's gate pending; before it 1419 / 101, Dev's
+gate of December 19). 22 issues open; the owning issue is GitHub #12; the tracker untouched.
+
+- **Built, as accepted ("Accepted, build it").** Five trios in `src/mods/{resources,scala}/draco/dreams`: `Held`
+  (`fix ontology DomainOntology`, a factory) and the rule members `CreateTaken` (`h.ontology.defines(c.name)` → a Problem
+  "is already in the held ontology"), `ReadUnknown`, `UpdateUnknown`, `DeleteUnknown` (`!defines` → "is not in the held
+  ontology"), each over `var x draco.dreams.<Command>` and `var h Held`. Dreams lists fourteen members. JSON by `DrakeCLI
+  parse`, Scala by `GeneratorCLI generate` in the §6 order, every file stable, `DrakeCLI check` drift 0. NOTHING FIRES THEM: the
+  Editor still registers its own five rules over `editor.Accepted` and the user family.
+- **Correction while building.** The recommendation said `holds` (a domain by identity); the rules read `defines` (a domain or
+  a member, by name and package), since a command names any type.
+- **Tests.** `CommandRulesTest` (12), the 102nd suite, firing the four rules with CollectProblems in a bare session over a Held of
+  Draco and Base; DreamsTest's three pins and AnswerTest's Dreams pin restated. Direct run of every discovered suite on compiled
+  classes with current main, mods and test resources on the loader roots: 1446 / 103 including discovery, zero failed, canceled,
+  ignored, pending or aborted, green on its first run. Headlines: parse scope 138 + 86, surface losses 0 across 224 types, 28
+  rule sections, Uses 116, Definition 224 from 611 sections, Element 1305, Expression 806, Slot 1281, TypeForm 2493, type leaves
+  1918, host text 21 of 3778; the main-corpus headlines unchanged. No engine change. The overlay is `target/scala-2.13/dv-classes`
+  and `dv-test`.
+- **Dev's gate.** The full `sbt test` with the §1 grep; expected 1446 tests, every headline as above.
+- **Journal coverage.** Current through chapter 166. Uncovered: what follows source line 1046 of session
+  `a235244f-e210-44ed-85b7-14020818fc66` (the journal commit's exchange and the three increments of December 19).
+- **The rewiring order, Dev's acceptance of its first step.** Command rules (this); how a command is APPLIED to the held
+  ontology (a create placing a name-only definition in the domain its package names; an update parsing its sections from the
+  held definition, the one parser change, with the fifth command rule for a section that does not parse; a delete dropping the
+  name from the domain's `types` list and dictionary); the Editor itself (message type `Command`, answers as `Answer`s through
+  a consumer, the command rules registered, the target's Problem rules as caller-supplied pairs with draco's five until a
+  bridge); the old user family retired. None of the later steps is accepted.
+- **Open besides, none accepted.** The six other `scala.` spellings and a test of the rule; `ActivationMode.CONTINUOUS`; the
+  Editor calling ProblemsOf; Uniqueness reporting once per owner; `logback-classic`'s scope; a tracker comment on #11's pause;
+  whether the assembled jar's manifest takes `Draco-Commit`; Dev's user-level session hook still naming `main`.
+- **Standing.** #11 paused; PON suspended; activation and .dcon deferred; the service's message domains are CUI and are never
+  described here; the dependency is the thin jar built in a clone (at the tag for a release), not a release artifact.
+
+## Previous checkpoint — the Dreams answer vocabulary, nothing wired (Claude Code, December 19, 2026; Dev's gate 1419 green, committed by Dev as 6f3f88b, pushed)
 
 Branch `dev` at 67a7e15 (the command vocabulary, Dev's gate 1400 green, committed and pushed by Dev on December 19); `main` at
 ccbe7ac. Baseline after this increment's direct run: 1419 tests / 101 suites (Dev's gate pending; before it 1400 / 100, Dev's gate
