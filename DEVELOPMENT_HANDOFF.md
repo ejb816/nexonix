@@ -1,5 +1,7 @@
 # Development Handoff
 
+**Refreshed December 20, 2026 by Claude Code in the same session, after the journal was brought current through chapter 169:** the five dreams increments of December 19–20 are journaled from the original record (chapters 167–169, one extract and audit); 5cd0500's gate (1456 green) is folded into DRACO.md and this file; nothing reads the Dreams side yet and the Editor's rewiring is the next point, not accepted. The paragraph that follows and everything under it are kept as written:
+
 **Refreshed December 19, 2026 by Claude Code in the same session, after the fifth dreams increment was built:** the Dreams side
 of the rewiring is complete — commands, answers, the held fact, five command rules, the application — and nothing reads it; the
 direct run is 1456 green; Dev's gate is pending (see the current checkpoint). The paragraph that follows and everything under it
@@ -53,10 +55,14 @@ and November 4 checkpoints below, which stay as written as the history of this h
 kept as written. Git records, commits and journal chapters retain their historical evidence. No
 destination session has been launched or messaged, and no private agent memory is required.
 
-## Current checkpoint — the fifth command rule, UpdateMalformed; Drake.refusals (Claude Code, December 19, 2026; commit pending, Dev's gate pending)
+## Current checkpoint — the fifth command rule, UpdateMalformed; Drake.refusals (Claude Code, December 19, 2026; Dev's gate 1456 green on December 20, committed by Dev as 5cd0500, pushed)
 
-Branch `dev` at 5d1938c (the application, Dev's gate 1450 green, committed and pushed by Dev on December 19); `main` at ccbe7ac.
-Baseline after this increment's direct run: 1456 tests / 103 suites (Dev's gate pending; before it 1450 / 103, Dev's gate of
+The tree holds this file, DRACO.md, README, CHANGELOG, journal chapters 167–169 with their extract and audit, and the record
+`git-record-2026-12-20-0740` — the journal update and the fold of 5cd0500's gate — uncommitted, handed over for one documentation-only
+commit; no source, definition or test change since 5cd0500.
+
+Branch `dev` at 5cd0500 (this increment, Dev's gate 1456 green, every headline identical to the direct run, committed and pushed by Dev on December 20); `main` at ccbe7ac.
+Baseline after this increment: 1456 tests / 103 suites (Dev's gate 1456 green on December 20; before it 1450 / 103, Dev's gate of
 December 19). 22 issues open; the owning issue is GitHub #12; the tracker untouched.
 
 - **Built, as accepted ("Accepted, build it").** `Drake.refusals(held, sections)` in `src/mods/scala/draco/Drake.scala`: the
@@ -73,9 +79,9 @@ December 19). 22 issues open; the owning issue is GitHub #12; the tracker untouc
   3945; every other headline unchanged. The overlay is `target/scala-2.13/dv-classes` and `dv-test`.
 - **Dev's gate.** The full `sbt test` with the §1 grep; expected 1456 tests, every headline as above. The engine changed
   (Drake.scala), so sbt recompiles it.
-- **Journal coverage.** Current through chapter 166. Uncovered: what follows source line 1046 of session
-  `a235244f-e210-44ed-85b7-14020818fc66` (the journal commit's exchange and the five increments of December 19). A journal
-  update is due before or with the Editor's rewiring; offer it.
+- **Journal coverage.** Current through chapter 169 (this update, record `git-record-2026-12-20-0740`, commit pending): chapters
+  167–169 cover the journal commit's exchange and the five increments from the original record of session
+  `a235244f-e210-44ed-85b7-14020818fc66` through source line 3087 (Dev's "Journal first"). Uncovered: what follows that line.
 - **The rewiring order.** Command rules (6f555e9); the application (5d1938c); the fifth rule (this). NEXT, none accepted: the
   Editor itself — message type `Command`, answers as `Answer`s through a consumer, the five command rules registered over
   `Held`, each command's `proposal` judged by the target's Problem rules as caller-supplied pairs with draco's five until a

@@ -1,0 +1,58 @@
+Journal chapters 167–169: the five dreams increments from the original record; 5cd0500's gate folded in
+
+OWNING ISSUE: GitHub #12 (Dreams), the owning issue of the dreams thread; nothing on the tracker was touched. Not GitHub #11
+work (#11 is open and PAUSED since 2026-12-01).
+
+WHY. After 5cd0500 (the fifth command rule; Dev's gate 1456 green on 2026-12-20, every headline identical to the direct run,
+committed and pushed by Dev, 5d1938c..5cd0500) the journal was current through chapter 166 and five increments behind. It was
+recommended before the Editor's rewiring, the largest step left, as Dev had it brought before the command vocabulary on
+December 19; Dev answered "Journal first". The journal is the record of Dev's words, and the session had been compacted again
+between the fifth rule's direct run and Dev's gate.
+
+WHAT IS WRITTEN. Chapters 167–169 of draco-dev-journal, from the ORIGINAL record of session a235244f-e210-44ed-85b7-14020818fc66
+(not from the compacted context): 33 records from source line 1046 (chapter 166's open turn, repeated as record 1 so that its
+exchange is complete; uuid and hash equal to the previous extract's record 31) through line 3087 (Dev's "Journal first", the open
+turn). 17 Dev-side records (11 assertive, 6 responsive) and 16 final replies; 16 completed exchanges. Six background task
+notifications in the range are user-role records that are no message of Dev's and are excluded with the progress texts before
+them; the reply that recommended this update had counted them among "21 Dev-side records", and the audit corrects the count.
+One compaction boundary (source line 2957) inside chapter 169's range, originals on both sides, no summary quoted. Every record
+re-read from its source line and matched on uuid, timestamp and text hash (33 of 33); every quoted text checked verbatim against
+its chapter by script (27 of 27; record 2 by its text with three repository-local Markdown link destinations rewritten relative
+to the journal directory, the command block inside it unchanged). Dev's typed messages reproduced as typed ("the difference the
+between", "curret"). The extract and audit are draco-dev-journal/sources/claude-2026-12-19-to-20-dreams-increments.jsonl and
+-audit.md; frozen prefix through line 3087, SHA-256 f4b809ab5ad7bf25b603b408f3061d68d18bfc95321753355894710f65c5bc5c.
+
+  Chapter 167 (December 19): the journal commit 8d2ab5d run by Dev; the command vocabulary accepted and built; the measurement the
+  recommendation missed (the old family's bare Create/Read/Update/Delete ambiguous, eleven tests on one message); Dev's question
+  on the two families and the answer (what each carries, what each knows; the old family scaffolding); "Accepted, re-spell the
+  five in full"; gate 1400, 67a7e15.
+  Chapter 168 (December 19): the answers accepted and built, the editor's Accepted fact spelled in full (gate 1419, 6f3f88b);
+  the rewiring order; Held and the four command rules, the correction from holds to defines found while building (gate 1446,
+  6f555e9); the application opened with one decision put to Dev (what a placeholder meets; the recommendation to fire the
+  target's rules after update and delete only and to leave Completeness out of the bootstrap).
+  Chapter 169 (December 19–20): Dev's Source-and-Target point, the recommendation withdrawn, a create writing the INITIAL FORM;
+  Dev's question whether a create updates the domain as a delete does, and the first name in a package being the domain; the
+  application built (gate 1450, 5d1938c); the fifth rule built (gate 1456, 5cd0500); the journal recommended before the Editor;
+  "Journal first" as the open turn.
+
+Six commits are covered: 8d2ab5d, 67a7e15, 6f3f88b, 6f555e9, 5d1938c, 5cd0500. Nothing in the range describes the CUI message
+domains (the one invented domain, acme.weather, is reply 24's example).
+
+DOCUMENTS. The introduction's count (169 chapters, through December 20), a December 20 integrity checkpoint, the Dreams bullet
+and three index entries. DRACO.md: the §5 lead sentence (reconciled through chapter 169), the marker at chapter 169, the §5 entry
+for this record, a dated paragraph; and THE FOLD of Dev's gate on 5cd0500 into §1 (committed as 5cd0500, pushed; gate 1456
+green, every headline identical) and the §5 entry of git-record-2026-12-19-2212, written before this update and carried in this
+commit as the dated paragraphs since October do. README: the coverage sentence (chapter 169) and marker. DEVELOPMENT_HANDOFF.md:
+a December 20 refresh paragraph, the current checkpoint's header and branch line at 5cd0500 with the gate, its journal-coverage
+bullet at chapter 169, and a note that this commit is pending. CHANGELOG: one entry under [Unreleased]. The link checker passes.
+
+NOT CHANGED. No source, definition, generated Scala or test; no sbt run; nothing on the tracker. The baseline stays 1456 tests /
+103 suites at 5cd0500.
+
+NEXT, none accepted: the Editor rewired to Dreams — message type Command, answers as Answers through a consumer, the five
+command rules registered over Held, each command's proposal judged by the target's Problem rules as caller-supplied pairs with
+draco's five until a bridge — and the old user family (Latent, Request, Response, Actual, the five editor rules, editor.Accepted;
+Generate open) retiring with it; later UserCLI and the User actor's persistence. EgoActor and scripts/inspect-type.scala observed
+only; activation and .dcon deferred; PON suspended; #11 paused.
+
+Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>

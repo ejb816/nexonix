@@ -74,7 +74,7 @@ new corpus data quietly adding to a known tail. See GitHub #62 for the enforced 
 suite does not mean nothing regressed.
 
 **The baselines, originating at `87a2bb9` (2026-08-31).** The current baseline is **1456 tests / 103 suites**, the direct run of 2026-12-19 for the fifth command rule (record
-`git-record-2026-12-19-2212`; Dev's gate pending): `draco.dreams.UpdateMalformed`, denying an update whose sections the parser refuses, over `Drake.refusals(held, sections)`, the parser's refusal
+`git-record-2026-12-19-2212`, committed as 5cd0500, pushed; Dev's gate 1456 green, every headline identical to the direct run): `draco.dreams.UpdateMalformed`, denying an update whose sections the parser refuses, over `Drake.refusals(held, sections)`, the parser's refusal
 as data, and `definitionOf` and `refusals` on `Command`; six tests added (one in CommandRulesTest and the trio's two, the DrakeGenTest and DrakeParseTest gates of the one new mods
 definition); no new suite; parse scope 138 + 87, surface losses 0 across 225 types, 29 rule sections, Uses 118, Element 1362 (1659 lines), Expression 822, Slot 1336, TypeForm 2561, type
 leaves 1977, host text 21 of 3945, Definition 225 from 616 sections, every other headline unchanged; its direct run 1456 / 104 including discovery, green on its first run. Before it:
@@ -1466,7 +1466,7 @@ first fails the gate, the regeneration follows, the second is green).
 
 ## 5. Documentation status
 
-Current documentation was reconciled through journal chapter 166 on 2026-12-19.
+Current documentation was reconciled through journal chapter 169 on 2026-12-20.
 Dates below distinguish that reconciliation from earlier rewrites; always check
 claims against the code rather than treating a historical audit as permanent validation:
 
@@ -1539,7 +1539,8 @@ claims against the code rather than treating a historical audit as permanent val
   After it: the Dreams answer vocabulary — `Answer`, `Accepted`, `Denied` in `draco.dreams.Dreams`, nothing wired — and the editor's held-ontology fact spelled in full at its six bare sites (record `git-record-2026-12-19-1930`; direct run 1419 green; Dev's gate 1419 green on 2026-12-19, every headline identical; committed by Dev as 6f3f88b, pushed).
   After it: the Dreams command rules — `Held`, the held ontology as a Dreams fact, and `CreateTaken`, `ReadUnknown`, `UpdateUnknown`, `DeleteUnknown`, nothing firing them (record `git-record-2026-12-19-2018`; direct run 1446 green; Dev's gate 1446 green on 2026-12-19, every headline identical; committed by Dev as 6f555e9, pushed).
   After it: a command applied to the held ontology — `proposal(held)` on the five Dreams commands, the application globals on `Command`, the parser's `Drake.update(held, sections)` (record `git-record-2026-12-19-2134`; direct run 1450 green; Dev's gate 1450 green on 2026-12-19, every headline identical; committed by Dev as 5d1938c, pushed).
-  After it: the fifth command rule, `UpdateMalformed`, over `Drake.refusals(held, sections)`, the parser's refusal as data (record `git-record-2026-12-19-2212`; direct run 1456 green; commit pending, Dev's gate pending).
+  After it: the fifth command rule, `UpdateMalformed`, over `Drake.refusals(held, sections)`, the parser's refusal as data (record `git-record-2026-12-19-2212`; direct run 1456 green; Dev's gate 1456 green on 2026-12-20, every headline identical; committed by Dev as 5cd0500, pushed).
+  After it, documentation only: journal chapters 167–169, the five dreams increments from the session's original record, and the fold of 5cd0500's gate (record `git-record-2026-12-20-0740`; commit pending).
   Before it, 2026-11-10 after the single type-form renderer (record `git-record-2026-11-10-1714`, committed by Dev as e8dbd11 after his gate of 1200 green, pushed): the emitter's string-era type
   respelling removed, sentient Path authored `Primal([Waypoint])`, `TypeLeafTest` asserting every type leaf is a name, #11 open.
   Before it, the same day, after the definition-backed assembly of the drake surface (record `git-record-2026-11-10-1527`):
@@ -1770,7 +1771,7 @@ older quotations when extending an already-journaled task, but preserve historic
 Prefer a new development task at a verified increment boundary after the handoff is
 current, not solely because compaction occurred. No task is created automatically.
 
-<!-- draco-docs-synced-through: chapter 166 -->
+<!-- draco-docs-synced-through: chapter 169 -->
 
 **Role presence increment (2026-10-22, Codex; Dev verified 857 / 61).** Dev accepted Presence-typed
 rule/actor slots and their field-level encoding. Absent omits the key; Present writes its
@@ -3924,4 +3925,27 @@ pending. Record `git-record-2026-12-19-2212`. WITH THIS the Dreams side of the r
 five command rules and the application; nothing reads them. NEXT on this thread, none accepted: the Editor itself — message type
 `Command`, answers as `Answer`s through a consumer, the command rules registered over `Held`, the proposal judged by the target's
 Problem rules as caller-supplied pairs with draco's five until a bridge — and the old user family retiring with it. EgoActor and
+scripts/inspect-type.scala observed only; activation and .dcon deferred; PON suspended; #11 paused.
+
+**The journal is current through chapter 169 (2026-12-20, Claude Code; Dev answered "Journal first").** After 5cd0500 (the fifth command
+rule; Dev's gate 1456 green on 2026-12-20, every headline identical to the direct run, committed and pushed by Dev, 5d1938c..5cd0500) the
+journal was recommended before the Editor's rewiring, as Dev had it brought before the command vocabulary, and Dev chose it. Chapters
+167–169 cover the range from the open turn of chapter 166 (Dev's request that the discussion reach the journal, repeated as record 1)
+through Dev's "Journal first", from the original record of session `a235244f-…`: 33 records, 17 Dev-side (11 assertive, 6 responsive)
+and 16 final replies, 16 completed exchanges, the answer itself the open turn; six background task notifications in the range are
+user-role records that are no message of Dev's, excluded with the progress texts before them (the reply that recommended this update
+had counted them among 21 Dev-side records; the audit corrects the count); one compaction boundary, inside chapter 169's range, with
+originals on both sides and no summary quoted; every record matched on uuid, timestamp and text hash, every quoted text checked
+verbatim against its chapter by script; one extract and audit under `draco-dev-journal/sources/`
+(`claude-2026-12-19-to-20-dreams-increments`). Six commits are covered: 8d2ab5d, 67a7e15, 6f3f88b, 6f555e9, 5d1938c, 5cd0500. Nothing
+in the range describes the CUI message domains. The markers advance to chapter 169: each chapter's Status was read against this file
+and README, whose dated paragraphs already carry every increment, and the §1 and §5 entries for 5cd0500 take Dev's gate in this
+commit. WHAT THE ORIGINALS HOLD that no summary does: Dev's four TYPED messages of December 19–20 — the question on the two command
+families, "Accepted, re-spell the five in full", the Source-and-Target point that settled what a `create` writes, and the question
+whether a `create` should update the type's domain as a `delete` does — and that three of Dev's five "Accepted, build it" answers were
+typed in reply to a question in the preceding text, no next-step box having been shown. Documentation only (record
+`git-record-2026-12-20-0740`): no build, source, definition or test change, no sbt, no tracker action; the baseline stays 1456 / 103.
+Uncovered is what follows that answer. NEXT, none accepted: the Editor rewired to Dreams — message type `Command`, answers as
+`Answer`s through a consumer, the five command rules registered over `Held`, each command's `proposal` judged by the target's Problem
+rules as caller-supplied pairs with draco's five until a bridge — and the old user family retiring with it. EgoActor and
 scripts/inspect-type.scala observed only; activation and .dcon deferred; PON suspended; #11 paused.

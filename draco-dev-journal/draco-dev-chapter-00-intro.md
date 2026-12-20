@@ -1,6 +1,6 @@
 # Draco Dev Journal — Introduction
 
-This journal documents the collaborative development of Draco, a self-describing domain-driven rule engine, across 166 chapters of development sessions between March 22 and December 19, 2026. An earlier session predating the journal (where initial companion object consistency work began) is referenced in Chapter 2 but was not captured. The sessions record Dev (the framework's creator) working with Claude and, in the latest chapters, Codex, capturing not just the code changes but the reasoning, missteps, and discoveries along the way. Chapters disclose where missing dialogue requires a factual summary instead.
+This journal documents the collaborative development of Draco, a self-describing domain-driven rule engine, across 169 chapters of development sessions between March 22 and December 20, 2026. An earlier session predating the journal (where initial companion object consistency work began) is referenced in Chapter 2 but was not captured. The sessions record Dev (the framework's creator) working with Claude and, in the latest chapters, Codex, capturing not just the code changes but the reasoning, missteps, and discoveries along the way. Chapters disclose where missing dialogue requires a factual summary instead.
 
 ## Journal Conventions
 
@@ -29,6 +29,16 @@ and text hash, and every quoted text checked verbatim against its chapter. Dev's
 spelling and spacing included. See the [extract](sources/claude-2026-12-13-to-19-dreams-discussion.jsonl) and
 [audit](sources/claude-2026-12-13-to-19-dreams-discussion-audit.md). Bounded recoverability does not establish
 completeness beyond that prefix.
+
+**December 20 integrity checkpoint, the five dreams increments:** Chapters 167–169 continue session
+`a235244f-e210-44ed-85b7-14020818fc66` from the open turn of chapter 166 (Dev's request that the discussion reach the journal,
+repeated as record 1) through Dev's “Journal first” of December 20. 33 records, 17 Dev-side (11 assertive, 6 responsive) and 16
+final replies, 16 completed exchanges and one open turn; six background task notifications in the range are user-role records
+that are no message of Dev's and are excluded with the progress texts before them; one compaction boundary falls in chapter
+169's range with originals on both sides and no summary quoted; every record matched on uuid, timestamp and text hash, and every
+quoted text checked verbatim against its chapter. See the [extract](sources/claude-2026-12-19-to-20-dreams-increments.jsonl)
+and [audit](sources/claude-2026-12-19-to-20-dreams-increments-audit.md). Bounded recoverability does not establish completeness
+beyond that prefix.
 
 **December 13 integrity checkpoint, the release:** Chapter 161 continues the Claude Code session
 `4589052c-8807-4bd1-b4e9-7cce48fb784c` from the open turn of chapter 160 through three commits (2e9cd3a, 8684d3e,
@@ -261,7 +271,7 @@ Selected moments that shifted the framework's trajectory:
 
 - **DRAKE** — the definition Source, with JSON its normative runtime/bootstrap carrier. The parser and emitter round-trip the measured corpus; chapter 81 adds infix/lambda trees and minimal parentheses, retires conditional nodes in favor of ifThenElse and introduces bracket as a symbol. No corpus expression-form loss remains; ActorAspect's known type-form discrepancy remains. This does not claim general codec-aspect round-trip coverage or completion of the authoring path.
 
-- **Dreams** — the user development layer (Domain Rules Editor Actor Message Service), second layer of the three-layer charter stated in Chapter 40: draco → Dreams → Orion. `src/mods` hosts its early stand-ins (`DomainBuilder`, and eventually TransformBuilder — whose `validate` is exactly "does meaning survive the change of representation"). Chapters 165–166 (December 15–19) settle its layout conceptually, on Dev's words and with nothing authored: `draco.dreams.Dreams` holds the commands and the answers; `create` establishes a type name and `update` supplies drake sections; every outcome is Accepted or Denied with Problems; Problem rules are owned by the target ontology, draco's five applying until a bridge rule; `delete` hides the archive files by a leading dot; the User actor, distinct from the acting user, owns persistence.
+- **Dreams** — the user development layer (Domain Rules Editor Actor Message Service), second layer of the three-layer charter stated in Chapter 40: draco → Dreams → Orion. `src/mods` hosts its early stand-ins (`DomainBuilder`, and eventually TransformBuilder — whose `validate` is exactly "does meaning survive the change of representation"). Chapters 165–166 (December 15–19) settle its layout conceptually, on Dev's words and with nothing authored: `draco.dreams.Dreams` holds the commands and the answers; `create` establishes a type name and `update` supplies drake sections; every outcome is Accepted or Denied with Problems; Problem rules are owned by the target ontology, draco's five applying until a bridge rule; `delete` hides the archive files by a leading dot; the User actor, distinct from the acting user, owns persistence. Chapters 167–169 (December 19–20) build the Dreams side of it in five gated increments — the command vocabulary, the answers, the held fact and four command rules, the application of a command to the held ontology by its own `proposal` (a `create` writing the type in its initial form, complete, on Dev's Source-and-Target point), and the fifth rule over the parser's refusal as data — with nothing reading them yet; the Editor's rewiring follows.
 
 - **Orion** — the outer system-of-systems runtime (roadmap issue #23), owner of actor multiplicity, wiring automation, and the deferred `MessageDomain` concept.
 
@@ -994,3 +1004,15 @@ Dev lays out the dreams domains — Create, Read, Update, Delete in `draco.dream
 ### [Chapter 166 - Fragment, Read, Delete, and the User Actor Keeps the Archive](draco-dev-chapter-166.md)
 
 The bridge confirmed as a derivation mark with switch as replace. An update fragment is one keyword-headed section, merged by replacing its slot; `read` answers with the held definition; Dev's `delete` drops the name from the domain's `types` list and dictionary in one command and hides the archive's `.drake` and `.json` by a leading dot. Dev distinguishes the User actor from the acting user and makes the User actor own persistence. The Dreams command vocabulary is recommended as the first increment; Dev defers it until the journal carries the discussion.
+
+### [Chapter 167 - The Journal Committed; the Dreams Command Vocabulary, and the Old Family Spelled in Full](draco-dev-chapter-167.md)
+
+Dev's request to journal first is answered with chapters 164–166 and Dev runs the blocks (8d2ab5d). The Dreams command vocabulary is accepted and built, and the measurement the recommendation missed shows itself: the old family's bare `Create`, `Read`, `Update` and `Delete` are ambiguous once Dreams defines the same names, eleven tests on one message. Dev asks how the two sets differ and whether both are permanent; the answer is what each carries and what each knows, the old family scaffolding. Dev accepts the five spelled in full; gate 1400 green, 67a7e15.
+
+### [Chapter 168 - The Dreams Answers; the Held Fact and Four Command Rules](draco-dev-chapter-168.md)
+
+`Answer`, `Accepted` and `Denied` join the commands, the editor's `Accepted` fact spelled in full at six sites (gate 1419, 6f3f88b). The Editor's rewiring is given an order — command rules, application, the Editor, retirement — and its first point built: `Held`, the held ontology as a Dreams fact, and `CreateTaken`, `ReadUnknown`, `UpdateUnknown`, `DeleteUnknown` over `defines`, the correction from `holds` found while building (gate 1446, 6f555e9). The application is opened with one decision for Dev: what a created placeholder meets under draco's five rules.
+
+### [Chapter 169 - A Created Type Is Complete in Its Initial Form; the Application, the Fifth Rule, and the Journal Again](draco-dev-chapter-169.md)
+
+Dev answers with Source and Target: a type named alone is complete and stays complete under consistently ordered updates, so the recommendation to drop Completeness from the bootstrap is withdrawn and a `create` writes the initial form; Dev asks that a `create` update the domain as a `delete` does, and the first name in a package is the domain. The application lands as `proposal(held)` on the commands and `Drake.update` in the parser (gate 1450, 5d1938c); the fifth command rule, `UpdateMalformed` over `Drake.refusals`, completes the Dreams side (gate 1456, 5cd0500). The journal is recommended before the Editor; Dev: “Journal first”.

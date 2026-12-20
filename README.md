@@ -871,7 +871,7 @@ establishes a type name in its initial form, `update` merges sections by replaci
 Denied with Problems, Problem rules are owned by the target ontology (draco's five until a bridge rule), `delete` hides the
 archive's files by a leading dot, and the User actor owns persistence.
 
-Journal coverage reaches chapter 166 (December 19, 2026): chapters 164–166 continue the receiving session through the first
+Journal coverage reaches chapter 169 (December 20, 2026): chapters 167–169 continue the receiving session through the five gated increments that build the Dreams side of the dreams layout — the command vocabulary (67a7e15), the answers (6f3f88b), the held fact and four command rules (6f555e9), the application of a command to the held ontology by its own `proposal`, a `create` writing the type in its initial form on Dev's Source-and-Target point (5d1938c), and the fifth rule over the parser's refusal as data (5cd0500) — nothing reading them yet, every chapter from the original record with a hashed extract and audit. Before that: journal coverage reached chapter 166 (December 19, 2026): chapters 164–166 continue the receiving session through the first
 commit on `dev` (dab1d30) and the conceptual refinement of the dreams layout on Dev's words — commands and answers in
 `draco.dreams.Dreams`, `create` a type name and `update` drake sections, Accepted or Denied with Problems, Problem rules owned
 by the target ontology with draco's five until a bridge rule, `delete` hiding the archive files by a dot, the User actor owning
@@ -951,7 +951,7 @@ figure unchanged: Create and Update as verbs over the abstract Latent shape, and
 moved into four Editor-domain rules over an Accepted fact, the actor thinned to a membrane and codec
 eligibility made transitive.
 
-<!-- draco-docs-synced-through: chapter 166 -->
+<!-- draco-docs-synced-through: chapter 169 -->
 
 Role slots now carry `Presence(RuleAspect)` and `Presence(ActorAspect)`. The containing
 record omits an Absent field and writes a Present aspect directly as its existing JSON

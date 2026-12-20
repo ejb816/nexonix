@@ -18,6 +18,9 @@ the block below.
 
 ## [Unreleased]
 
+- Journal chapters 167–169 cover the five dreams increments of December 19–20 (67a7e15, 6f3f88b, 6f555e9, 5d1938c, 5cd0500) and
+  the journal commit before them, from the session's original record with a hashed extract and retrieval audit; the documentation
+  markers advance to chapter 169 and DRACO.md records Dev's gate of 1456 green on 5cd0500. Documentation only.
 - The fifth Dreams command rule, `UpdateMalformed`: an update whose drake sections the parser refuses against the held
   definition is denied with one Problem per refused section. The parser gains `Drake.refusals(held, sections)`, its refusal as
   data, and `Command` the globals `definitionOf` and `refusals`. Nothing fires it yet; 1456 tests / 103 suites.
