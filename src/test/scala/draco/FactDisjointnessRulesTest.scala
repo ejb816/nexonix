@@ -37,7 +37,7 @@ class FactDisjointnessRulesTest extends AnyFunSuite {
         .build()
       val session = knowledge.newStatefulSession(ActivationMode.CONTINUOUS)
       try {
-        session.insert(ontology.keys.toSeq: _*)
+        session.insert(ontology.domainDictionary.domains: _*)
         session.insert(Seq(ontology): _*)
         session.fire()
         collected.toList
@@ -69,7 +69,7 @@ class FactDisjointnessRulesTest extends AnyFunSuite {
 
   test("FactDisjointness fires zero Problems over the canonical ontology, which is safe by shape") {
     val canonical = DomainBuilder.ontology(DomainBuilder.define("Draco", Seq("draco")))
-    assert(canonical.relatedFactTypes(canonical.keys.head).isEmpty)
+    assert(canonical.relatedFactTypes(canonical.domainDictionary.domains.head).isEmpty)
     val problems = problemsFrom(canonical)
     assert(problems.isEmpty, s"expected no Problems; got:\n  - ${problems.map(_.message).mkString("\n  - ")}")
   }

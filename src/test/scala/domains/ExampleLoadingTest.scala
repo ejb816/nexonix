@@ -5,7 +5,7 @@ import org.scalatest.funsuite.AnyFunSuite
 
 class ExampleLoadingTest extends AnyFunSuite {
   private def examples(ontology: DomainOntology): Seq[TypeDefinition] =
-    ontology.kvMap.keys.toSeq.filter(_.typeDefinition.typeName.namePackage.headOption.contains("domains"))
+    ontology.domainDictionary.domains.filter(_.typeDefinition.typeName.namePackage.headOption.contains("domains"))
       .flatMap(d => d.typeDefinition +: d.typeDictionary.elementTypes).sortBy(_.typeName.namePath)
   private def encoded(definitions: Seq[TypeDefinition]) = definitions.map(TypeDefinition.encoder(_))
 

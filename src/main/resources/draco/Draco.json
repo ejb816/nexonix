@@ -59,6 +59,7 @@
       "Dictionary",
       "Domain",
       "DomainAspect",
+      "DomainDictionary",
       "DomainOntology",
       "DomainTransform",
       "DomainType",

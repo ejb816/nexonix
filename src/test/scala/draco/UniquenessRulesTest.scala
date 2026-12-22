@@ -73,7 +73,7 @@ class UniquenessRulesTest extends AnyFunSuite {
         _domainAspect = DomainAspect(TypeName("Shadow", _namePackage = Seq("example")), Seq("Primal"))),
       Seq(TypeDefinition(TypeName("Primal", _namePackage = Seq("example")),
         _domainAspect = DomainAspect(TypeName("Shadow", _namePackage = Seq("example")))))))
-    assert(problemsFrom(distinct, distinct.keys.toSeq.flatMap(_.typeDictionary.elementTypes)).isEmpty,
+    assert(problemsFrom(distinct, distinct.domainDictionary.domains.flatMap(_.typeDictionary.elementTypes)).isEmpty,
       "the same atomic name in another package is another definition")
   }
 }

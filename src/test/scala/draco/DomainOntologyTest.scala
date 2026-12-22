@@ -73,8 +73,8 @@ class DomainOntologyTest extends AnyFunSuite {
     val core = draco
     val before = DomainBuilder.ontology(core)
     val after = before.including(fresh)
-    assert(before.size == 1 && !before.defines(root.typeName) && before.dependencies(fresh).isEmpty)
-    assert(after.size == 2 && after.defines(root.typeName) && after.defines(leaf.typeName))
+    assert(before.domainDictionary.domains.size == 1 && !before.defines(root.typeName) && before.dependencies(fresh).isEmpty)
+    assert(after.domainDictionary.domains.size == 2 && after.defines(root.typeName) && after.defines(leaf.typeName))
     assert(after.derivations.size == before.derivations.size + 2)
     assert(after.derivations.exists(e => e.child == leaf.typeName && e.parent == root.typeName), "an intra-domain edge")
     assert(after.derivations.exists(e => e.child == root.typeName && e.parent == primal), "an inter-domain edge")
@@ -90,11 +90,11 @@ class DomainOntologyTest extends AnyFunSuite {
       members.map(member))
     val before = DomainBuilder.ontology(draco).including(fresh("Root", "Leaf"))
     val after = before.including(fresh("Root"))
-    assert(before.size == 2 && after.size == 2, "the same identity is replaced, not added")
+    assert(before.domainDictionary.domains.size == 2 && after.domainDictionary.domains.size == 2, "the same identity is replaced, not added")
     assert(before.defines(TypeName("Leaf", pkg)) && !after.defines(TypeName("Leaf", pkg)))
     assert(after.defines(TypeName("Root", pkg)))
-    assert(after.keys.count(d => d.typeDefinition.typeName == TypeName("Fresh", pkg)) == 1)
-    assert(after.keys.count(d => after.owns(d, TypeName("Root", pkg))) == 1, "one owner after the update")
+    assert(after.domainDictionary.domains.count(d => d.typeDefinition.typeName == TypeName("Fresh", pkg)) == 1)
+    assert(after.domainDictionary.domains.count(d => after.owns(d, TypeName("Root", pkg))) == 1, "one owner after the update")
   }
 
   test("excluding removes the domain of that name and package, leaves the ontology untouched, and ignores an unknown name") {
@@ -103,11 +103,11 @@ class DomainOntologyTest extends AnyFunSuite {
     val both = DomainBuilder.ontology(draco, base)
     val baseName = base.typeDefinition.typeName
     val without = both.excluding(baseName)
-    assert(both.size == 2 && without.size == 1)
+    assert(both.domainDictionary.domains.size == 2 && without.domainDictionary.domains.size == 1)
     assert(both.defines(TypeName("Cardinal", Seq("draco", "base"))) && !without.defines(TypeName("Cardinal", Seq("draco", "base"))))
     assert(without.derivations.forall(e => e.child.namePackage != Seq("draco", "base")), "the removed domain's edges go with it")
-    assert(both.excluding(TypeName("Nowhere", Seq("nowhere"))).size == 2, "an unknown name removes nothing")
-    assert(both.excluding(TypeName(baseName.name, baseName.namePackage, Seq(io.circe.Json.fromString("T")))).size == 1,
+    assert(both.excluding(TypeName("Nowhere", Seq("nowhere"))).domainDictionary.domains.size == 2, "an unknown name removes nothing")
+    assert(both.excluding(TypeName(baseName.name, baseName.namePackage, Seq(io.circe.Json.fromString("T")))).domainDictionary.domains.size == 1,
       "name and package, parameters free — as definitions are keyed")
   }
 
@@ -123,13 +123,30 @@ class DomainOntologyTest extends AnyFunSuite {
     assert(both.holding(TypeName("Nowhere", Seq("nowhere"))).fold(true, _ => false))
   }
 
+  test("the ontology refers to its domains through a DomainDictionary keyed by identity, in the order composed (2026-12-22)") {
+    // Dev, 2026-12-22: the dictionary of domains should have stayed a type the ontology refers
+    // to when DomainDictionary was renamed on 2026-10-09; the reference is explicit now, as a
+    // domain's `typeDictionary` is, and the ontology is that dictionary plus its relationships.
+    val d = draco
+    val b = base
+    val ontology = DomainBuilder.ontology(d, b)
+    val dictionary = ontology.domainDictionary
+    assert(dictionary.domains.map(_.typeDefinition.typeName) == Seq(d, b).map(_.typeDefinition.typeName), "the domains in the order composed")
+    assert(dictionary.kvMap.keySet == Set(d, b).map(_.typeDefinition.typeName), "keyed by the domain's identity, as TypeDictionary keys its members")
+    assert(dictionary.get(b.typeDefinition.typeName).exists(_.typeDictionary.contains(TypeName("Cardinal", Seq("draco", "base")))))
+    assert(dictionary.get(TypeName("Nowhere", Seq("nowhere"))).isEmpty)
+    assert(DomainDictionary().domains.isEmpty && DomainOntology().domainDictionary.domains.isEmpty, "an empty ontology holds an empty dictionary")
+    assert(ontology.including(b).domainDictionary.domains.size == 2 && ontology.excluding(d.typeDefinition.typeName).domainDictionary.domains.map(_.typeDefinition.typeName) == Seq(b.typeDefinition.typeName))
+    assert(TypeDefinition.isStub(DomainDictionary.typeDefinition) == false && DomainDictionary.typeDefinition.typeName.namePath == "draco.DomainDictionary")
+  }
+
   test("owns and defines agree: a name is defined iff some composed domain owns it") {
     val ontology = DomainBuilder.ontology(draco, base)
     val names = Seq(primal, TypeName("Cardinal", Seq("draco", "base")), TypeName("Draco", Seq("draco")),
       TypeName("Base", Seq("draco", "base")), TypeName("Nonexistent", Seq("draco")))
     names.foreach { n =>
-      assert(ontology.defines(n) == ontology.keys.exists(d => ontology.owns(d, n)), n.namePath)
+      assert(ontology.defines(n) == ontology.domainDictionary.domains.exists(d => ontology.owns(d, n)), n.namePath)
     }
-    assert(ontology.keys.count(d => ontology.owns(d, primal)) == 1, "Primal is owned by exactly one domain")
+    assert(ontology.domainDictionary.domains.count(d => ontology.owns(d, primal)) == 1, "Primal is owned by exactly one domain")
   }
 }

@@ -19,7 +19,7 @@ class ProposalTest extends AnyFunSuite {
   private val celsius  = TypeName("Celsius", Seq("acme", "weather"))
   private val kelvin   = TypeName("Kelvin", Seq("acme", "weather"))
   private def domainOf(ontology: DomainOntology, name: TypeName): DomainType =
-    ontology.keys.find(_.typeDefinition.typeName.namePath == name.namePath).getOrElse(fail(s"no domain ${name.namePath}"))
+    ontology.domainDictionary.domains.find(_.typeDefinition.typeName.namePath == name.namePath).getOrElse(fail(s"no domain ${name.namePath}"))
   private def memberOf(ontology: DomainOntology, name: TypeName): TypeDefinition =
     domainOf(ontology, TypeName(name.namePackage.last.capitalize, name.namePackage)).typeDictionary.elementTypes
       .find(_.typeName.name == name.name).getOrElse(fail(s"no member ${name.namePath}"))
@@ -52,7 +52,7 @@ class ProposalTest extends AnyFunSuite {
     assert(domain.typeDefinition.domainAspect.elementTypeNames.isEmpty && domain.typeDictionary.size == 0)
     assert(!TypeDefinition.isStub(domain.typeDefinition), "the initial form is complete, as draco.Source is")
     assert(Drake.emit(domain.typeDefinition) == "type Weather\ndomain acme weather Weather\n")
-    assert(held.keys.size == 2 && withDomain.keys.size == 3, "the held ontology is untouched; the proposal has one more domain")
+    assert(held.domainDictionary.domains.size == 2 && withDomain.domainDictionary.domains.size == 3, "the held ontology is untouched; the proposal has one more domain")
 
     val withMember = Create(celsius).proposal(withDomain)
     assert(domainOf(withMember, weather).typeDefinition.domainAspect.elementTypeNames == Seq("Celsius"), "the domain's types list gains the name")
@@ -87,10 +87,10 @@ class ProposalTest extends AnyFunSuite {
     assert(domainOf(without, weather).typeDictionary.elementTypes.map(_.typeName.name) == Seq("Kelvin"))
     assert(ProblemsOf.problems(without).isEmpty)
     val gone = Delete(weather).proposal(base)
-    assert(gone.keys.size == 2 && !gone.holds(weather) && gone.keys.map(_.typeDefinition.typeName).toSet == held.keys.map(_.typeDefinition.typeName).toSet)
+    assert(gone.domainDictionary.domains.size == 2 && !gone.holds(weather) && gone.domainDictionary.domains.map(_.typeDefinition.typeName).toSet == held.domainDictionary.domains.map(_.typeDefinition.typeName).toSet)
     assert(Delete(TypeName("Nowhere", Seq("no", "such"))).proposal(base) == base)
     assert(Read(celsius).proposal(base) eq base, "a read changes nothing")
     val proposals: Seq[Command] = Seq(Create(kelvin), Read(kelvin), Update(kelvin, Seq.empty), Delete(kelvin))
-    assert(proposals.map(_.proposal(base).keys.size) == Seq(3, 3, 3, 3), "every command proposes through the one head")
+    assert(proposals.map(_.proposal(base).domainDictionary.domains.size) == Seq(3, 3, 3, 3), "every command proposes through the one head")
   }
 }

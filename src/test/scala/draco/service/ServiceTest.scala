@@ -48,10 +48,10 @@ class ServiceTest extends AnyFunSuite {
     assert(DomainBuilder.validate(service).isEmpty)
     assert(service.typeDefinition.domainAspect.typeName == service.typeDefinition.typeName)
     val ontology = DomainBuilder.ontology(service, base)
-    assert(ontology.size == 2)
-    assert(ontology.get(service).exists(_.size == 2))
-    assert(ontology.get(base).exists(_.nonEmpty))
-    assert(ontology.keys.exists(_.typeDefinition.typeName == Service.typeDefinition.typeName))
+    assert(ontology.domainDictionary.domains.size == 2)
+    assert(ontology.domainDictionary.get(service.typeDefinition.typeName).exists(_.typeDictionary.size == 2))
+    assert(ontology.domainDictionary.get(base.typeDefinition.typeName).exists(_.typeDictionary.nonEmpty))
+    assert(ontology.domainDictionary.domains.exists(_.typeDefinition.typeName == Service.typeDefinition.typeName))
     assert(ontology.defines(ServiceConfiguration.typeDefinition.typeName))
   }
 

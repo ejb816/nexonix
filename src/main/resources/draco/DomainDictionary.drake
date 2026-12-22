@@ -1,0 +1,10 @@
+type DomainDictionary from Dictionary(TypeName, DomainType)
+  elements
+    fix domains [DomainType]
+  factory
+    parameters
+      par domains [DomainType] []
+    body
+      fix domains [DomainType] _domains
+      fix kvMap {TypeName, DomainType} _domains.map(\domain -> (domain.typeDefinition.typeName, domain)).toMap
+domain draco Draco

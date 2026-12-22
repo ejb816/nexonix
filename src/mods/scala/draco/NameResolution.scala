@@ -8,7 +8,7 @@ import io.circe.{Json, JsonObject}
   */
 final class NameResolution(val ontology: DomainOntology, val bindings: Map[String, TypeName], lenient: Boolean = false) {
   private def identity(n: TypeName): String = (n.namePackage :+ n.name).mkString(".")
-  private val names = ontology.kvMap.keys.toSeq.flatMap(d =>
+  private val names = ontology.domainDictionary.domains.flatMap(d =>
     d.typeDefinition.typeName +: d.typeDictionary.elementTypes.map(_.typeName))
     .filter(_.name.nonEmpty).groupBy(identity).values.map(_.head).toSeq.sortBy(identity)
   require(bindings.keys.forall(_.matches("[A-Za-z_][A-Za-z0-9_.]*")), "Invalid binding name")

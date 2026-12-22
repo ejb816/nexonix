@@ -1,5 +1,6 @@
-type DomainOntology from Dictionary(DomainType, TypeDictionary)
+type DomainOntology
   elements
+    fix domainDictionary DomainDictionary
     fix derivations [Derivation]
     dyn owns Boolean [
       parameters
@@ -12,37 +13,37 @@ type DomainOntology from Dictionary(DomainType, TypeDictionary)
       parameters
         par typeName TypeName
       body
-        fix value Boolean kvMap.keys.exists(\domain -> owns(domain, typeName))
+        fix value Boolean domainDictionary.domains.exists(\domain -> owns(domain, typeName))
     ]
     dyn dependencies [DomainType] [
       parameters
         par domain DomainType
       body
-        fix value [DomainType] kvMap.keys.filter(\other -> other.typeDefinition.typeName != domain.typeDefinition.typeName && derivations.exists(\edge -> owns(domain, edge.child) && owns(other, edge.parent))).toSeq
+        fix value [DomainType] domainDictionary.domains.filter(\other -> other.typeDefinition.typeName != domain.typeDefinition.typeName && derivations.exists(\edge -> owns(domain, edge.child) && owns(other, edge.parent)))
     ]
     dyn including DomainOntology [
       parameters
         par domain DomainType
       body
-        fix value DomainOntology DomainOntology(kvMap.keys.filter(\other -> other.typeDefinition.typeName.namePath != domain.typeDefinition.typeName.namePath).toSeq ++ [domain])
+        fix value DomainOntology DomainOntology(domainDictionary.domains.filter(\other -> other.typeDefinition.typeName.namePath != domain.typeDefinition.typeName.namePath) ++ [domain])
     ]
     dyn excluding DomainOntology [
       parameters
         par typeName TypeName
       body
-        fix value DomainOntology DomainOntology(kvMap.keys.filter(\other -> other.typeDefinition.typeName.namePath != typeName.namePath).toSeq)
+        fix value DomainOntology DomainOntology(domainDictionary.domains.filter(\other -> other.typeDefinition.typeName.namePath != typeName.namePath))
     ]
     dyn holds Boolean [
       parameters
         par typeName TypeName
       body
-        fix value Boolean kvMap.keys.exists(\domain -> domain.typeDefinition.typeName.namePath == typeName.namePath)
+        fix value Boolean domainDictionary.domains.exists(\domain -> domain.typeDefinition.typeName.namePath == typeName.namePath)
     ]
     dyn holding Presence(DomainType) [
       parameters
         par typeName TypeName
       body
-        fix value Presence(DomainType) presence(kvMap.keys.find(\domain -> domain.typeDefinition.typeName.namePath == typeName.namePath))
+        fix value Presence(DomainType) presence(domainDictionary.domains.find(\domain -> domain.typeDefinition.typeName.namePath == typeName.namePath))
     ]
     dyn ancestors [TypeName] [
       parameters
@@ -62,7 +63,7 @@ type DomainOntology from Dictionary(DomainType, TypeDictionary)
     parameters
       par domains [DomainType] []
     body
-      fix kvMap {DomainType, TypeDictionary} _domains.map(\domain -> (domain, domain.typeDictionary)).toMap
+      fix domainDictionary DomainDictionary DomainDictionary(_domains)
       fix derivations [Derivation] _domains.flatMap(\domain -> domain.typeDictionary.elementTypes.prepended(domain.typeDefinition).flatMap(\td -> DracoAspect.parents(td.dracoAspect).map(\parent -> Derivation(td.typeName, parent))))
 uses [
   draco drake Presence

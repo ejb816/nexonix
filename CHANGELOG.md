@@ -18,6 +18,10 @@ the block below.
 
 ## [Unreleased]
 
+- `draco.DomainDictionary` is a type again: `Dictionary(TypeName, DomainType)`, the domains of an ontology keyed by identity with
+  `domains` in the order composed. `DomainOntology` no longer derives the map; it holds `domainDictionary` beside `derivations`,
+  as a `DomainType` holds its `typeDictionary`, with every operation's meaning unchanged. Every reader that reached into the
+  ontology as a map (four definitions, two engine files, twelve test suites) reads the dictionary. 1462 tests / 103 suites.
 - Journal chapters 167–169 cover the five dreams increments of December 19–20 (67a7e15, 6f3f88b, 6f555e9, 5d1938c, 5cd0500) and
   the journal commit before them, from the session's original record with a hashed extract and retrieval audit; the documentation
   markers advance to chapter 169 and DRACO.md records Dev's gate of 1456 green on 5cd0500. Documentation only.

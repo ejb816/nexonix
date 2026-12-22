@@ -15,19 +15,12 @@
     }
   ],
   "dracoAspect": {
-    "derivation": [
-      {
-        "name": "Dictionary",
-        "namePackage": [
-          "draco"
-        ],
-        "typeParameters": [
-          "DomainType",
-          "TypeDictionary"
-        ]
-      }
-    ],
     "elements": [
+      {
+        "kind": "Fixed",
+        "name": "domainDictionary",
+        "valueType": "DomainDictionary"
+      },
       {
         "kind": "Fixed",
         "name": "derivations",
@@ -105,7 +98,7 @@
             "valueType": "Boolean",
             "value": {
               "()": [
-                "kvMap.keys.exists",
+                "domainDictionary.domains.exists",
                 {
                   "\\": [
                     "domain",
@@ -148,43 +141,39 @@
               ]
             },
             "value": {
-              ".": [
+              "()": [
+                "domainDictionary.domains.filter",
                 {
-                  "()": [
-                    "kvMap.keys.filter",
+                  "\\": [
+                    "other",
                     {
-                      "\\": [
-                        "other",
+                      "&&": [
                         {
-                          "&&": [
+                          "!=": [
+                            "other.typeDefinition.typeName",
+                            "domain.typeDefinition.typeName"
+                          ]
+                        },
+                        {
+                          "()": [
+                            "derivations.exists",
                             {
-                              "!=": [
-                                "other.typeDefinition.typeName",
-                                "domain.typeDefinition.typeName"
-                              ]
-                            },
-                            {
-                              "()": [
-                                "derivations.exists",
+                              "\\": [
+                                "edge",
                                 {
-                                  "\\": [
-                                    "edge",
+                                  "&&": [
                                     {
-                                      "&&": [
-                                        {
-                                          "()": [
-                                            "owns",
-                                            "domain",
-                                            "edge.child"
-                                          ]
-                                        },
-                                        {
-                                          "()": [
-                                            "owns",
-                                            "other",
-                                            "edge.parent"
-                                          ]
-                                        }
+                                      "()": [
+                                        "owns",
+                                        "domain",
+                                        "edge.child"
+                                      ]
+                                    },
+                                    {
+                                      "()": [
+                                        "owns",
+                                        "other",
+                                        "edge.parent"
                                       ]
                                     }
                                   ]
@@ -196,8 +185,7 @@
                       ]
                     }
                   ]
-                },
-                "toSeq"
+                }
               ]
             }
           }
@@ -225,24 +213,19 @@
                 {
                   "++": [
                     {
-                      ".": [
+                      "()": [
+                        "domainDictionary.domains.filter",
                         {
-                          "()": [
-                            "kvMap.keys.filter",
+                          "\\": [
+                            "other",
                             {
-                              "\\": [
-                                "other",
-                                {
-                                  "!=": [
-                                    "other.typeDefinition.typeName.namePath",
-                                    "domain.typeDefinition.typeName.namePath"
-                                  ]
-                                }
+                              "!=": [
+                                "other.typeDefinition.typeName.namePath",
+                                "domain.typeDefinition.typeName.namePath"
                               ]
                             }
                           ]
-                        },
-                        "toSeq"
+                        }
                       ]
                     },
                     {
@@ -277,24 +260,19 @@
               "()": [
                 "DomainOntology",
                 {
-                  ".": [
+                  "()": [
+                    "domainDictionary.domains.filter",
                     {
-                      "()": [
-                        "kvMap.keys.filter",
+                      "\\": [
+                        "other",
                         {
-                          "\\": [
-                            "other",
-                            {
-                              "!=": [
-                                "other.typeDefinition.typeName.namePath",
-                                "typeName.namePath"
-                              ]
-                            }
+                          "!=": [
+                            "other.typeDefinition.typeName.namePath",
+                            "typeName.namePath"
                           ]
                         }
                       ]
-                    },
-                    "toSeq"
+                    }
                   ]
                 }
               ]
@@ -320,7 +298,7 @@
             "valueType": "Boolean",
             "value": {
               "()": [
-                "kvMap.keys.exists",
+                "domainDictionary.domains.exists",
                 {
                   "\\": [
                     "domain",
@@ -368,7 +346,7 @@
                 "presence",
                 {
                   "()": [
-                    "kvMap.keys.find",
+                    "domainDictionary.domains.find",
                     {
                       "\\": [
                         "domain",
@@ -630,32 +608,12 @@
       "body": [
         {
           "kind": "Fixed",
-          "name": "kvMap",
-          "valueType": {
-            "{}": [
-              "DomainType",
-              "TypeDictionary"
-            ]
-          },
+          "name": "domainDictionary",
+          "valueType": "DomainDictionary",
           "value": {
-            ".": [
-              {
-                "()": [
-                  "_domains.map",
-                  {
-                    "\\": [
-                      "domain",
-                      {
-                        "(,)": [
-                          "domain",
-                          "domain.typeDictionary"
-                        ]
-                      }
-                    ]
-                  }
-                ]
-              },
-              "toMap"
+            "()": [
+              "DomainDictionary",
+              "_domains"
             ]
           }
         },

@@ -56,8 +56,8 @@ object Editor extends App with DracoType {
       val provisional: draco.DomainOntology = msg.proposal(accepted)
       val subject: draco.TypeDefinition = msg.subject(accepted)
       val contents: Seq[draco.TypeDefinition] = msg.contents(accepted)
-      val changing: Boolean = provisional != accepted
-      lazy val definitions: Seq[draco.TypeDefinition] = provisional.keys.toSeq.flatMap(domain => domain.typeDictionary.elementTypes.prepended(domain.typeDefinition))
+      val changing: Boolean = provisional.domainDictionary.domains != accepted.domainDictionary.domains
+      lazy val definitions: Seq[draco.TypeDefinition] = provisional.domainDictionary.domains.flatMap(domain => domain.typeDictionary.elementTypes.prepended(domain.typeDefinition))
       lazy val problems: mutable.Buffer[draco.Problem] = scala.collection.mutable.ArrayBuffer()
       lazy val responses: mutable.Buffer[Seq[draco.Problem] => Response] = scala.collection.mutable.ArrayBuffer()
       lazy val session: StatefulSession = rules.newStatefulSession(org.evrete.api.ActivationMode.CONTINUOUS)
@@ -66,7 +66,7 @@ object Editor extends App with DracoType {
       session.set("responses", responses)
       session.insert(Seq(msg): _*)
       session.insert(Seq(draco.dreams.editor.Accepted(accepted)): _*)
-      session.insert(provisional.keys.toSeq: _*)
+      session.insert(provisional.domainDictionary.domains: _*)
       session.insert(definitions.toSeq: _*)
       session.insert(Seq(provisional): _*)
       session.fire()

@@ -16,7 +16,7 @@ object Command extends App with DracoType {
   def owner(_held: => draco.DomainOntology, _name: => draco.TypeName): Presence[draco.DomainType] = {
     lazy val held: draco.DomainOntology = _held
     lazy val name: draco.TypeName = _name
-    (held.keys.find(d => d.typeDefinition.typeName.namePackage == name.namePackage) match { case Some(v) => draco.drake.Present(v); case None => draco.drake.Absent() })
+    (held.domainDictionary.domains.find(d => d.typeDefinition.typeName.namePackage == name.namePackage) match { case Some(v) => draco.drake.Present(v); case None => draco.drake.Absent() })
   }
   def initial(_name: => draco.TypeName, _domain: => draco.TypeName): draco.TypeDefinition = {
     lazy val name: draco.TypeName = _name
@@ -36,7 +36,7 @@ object Command extends App with DracoType {
   def definitionOf(_held: => draco.DomainOntology, _name: => draco.TypeName): Presence[draco.TypeDefinition] = {
     lazy val held: draco.DomainOntology = _held
     lazy val name: draco.TypeName = _name
-    (held.keys.find(d => d.typeDefinition.typeName.namePath == name.namePath).map(d => d.typeDefinition).orElse(held.keys.find(d => d.typeDefinition.typeName.namePackage == name.namePackage).flatMap(d => d.typeDictionary.elementTypes.find(td => td.typeName.name == name.name))) match { case Some(v) => draco.drake.Present(v); case None => draco.drake.Absent() })
+    (held.domainDictionary.domains.find(d => d.typeDefinition.typeName.namePath == name.namePath).map(d => d.typeDefinition).orElse(held.domainDictionary.domains.find(d => d.typeDefinition.typeName.namePackage == name.namePackage).flatMap(d => d.typeDictionary.elementTypes.find(td => td.typeName.name == name.name))) match { case Some(v) => draco.drake.Present(v); case None => draco.drake.Absent() })
   }
   def refusals(_held: => draco.DomainOntology, _name: => draco.TypeName, _sections: => Seq[String]): Seq[String] = {
     lazy val held: draco.DomainOntology = _held

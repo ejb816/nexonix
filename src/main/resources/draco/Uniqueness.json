@@ -35,7 +35,7 @@
             ">": [
               {
                 "()": [
-                  "o.keys.count",
+                  "o.domainDictionary.domains.count",
                   {
                     "\\": [
                       "domain",

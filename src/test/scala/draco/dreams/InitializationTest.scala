@@ -111,7 +111,7 @@ class InitializationTest extends AnyFunSuite {
 
   test("the endogenous run: from an empty ontology, every canonical domain is accepted and the client holds draco's innate ontology") {
     val client = Initialization(supplied)
-    assert(client.initial.isEmpty && client.ontology.isEmpty && client.responses.isEmpty && !client.complete)
+    assert(client.initial.domainDictionary.domains.isEmpty && client.ontology.domainDictionary.domains.isEmpty && client.responses.isEmpty && !client.complete)
     val system = ActorSystem(client.editorType.asInstanceOf[Actor[draco.dreams.user.Request]], "initialization")
     try {
       client.run(system ! _)
@@ -124,13 +124,13 @@ class InitializationTest extends AnyFunSuite {
     assert(client.complete, s"${client.responses.size} of ${client.domains.size} responses arrived")
     assert(client.accepted, s"refused: ${client.responses.filterNot(_.accepted).flatMap(_.problems.map(p => s"${p.subject.namePath}: ${p.message}"))}")
     val ontology = client.ontology
-    assert(ontology.size == canonical.size)
+    assert(ontology.domainDictionary.domains.size == canonical.size)
     assert(client.domains.forall(l => ontology.defines(l.definition.typeName)))
     assert(ontology.defines(Initialization.typeDefinition.typeName), "the ontology the client built defines the client: the endogenous user")
-    val base = ontology.keys.find(_.typeDefinition.typeName.name == "Base").get
+    val base = ontology.domainDictionary.domains.find(_.typeDefinition.typeName.name == "Base").get
     assert(ontology.dependencies(base).map(_.typeDefinition.typeName.name).toSet == Set("Draco"))
     assert(ontology.derivations.nonEmpty)
-    assert(client.initial.isEmpty, "the empty starting ontology is untouched; the state moved through the consumer")
+    assert(client.initial.domainDictionary.domains.isEmpty, "the empty starting ontology is untouched; the state moved through the consumer")
   }
 
   test("Initialization round-trips its supplied domains through JSON; its state is not carried") {
@@ -139,6 +139,6 @@ class InitializationTest extends AnyFunSuite {
     assert(json.hcursor.downField("ontology").failed && json.hcursor.downField("responses").failed)
     val decoded = json.as[Initialization].fold(error => fail(error.toString), identity)
     assert(decoded.domains.map(name) == Seq("Editor", "User"))
-    assert(decoded.ontology.isEmpty && decoded.responses.isEmpty)
+    assert(decoded.ontology.domainDictionary.domains.isEmpty && decoded.responses.isEmpty)
   }
 }

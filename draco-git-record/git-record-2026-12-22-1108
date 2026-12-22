@@ -1,0 +1,59 @@
+DomainDictionary is a type again: the ontology's explicit dictionary of domains, keyed by identity; DomainOntology holds it beside its derivations
+
+OWNING ISSUE: none fits; the point was raised by Dev in conversation on 2026-12-22 while discussing the dreams Editor (GitHub #12
+is the thread it serves); nothing on the tracker was touched. Not GitHub #11 work (#11 is open and PAUSED since 2026-12-01).
+
+WHY. Dev, typed, 2026-12-22: "At the point where we replaced DomainDictionary with DomainOntology we should have ensured that
+DomainDictionary remained as a type definition referenced by the DomainOntology type. We should discuss the explicit nature of
+that reference and fix that first." On 2026-10-09 (462cde6) `DomainDictionary from Dictionary(DomainType, TypeDictionary)` was not
+renamed so much as absorbed: `DomainOntology` kept the derivation and the `domains` factory and grew `derivations`, `owns`,
+`defines`, `dependencies`, `including`, `excluding`, `holds`, `holding`, `ancestors` and `relatedFactTypes` on top, so the
+ontology WAS the map by derivation and every reader reached past it into the map's vocabulary (`kvMap.keys` in its own body,
+`.keys` in ProblemsOf, Uniqueness, the Editor and the application globals, thirteen Scala files in mods and the tests). The
+parallel the tree already had: a `DomainType` holds its `TypeDictionary` as `typeDictionary`; the ontology should stand to its
+domains as a domain stands to its members. Dev accepted "Accepted, build it" on 2026-12-22.
+
+WHAT IS BUILT. `draco.DomainDictionary from Dictionary(TypeName, DomainType)`: the domains of an ontology keyed by identity (name and
+package, as `TypeDictionary` keys members and as every rule compares them; the key moves from October's `DomainType` to `TypeName`
+on purpose), `fix domains [DomainType]` the ordered list beside the map, factory `par domains [DomainType] []`; listed by Draco.
+`draco.DomainOntology` no longer derives `Dictionary`: `fix domainDictionary DomainDictionary` (the explicit reference, named as
+`DomainType.typeDictionary` is) beside `fix derivations [Derivation]`; every dyn re-expressed over `domainDictionary.domains` with
+its meaning unchanged (`holds`, `holding`, `owns`, `defines`, `including`, `excluding`, `dependencies` keep their signatures and
+their namePath comparisons, parameters free); the factory `par domains [DomainType] []` kept, building the dictionary. THE READERS
+MOVE: in definitions, ProblemsOf (two sites), Uniqueness (one), the Editor (three: `definitions`, the insert of the domains, and
+`changing`, which compared two ontologies as maps and now compares their `domainDictionary.domains`) and `Command` (two globals);
+in the engine, `NameResolution` (the name table) and `BridgeRules` (the routing's domains); in the tests, twelve suites at 54 sites,
+patched at the compiler's own error positions (ExampleLoadingTest, DomainBuilderTest, DomainLoadingTest, DomainOntologyTest,
+FactDisjointnessRulesTest, ProblemsOfTest, UniquenessRulesTest, DreamsTest, InitializationTest, ProposalTest, EditorTest,
+ServiceTest): `.keys` and `.kvMap.keys` become `.domainDictionary.domains`, `.size` and `.isEmpty` read the domains, and
+`ontology.get(domain).exists(_.size == n)` becomes `ontology.domainDictionary.get(domain.typeDefinition.typeName).exists(_.typeDictionary.size == n)`.
+DomainOntologyTest +1: the dictionary's domains in the order composed, keyed by identity, a lookup by TypeName, the empty
+dictionary, `including` and `excluding` through it, and the new trio no stub. JSON is `DrakeCLI parse` of each of the seven
+changed surfaces; Scala is `GeneratorCLI generate` in the §6 order (DomainDictionary compiled before DomainOntology, both before
+their readers); `DrakeCLI check` reads drift 0 over main and mods; the whole main, mods and test trees compile against the overlay.
+
+THE TWO-RUN SHAPE (§4). The compiled engine itself read the ontology as a map: `NameResolution` is reached by every generation of a
+recorded definition (`NameResolution.recorded`), so the first regeneration of the readers failed with the host's missing-method
+error and wrote three Scala files empty. They were restored from git, the two engine readers fixed and recompiled into the
+overlay with DracoGenerator and DomainBuilder, and the readers regenerated. Dev's gate recompiles the engine.
+
+EVIDENCE. The first direct run was a harness error of mine (the jars ahead of the class directory on the classpath, so the corpus
+suites could not find the project root: 3 suites aborted, 30 failed, none of them the tree's); the second run, with the class
+directory first and the added test compiled in: 1462 tests / 104 suites including discovery, zero failed, canceled, ignored,
+pending or aborted, green. HEADLINES: parse scope 139 + 87, surface losses 0 across 226 types, 139 aspect sections (domain and draco),
+GenDrake 137 of 137, Definition 226 surfaces from 618 sections, Element 1367 (1664 lines), Expression 825 values (621 trees, 204
+leaves), Slot 1342 (108 arrows), TypeForm 2570 (587 trees, 1983 leaves), type leaves 1983, Uses 118 records, 29 rule and 15 actor
+sections, 4 codec sections, 36 formals, host text 21 of 3945 in the 11 named seams, example gate 48 / 0, scenario 23 clean,
+GenDrake runs green, the PON pair 42 and 7 as suspended, the rete finding categorical. The tree afterwards holds the intended
+changes only. Dev's gate pending: the full `sbt test`.
+
+NOT CHANGED. No rule's meaning; no dreams semantics; `TypeDictionary`, `Dictionary`, `DomainType`; the Dreams-package types (still
+scaffolding to retire under the vocabulary Dev restored on 2026-12-20); nothing on the tracker. One corpus type added, main.
+
+NEXT, none accepted: the direction Dev opened on 2026-12-22 — a `Latent` as an idempotent declaration of state that the Editor
+interprets against the held ontology (create, read, update, and a member's deletion by omission from its domain's skeleton; a
+domain's removal the open corner) — in place of explicit CRUD request types in User; then the old-vocabulary reversion
+(`Request`, `Latent`, `Response`, `Actual`, the Editor's rules, the Generate path untouched) built on it, and the Dreams-package
+scaffolding retired. The journal is current through chapter 169; uncovered is what follows Dev's "Journal first".
+
+Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>

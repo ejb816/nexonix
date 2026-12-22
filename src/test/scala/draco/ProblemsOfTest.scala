@@ -48,7 +48,7 @@ class ProblemsOfTest extends AnyFunSuite {
 
   test("DRACO's own eighteen domains, loaded in two stages, are judged without a Problem, and twice alike") {
     val canonical = DomainBuilder.load(DomainBuilder.canonical, HostBindings.vocabulary)
-    assert(canonical.keys.size == 18)
+    assert(canonical.domainDictionary.domains.size == 18)
     val first = messages(canonical)
     assert(first.isEmpty, s"expected no Problems; got:\n  - ${first.mkString("\n  - ")}")
     assert(messages(canonical).isEmpty, "a second judgment builds its own knowledge and session")
@@ -83,8 +83,8 @@ class ProblemsOfTest extends AnyFunSuite {
     val elsewhere = name("Elsewhere")
     val wrong = Domain[Any](TypeDefinition(judged, _domainAspect = DomainAspect(elsewhere, Seq.empty[String])), Seq.empty[TypeDefinition])
     val ontology = DomainOntology(Seq(wrong))
-    val before = ontology.keys.map(_.typeDefinition.typeName.namePath).toSeq
+    val before = ontology.domainDictionary.domains.map(_.typeDefinition.typeName.namePath).toSeq
     assert(messages(ontology) == Seq("domain Judged does not self-declare: domainAspect.typeName is Elsewhere"))
-    assert(ontology.keys.map(_.typeDefinition.typeName.namePath).toSeq == before)
+    assert(ontology.domainDictionary.domains.map(_.typeDefinition.typeName.namePath).toSeq == before)
   }
 }

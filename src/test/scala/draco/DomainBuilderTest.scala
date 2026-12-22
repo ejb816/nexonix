@@ -83,10 +83,10 @@ class DomainBuilderTest extends AnyFunSuite {
     val built = domains.map { case (n, p) => DomainBuilder.define(n, p) }
     val registry = DomainBuilder.ontology(built: _*)
 
-    assert(registry.size == domains.size, "registry should hold every built domain")
+    assert(registry.domainDictionary.domains.size == domains.size, "registry should hold every built domain")
 
     built.foreach { d =>
-      assert(registry.get(d).exists(_.elementTypes.nonEmpty),
+      assert(registry.domainDictionary.get(d.typeDefinition.typeName).exists(_.typeDictionary.elementTypes.nonEmpty),
         s"${d.typeDefinition.typeName.name} should map to a populated dictionary")
     }
     // `defines` resolves a name against every domain and every member, by name

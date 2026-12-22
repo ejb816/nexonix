@@ -73,7 +73,11 @@ real defects in one August session were caught only by reading a headline that m
 new corpus data quietly adding to a known tail. See GitHub #62 for the enforced non-PON gates and the suspended remainder. A green
 suite does not mean nothing regressed.
 
-**The baselines, originating at `87a2bb9` (2026-08-31).** The current baseline is **1456 tests / 103 suites**, the direct run of 2026-12-19 for the fifth command rule (record
+**The baselines, originating at `87a2bb9` (2026-08-31).** The current baseline is **1462 tests / 103 suites**, the direct run of 2026-12-22 for `DomainDictionary` restored as the
+ontology's explicit dictionary of domains (record `git-record-2026-12-22-1108`; Dev's gate pending): `draco.DomainDictionary from Dictionary(TypeName, DomainType)`, `DomainOntology` a plain type holding
+`domainDictionary` beside `derivations`, every reader moved; six tests added (DomainOntologyTest's one and the five per-type gates of the one new main corpus type); parse scope 139 + 87, surface losses 0
+across 226 types, 139 aspect sections, GenDrake 137 of 137, Definition 226 from 618 sections, Element 1367, Expression 825, Slot 1342, TypeForm 2570, type leaves 1983, Uses 118, every other headline
+unchanged; its direct run 1462 / 104 including discovery, green on its second run (the first was a harness error, the jars ahead of the class directory). Before it: **1456 tests / 103 suites**, verified by Dev on 2026-12-20 for the fifth command rule (record
 `git-record-2026-12-19-2212`, committed as 5cd0500, pushed; Dev's gate 1456 green, every headline identical to the direct run): `draco.dreams.UpdateMalformed`, denying an update whose sections the parser refuses, over `Drake.refusals(held, sections)`, the parser's refusal
 as data, and `definitionOf` and `refusals` on `Command`; six tests added (one in CommandRulesTest and the trio's two, the DrakeGenTest and DrakeParseTest gates of the one new mods
 definition); no new suite; parse scope 138 + 87, surface losses 0 across 225 types, 29 rule sections, Uses 118, Element 1362 (1659 lines), Expression 822, Slot 1336, TypeForm 2561, type
@@ -1431,8 +1435,7 @@ data inheritance tree — actor-ness is aspect presence, and the message type li
 `actorAspect.messageType`), `TypeInstance`, `DomainInstance`, `RuleInstance`, `ActorInstance`, `typeInstance`,
 `Extensible`, `DomainDefinition`/`RuleDefinition`/`ActorDefinition`, `TypeDefinition.load`,
 `loadRuleType`/`loadActorType`, the `.rule`/`.actor` filename suffixes, YAML and the
-`from-yaml`/`to-yaml` CLI subcommands, `DomainDictionary` (renamed `DomainOntology` on 2026-10-09; the word dictionary now names only a
-domain's `TypeDictionary`), the `draco.language` domain, the reference-frame
+`from-yaml`/`to-yaml` CLI subcommands, the 2026-10-09 absorption of `DomainDictionary` into `DomainOntology` (since 2026-12-22 `DomainDictionary` is again a type, the ontology's explicit dictionary of domains keyed by identity, and the ontology no longer derives `Dictionary`; the word dictionary names a domain's `TypeDictionary` and the ontology's `DomainDictionary`), the `draco.language` domain, the reference-frame
 `*centric` domains, `Alpha`/`Bravo`/`Charlie`/`Delta`, `PrimeOrdinal`, named
 `Cartesian`/`Polar`/`Spherical` coordinates.
 
@@ -1540,7 +1543,8 @@ claims against the code rather than treating a historical audit as permanent val
   After it: the Dreams command rules — `Held`, the held ontology as a Dreams fact, and `CreateTaken`, `ReadUnknown`, `UpdateUnknown`, `DeleteUnknown`, nothing firing them (record `git-record-2026-12-19-2018`; direct run 1446 green; Dev's gate 1446 green on 2026-12-19, every headline identical; committed by Dev as 6f555e9, pushed).
   After it: a command applied to the held ontology — `proposal(held)` on the five Dreams commands, the application globals on `Command`, the parser's `Drake.update(held, sections)` (record `git-record-2026-12-19-2134`; direct run 1450 green; Dev's gate 1450 green on 2026-12-19, every headline identical; committed by Dev as 5d1938c, pushed).
   After it: the fifth command rule, `UpdateMalformed`, over `Drake.refusals(held, sections)`, the parser's refusal as data (record `git-record-2026-12-19-2212`; direct run 1456 green; Dev's gate 1456 green on 2026-12-20, every headline identical; committed by Dev as 5cd0500, pushed).
-  After it, documentation only: journal chapters 167–169, the five dreams increments from the session's original record, and the fold of 5cd0500's gate (record `git-record-2026-12-20-0740`; commit pending).
+  After it, documentation only: journal chapters 167–169, the five dreams increments from the session's original record, and the fold of 5cd0500's gate (record `git-record-2026-12-20-0740`; committed by Dev as 6b9a630 on 2026-12-20, pushed).
+  After it: `DomainDictionary` restored as the ontology's explicit dictionary of domains, `DomainOntology` holding it beside `derivations` (record `git-record-2026-12-22-1108`; direct run 1462 green; commit pending, Dev's gate pending).
   Before it, 2026-11-10 after the single type-form renderer (record `git-record-2026-11-10-1714`, committed by Dev as e8dbd11 after his gate of 1200 green, pushed): the emitter's string-era type
   respelling removed, sentient Path authored `Primal([Waypoint])`, `TypeLeafTest` asserting every type leaf is a name, #11 open.
   Before it, the same day, after the definition-backed assembly of the drake surface (record `git-record-2026-11-10-1527`):
@@ -3949,3 +3953,62 @@ Uncovered is what follows that answer. NEXT, none accepted: the Editor rewired t
 `Answer`s through a consumer, the five command rules registered over `Held`, each command's `proposal` judged by the target's Problem
 rules as caller-supplied pairs with draco's five until a bridge — and the old user family retiring with it. EgoActor and
 scripts/inspect-type.scala observed only; activation and .dcon deferred; PON suspended; #11 paused.
+
+**The vocabulary reverts to the old user and editor families, `Latent` kept with a new meaning, and an idempotent `Latent` is opened
+(2026-12-20 to 2026-12-22, Claude Code; GitHub #12, the owning issue, untouched).** After 6b9a630 (journal chapters 167–169; committed
+and pushed by Dev on 2026-12-20, 5cd0500..6b9a630) the Editor's rewiring was brought as its first design point — message type
+`Command`, answers through a consumer, two judgments per message — and Dev's reply changed the thread, typed: "The way the "rewiring" is
+described, and retiring the old user types (Latent, Request, Response, Actual) seems like we are losing definitions and capabilities
+that should be preserved, in particular, how the Generator interacts with the Editor." Read back: the Generate path (`Generate`,
+`GenerateRequested`, `Generated`, `TransformBinding`) is NOT replaced by anything on the Dreams side and must not retire. Dev then,
+typed: "I prefer Request over Command, it was oversight error on my part to introduce Command. I did not mean to just change the
+vocabulary that was already working for the old editor. I unintentionally changed the terms to describe the exchange pattern that
+already existed in the editor originally, if it is true that Latent, Request, Response and Actual could preserve the CRUD semantics."
+THE REVERSAL, accepted in substance: `draco.dreams.user.Request` is the head (it already declares `proposal`, `subject`, `contents`;
+the application globals belong on it), the verbs stay in `user`, `Response` and `editor.Actual` are the ONE answer type with Dev's two
+OUTCOMES as `accepted` iff no Problems (Accepted and Denied are outcomes, not types), the rules stay in `editor`, and the Dreams-package
+types of December 19 (`Command` and its four, `Answer`, `Accepted`, `Denied`, `Held`, the five rules) are SCAFFOLDING TO RETIRE; Dreams
+holds Initialization again. `LATENT` IS KEPT, on Dev's words: "A Latent message can declare the entire name skeleton of a domain without
+adding any aspect specifics to the types it contains or to the domain itself. It can also declare the aspect specifics of a single
+type whether it is a domain contained type or the domain itself." — read back as `name TypeName`, `members [TypeName]` (default empty,
+the skeleton), `sections [Text]` (default empty, one type's specifics), never both in one message; Dev: "Yes, that is the Latent I
+mean". THE DIRECTION OPENED, Dev typed: "Exposing an explicit reference to CRUD operations inside the User can be avoided if we can keep
+references to the CRUD operation types between Editor and the target ontology. That way we could make sure that Latent messages could
+be idempotent with respect to the effect on the target ontology. Latent could be interpreted as any of the four CRUD operations by
+the Editor, because of the Editor's direct access to the current state of the target ontology. Let's explore this direction before
+accepting this increment." Explored, NOT accepted: a `Latent` as a declaration of state the Editor reads against what is held — a name
+not held comes into being in its initial form (with its members' when a skeleton is declared); a held name with nothing else is a
+read; sections replace their slots; a member omitted from a re-declared skeleton is deleted (Dev's December 19 delete, reached with
+no verb); every case idempotent; the four Held/Unheld rules dissolve, `UpdateMalformed` stays; a DOMAIN's removal is the open corner,
+nothing in the ontology listing the domains. DEV THEN ASKED FOR THE DICTIONARY FIRST (next paragraph). No build under any of this.
+The journal is current through chapter 169. EgoActor and scripts/inspect-type.scala observed only; activation and .dcon deferred; PON
+suspended; #11 paused.
+
+**`DomainDictionary` is a type again, the ontology's explicit dictionary of domains keyed by identity; `DomainOntology` holds it beside
+its derivations (2026-12-22, Claude Code; no owning issue, raised by Dev in conversation, none filed).** Dev, typed: "At the point where
+we replaced DomainDIctionary with DomainOntology we should have ensured that DomainDIctionary remained as a type definition referenced
+by the DomainOntology type. We should discuss the explicit nature of that reference and fix that first." MEASURED: on 2026-10-09
+(462cde6) `DomainDictionary from Dictionary(DomainType, TypeDictionary)` was absorbed, not renamed — `DomainOntology` kept the
+derivation and the `domains` factory and grew its ten operations on top — so the ontology WAS the map and every reader reached into
+the map's vocabulary: `kvMap.keys` in its own body, `.keys` in ProblemsOf, Uniqueness, the Editor and `Command`'s globals, and
+thirteen Scala files in mods and the tests. The parallel the tree had: `DomainType` HOLDS its `TypeDictionary` as `typeDictionary`.
+Dev accepted "Accepted, build it" on: `draco.DomainDictionary from Dictionary(TypeName, DomainType)` — the domains keyed by IDENTITY
+(name and package, as `TypeDictionary` keys members; the key moved from October's `DomainType` on purpose), `fix domains [DomainType]`
+in the order composed, factory `par domains [DomainType] []`, listed by Draco; and `DomainOntology` a PLAIN TYPE, `fix
+domainDictionary DomainDictionary` beside `fix derivations [Derivation]`, every dyn over `domainDictionary.domains` with its meaning
+unchanged (the namePath comparisons, parameters free, kept), the factory kept. BUILT as accepted; the readers moved — ProblemsOf,
+Uniqueness, the Editor (`definitions`, the insert, and `changing`, which compared two ontologies as maps and compares their domains
+now) and `Command` in definitions; `NameResolution` and `BridgeRules` in the engine; twelve test suites at 54 sites, patched at the
+compiler's own error positions; DomainOntologyTest +1. Seven JSON `DrakeCLI parse`, seven Scala `GeneratorCLI generate` in the §6
+order, `DrakeCLI check` drift 0 over main and mods; the whole main, mods and test trees compile against the overlay. THE TWO-RUN SHAPE
+(§4) bit: the compiled engine's `NameResolution` read `ontology.kvMap.keys` and is reached by every generation of a recorded
+definition, so the first regeneration wrote three Scala files empty; restored, the engine fixed and recompiled first, the readers
+regenerated after. One corpus type added, main: parse scope 139 + 87, surface losses 0 across 226 types, 139 aspect sections, GenDrake
+137 of 137, Definition 226 from 618 sections, Element 1367 (1664 lines), Expression 825 (621 trees, 204 leaves), Slot 1342, TypeForm
+2570 (587 trees, 1983 leaves), type leaves 1983, Uses 118, host text 21 of 3945; every other headline unchanged; no new grep line.
+Direct run of every discovered suite on compiled classes with current main, mods and test resources on the loader roots, the class
+directory first on the classpath: 1462 tests / 104 suites including discovery, zero failed, canceled, ignored, pending or aborted,
+green on its second run (the first put the jars ahead of the class directory and aborted three corpus suites on the project root, a
+harness error, nothing of the tree's). Dev's gate pending. Record `git-record-2026-12-22-1108`. NEXT, none accepted: the idempotent
+`Latent` direction, then the reversion built on it and the Dreams-package scaffolding retired. The journal is current through chapter
+169. EgoActor and scripts/inspect-type.scala observed only; activation and .dcon deferred; PON suspended; #11 paused.

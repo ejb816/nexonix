@@ -112,7 +112,7 @@ class EditorTest extends AnyFunSuite {
     // A request knows what it proposes and what it reports on (User dyns, 2026-10-15).
     val held = reference
     assert(Read(fresh).proposal(held) eq held, "a Read proposes the ontology as it is — the same one, so the actor sees nothing changing")
-    assert(Delete(fresh).proposal(held).size == held.size, "deleting what is not held proposes the same contents")
+    assert(Delete(fresh).proposal(held).domainDictionary.domains.size == held.domainDictionary.domains.size, "deleting what is not held proposes the same contents")
     assert(Read(fresh).subject(held).typeName == fresh && Read(fresh).contents(held).isEmpty)
     assert(td.ruleAspect.fold(true, _ => false))
     val loaded = DomainBuilder.define("Editor", Seq("draco", "dreams", "editor"))
@@ -233,14 +233,14 @@ class EditorTest extends AnyFunSuite {
 
   test("an accepted domain joins the Editor's ontology: a later Latent resolves against it; the given ontology is untouched") {
     val ontology = reference
-    val before = ontology.size
+    val before = ontology.domainDictionary.domains.size
     val first = Create(definitionOf(fresh, "Root"), Seq(memberOf(fresh, "Root", primal)))
     val second = Create(definitionOf(other, "Twig"), Seq(memberOf(other, "Twig", root)))
     val actuals = edit(ontology, Seq(second, first, second), "editorComposes")
     assert(actuals.map(_.accepted) == Seq(false, true, true),
       s"Twig resolves only once Fresh is accepted; got ${actuals.map(_.problems.map(_.message))}")
     assert(subjects(actuals.head) == Set("Twig"))
-    assert(ontology.size == before && !ontology.defines(root), "the ontology the Editor was given is never mutated")
+    assert(ontology.domainDictionary.domains.size == before && !ontology.defines(root), "the ontology the Editor was given is never mutated")
   }
 
   test("a Latent owning a name an accepted domain already owns is refused by Uniqueness") {
@@ -281,7 +281,7 @@ class EditorTest extends AnyFunSuite {
       "the first delivery is the state after Fresh alone")
     assert(delivered.ontologies.last.defines(root) && delivered.ontologies.last.defines(TypeName("Twig", other.namePackage)),
       "the last delivery is the whole accepted state: the caller keeping its last ontology holds the current one")
-    assert(delivered.ontologies.last.keys.size == reference.size + 2)
+    assert(delivered.ontologies.last.domainDictionary.domains.size == reference.domainDictionary.domains.size + 2)
   }
 
   test("a delivered ontology is the composed state, not a copy of the initial one: an update's delivery carries the replacement") {
@@ -292,8 +292,8 @@ class EditorTest extends AnyFunSuite {
     assert(delivered.actuals.forall(_.accepted))
     val Seq(before, after) = delivered.ontologies
     assert(!before.defines(leaf) && after.defines(leaf))
-    assert(before.keys.size == after.keys.size, "an update replaces in place; the delivered ontology has no second Fresh")
-    assert(after.keys.find(_.typeDefinition.typeName == fresh).map(_.typeDictionary.size).contains(2))
+    assert(before.domainDictionary.domains.size == after.domainDictionary.domains.size, "an update replaces in place; the delivered ontology has no second Fresh")
+    assert(after.domainDictionary.domains.find(_.typeDefinition.typeName == fresh).map(_.typeDictionary.size).contains(2))
     assert(!reference.defines(root), "the initial ontology is never mutated or delivered")
   }
 
@@ -337,8 +337,8 @@ class EditorTest extends AnyFunSuite {
       "the Actual of an accepted deletion carries the domain as the ontology held it")
     assert(delivered.ontologies.size == 4, "two acceptances and two deletions delivered an ontology; the refusals did not")
     val last = delivered.ontologies.last
-    assert(last.size == reference.size && !last.defines(root) && last.defines(primal), "the shrunk ontology is Draco alone again")
-    assert(reference.defines(primal) && reference.size == last.size, "the initial ontology was never mutated")
+    assert(last.domainDictionary.domains.size == reference.domainDictionary.domains.size && !last.defines(root) && last.defines(primal), "the shrunk ontology is Draco alone again")
+    assert(reference.defines(primal) && reference.domainDictionary.domains.size == last.domainDictionary.domains.size, "the initial ontology was never mutated")
   }
 
   test("Create and Update are distinct intents: a Create of an owned identity is refused, an Update of an unowned one is refused") {

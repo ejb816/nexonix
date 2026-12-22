@@ -2,7 +2,8 @@ package draco
 
 import draco.drake.Presence
 
-trait DomainOntology extends Dictionary[DomainType, TypeDictionary] {
+trait DomainOntology extends DracoType {
+  val domainDictionary: DomainDictionary
   val derivations: Seq[Derivation]
   def owns(_domain: => DomainType, _typeName: => TypeName): Boolean = {
     lazy val domain: DomainType = _domain
@@ -11,27 +12,27 @@ trait DomainOntology extends Dictionary[DomainType, TypeDictionary] {
   }
   def defines(_typeName: => TypeName): Boolean = {
     lazy val typeName: TypeName = _typeName
-    kvMap.keys.exists(domain => owns(domain, typeName))
+    domainDictionary.domains.exists(domain => owns(domain, typeName))
   }
   def dependencies(_domain: => DomainType): Seq[DomainType] = {
     lazy val domain: DomainType = _domain
-    kvMap.keys.filter(other => other.typeDefinition.typeName != domain.typeDefinition.typeName && derivations.exists(edge => owns(domain, edge.child) && owns(other, edge.parent))).toSeq
+    domainDictionary.domains.filter(other => other.typeDefinition.typeName != domain.typeDefinition.typeName && derivations.exists(edge => owns(domain, edge.child) && owns(other, edge.parent)))
   }
   def including(_domain: => DomainType): DomainOntology = {
     lazy val domain: DomainType = _domain
-    DomainOntology(kvMap.keys.filter(other => other.typeDefinition.typeName.namePath != domain.typeDefinition.typeName.namePath).toSeq ++ Seq(domain))
+    DomainOntology(domainDictionary.domains.filter(other => other.typeDefinition.typeName.namePath != domain.typeDefinition.typeName.namePath) ++ Seq(domain))
   }
   def excluding(_typeName: => TypeName): DomainOntology = {
     lazy val typeName: TypeName = _typeName
-    DomainOntology(kvMap.keys.filter(other => other.typeDefinition.typeName.namePath != typeName.namePath).toSeq)
+    DomainOntology(domainDictionary.domains.filter(other => other.typeDefinition.typeName.namePath != typeName.namePath))
   }
   def holds(_typeName: => TypeName): Boolean = {
     lazy val typeName: TypeName = _typeName
-    kvMap.keys.exists(domain => domain.typeDefinition.typeName.namePath == typeName.namePath)
+    domainDictionary.domains.exists(domain => domain.typeDefinition.typeName.namePath == typeName.namePath)
   }
   def holding(_typeName: => TypeName): Presence[DomainType] = {
     lazy val typeName: TypeName = _typeName
-    (kvMap.keys.find(domain => domain.typeDefinition.typeName.namePath == typeName.namePath) match { case Some(v) => draco.drake.Present(v); case None => draco.drake.Absent() })
+    (domainDictionary.domains.find(domain => domain.typeDefinition.typeName.namePath == typeName.namePath) match { case Some(v) => draco.drake.Present(v); case None => draco.drake.Absent() })
   }
   def ancestors(_typeName: => TypeName): Seq[TypeName] = {
     lazy val typeName: TypeName = _typeName
@@ -53,7 +54,7 @@ object DomainOntology extends App with DracoType {
   def apply (
     _domains: => Seq[DomainType] = Seq.empty
   ) : DomainOntology = new DomainOntology {
-    override lazy val kvMap: Map[DomainType, TypeDictionary] = _domains.map(domain => (domain, domain.typeDictionary)).toMap
+    override lazy val domainDictionary: DomainDictionary = DomainDictionary(_domains)
     override lazy val derivations: Seq[Derivation] = _domains.flatMap(domain => domain.typeDictionary.elementTypes.prepended(domain.typeDefinition).flatMap(td => DracoAspect.parents(td.dracoAspect).map(parent => Derivation(td.typeName, parent))))
     override lazy val typeDefinition: TypeDefinition = DomainOntology.typeDefinition
   }

@@ -54,8 +54,8 @@ actor
     now fix provisional DomainOntology msg.proposal(accepted)
     now fix subject TypeDefinition msg.subject(accepted)
     now fix contents [TypeDefinition] msg.contents(accepted)
-    now fix changing Boolean provisional != accepted
-    fix definitions [TypeDefinition] provisional.keys.toSeq.flatMap(\domain -> domain.typeDictionary.elementTypes.prepended(domain.typeDefinition))
+    now fix changing Boolean provisional.domainDictionary.domains != accepted.domainDictionary.domains
+    fix definitions [TypeDefinition] provisional.domainDictionary.domains.flatMap(\domain -> domain.typeDictionary.elementTypes.prepended(domain.typeDefinition))
     fix problems [Problem]+ empty()
     fix responses [[Problem] -> Response]+ empty()
     fix session StatefulSession rules.newStatefulSession(org.evrete.api.ActivationMode.CONTINUOUS)
@@ -64,7 +64,7 @@ actor
     mon session.set("responses", responses)
     mon session.insert(Seq(msg): _*)
     mon session.insert(Seq(draco.dreams.editor.Accepted(accepted)): _*)
-    mon session.insert(provisional.keys.toSeq: _*)
+    mon session.insert(provisional.domainDictionary.domains: _*)
     mon session.insert(definitions.toSeq: _*)
     mon session.insert(Seq(provisional): _*)
     mon session.fire()

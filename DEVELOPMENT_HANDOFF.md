@@ -1,5 +1,7 @@
 # Development Handoff
 
+**Refreshed December 22, 2026 by Claude Code in the same session, after `DomainDictionary` was restored as the ontology's explicit dictionary of domains:** `DomainOntology` holds `domainDictionary` beside `derivations` and no longer derives the map; every reader moved; the direct run is 1462 green; Dev's gate is pending (see the current checkpoint). Dev's vocabulary reversal of December 20 (the old user/editor family, `Latent` kept) and the idempotent-`Latent` direction of December 22 are recorded in the checkpoint; nothing under them is built. The paragraph that follows and everything under it are kept as written:
+
 **Refreshed December 20, 2026 by Claude Code in the same session, after the journal was brought current through chapter 169:** the five dreams increments of December 19–20 are journaled from the original record (chapters 167–169, one extract and audit); 5cd0500's gate (1456 green) is folded into DRACO.md and this file; nothing reads the Dreams side yet and the Editor's rewiring is the next point, not accepted. The paragraph that follows and everything under it are kept as written:
 
 **Refreshed December 19, 2026 by Claude Code in the same session, after the fifth dreams increment was built:** the Dreams side
@@ -55,7 +57,44 @@ and November 4 checkpoints below, which stay as written as the history of this h
 kept as written. Git records, commits and journal chapters retain their historical evidence. No
 destination session has been launched or messaged, and no private agent memory is required.
 
-## Current checkpoint — the fifth command rule, UpdateMalformed; Drake.refusals (Claude Code, December 19, 2026; Dev's gate 1456 green on December 20, committed by Dev as 5cd0500, pushed)
+## Current checkpoint — DomainDictionary restored as the ontology's explicit dictionary (Claude Code, December 22, 2026; commit pending, Dev's gate pending)
+
+Branch `dev` at 6b9a630 (journal chapters 167–169, committed and pushed by Dev on December 20); `main` at ccbe7ac. Baseline after
+this increment's direct run: 1462 tests / 103 suites (Dev's gate pending; before it 1456 / 103, Dev's gate of December 20). 22
+issues open; no owning issue for this point (raised by Dev in conversation); the dreams thread's owning issue is GitHub #12; the
+tracker untouched.
+
+- **Built, as accepted ("Accepted, build it").** `draco.DomainDictionary from Dictionary(TypeName, DomainType)`: the domains keyed
+  by identity, `domains` in the order composed, factory `par domains [DomainType] []`, listed by Draco. `draco.DomainOntology` is a
+  plain type: `fix domainDictionary DomainDictionary` beside `fix derivations [Derivation]`, every dyn over
+  `domainDictionary.domains`, meaning unchanged. Readers moved: ProblemsOf, Uniqueness, editor/Editor (`definitions`, the insert,
+  `changing`), dreams/Command in definitions; NameResolution and service/zeromq/BridgeRules in the engine; twelve test suites at 54
+  sites; DomainOntologyTest +1. Seven JSON re-parsed, seven Scala regenerated in the §6 order, `DrakeCLI check` drift 0.
+- **The two-run shape.** The compiled engine read the ontology as a map (NameResolution, reached by every generation of a recorded
+  definition), so the engine was fixed and recompiled before the readers regenerated; Dev's gate recompiles it.
+- **Direct run.** Every discovered suite on compiled classes with current main, mods and test resources on the loader roots, the
+  class directory FIRST on the classpath (a first run with the jars first aborted three corpus suites on the project root, a
+  harness error): 1462 / 104 including discovery, zero failed, canceled, ignored, pending or aborted. Headlines: parse scope
+  139 + 87, surface losses 0 across 226 types, 139 aspect sections, GenDrake 137 of 137, Definition 226 from 618 sections, Element
+  1367, Expression 825, Slot 1342, TypeForm 2570, type leaves 1983, Uses 118, host text 21 of 3945; every other headline unchanged.
+- **Dev's gate.** The full `sbt test` with the §1 grep; expected 1462 tests, every headline as above.
+- **Dev's decisions of December 20–22, recorded, nothing built under them.** (1) The vocabulary REVERTS to the old user/editor
+  family: "I prefer Request over Command, it was oversight error on my part to introduce Command. I did not mean to just change
+  the vocabulary that was already working for the old editor." `Request` the head, the verbs in `user`, `Response`/`Actual` the one
+  answer with two outcomes, the rules in `editor`, the Generate path (Generate, GenerateRequested, Generated, TransformBinding)
+  UNTOUCHED; the Dreams-package types (Command family, Answer family, Held, five rules) are scaffolding to retire. (2) `Latent` is
+  KEPT, Dev's meaning: `name`, `members [TypeName]`, `sections [Text]`; a name skeleton of a domain (no specifics) or the specifics
+  of one type (confirmed "Yes, that is the Latent I mean"). (3) The direction opened December 22, explored and not yet accepted: an
+  idempotent `Latent` the Editor interprets against the held ontology with no CRUD verb in User (not held → initial form; held and
+  bare → read; held with sections → update; a member omitted from a re-declared skeleton → deleted; a domain's removal the open
+  corner), which also dissolves the four Held/Unheld rules. Dev then asked for this DomainDictionary point first.
+- **Journal coverage.** Current through chapter 169. Uncovered: what follows source line 3087 of session
+  `a235244f-e210-44ed-85b7-14020818fc66` (Dev's "Journal first"), i.e. the Editor-shape exchange, the vocabulary reversal, the
+  Latent discussion and this increment.
+- **Standing.** #11 paused; PON suspended; activation and .dcon deferred; the service's message domains are CUI and are never
+  described here; the dependency is the thin jar built in a clone (at the tag for a release), not a release artifact.
+
+## Previous checkpoint — the fifth command rule, UpdateMalformed; Drake.refusals (Claude Code, December 19, 2026; Dev's gate 1456 green on December 20, committed by Dev as 5cd0500, pushed)
 
 The tree holds this file, DRACO.md, README, CHANGELOG, journal chapters 167–169 with their extract and audit, and the record
 `git-record-2026-12-20-0740` — the journal update and the fold of 5cd0500's gate — uncommitted, handed over for one documentation-only

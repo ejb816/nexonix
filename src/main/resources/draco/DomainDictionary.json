@@ -1,0 +1,103 @@
+{
+  "typeName": {
+    "name": "DomainDictionary",
+    "namePackage": [
+      "draco"
+    ]
+  },
+  "dracoAspect": {
+    "derivation": [
+      {
+        "name": "Dictionary",
+        "namePackage": [
+          "draco"
+        ],
+        "typeParameters": [
+          "TypeName",
+          "DomainType"
+        ]
+      }
+    ],
+    "elements": [
+      {
+        "kind": "Fixed",
+        "name": "domains",
+        "valueType": {
+          "[]": [
+            "DomainType"
+          ]
+        }
+      }
+    ],
+    "factory": {
+      "kind": "Factory",
+      "valueType": "DomainDictionary",
+      "parameters": [
+        {
+          "kind": "Parameter",
+          "name": "domains",
+          "valueType": {
+            "[]": [
+              "DomainType"
+            ]
+          },
+          "value": {
+            "[]": [
+            ]
+          }
+        }
+      ],
+      "body": [
+        {
+          "kind": "Fixed",
+          "name": "domains",
+          "valueType": {
+            "[]": [
+              "DomainType"
+            ]
+          },
+          "value": "_domains"
+        },
+        {
+          "kind": "Fixed",
+          "name": "kvMap",
+          "valueType": {
+            "{}": [
+              "TypeName",
+              "DomainType"
+            ]
+          },
+          "value": {
+            ".": [
+              {
+                "()": [
+                  "_domains.map",
+                  {
+                    "\\": [
+                      "domain",
+                      {
+                        "(,)": [
+                          "domain.typeDefinition.typeName",
+                          "domain"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              "toMap"
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "domainAspect": {
+    "typeName": {
+      "name": "Draco",
+      "namePackage": [
+        "draco"
+      ]
+    }
+  }
+}

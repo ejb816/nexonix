@@ -220,8 +220,8 @@
           "valueType": "Boolean",
           "value": {
             "!=": [
-              "provisional",
-              "accepted"
+              "provisional.domainDictionary.domains",
+              "accepted.domainDictionary.domains"
             ]
           },
           "now": true
@@ -236,7 +236,7 @@
           },
           "value": {
             "()": [
-              "provisional.keys.toSeq.flatMap",
+              "provisional.domainDictionary.domains.flatMap",
               {
                 "\\": [
                   "domain",
@@ -352,7 +352,7 @@
           "value": {
             "()": [
               "session.insert",
-              "provisional.keys.toSeq: _*"
+              "provisional.domainDictionary.domains: _*"
             ]
           }
         },

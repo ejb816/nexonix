@@ -15,7 +15,7 @@ object BridgeRules {
   final case class Endpoint(domain: TypeName, deliver: Json => Unit)
 
   final class Routing(ontology: DomainOntology, endpoints: Seq[Endpoint]) {
-    private val domains = ontology.keys.toVector
+    private val domains = ontology.domainDictionary.domains.toVector
     private val inputs = endpoints.toVector
     def resolve(name: TypeName): Either[String, Endpoint] = {
       val matches = domains.filter(_.typeDefinition.typeName == name)

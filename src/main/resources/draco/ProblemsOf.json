@@ -114,7 +114,7 @@
             },
             "value": {
               "()": [
-                "ontology.keys.toSeq.flatMap",
+                "ontology.domainDictionary.domains.flatMap",
                 {
                   "\\": [
                     "domain",
@@ -169,7 +169,7 @@
             "value": {
               "()": [
                 "session.insert",
-                "ontology.keys.toSeq: _*"
+                "ontology.domainDictionary.domains: _*"
               ]
             }
           },

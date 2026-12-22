@@ -289,7 +289,10 @@ Domains are **peers**, not a hierarchy — all at one level in the `DomainOntolo
 **domain ontology**: an operational ontology built from domains and their intra- and
 inter-relationships (Dev, 2026-10-09). It was called `DomainDictionary` until then — an
 expedient name for putting it on course to a formal ontology — and *dictionary* now names
-only a domain's own `TypeDictionary`. It holds membership, answers `defines(typeName)` by
+only a domain's own `TypeDictionary`. Since 2026-12-22 the ontology refers to its domains
+through an explicit `DomainDictionary` (`Dictionary(TypeName, DomainType)`, the domains keyed by identity
+and kept in order as `domains`), held as `domainDictionary` beside `derivations` exactly as a `DomainType`
+holds its `typeDictionary`; it no longer derives the map itself, as it had since the rename. It holds membership, answers `defines(typeName)` by
 name and package, and since the same day carries its first explicit relationship, **derivation**:
 one `Derivation` edge (child, parent, `declared`) per named parent of every composed definition,
 projected at composition rather than re-authored, so the edges cannot drift from the aspects they

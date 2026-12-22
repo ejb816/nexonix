@@ -29,14 +29,14 @@ class DomainLoadingTest extends AnyFunSuite {
 
   private def populated: Seq[DomainType] = canonical.map(d => DomainBuilder.define(d.name, d.namePackage))
   private def definitionsOf(o: DomainOntology): Seq[TypeDefinition] =
-    o.kvMap.keys.toSeq.sortBy(_.typeDefinition.typeName.namePath).flatMap(d => d.typeDefinition +: d.typeDictionary.elementTypes)
+    o.domainDictionary.domains.sortBy(_.typeDefinition.typeName.namePath).flatMap(d => d.typeDefinition +: d.typeDictionary.elementTypes)
   private def encoded(tds: Seq[TypeDefinition]) = tds.sortBy(_.typeName.namePath).map(TypeDefinition.encoder(_))
 
   test("stage one: the identity-only ontology from the declared anchors is, as a scope, the populated ontology") {
     val identities = DomainBuilder.identities(canonical)
     val full = DomainOntology(populated)
-    assert(identities.kvMap.size == canonical.size)
-    assert(identities.kvMap.keys.forall(_.typeDictionary.elementTypes.forall(TypeDefinition.isStub)), "stage one holds placeholders only")
+    assert(identities.domainDictionary.domains.size == canonical.size)
+    assert(identities.domainDictionary.domains.forall(_.typeDictionary.elementTypes.forall(TypeDefinition.isStub)), "stage one holds placeholders only")
     assert(definitionsOf(identities).map(_.typeName.namePath) == definitionsOf(full).map(_.typeName.namePath),
       "the same identities, keyed bare — parameters compose references, not definitions — with placeholders for bodies")
     val byIdentity = new NameResolution(identities, hostVocabulary)
@@ -51,7 +51,7 @@ class DomainLoadingTest extends AnyFunSuite {
     val reversed = DomainBuilder.load(canonical.reverse, hostVocabulary)
     val scope = new NameResolution(DomainBuilder.identities(canonical), hostVocabulary)
     val expected = encoded(populated.flatMap(d => d.typeDefinition +: d.typeDictionary.elementTypes).map(scope.resolve))
-    assert(loaded.kvMap.size == canonical.size && reversed.kvMap.size == canonical.size)
+    assert(loaded.domainDictionary.domains.size == canonical.size && reversed.domainDictionary.domains.size == canonical.size)
     assert(encoded(definitionsOf(loaded)) == expected, "stage two is the resolution of the unscoped load")
     assert(encoded(definitionsOf(reversed)) == expected, "order-independent")
     assert(definitionsOf(loaded).forall(td => !TypeDefinition.isStub(td)), "every declared member has a definition")
