@@ -5,7 +5,7 @@ type Create from Command
       parameters
         par held DomainOntology
       body
-        fix value DomainOntology Command.creating(held, name)
+        fix value DomainOntology Request.creating(held, name)
     ]
   factory
     parameters
@@ -13,5 +13,6 @@ type Create from Command
 uses [
   draco DomainOntology
   draco TypeName
+  draco dreams user Request
 ]
 domain draco dreams Dreams

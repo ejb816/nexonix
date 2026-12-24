@@ -1,5 +1,7 @@
 package draco.dreams
 
+import draco.dreams.user.Request
+
 import draco._
 import io.circe.{Decoder, Encoder, Json}
 import io.circe.syntax.EncoderOps
@@ -9,7 +11,7 @@ trait Update extends Command {
   val sections: Seq[String]
   def proposal(_held: => draco.DomainOntology): draco.DomainOntology = {
     lazy val held: draco.DomainOntology = _held
-    Command.updating(held, name, sections)
+    Request.updating(held, name, sections)
   }
 }
 

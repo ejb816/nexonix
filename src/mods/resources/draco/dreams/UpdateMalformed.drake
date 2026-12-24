@@ -2,6 +2,7 @@ type UpdateMalformed
 uses [
   draco Problem
   draco drake Text
+  draco dreams user Request
 ]
 domain draco dreams Dreams
 rule
@@ -10,7 +11,7 @@ rule
       var u draco.dreams.Update
       var h Held
     conditions
-      con h.ontology.defines(u.name) && !Command.refusals(h.ontology, u.name, u.sections).isEmpty
+      con h.ontology.defines(u.name) && !Request.refusals(h.ontology, u.name, u.sections).isEmpty
   action
-    loc reasons [Text] Command.refusals(h.ontology, u.name, u.sections)
+    loc reasons [Text] Request.refusals(h.ontology, u.name, u.sections)
     mon reasons.foreach(\reason -> ctx.insert(Problem(u.name, reason)))

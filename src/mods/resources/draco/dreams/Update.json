@@ -25,6 +25,14 @@
         "draco",
         "drake"
       ]
+    },
+    {
+      "name": "Request",
+      "namePackage": [
+        "draco",
+        "dreams",
+        "user"
+      ]
     }
   ],
   "dracoAspect": {
@@ -70,7 +78,7 @@
             "valueType": "DomainOntology",
             "value": {
               "()": [
-                "Command.updating",
+                "Request.updating",
                 "held",
                 "name",
                 "sections"

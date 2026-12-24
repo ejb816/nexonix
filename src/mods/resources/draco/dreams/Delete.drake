@@ -5,7 +5,7 @@ type Delete from Command
       parameters
         par held DomainOntology
       body
-        fix value DomainOntology Command.deleting(held, name)
+        fix value DomainOntology Request.deleting(held, name)
     ]
   factory
     parameters
@@ -13,5 +13,6 @@ type Delete from Command
 uses [
   draco DomainOntology
   draco TypeName
+  draco dreams user Request
 ]
 domain draco dreams Dreams

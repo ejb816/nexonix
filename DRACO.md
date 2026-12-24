@@ -73,7 +73,7 @@ real defects in one August session were caught only by reading a headline that m
 new corpus data quietly adding to a known tail. See GitHub #62 for the enforced non-PON gates and the suspended remainder. A green
 suite does not mean nothing regressed.
 
-**The baselines, originating at `87a2bb9` (2026-08-31).** The current baseline is **1462 tests / 103 suites**, the direct run of 2026-12-22 for `DomainDictionary` restored as the
+**The baselines, originating at `87a2bb9` (2026-08-31).** The current baseline is **1462 tests / 103 suites**, the direct run of 2026-12-24 for the nine application globals moved from the scaffolding `draco.dreams.Command` onto `draco.dreams.user.Request` (record `git-record-2026-12-24-0948`; Dev's gate 1462 green on 2026-12-24, every headline identical to the direct run): no test added, every headline identical to the direct run of f3448b6, six trios re-parsed and regenerated, `DrakeCLI check` drift 0; its direct run 1462 / 104 including discovery, green on its first run. Before it, the same **1462 tests / 103 suites**, the direct run of 2026-12-22 for `DomainDictionary` restored as the
 ontology's explicit dictionary of domains (record `git-record-2026-12-22-1108`, committed as f3448b6, pushed; Dev's gate 1462 green, every headline identical to the direct run): `draco.DomainDictionary from Dictionary(TypeName, DomainType)`, `DomainOntology` a plain type holding
 `domainDictionary` beside `derivations`, every reader moved; six tests added (DomainOntologyTest's one and the five per-type gates of the one new main corpus type); parse scope 139 + 87, surface losses 0
 across 226 types, 139 aspect sections, GenDrake 137 of 137, Definition 226 from 618 sections, Element 1367, Expression 825, Slot 1342, TypeForm 2570, type leaves 1983, Uses 118, every other headline
@@ -1546,7 +1546,8 @@ claims against the code rather than treating a historical audit as permanent val
   After it, documentation only: journal chapters 167–169, the five dreams increments from the session's original record, and the fold of 5cd0500's gate (record `git-record-2026-12-20-0740`; committed by Dev as 6b9a630 on 2026-12-20, pushed).
   After it: `DomainDictionary` restored as the ontology's explicit dictionary of domains, `DomainOntology` holding it beside `derivations` (record `git-record-2026-12-22-1108`; direct run 1462 green; Dev's gate 1462 green on 2026-12-22, every headline identical to the direct run; committed by Dev as f3448b6, pushed).
   After it, documentation only: journal chapters 170–172, the vocabulary reversal, the dictionary and dereference from the session's original record, with Dev's decisions of 2026-12-22 and 2026-12-23 folded into this file and the handoff (record `git-record-2026-12-23-1140`; committed by Dev as 268664e on 2026-12-23, pushed, f3448b6..268664e, 11 files).
-  After it, documentation only: a HANDOFF TO A NEW CLAUDE CODE SESSION at Dev's direction, at the start of the Editor's rewiring, its first point recommended and not accepted (record `git-record-2026-12-23-2111`; commit pending).
+  After it, documentation only: a HANDOFF TO A NEW CLAUDE CODE SESSION at Dev's direction, at the start of the Editor's rewiring, its first point recommended and not accepted (record `git-record-2026-12-23-2111`; committed by Dev as 1d4b133 on 2026-12-23, pushed).
+  After it, the first increment of the Editor's rewiring: the nine application globals moved from `draco.dreams.Command` onto `draco.dreams.user.Request`, the five scaffolding sites reading them there (record `git-record-2026-12-24-0948`; direct run 1462 green; Dev's gate 1462 green on 2026-12-24, every headline identical to the direct run).
   Before it, 2026-11-10 after the single type-form renderer (record `git-record-2026-11-10-1714`, committed by Dev as e8dbd11 after his gate of 1200 green, pushed): the emitter's string-era type
   respelling removed, sentient Path authored `Primal([Waypoint])`, `TypeLeafTest` asserting every type leaf is a name, #11 open.
   Before it, the same day, after the definition-backed assembly of the drake surface (record `git-record-2026-11-10-1527`):
@@ -4077,3 +4078,30 @@ DEVELOPMENT_HANDOFF.md carries the checkpoint and DEVELOPMENT_RESUME_PROMPT.md t
 uncovered is what follows source line 4505 of session `a235244f-…`: the commit of 268664e, the recommendation, the question on
 handing off and this exchange. Documentation only (record `git-record-2026-12-23-2111`): no build, source, definition or test change, no sbt,
 no tracker action. EgoActor and scripts/inspect-type.scala observed only; activation and .dcon deferred; PON suspended; #11 paused.
+
+**The application globals move from the scaffolding `Command` onto `draco.dreams.user.Request` (2026-12-24, Claude Code; GitHub #12,
+the owning issue, untouched).** The receiving session found the handoff committed and pushed (1d4b133, Dev, 2026-12-23), verified the
+first point's measurement against the tree — the nine globals `owner`, `initial`, `listing`, `delisting`, `definitionOf`, `refusals`,
+`creating`, `updating`, `deleting` in `Command`'s `globals` section, read at five sites in four scaffolding definitions (the Dreams
+`Create`, `Update` and `Delete` proposals, `UpdateMalformed`'s condition and `loc reasons`), no test calling them by name, `Request`
+unique as a simple name, a plain type's globals rendered as companion `def`s that a derived companion does not repeat — and restated it;
+Dev accepted "Accept, build it". BUILT: the sixty-six lines of the `globals` section move VERBATIM into `Request.drake`, Request's record
+becoming the eight entries the bodies need (the record Command carried); `Command` keeps its bodiless `proposal` with `draco
+DomainOntology` alone; the five sites read `Request.creating(held, name)`, `Request.updating(…)`, `Request.deleting(…)` and
+`Request.refusals(…)` twice, the four readers' records gaining `draco dreams user Request`. Six JSON `DrakeCLI parse`, six Scala
+`GeneratorCLI generate` in the §6 order (Request compiled into the overlay before its readers), every file stable, `DrakeCLI check`
+drift 0 over main and mods; Request's Scala gains the nine companion methods and the `Presence` import Command's loses, each reader
+`import draco.dreams.user.Request`. No engine, test or corpus-type change. ONE CORRECTION to the accepted wording, forced by a gate and
+changing no meaning: the recommendation said the sites spell `draco.dreams.user.Request.creating(…)` in full; the compact form writes a
+simple name unique across the ontology and the vocabulary BARE with its identity in `uses` (Editor's `FactDisjointness`), and
+ResolutionRecordTest asserts every definition is its compact form, so the sites read `Request.…` recorded — the full spellings of
+December 19 are for `Create` and `Accepted`, which are not unique while two families stand. Direct run of every discovered suite on
+compiled classes with current main, mods and test resources on the loader roots, the class directory first on the classpath: 1462
+tests / 104 suites including discovery, zero failed, canceled, ignored, pending or aborted, green on its first run, every headline
+identical to the direct run of f3448b6 (the globals moved rather than changed); the tree afterwards held the eighteen intended files
+only. Dev's first full gate on 2026-12-24: 1462 tests, zero failed, canceled, ignored or pending, every headline identical to the direct run, green on its first run; the baseline stays 1462 / 103. Record `git-record-2026-12-24-0948`. NEXT on this thread, none accepted: step (2) of the rewiring order,
+`Latent` re-shaped to Dev's meaning (`name`, `members [TypeName] []`, `sections [Text] []`, a factory), deriving `Request` and
+implementing `proposal`, `subject` and `contents` against the held ontology by the five accepted cases, the user `Create` and `Update`
+re-parented to `Request`. The journal is current through chapter 172; uncovered is what follows source line 4505 of session
+`a235244f-…` and this session. EgoActor and scripts/inspect-type.scala observed only; activation and .dcon deferred; PON suspended;
+#11 paused.

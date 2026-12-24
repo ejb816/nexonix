@@ -1,5 +1,7 @@
 package draco.dreams
 
+import draco.dreams.user.Request
+
 import draco._
 import io.circe.{Decoder, Encoder, Json}
 import io.circe.syntax.EncoderOps
@@ -8,7 +10,7 @@ trait Delete extends Command {
   val name: draco.TypeName
   def proposal(_held: => draco.DomainOntology): draco.DomainOntology = {
     lazy val held: draco.DomainOntology = _held
-    Command.deleting(held, name)
+    Request.deleting(held, name)
   }
 }
 

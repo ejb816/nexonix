@@ -1,0 +1,64 @@
+The nine application globals move from the scaffolding Command onto draco.dreams.user.Request; the five scaffolding sites read them there
+
+OWNING ISSUE: GitHub #12, the dreams thread; nothing on the tracker was touched. Not GitHub #11 work (#11 is open and PAUSED since
+2026-12-01).
+
+WHY. The first increment of the Editor's rewiring on the `Latent` reading Dev accepted on 2026-12-22, in the order the handoff of
+2026-12-23 (1d4b133) recommended. The nine globals that apply a request to a held ontology — `owner`, `initial`, `listing`,
+`delisting`, `definitionOf`, `refusals`, `creating`, `updating`, `deleting` — were authored on 2026-12-19 (5d1938c, 5cd0500) onto
+`draco.dreams.Command`, the head of the Dreams-package command vocabulary that Dev's reversal of 2026-12-20 made scaffolding to
+retire ("I prefer Request over Command, it was oversight error on my part to introduce Command"). The `Latent` increment that
+follows needs them from `draco.dreams.user.Request`, the head Dev restored, which already declares `proposal`, `subject` and
+`contents`; building it on the scaffolding would have the globals move twice. MEASURED before recommending, verified again by the
+receiving session against the tree: the nine sit in `Command`'s `globals` section and are read at exactly five sites, all
+scaffolding — the `proposal` bodies of the Dreams `Create`, `Update` and `Delete`, and the condition and `loc reasons` of
+`UpdateMalformed`; no test calls them by name (ProposalTest and CommandRulesTest reach them through `proposal` and the rule);
+`Request` is the only definition of that simple name in the corpus; the engine renders a plain type's globals as companion `def`s
+(TypeDefinition's `isStub`, `identity`, `factTypes` the precedent) and a derived type's companion does not repeat its parent's.
+Dev accepted "Accept, build it" on 2026-12-24.
+
+WHAT IS BUILT. The `globals` section of `Command.drake` (66 lines, the nine `dyn`s) moves VERBATIM into `Request.drake`, after its
+three declared elements; Request's record becomes the eight entries the bodies need (`draco Domain`, `DomainAspect`,
+`DomainOntology`, `DomainType`, `TypeDefinition`, `TypeName`, `draco drake Presence`, `draco drake Text` — the record Command
+carried). `Command` keeps its bodiless `dyn proposal DomainOntology` alone, its record `draco DomainOntology`. The five sites read
+`Request.creating(held, name)`, `Request.updating(held, name, sections)`, `Request.deleting(held, name)` and, twice,
+`Request.refusals(h.ontology, u.name, u.sections)`; the four readers' records gain `draco dreams user Request`. Six JSON are
+`DrakeCLI parse` of the six surfaces (Request's `globalElements` equal Command's former ones line for line; each reader's JSON moves
+by the one spelling and the one record entry); six Scala are `GeneratorCLI generate` on the compiled classes of Dev's gate at
+f3448b6 in the §6 order (Request generated and compiled into the overlay before its four readers): `Request.scala` gains the nine
+companion methods and `import draco.drake.Presence`, `Command.scala` loses exactly them, and the four readers each gain
+`import draco.dreams.user.Request` and spell `Request.…` on their one or two lines. Every file is stable on regeneration;
+`DrakeCLI check` reads surface drift 0, json drift 0 over main and over mods. No engine change; no test added, changed or removed;
+no corpus type added. Dreams already depended on User through Initialization, so no new domain dependency.
+
+ONE CORRECTION TO THE ACCEPTED WORDING, forced by a gate and changing no meaning. The recommendation said the five sites spell
+`draco.dreams.user.Request.creating(held, name)` IN FULL. The compact form writes a name whose simple name is unique across the
+ontology and the host vocabulary BARE, with the identity in the definition's `uses` record (the Editor spells `FactDisjointness`
+so, with `draco FactDisjointness` recorded), and ResolutionRecordTest asserts every definition in the corpus IS its compact form
+(a31e49b, 2026-11-01); a full spelling of a unique name would have failed that gate. The full spellings of December 19
+(`draco.dreams.user.Create`, `draco.dreams.editor.Accepted`) are for names that are NOT unique while two families stand; `Request`
+is unique. So the sites read `Request.…` with `draco dreams user Request` recorded, and the generated Scala imports it. The
+resolver reads a dotted leaf by its longest identity prefix, so the member suffix `.creating` rides along either way.
+
+EVIDENCE. Direct run of every discovered suite on compiled classes with current main, mods and test resources on the loader roots,
+the class directory first on the classpath, the six regenerated companions compiled into the overlay: 1462 tests / 104 suites
+including discovery, zero failed, canceled, ignored, pending or aborted, green on its first run, 2 minutes 8 seconds. EVERY
+HEADLINE IDENTICAL to the direct run of f3448b6: parse scope 139 + 87 with 0 held back, surface losses 0 across 226 types, 139
+aspect sections (domain and draco), GenDrake 137 of 137, Definition 226 surfaces from 618 sections, Element 1367 (1664 lines),
+Expression 825 values (621 trees, 204 leaves), Slot 1342 (108 arrows), TypeForm 2570 (587 trees, 1983 leaves), type leaves 1983,
+Uses 118 records, 29 rule and 15 actor sections, 4 codec sections, 36 formals, Refusal 0 refused, host text 21 of 3945 in the 11
+named seams, example gate 48 / 0, scenario 23 clean, the forest 1 of 2, GenDrake runs green, the PON pair 42 and 7 as suspended,
+the rete finding categorical — the globals moved rather than changed, so no count moves. The tree afterwards holds the eighteen
+intended files only (six drake, six JSON, six Scala). DEV'S GATE, the full `sbt test` with the §1 grep on 2026-12-24: 1462 tests, zero failed, canceled, ignored or pending, every headline identical to the direct run, green on its first run; the baseline stays 1462 / 103.
+
+NOT CHANGED. The meaning of any global or any rule; the Editor, which still runs on the user family's `msg.proposal(accepted)`;
+`Latent`, `Create`, `Read`, `Update`, `Delete` and `Generate` in `user`; the Dreams-package scaffolding beyond the six files (still
+to retire); nothing on the tracker.
+
+NEXT, none accepted: step (2) of the rewiring order — `Latent` re-shaped to Dev's meaning (`name TypeName`, `members [TypeName] []`,
+`sections [Text] []`, a factory), deriving `Request` and implementing `proposal`, `subject` and `contents` against the held
+ontology by the five accepted cases (skeleton; re-declared skeleton with dereference of an omitted member; sections through
+`Drake.update`; read; initial form alone), the user `Create` and `Update` re-parented to `Request`. The journal is current through
+chapter 172; uncovered is what follows source line 4505 of session `a235244f-…` and this session (`e921d899-…`).
+
+Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>

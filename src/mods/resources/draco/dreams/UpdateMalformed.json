@@ -19,6 +19,14 @@
         "draco",
         "drake"
       ]
+    },
+    {
+      "name": "Request",
+      "namePackage": [
+        "draco",
+        "dreams",
+        "user"
+      ]
     }
   ],
   "domainAspect": {
@@ -60,7 +68,7 @@
                 ".": [
                   {
                     "()": [
-                      "!Command.refusals",
+                      "!Request.refusals",
                       "h.ontology",
                       "u.name",
                       "u.sections"
@@ -87,7 +95,7 @@
           },
           "value": {
             "()": [
-              "Command.refusals",
+              "Request.refusals",
               "h.ontology",
               "u.name",
               "u.sections"

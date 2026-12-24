@@ -1,5 +1,12 @@
 # Development Handoff
 
+**Refreshed December 24, 2026 by Claude Code in the session that RECEIVED the handoff below and built its first point:** the
+handoff commit (1d4b133) was found committed and pushed; the first point's measurement was verified against the tree and restated;
+Dev accepted it ("Accept, build it") and the nine application globals moved from `draco.dreams.Command` onto
+`draco.dreams.user.Request`, the direct run 1462 green and Dev's gate 1462 green with every headline identical (see the current
+checkpoint). The checkpoint that follows this paragraph's section was prepared the day before by the previous session and is kept
+as written:
+
 **Prepared December 23, 2026 by Claude Code, at Dev's direction, for a NEW CLAUDE CODE SESSION.** The current checkpoint
 below is the handoff: HEAD 268664e on `dev`, pushed, the journal current through chapter 172, the baseline 1462 tests / 103
 suites; the next subject is the Editor rewired on the accepted `Latent` reading, a thread of four or five gated increments,
@@ -69,7 +76,48 @@ and November 4 checkpoints below, which stay as written as the history of this h
 kept as written. Git records, commits and journal chapters retain their historical evidence. No
 destination session has been launched or messaged, and no private agent memory is required.
 
-## Current checkpoint — handoff to a new session at the start of the Editor's rewiring (Claude Code, December 23, 2026; documentation only; commit pending)
+## Current checkpoint — the application globals on Request, the first increment of the Editor's rewiring (Claude Code, December 24, 2026; direct run 1462 / 104; Dev's gate 1462 green on December 24; commit handed over)
+
+Branch `dev` at 1d4b133 (the handoff of December 23, committed and pushed by Dev); `main` at ccbe7ac. The tree holds this
+increment uncommitted: six trios under `src/mods/resources/draco/dreams` and `src/mods/scala/draco/dreams` (Command, Create, Update,
+Delete, UpdateMalformed, user/Request), CHANGELOG.md, README.md, DRACO.md, this file, DEVELOPMENT_RESUME_PROMPT.md and the record
+`git-record-2026-12-24-0948`. Baseline: 1462 tests / 103 suites, Dev's gate of December 22 on f3448b6; this increment adds no test.
+22 issues open; the owning issue is GitHub #12; the tracker untouched.
+
+- **Received.** `git status -sb` and `git log --oneline -3` showed 1d4b133 committed and pushed, the tree clean; DRACO.md, the
+  checkpoint below and the documentation skill read; the first point's measurement verified against the tree (the nine globals in
+  `Command`'s `globals` section; five reader sites in four scaffolding definitions; no test reading them by name; `Request` the only
+  definition of that simple name; globals rendered as companion `def`s, not repeated by a derived companion) and restated as one
+  point. Dev: "Accept, build it".
+- **Built, as accepted.** The `globals` section (66 lines, the nine `dyn`s) moved verbatim from `Command.drake` to `Request.drake`;
+  Request's record is the eight entries the bodies need; `Command` keeps its bodiless `proposal` with `draco DomainOntology`; the
+  five sites read `Request.creating(…)`, `Request.updating(…)`, `Request.deleting(…)`, `Request.refusals(…)` twice; the four
+  readers record `draco dreams user Request`. Six JSON `DrakeCLI parse`, six Scala `GeneratorCLI generate` in the §6 order (Request
+  compiled into the overlay first), all stable; `DrakeCLI check` drift 0 over main and mods. Request.scala gains the nine companion
+  methods and the `Presence` import; Command.scala loses exactly them; each reader imports `draco.dreams.user.Request`. No engine,
+  test or corpus-type change.
+- **One correction to the accepted wording, forced by a gate.** The sites read `Request.…` bare with the identity recorded, not
+  `draco.dreams.user.Request.…` in full: the compact form writes a unique simple name bare with its `uses` entry (as Editor spells
+  `FactDisjointness`), and ResolutionRecordTest asserts every definition is its compact form. Meaning unchanged.
+- **Direct run.** Every discovered suite on compiled classes with current main, mods and test resources on the loader roots, the
+  class directory first on the classpath, the six companions compiled into the overlay (`target/scala-2.13/dv-classes`, `dv-test`):
+  1462 / 104 including discovery, zero failed, canceled, ignored, pending or aborted, green on its first run, 2 min 8 s; every
+  headline identical to the direct run of f3448b6 (parse scope 139 + 87, surface losses 0 across 226, Element 1367, Expression 825,
+  Slot 1342, TypeForm 2570, Uses 118, host text 21 of 3945, example gate 48 / 0, scenario 23 clean, PON 42 and 7, the rete finding
+  categorical). The tree afterwards held the eighteen intended files only.
+- **Dev's gate.** The full `sbt test` with the §1 grep, run by Dev on December 24: 1462 tests, zero failed, canceled, ignored or pending, every headline identical to the direct run, green on its first run. The commit and push are handed over.
+- **Next on this thread, none accepted.** Step (2) of the order below: `Latent` re-shaped to Dev's meaning, deriving `Request`,
+  implementing `proposal`, `subject` and `contents` by the five accepted cases; the user `Create` and `Update` re-parented to
+  `Request`. Then (3) `UpdateMalformed` over `Latent` in `editor`; (4) the explicit verbs and the Dreams-package scaffolding
+  retired; (5) the target's Problem rules as caller-supplied pairs, the User actor owning persistence.
+- **Journal coverage.** Current through chapter 172. Uncovered: what follows source line 4505 of session `a235244f-…` (the commit of
+  268664e, the first-point recommendation, the handoff question and exchange) and this session, `e921d899-2623-430e-a702-5e41ae5b0953`
+  (the receipt, the restatement, this increment); offered to Dev with the first documentation commit.
+- **Standing.** #11 paused; PON suspended; activation and .dcon deferred; the service's message domains are CUI and are never
+  described here; the dependency is the thin jar built in a clone (at the tag for a release), not a release artifact; no definition
+  outside the Scala domains spells a `scala.` name (six remain, open); a person and an AI model use the same dreams service.
+
+## Previous checkpoint — handoff to a new session at the start of the Editor's rewiring (Claude Code, December 23, 2026; documentation only; committed by Dev as 1d4b133, pushed)
 
 Branch `dev` at 268664e (journal chapters 170–172; committed and pushed by Dev on December 23, f3448b6..268664e, 11 files); `main` at
 ccbe7ac. The tree holds this file, DRACO.md, DEVELOPMENT_RESUME_PROMPT.md, CHANGELOG.md and the record `git-record-2026-12-23-2111`,

@@ -18,6 +18,12 @@ the block below.
 
 ## [Unreleased]
 
+- The nine application globals that apply a request to a held ontology (`owner`, `initial`, `listing`, `delisting`, `definitionOf`,
+  `refusals`, `creating`, `updating`, `deleting`) move verbatim from the scaffolding head `draco.dreams.Command` onto
+  `draco.dreams.user.Request`, the head of the vocabulary Dev restored; `Command` keeps its bodiless `proposal` alone, and the five
+  scaffolding sites that read them (the Dreams `Create`, `Update` and `Delete` proposals, `UpdateMalformed`'s condition and action)
+  read `Request.creating(…)` and the like with `draco dreams user Request` in their record. No engine, test or behavior change; six
+  trios re-parsed and regenerated, every surface byte-identical under `DrakeCLI check`.
 - Handoff to a new Claude Code session at Dev's direction, at the start of the Editor's rewiring on the accepted `Latent` reading:
   the handoff checkpoint, the resume prompt and DRACO.md carry the thread's recommended order and its first point (the application
   globals moved from `draco.dreams.Command` onto `draco.dreams.user.Request`), recommended and not accepted; 268664e's hash folded into

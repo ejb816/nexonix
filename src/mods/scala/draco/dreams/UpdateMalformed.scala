@@ -1,5 +1,7 @@
 package draco.dreams
 
+import draco.dreams.user.Request
+
 import draco._
 import org.evrete.api.{Knowledge, RhsContext}
 
@@ -9,11 +11,11 @@ object UpdateMalformed extends App with DracoType {
   override lazy val typeDefinition: TypeDefinition = TypeLoader.loadType(TypeName ("UpdateMalformed", _namePackage = Seq ("draco", "dreams")))
   lazy val dracoType: Type[UpdateMalformed] = Type[UpdateMalformed] (typeDefinition)
   lazy val domainType: Domain[Dreams] = Domain[Dreams] (typeDefinition)
-  def w0(u: draco.dreams.Update, h: Held): Boolean = h.ontology.defines(u.name) && !Command.refusals(h.ontology, u.name, u.sections).isEmpty
+  def w0(u: draco.dreams.Update, h: Held): Boolean = h.ontology.defines(u.name) && !Request.refusals(h.ontology, u.name, u.sections).isEmpty
   private lazy val action: RhsContext => Unit = (ctx: RhsContext) => {
       val u: draco.dreams.Update = ctx.get[draco.dreams.Update]("$u")
       val h: Held = ctx.get[Held]("$h")
-      lazy val reasons: Seq[String] = Command.refusals(h.ontology, u.name, u.sections)
+      lazy val reasons: Seq[String] = Request.refusals(h.ontology, u.name, u.sections)
       reasons.foreach(reason => ctx.insert(draco.Problem(u.name, reason)))
   }
 
