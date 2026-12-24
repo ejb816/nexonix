@@ -18,6 +18,10 @@ the block below.
 
 ## [Unreleased]
 
+- Handoff to a new Claude Code session at Dev's direction, at the start of the Editor's rewiring on the accepted `Latent` reading:
+  the handoff checkpoint, the resume prompt and DRACO.md carry the thread's recommended order and its first point (the application
+  globals moved from `draco.dreams.Command` onto `draco.dreams.user.Request`), recommended and not accepted; 268664e's hash folded into
+  DRACO.md and the handoff. Documentation only.
 - Journal chapters 170–172 cover the vocabulary reversal of December 20 (the old user and editor families stand, the Generate path
   preserved, `Latent` kept), the idempotent-`Latent` direction and the `DomainDictionary` increment of December 22 (f3448b6), and the
   decisions of December 22–23 (the `Latent` reading for members accepted; devolution withdrawn for dereference; an explicit domain

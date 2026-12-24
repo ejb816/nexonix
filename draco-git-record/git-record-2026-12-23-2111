@@ -1,0 +1,54 @@
+Handoff to a new Claude Code session at the start of the Editor's rewiring; the first point recommended, not accepted
+
+Documentation only. No engine, definition, generated Scala, test or build change; no sbt run; no tracker action. The owning issue
+of the dreams thread is GitHub #12, untouched. The baseline stays 1462 tests / 103 suites, Dev's gate of 2026-12-22 on f3448b6.
+
+WHY NOW. After 268664e (journal chapters 170–172, committed and pushed by Dev on 2026-12-23, f3448b6..268664e, 11 files) the
+first increment of the Editor's rewiring was recommended, and Dev asked when to hand off to a new work session and whether this
+session's context could continue without disadvantage. The answer given: correctness is safe either way, every increment being
+measured against the tree and gated by Dev; but this session (opened December 13, 4,929 record lines, compacted five times) works
+from summaries of summaries, which has shown twice in this thread (the December 19 measurement that missed the old bodies' bare
+names; the lean toward retiring `Latent` that Dev corrected); the thread ahead is new and coherent, best designed by one reader;
+and a handoff costs least at an increment boundary with the journal current — which this is. Dev: "Hand off now, I accept your
+recommendation."
+
+WHAT THIS COMMIT CARRIES.
+
+1. DEVELOPMENT_HANDOFF.md: a new opening paragraph and a new current checkpoint — HEAD 268664e, the tree's contents, why the
+   handoff; the thread ahead in the recommended order (the application globals' home; `Latent` re-shaped to `name`, `members`,
+   `sections` deriving `Request` and reading the held ontology by the five accepted cases, `Create` and `Update` re-parented to
+   `Request`, after which a `Latent` already flows through the Editor as it stands; `UpdateMalformed` over `Latent` in `editor`;
+   the explicit verbs, the four Held/Unheld rules and the Dreams-package scaffolding retired, Initialization sending `Latent`s;
+   the target's Problem rules as caller-supplied pairs and the User actor owning persistence); the first point with its
+   measurement, recommendation and rejected alternatives; what was verified in this session and need not be re-derived; the
+   journal's uncovered range; the standing rules. The December 22 checkpoint becomes a previous checkpoint, kept as written.
+2. DEVELOPMENT_RESUME_PROMPT.md: the prompt for the new session at its head; the December 13 prompt and everything under it
+   kept as history.
+3. DRACO.md: the §5 entry for this commit, and a dated handoff paragraph at the end carrying Dev's decision and the first
+   point; the fold of 268664e's hash into the §5 entry of the journal commit (made before the handoff was asked for).
+4. CHANGELOG.md: one entry.
+
+THE FIRST POINT, for the record. MEASURED: the nine globals that apply a request to a held ontology — owner, initial, listing,
+delisting, definitionOf, refusals, creating, updating, deleting — sit on the scaffolding head `draco.dreams.Command` and are
+read at five sites, all scaffolding: the proposals of the Dreams Create, Update and Delete, and UpdateMalformed's condition and
+action; no test calls them directly (ProposalTest reaches them through `proposal`); `draco.dreams.user.Request`, the head Dev
+chose on December 20, declares `proposal`, `subject` and `contents` and nothing else. RECOMMENDED: the nine move onto Request
+verbatim with the six `uses` entries they need; Command keeps its bodiless `proposal`; the five sites spell
+`draco.dreams.user.Request.creating(held, name)` and the like in full (Dreams already depends on User through Initialization).
+No engine change, no test added or removed, no headline moves beyond the element and expression counts. REJECTED: leaving the
+globals on Command until it retires (the `Latent` increment would depend on scaffolding and the globals would move twice);
+placing them on `Latent` (Generate and the User actor's readings need `definitionOf` and `owner` too). NOT ACCEPTED: Dev's
+answer is awaited; the receiving session verifies the measurement and restates the point.
+
+VERIFICATION. `git status --short` shows the five intended files only; the repository link checker
+(`.draco/skills/update-draco-docs/scripts/check_links.sh`) passes; the markers stay at chapter 172 in DRACO.md and README
+(journal coverage is unchanged by this commit). No gate is needed for documentation.
+
+JOURNAL. Current through chapter 172 (268664e). Uncovered: what follows source line 4505 of session
+`a235244f-e210-44ed-85b7-14020818fc66` — Dev's paste of 268664e's commit and push, the first-point recommendation, the question
+on handing off with its answer, and this handoff exchange; to be journaled by the receiving session with its first documentation
+commit.
+
+EgoActor and scripts/inspect-type.scala observed only; activation and .dcon deferred; PON suspended; #11 paused.
+
+Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>

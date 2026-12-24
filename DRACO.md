@@ -1545,7 +1545,8 @@ claims against the code rather than treating a historical audit as permanent val
   After it: the fifth command rule, `UpdateMalformed`, over `Drake.refusals(held, sections)`, the parser's refusal as data (record `git-record-2026-12-19-2212`; direct run 1456 green; Dev's gate 1456 green on 2026-12-20, every headline identical; committed by Dev as 5cd0500, pushed).
   After it, documentation only: journal chapters 167–169, the five dreams increments from the session's original record, and the fold of 5cd0500's gate (record `git-record-2026-12-20-0740`; committed by Dev as 6b9a630 on 2026-12-20, pushed).
   After it: `DomainDictionary` restored as the ontology's explicit dictionary of domains, `DomainOntology` holding it beside `derivations` (record `git-record-2026-12-22-1108`; direct run 1462 green; Dev's gate 1462 green on 2026-12-22, every headline identical to the direct run; committed by Dev as f3448b6, pushed).
-  After it, documentation only: journal chapters 170–172, the vocabulary reversal, the dictionary and dereference from the session's original record, with Dev's decisions of 2026-12-22 and 2026-12-23 folded into this file and the handoff (record `git-record-2026-12-23-1140`; commit pending).
+  After it, documentation only: journal chapters 170–172, the vocabulary reversal, the dictionary and dereference from the session's original record, with Dev's decisions of 2026-12-22 and 2026-12-23 folded into this file and the handoff (record `git-record-2026-12-23-1140`; committed by Dev as 268664e on 2026-12-23, pushed, f3448b6..268664e, 11 files).
+  After it, documentation only: a HANDOFF TO A NEW CLAUDE CODE SESSION at Dev's direction, at the start of the Editor's rewiring, its first point recommended and not accepted (record `git-record-2026-12-23-2111`; commit pending).
   Before it, 2026-11-10 after the single type-form renderer (record `git-record-2026-11-10-1714`, committed by Dev as e8dbd11 after his gate of 1200 green, pushed): the emitter's string-era type
   respelling removed, sentient Path authored `Primal([Waypoint])`, `TypeLeafTest` asserting every type leaf is a name, #11 open.
   Before it, the same day, after the definition-backed assembly of the drake surface (record `git-record-2026-11-10-1527`):
@@ -4057,3 +4058,22 @@ ontology, `Actual` answered through the consumer, `UpdateMalformed` the one comm
 rules as caller-supplied pairs with draco's five until a bridge, the User actor owning persistence — in small gated increments,
 Initialization the first acting user, the Dreams-package scaffolding retiring. EgoActor and scripts/inspect-type.scala observed only;
 activation and .dcon deferred; PON suspended; #11 paused.
+
+**Handoff checkpoint (2026-12-23).** Prepared by Claude Code at Dev's direction, after 268664e (journal chapters 170–172; committed
+and pushed by Dev on 2026-12-23, f3448b6..268664e). Dev asked when to hand off to a new work session and whether this session's
+context could continue without disadvantage; the answer: correctness is safe either way, every increment being measured against the
+tree and gated by Dev, but the session (opened 2026-12-13, compacted five times) works from summaries of summaries, the thread ahead
+is new and coherent, and a handoff costs least at an increment boundary with the journal current — which this is. Dev: "Hand off now,
+I accept your recommendation." HEAD 268664e, pushed; the baseline 1462 tests / 103 suites; 22 issues open, the tracker untouched.
+THE THREAD AHEAD is the Editor rewired on the accepted `Latent` reading, in gated increments, in the order the handoff's current
+checkpoint gives: the application globals' home; `Latent` re-shaped and reading the held ontology by the five cases, `Create` and
+`Update` re-parented; `UpdateMalformed` over `Latent` in `editor`; the explicit verbs and the Dreams-package scaffolding retired,
+Initialization sending `Latent`s; the target's Problem rules as caller-supplied pairs and the User actor owning persistence. ITS FIRST
+POINT IS RECOMMENDED AND NOT ACCEPTED: the nine application globals (`owner`, `initial`, `listing`, `delisting`, `definitionOf`,
+`refusals`, `creating`, `updating`, `deleting`), measured on `draco.dreams.Command` with five readers, all scaffolding, move onto
+`draco.dreams.user.Request` verbatim, `Command` keeping its bodiless `proposal`, the five sites spelling the head in full, nothing else
+moved; rejected: leaving them until `Command` retires (two moves), placing them on `Latent` (`Generate` and the User actor need them).
+DEVELOPMENT_HANDOFF.md carries the checkpoint and DEVELOPMENT_RESUME_PROMPT.md the prompt. Journal coverage reaches chapter 172;
+uncovered is what follows source line 4505 of session `a235244f-…`: the commit of 268664e, the recommendation, the question on
+handing off and this exchange. Documentation only (record `git-record-2026-12-23-2111`): no build, source, definition or test change, no sbt,
+no tracker action. EgoActor and scripts/inspect-type.scala observed only; activation and .dcon deferred; PON suspended; #11 paused.

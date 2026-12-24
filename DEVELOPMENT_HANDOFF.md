@@ -1,6 +1,16 @@
 # Development Handoff
 
-**Refreshed December 23, 2026 by Claude Code in the same session, after the journal was brought current through chapter 172:** chapters 170–172 cover, from the original record, the vocabulary reversal of December 20, the idempotent-`Latent` direction and the `DomainDictionary` increment of December 22 (f3448b6, Dev's gate 1462 green), and the decisions of December 22–23 — the `Latent` reading for members ACCEPTED; Dev's devolution principle WITHDRAWN for DEREFERENCE (a member absent from a domain's `Latent` and present in the Actual domain is dereferenced; a domain is never dereferenced automatically; an explicit domain dereference is deferred indefinitely). Nothing under the reading is built; the next point, not accepted, is the Editor rewired on it. The paragraph that follows and everything under it are kept as written:
+**Prepared December 23, 2026 by Claude Code, at Dev's direction, for a NEW CLAUDE CODE SESSION.** The current checkpoint
+below is the handoff: HEAD 268664e on `dev`, pushed, the journal current through chapter 172, the baseline 1462 tests / 103
+suites; the next subject is the Editor rewired on the accepted `Latent` reading, a thread of four or five gated increments,
+and its FIRST point is recommended and NOT accepted (the application globals moved from the Dreams-package `Command` onto
+`draco.dreams.user.Request`). Dev asked when to hand off and accepted the recommendation to do it now, at this increment
+boundary, before the thread begins: this session has been compacted five times, and a fresh reading of the documents tests
+whether they carry the state. One documentation commit (record `git-record-2026-12-23-2111`) is handed to Dev with this
+file. The prompt for the new session is the head of `DEVELOPMENT_RESUME_PROMPT.md`. Everything under the current checkpoint
+is history, kept as written, beginning with the refresh paragraph of earlier the same day:
+
+**Refreshed December 23, 2026 by Claude Code in the same session, after the journal was brought current through chapter 172:** chapters 170–172 cover, from the original record, the vocabulary reversal of December 20, the idempotent-`Latent` direction and the `DomainDictionary` increment of December 22 (f3448b6, Dev's gate 1462 green), and the decisions of December 22–23 — the `Latent` reading for members ACCEPTED; Dev's devolution principle WITHDRAWN for DEREFERENCE (a member absent from a domain's `Latent` and present in the Actual domain is dereferenced; a domain is never dereferenced automatically; an explicit domain dereference is deferred indefinitely). Committed by Dev as 268664e and pushed (f3448b6..268664e, 11 files). Nothing under the reading is built; the next point, not accepted, is the Editor rewired on it. The paragraph that follows and everything under it are kept as written:
 
 **Refreshed December 22, 2026 by Claude Code in the same session, after `DomainDictionary` was restored as the ontology's explicit dictionary of domains:** `DomainOntology` holds `domainDictionary` beside `derivations` and no longer derives the map; every reader moved; the direct run is 1462 green and Dev's gate 1462 green, committed as f3448b6 and pushed (see the current checkpoint). Dev's vocabulary reversal of December 20 (the old user/editor family, `Latent` kept) and the idempotent-`Latent` direction of December 22 are recorded in the checkpoint; nothing under them is built. The paragraph that follows and everything under it are kept as written:
 
@@ -59,7 +69,56 @@ and November 4 checkpoints below, which stay as written as the history of this h
 kept as written. Git records, commits and journal chapters retain their historical evidence. No
 destination session has been launched or messaged, and no private agent memory is required.
 
-## Current checkpoint — DomainDictionary restored as the ontology's explicit dictionary (Claude Code, December 22, 2026; Dev's gate 1462 green, committed by Dev as f3448b6, pushed)
+## Current checkpoint — handoff to a new session at the start of the Editor's rewiring (Claude Code, December 23, 2026; documentation only; commit pending)
+
+Branch `dev` at 268664e (journal chapters 170–172; committed and pushed by Dev on December 23, f3448b6..268664e, 11 files); `main` at
+ccbe7ac. The tree holds this file, DRACO.md, DEVELOPMENT_RESUME_PROMPT.md, CHANGELOG.md and the record `git-record-2026-12-23-2111`,
+uncommitted, handed over for one documentation-only commit; no gate is needed. Baseline: 1462 tests / 103 suites, Dev's gate of
+December 22 on f3448b6. 22 issues open; the dreams thread's owning issue is GitHub #12; the tracker untouched.
+
+- **Why a handoff now.** Dev asked, after 268664e, when to hand off and whether this session's context could continue without
+  disadvantage. The answer given: correctness is safe either way, every increment being measured against the tree and gated by Dev,
+  but this session (opened December 13, 4,929 record lines, compacted five times) works from summaries of summaries, and the thread
+  ahead is new and coherent; a handoff costs least at an increment boundary with the journal current, which this is. Dev: "Hand
+  off now, I accept your recommendation."
+- **The thread ahead: the Editor rewired on the `Latent` reading, in gated increments, in this order.** (1) Where the application of
+  a request lives — the point below. (2) `Latent` re-shaped to Dev's meaning (`name TypeName`, `members [TypeName] []`,
+  `sections [Text] []`, a factory), deriving `Request` and implementing `proposal`, `subject` and `contents` against the held
+  ontology by the five accepted cases (skeleton; re-declared skeleton with dereference of an omitted member; sections through
+  `Drake.update`; read; initial form alone); `Create` and `Update` re-parented to `Request` directly (each already re-declares
+  `definition` and `members`), Initialization's `owns`, `parents` and `ready` typed by the user `Create` they are called with. After
+  this a `Latent` already flows through the Editor as it stands (message type `Request`, `msg.proposal(accepted)`), judged by the
+  target's rules alone. (3) `UpdateMalformed` re-authored over `Latent` in `editor` and registered by the Editor, the one command
+  rule that survives. (4) The explicit verbs `Create`, `Read`, `Update`, `Delete` and the four Held/Unheld rules retired,
+  Initialization sending `Latent`s, the Dreams-package scaffolding of December 19 (Command family, Answer family, Held, five rules)
+  retired with the full spellings it forced; Dreams lists Initialization alone. (5) The target's Problem rules as caller-supplied
+  pairs with draco's five until a bridge; the User actor owning persistence (the dereferenced pair hidden by the dot). Each a
+  design point for Dev first; the order is the recommendation, not a decision.
+- **The first point, recommended and NOT accepted.** MEASURED: the nine globals that apply a request to a held ontology — `owner`,
+  `initial`, `listing`, `delisting`, `definitionOf`, `refusals`, `creating`, `updating`, `deleting` — sit on the scaffolding head
+  `draco.dreams.Command` and are read at five sites, all scaffolding: the proposals of the Dreams `Create`, `Update` and `Delete`,
+  and `UpdateMalformed`'s condition and action; no test calls them directly (ProposalTest reaches them through `proposal`).
+  RECOMMENDED: the nine move onto `draco.dreams.user.Request` verbatim with the six `uses` entries they need (`draco Domain`,
+  `DomainAspect`, `DomainType`, `TypeName`, `draco drake Presence`, `draco drake Text`); `Command` keeps its bodiless `proposal`
+  alone; the five sites spell `draco.dreams.user.Request.creating(held, name)` and the like in full. Dreams already depends on User
+  through Initialization. No engine change, no test added or removed, no headline moves beyond the element and expression counts;
+  Request's Scala gains the companion methods Command's loses. REJECTED: leaving them on `Command` until it retires (the `Latent`
+  increment would then depend on scaffolding and the globals would move twice); placing them on `Latent` (`Generate` and the User
+  actor's readings need `definitionOf` and `owner` too). Dev's answer is awaited; the receiving session restates it as one point.
+- **Verified in this session, not to be re-derived.** `Latent` is referenced by Initialization (`owns`, `parents`, `ready` typed
+  `Latent` but called with the user `Create`), by `Create` and `Update` (deriving it, re-declaring its two elements), by the
+  Editor's `uses` only through `Response`, and by DrakeParseTest, DreamsTest, InitializationTest and EditorTest. No domain in the
+  corpus lists another domain among its `types`; `superDomain` is declared by GenDrake and GenScala alone.
+- **The two fold edits** recording 268664e's hash in DRACO.md §5 and this file's coverage bullet are in this commit.
+- **Journal coverage.** Current through chapter 172 (268664e). Uncovered: what follows source line 4505 of session
+  `a235244f-e210-44ed-85b7-14020818fc66` — the commit and push of 268664e (Dev's paste), the first-point recommendation, Dev's
+  question on when to hand off with the answer, and this handoff exchange; offer to journal them with the first documentation
+  commit of the new session. The journal procedure is in the Introduction's conventions and `.draco/skills/update-draco-docs/SKILL.md`.
+- **Standing.** #11 paused; PON suspended; activation and .dcon deferred; the service's message domains are CUI and are never
+  described here; the dependency is the thin jar built in a clone (at the tag for a release), not a release artifact; no definition
+  outside the Scala domains spells a `scala.` name (six remain, open); a person and an AI model use the same dreams service.
+
+## Previous checkpoint — DomainDictionary restored as the ontology's explicit dictionary (Claude Code, December 22, 2026; Dev's gate 1462 green, committed by Dev as f3448b6, pushed)
 
 Branch `dev` at f3448b6 (this increment, Dev's gate 1462 green, every headline identical to the direct run, committed and pushed by Dev on December 22); `main` at ccbe7ac. Baseline after
 this increment: 1462 tests / 103 suites (Dev's gate 1462 green on December 22, every headline identical to the direct run; before it 1456 / 103, Dev's gate of December 20). 22
@@ -98,7 +157,7 @@ tracker untouched.
   a domain is never dereferenced automatically (it references itself); an explicit dereference for domains is DEFERRED INDEFINITELY —
   raise no form of domain removal. The User family under the accepted points: `Request`, `Latent`, `Response`, `Generate` (`Actual` in
   `editor`); `Create`, `Read`, `Update`, `Delete` and the Dreams-package types of December 19 retire as the Editor is rewired.
-- **Journal coverage.** Current through chapter 172 (this update, record `git-record-2026-12-23-1140`, commit pending): chapters
+- **Journal coverage.** Current through chapter 172 (record `git-record-2026-12-23-1140`, committed by Dev as 268664e and pushed, f3448b6..268664e): chapters
   170–172 from the original record of session `a235244f-e210-44ed-85b7-14020818fc66`, source lines 3087 (repeated) through 4505
   (Dev's second "Journal first"). Uncovered: what follows that line.
 - **Standing.** #11 paused; PON suspended; activation and .dcon deferred; the service's message domains are CUI and are never

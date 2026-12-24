@@ -1,5 +1,63 @@
 Continue Draco development in /Users/edwardburke/IdeaProjects/nexonix.
 
+This is a December 23, 2026 handoff for a NEW CLAUDE CODE SESSION, prepared by Claude Code at my direction. First read
+AGENTS.md/CLAUDE.md (both link to DRACO.md), DEVELOPMENT_HANDOFF.md (its current checkpoint) and the shared documentation
+skill at .draco/skills/update-draco-docs/SKILL.md. Inspect git status/log and preserve any uncommitted documentation. No
+private agent memory is required.
+
+STATE: development is on the `dev` branch; `main` takes fast-forward merges only and stands at ccbe7ac. The last commit
+before this handoff is 268664e (journal chapters 170–172), pushed; on top of it ONE documentation commit was handed to me,
+its message draco-git-record/git-record-2026-12-23-2111 (this handoff). CHECK FIRST with `git status -sb` and
+`git log --oneline -3` whether that commit and its push happened; if not, settle that with me before anything else. The
+baseline is 1462 tests / 103 suites, my gate of December 22 on f3448b6. The gate grep is the one in DRACO.md section 1.
+
+WHERE WE ARE: completing dreams. The vocabulary is the OLD user and editor families — `draco.dreams.user.Request` the head,
+`Latent` kept with my meaning (a domain's name skeleton: `name` and `members`; or one type's specifics: `name` and
+`sections`), `Response`/`editor.Actual` the one answer with two outcomes, the Generate path (Generate, GenerateRequested,
+Generated, TransformBinding) preserved. The Dreams-package types of December 19 (Command and its four, Answer, Accepted,
+Denied, Held, the five rules) are scaffolding to retire. I ACCEPTED the `Latent` reading for members on December 22: the
+Editor reads a `Latent` against what it holds — a name not held with members is a skeleton in initial forms; a held name
+with members is the skeleton re-declared, a listed member not yet held coming into being and a held member no longer
+listed DEREFERENCED; a held name with sections has its slots replaced by the parser; a held name alone is a read; a name
+not held alone comes into being in its initial form. Every case idempotent; the four Held/Unheld rules dissolve;
+UpdateMalformed is the one command rule left; the target's Problem rules judge after every change. A domain is never
+dereferenced automatically; an explicit dereference for domains is deferred indefinitely — raise no form of domain removal.
+My words are quoted in DRACO.md's last dated paragraphs and journal chapters 170–172.
+
+THE THREAD AHEAD is the Editor rewired on that reading, in small gated increments; the handoff's current checkpoint gives the
+order the previous session recommended. ITS FIRST POINT IS RECOMMENDED AND NOT ACCEPTED: the nine application globals
+(owner, initial, listing, delisting, definitionOf, refusals, creating, updating, deleting) move from the scaffolding
+`draco.dreams.Command` onto `draco.dreams.user.Request`, Command keeping its bodiless `proposal`, the five scaffolding sites
+spelling `draco.dreams.user.Request.…` in full, nothing else moved. Verify its measurement against the tree and restate it
+to me as ONE point for accept-or-correct; build nothing until I answer.
+
+STANDING: GitHub #11 is PAUSED (December 1) — bring nothing under it. PON is suspended. Activation and .dcon are
+deferred. A service is being built elsewhere against DRACO as a binary dependency; its message domains are CUI: never
+ask me to describe them here, and record nothing about them. That dependency is a THIN jar built by `sbt package` in a
+read-only clone (at the tag v0.1.0-beta.1 for the release), not supplied by the GitHub release; do not propose
+publishing or release-artifact work for it. No definition outside the Scala domains spells a `scala.` name (my rule of
+December 10); six such spellings remain and are open. Prefer generating Scala from definitions over hand-writing it. A
+person and an AI model use the SAME dreams service.
+
+THE JOURNAL is current through chapter 172. Uncovered: what follows source line 4505 of the session record
+~/.claude/projects/-Users-edwardburke-IdeaProjects-nexonix/a235244f-e210-44ed-85b7-14020818fc66.jsonl — the commit of
+268664e, the first-point recommendation, my question on when to hand off with its answer, and the handoff exchange.
+Offer to journal them with your first documentation commit.
+
+RULES: one design point per reply, one recommendation with accept-or-correct, and build only what I accept. Do not run
+sbt, commit or push; hand over path-scoped commands and wait for my results. Every command block you hand me must begin
+with cd /Users/edwardburke/IdeaProjects/nexonix &&, since I often run it from a fresh terminal, and every commit block
+is followed by a separate push block (`git push origin dev` until a release). Use grep in my shell, where rg is
+unavailable. New issues require my explicit approval; touch nothing on the tracker before I decide. Before handing over a
+gate, run every discovered suite on compiled classes with current main, mods and test resources on loader roots, the
+class directory first on the classpath, and inspect every report-only headline. Grep the corpus for a new definition's
+simple name before proposing it (DRACO.md section 6). After each verified commit, bring the next related point. Preserve
+historical Status sections; do not invent dialogue; keep the shared handoff current.
+
+Everything below this line is HISTORY, kept as written: the handoff prompt of December 13, 2026 and what it preserved.
+
+Continue Draco development in /Users/edwardburke/IdeaProjects/nexonix.
+
 This is a December 13, 2026 handoff for a NEW CLAUDE CODE SESSION, prepared by Claude Code at my direction. First read
 AGENTS.md/CLAUDE.md (both link to DRACO.md), DEVELOPMENT_HANDOFF.md (its current checkpoint) and the shared documentation
 skill at .draco/skills/update-draco-docs/SKILL.md. Inspect git status/log and preserve any uncommitted documentation. No
