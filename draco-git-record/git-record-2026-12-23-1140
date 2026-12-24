@@ -1,0 +1,76 @@
+Journal chapters 170–172: the vocabulary reversal, the dictionary and dereference from the original record; f3448b6's gate folded in
+
+Documentation only. No engine, definition, generated Scala, test or build change; no sbt run; no tracker action. The owning issue
+of the dreams thread is GitHub #12, untouched; the dictionary repair of f3448b6 has no owning issue (raised by Dev in conversation).
+The baseline stays 1462 tests / 103 suites, Dev's gate of 2026-12-22 on f3448b6.
+
+WHY NOW. After f3448b6 the dreams thread settled its vocabulary of change in three exchanges (the Latent reading for members
+accepted; Dev's devolution principle brought and withdrawn; dereference named and a domain's dereference deferred indefinitely),
+and the next step is the Editor rewired on that reading — the largest step left, which will compact this session again. The
+journal was current through chapter 169 (6b9a630, 2026-12-20) and the range since holds twelve of Dev's typed or button messages,
+six of them corrections or principles a summary cannot be trusted to quote. Recommended before the Editor is touched, as Dev had
+the journal brought before the command vocabulary; Dev answered "Journal first".
+
+WHAT THIS COMMIT CARRIES.
+
+1. Chapters 170–172, from the ORIGINAL session record (`~/.claude/projects/.../a235244f-e210-44ed-85b7-14020818fc66.jsonl`),
+   never from the compacted context:
+   - 170 (December 20): the journal commit 6b9a630; the Editor's shape over the Dreams vocabulary brought as one design point;
+     Dev's two corrections — the Generate path must be preserved ("losing definitions and capabilities that should be preserved,
+     in particular, how the Generator interacts with the Editor"), and "I prefer Request over Command, it was oversight error on
+     my part to introduce Command" — so the vocabulary REVERTS to the old user and editor families and the Dreams-package types
+     of December 19 become scaffolding to retire; `Latent` KEPT with Dev's meaning (a domain's name skeleton, or one type's
+     sections), confirmed "Yes, that is the Latent I mean"; the first increment of the reversion recommended and not accepted.
+   - 171 (December 22): Dev's idempotent-Latent direction opened and explored, not accepted; Dev's dictionary repair asked for
+     first and built — `DomainDictionary from Dictionary(TypeName, DomainType)`, `DomainOntology` a plain type holding it beside
+     `derivations`, every reader moved, the compiled engine fixed first after it wrote three files empty — Dev's gate 1462 green,
+     f3448b6; the Latent reading for members brought for accept-or-correct with a domain's removal left as the next point.
+   - 172 (December 22–23): the reading ACCEPTED; `Delete` kept for a domain alone recommended and met by Dev's principle
+     (domains emerge from types and are never deleted; they devolve and are demoted to a type in the preceding domain of the
+     package namespace); read back as a declared demotion, one consequence flagged; WITHDRAWN the next morning for DEREFERENCE
+     (a member absent from a domain's Latent and present in the Actual domain; a domain never dereferenced automatically, since
+     it references itself; an explicit domain dereference deferred indefinitely); the journal recommended; "Journal first" the
+     open turn.
+2. One bounded extract and one audit under `draco-dev-journal/sources/` (`claude-2026-12-20-to-23-reversal-and-dictionary`):
+   27 records — 14 Dev-side (12 assertive, 2 responsive) and 13 final replies, 13 completed exchanges, one open turn; record 1
+   repeats the previous extract's record 33 (uuid and hash equal) so that the exchange it opens is complete. Frozen prefix
+   through source line 4505, SHA-256 db0733ac…cbb15d, the file at 4566 lines. Two background task notifications in the range
+   are user-role records that are no message of Dev's, excluded with the progress texts before them; 13 intermediate progress
+   texts excluded; one compaction boundary (line 4212, event time 2026-12-22T17:08:56.980Z, between the dictionary handover and
+   Dev's paste by event time, written after the paste in file order) with originals on both sides and no summary quoted. Every
+   record re-read from its source line and matched on uuid, timestamp and text hash (27 of 27); every quoted text checked
+   verbatim against its chapter by script (25 of 25 quoted records; reply 2 with four repository-local link destinations
+   rewritten relative to the journal directory; the two pastes summarized as delegated-action notes). Dev's typed messages
+   reproduced as typed (a double space, "DomainDIctionary" twice, straight quotes around "package"). The next-step box before
+   each of Dev's messages is named in a context note: three button replies, three typed in place of a button, six typed with no
+   box before them. Nothing in the range describes the service's message domains.
+3. The introduction: 172 chapters through December 23; a December 23 integrity checkpoint; the Dreams bullet under "Where It's
+   Heading" extended through the reversal, the Latent reading, dereference and the dictionary; three index entries.
+4. DRACO.md: the markers advance to chapter 172 (§5's reconciliation line and the HTML marker); a §5 entry for this commit;
+   the two edits that fold f3448b6's gate (§1 baseline paragraph, §5 entry, the increment's dated paragraph), made before this
+   update and uncommitted until now; one dated paragraph appended, carrying Dev's decisions of December 22–23 verbatim (the
+   reading accepted, the devolution principle, its withdrawal, dereference, the deferral) and the next point, none accepted.
+   README: the journal-coverage sentence and the marker. DEVELOPMENT_HANDOFF.md: a December 23 top paragraph; the current
+   checkpoint's header, branch line and gate bullet folded to f3448b6 (made before this update); a decisions bullet for
+   December 22–23 and the journal-coverage bullet moved to chapter 172 and source line 4505. CHANGELOG: one entry.
+
+WHAT THE ORIGINALS HOLD THAT NO SUMMARY DOES. Six typed messages of Dev's, each a correction or a principle: the preservation of
+the Generate path; "I prefer Request over Command"; "No, I actually prefer Latent" with its two uses; the idempotent direction
+("Let's explore this direction before accepting this increment"); the dictionary repair ("we should have ensured that
+DomainDIctionary remained as a type definition referenced by the DomainOntology type"); the devolution principle; and its
+withdrawal for dereference. The compaction summary of December 22 described the dictionary handover's closing message as not
+yet written while the original record holds it at line 4191 — why a summary is never quoted.
+
+VERIFICATION. 27 of 27 records matched; 25 of 25 quotations verbatim; every [Dev] label but the open turn's followed by a
+[Claude] label; every relative link in the three chapters, the audit and the introduction resolves; the repository link checker
+passes (its one pre-existing false positive, `typeDefinition` in the introduction, unchanged). No gate is needed for a
+documentation commit.
+
+NEXT, none accepted: the Editor rewired on the Latent reading — message type `Request`, `Latent` interpreted against the held
+ontology, `Actual` answered through the consumer, `UpdateMalformed` the one command rule, the proposal judged by the target's
+Problem rules as caller-supplied pairs with draco's five until a bridge, the User actor owning persistence and the dereferenced
+pair hidden by the dot — in small gated increments, Initialization becoming the first acting user and the Dreams-package
+scaffolding (Command and its four, Answer, Accepted, Denied, Held, the five rules, the full spellings) retiring. EgoActor and
+scripts/inspect-type.scala observed only; activation and .dcon deferred; PON suspended; #11 paused.
+
+Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>

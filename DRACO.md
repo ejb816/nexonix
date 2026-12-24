@@ -74,7 +74,7 @@ new corpus data quietly adding to a known tail. See GitHub #62 for the enforced 
 suite does not mean nothing regressed.
 
 **The baselines, originating at `87a2bb9` (2026-08-31).** The current baseline is **1462 tests / 103 suites**, the direct run of 2026-12-22 for `DomainDictionary` restored as the
-ontology's explicit dictionary of domains (record `git-record-2026-12-22-1108`; Dev's gate pending): `draco.DomainDictionary from Dictionary(TypeName, DomainType)`, `DomainOntology` a plain type holding
+ontology's explicit dictionary of domains (record `git-record-2026-12-22-1108`, committed as f3448b6, pushed; Dev's gate 1462 green, every headline identical to the direct run): `draco.DomainDictionary from Dictionary(TypeName, DomainType)`, `DomainOntology` a plain type holding
 `domainDictionary` beside `derivations`, every reader moved; six tests added (DomainOntologyTest's one and the five per-type gates of the one new main corpus type); parse scope 139 + 87, surface losses 0
 across 226 types, 139 aspect sections, GenDrake 137 of 137, Definition 226 from 618 sections, Element 1367, Expression 825, Slot 1342, TypeForm 2570, type leaves 1983, Uses 118, every other headline
 unchanged; its direct run 1462 / 104 including discovery, green on its second run (the first was a harness error, the jars ahead of the class directory). Before it: **1456 tests / 103 suites**, verified by Dev on 2026-12-20 for the fifth command rule (record
@@ -1469,7 +1469,7 @@ first fails the gate, the regeneration follows, the second is green).
 
 ## 5. Documentation status
 
-Current documentation was reconciled through journal chapter 169 on 2026-12-20.
+Current documentation was reconciled through journal chapter 172 on 2026-12-23.
 Dates below distinguish that reconciliation from earlier rewrites; always check
 claims against the code rather than treating a historical audit as permanent validation:
 
@@ -1544,7 +1544,8 @@ claims against the code rather than treating a historical audit as permanent val
   After it: a command applied to the held ontology — `proposal(held)` on the five Dreams commands, the application globals on `Command`, the parser's `Drake.update(held, sections)` (record `git-record-2026-12-19-2134`; direct run 1450 green; Dev's gate 1450 green on 2026-12-19, every headline identical; committed by Dev as 5d1938c, pushed).
   After it: the fifth command rule, `UpdateMalformed`, over `Drake.refusals(held, sections)`, the parser's refusal as data (record `git-record-2026-12-19-2212`; direct run 1456 green; Dev's gate 1456 green on 2026-12-20, every headline identical; committed by Dev as 5cd0500, pushed).
   After it, documentation only: journal chapters 167–169, the five dreams increments from the session's original record, and the fold of 5cd0500's gate (record `git-record-2026-12-20-0740`; committed by Dev as 6b9a630 on 2026-12-20, pushed).
-  After it: `DomainDictionary` restored as the ontology's explicit dictionary of domains, `DomainOntology` holding it beside `derivations` (record `git-record-2026-12-22-1108`; direct run 1462 green; commit pending, Dev's gate pending).
+  After it: `DomainDictionary` restored as the ontology's explicit dictionary of domains, `DomainOntology` holding it beside `derivations` (record `git-record-2026-12-22-1108`; direct run 1462 green; Dev's gate 1462 green on 2026-12-22, every headline identical to the direct run; committed by Dev as f3448b6, pushed).
+  After it, documentation only: journal chapters 170–172, the vocabulary reversal, the dictionary and dereference from the session's original record, with Dev's decisions of 2026-12-22 and 2026-12-23 folded into this file and the handoff (record `git-record-2026-12-23-1140`; commit pending).
   Before it, 2026-11-10 after the single type-form renderer (record `git-record-2026-11-10-1714`, committed by Dev as e8dbd11 after his gate of 1200 green, pushed): the emitter's string-era type
   respelling removed, sentient Path authored `Primal([Waypoint])`, `TypeLeafTest` asserting every type leaf is a name, #11 open.
   Before it, the same day, after the definition-backed assembly of the drake surface (record `git-record-2026-11-10-1527`):
@@ -1775,7 +1776,7 @@ older quotations when extending an already-journaled task, but preserve historic
 Prefer a new development task at a verified increment boundary after the handoff is
 current, not solely because compaction occurred. No task is created automatically.
 
-<!-- draco-docs-synced-through: chapter 169 -->
+<!-- draco-docs-synced-through: chapter 172 -->
 
 **Role presence increment (2026-10-22, Codex; Dev verified 857 / 61).** Dev accepted Presence-typed
 rule/actor slots and their field-level encoding. Absent omits the key; Present writes its
@@ -4009,6 +4010,50 @@ regenerated after. One corpus type added, main: parse scope 139 + 87, surface lo
 Direct run of every discovered suite on compiled classes with current main, mods and test resources on the loader roots, the class
 directory first on the classpath: 1462 tests / 104 suites including discovery, zero failed, canceled, ignored, pending or aborted,
 green on its second run (the first put the jars ahead of the class directory and aborted three corpus suites on the project root, a
-harness error, nothing of the tree's). Dev's gate pending. Record `git-record-2026-12-22-1108`. NEXT, none accepted: the idempotent
+harness error, nothing of the tree's). Dev's first full gate on 2026-12-22: 1462 tests, zero failed, canceled, ignored or pending, every headline
+identical to the direct run, green on its first run; the baseline is 1462 / 103 (§1). Committed by Dev as f3448b6 and pushed the same day
+(6b9a630..f3448b6, 40 files). Record `git-record-2026-12-22-1108`. NEXT, none accepted: the idempotent
 `Latent` direction, then the reversion built on it and the Dreams-package scaffolding retired. The journal is current through chapter
 169. EgoActor and scripts/inspect-type.scala observed only; activation and .dcon deferred; PON suspended; #11 paused.
+
+**The `Latent` reading for members is accepted; devolution is withdrawn for dereference, and a domain is never dereferenced
+(2026-12-22 to 2026-12-23, Claude Code; GitHub #12, the owning issue, untouched; nothing built).** After f3448b6 (Dev's gate 1462 green,
+every headline identical to the direct run, committed and pushed by Dev on 2026-12-22) the idempotent `Latent` of the previous paragraph
+was brought for accept-or-correct and Dev ACCEPTED it for members (“Accept”): a `Latent` is a declaration of state the Editor reads
+against what it holds — `name` not held with `members` given is a SKELETON, every name in its initial form, the domain found by the
+name's package; `name` held with `members` is the skeleton RE-DECLARED, a listed member not yet held coming into being, a held member no
+longer listed leaving; `name` held with `sections` has its slots replaced by the parser from the held form, a section that does not
+parse `UpdateMalformed`'s Problem, the ONE command rule that survives; `name` held alone is a READ; `name` not held alone comes into
+being in its initial form. Every case is idempotent; `CreateHeld`, `ReadUnheld`, `UpdateUnheld` and `DeleteUnheld` dissolve, there
+being no verb left to contradict the held state; after every reading that changes what is held the target's Problem rules judge the
+result; a re-declared name is NOT a Problem, which changes the December 15–19 outcome model knowingly. A DOMAIN'S REMOVAL was measured
+unreachable by declaring presence — no domain in the corpus lists another among its `types`, `superDomain` is declared by GenDrake and
+GenScala alone, the dictionary is the ontology's own with no name a message could declare against — and the recommendation to keep
+`Delete` in User as the one explicit request, for a domain alone, met Dev's PRINCIPLE, typed: “Domains emerge of necessity from types.
+For example, the Generator domain emerged from draco.Generator as a type, which became DracoGenerator when the Generator domain was
+created. So, we could consider that a domain should not ever be deleted. It should be devolved, by the natural attrition of its
+contained types, until there are no more. Then the domain can be demoted to a type in the domain that precedes it in the "package"
+name space: foo.bar.Baz becomes a simple type in domain foo.Bar and can be removed by applying Latent to foo.Bar if there are no
+dependencies on foo.Baz” — read back as emergence and devolution in one rule, demotion declared through the preceding domain's
+skeleton, a top-level package's empty domain flagged as a residue. Dev WITHDREW demotion the next morning, typed: “I withdraw demotion
+as an action in the target ontology. The dereferencing action should cover everything needed for Latent/Actual transactions between
+the external acting user and the User actor. Dereference is the action taken when a Latent message of a domain does not contain all of
+the types that are in the Actual domain before latent arrives to the Editor actor. A domain itself will not be automatically
+dereferenced because a domain always references itself, even if it contains no types. Whether there is an explicit dereference action
+for domains is a decision that can be deferred indefinitely.” So DEREFERENCE is the word for a member absent from a domain's `Latent`
+and present in the Actual domain, each then judged by the target's rules; a domain is NEVER dereferenced automatically; an explicit
+dereference for domains is DEFERRED INDEFINITELY and no form of domain removal is to be raised; the transaction is `Latent` in, `Actual`
+out, between the external acting user and the User actor. Under the accepted points the User family becomes `Request`, `Latent`,
+`Response` and `Generate` (`Actual` the response in `editor`), the explicit verbs `Create`, `Read`, `Update` and `Delete` retiring as
+the Editor is rewired, the Dreams-package types of December 19 with them. The §3 paragraphs on the Request family, Read, Delete and the
+Editor's rules still describe the code as it stands. THE JOURNAL is current through chapter 172 in the same commit: chapters 170–172
+from the session's original record (27 records, 14 Dev-side, 13 final replies, 13 completed exchanges, the second “Journal first” the
+open turn, one compaction boundary with originals on both sides, every record matched on uuid, timestamp and text hash, every quoted
+text checked verbatim by script; one extract and audit under `draco-dev-journal/sources/`,
+`claude-2026-12-20-to-23-reversal-and-dictionary`); the markers advance to chapter 172. Documentation only (record
+`git-record-2026-12-23-1140`): no build, source, definition or test change, no sbt, no tracker action; the baseline stays 1462 / 103.
+NEXT, none accepted: the Editor rewired on the `Latent` reading — message type `Request`, `Latent` interpreted against the held
+ontology, `Actual` answered through the consumer, `UpdateMalformed` the one command rule, the proposal judged by the target's Problem
+rules as caller-supplied pairs with draco's five until a bridge, the User actor owning persistence — in small gated increments,
+Initialization the first acting user, the Dreams-package scaffolding retiring. EgoActor and scripts/inspect-type.scala observed only;
+activation and .dcon deferred; PON suspended; #11 paused.

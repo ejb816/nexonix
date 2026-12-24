@@ -18,6 +18,11 @@ the block below.
 
 ## [Unreleased]
 
+- Journal chapters 170–172 cover the vocabulary reversal of December 20 (the old user and editor families stand, the Generate path
+  preserved, `Latent` kept), the idempotent-`Latent` direction and the `DomainDictionary` increment of December 22 (f3448b6), and the
+  decisions of December 22–23 (the `Latent` reading for members accepted; devolution withdrawn for dereference; an explicit domain
+  dereference deferred indefinitely), from the session's original record with a hashed extract and retrieval audit; the documentation
+  markers advance to chapter 172 and DRACO.md records Dev's gate of 1462 green on f3448b6. Documentation only.
 - `draco.DomainDictionary` is a type again: `Dictionary(TypeName, DomainType)`, the domains of an ontology keyed by identity with
   `domains` in the order composed. `DomainOntology` no longer derives the map; it holds `domainDictionary` beside `derivations`,
   as a `DomainType` holds its `typeDictionary`, with every operation's meaning unchanged. Every reader that reached into the
