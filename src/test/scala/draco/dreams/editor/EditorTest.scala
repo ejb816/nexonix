@@ -60,6 +60,7 @@ class EditorTest extends AnyFunSuite {
     ("DeleteUnheld", () => DeleteUnheld.typeDefinition),
     ("Generated", () => GenerationResponse.typeDefinition),
     ("GenerateRequested", () => GenerateRequested.typeDefinition),
+    ("LatentMalformed", () => LatentMalformed.typeDefinition),
     ("TransformBinding", () => TransformBinding.typeDefinition),
     ("Editor", () => Editor.typeDefinition)
   )
@@ -85,11 +86,11 @@ class EditorTest extends AnyFunSuite {
     }
   }
 
-  test("Editor is a domain of nine members — response types, binding and five intent rules — and a thin actor over User's Request family") {
+  test("Editor is a domain of ten members — response types, binding, five intent rules and the Latent rule — and a thin actor over User's Request family") {
     val td = Editor.typeDefinition
     assert(td.domainAspect.typeName == td.typeName)
-    assert(Editor.elementTypeNames == Seq("Accepted", "Actual", "CreateHeld", "DeleteUnheld", "Generated", "GenerateRequested", "TransformBinding", "ReadUnheld", "UpdateUnheld"))
-    assert(Editor.domainType.typeDictionary.size == 9)
+    assert(Editor.elementTypeNames == Seq("Accepted", "Actual", "CreateHeld", "DeleteUnheld", "Generated", "GenerateRequested", "LatentMalformed", "TransformBinding", "ReadUnheld", "UpdateUnheld"))
+    assert(Editor.domainType.typeDictionary.size == 10)
     assert(td.actorAspect.fold(false, _ => true))
     assert(td.actorAspect.fold(ActorAspect.Null, identity).messageType == TypeName("Request", Seq("draco", "dreams", "user")))
     // Since 2026-10-15 the actor is the membrane and the knowledge is RULES: no case branches,
@@ -98,8 +99,10 @@ class EditorTest extends AnyFunSuite {
     assert(!td.actorAspect.fold(ActorAspect.Null, identity).message.body.exists(_.isInstanceOf[Case]), "no dispatch in the actor: which rule matches is the dispatch")
     assert(td.dracoAspect.globalElements.isEmpty, "no judgment in the actor: the rules judge")
     val fired = td.actorAspect.fold(ActorAspect.Null, identity).start.body.map(e => TypeForm.text(e.valueType) + " " + e.value.noSpaces).count(_.contains("ruleType.pattern"))
-    assert(fired == 11, s"six core rules and five Editor rules build the knowledge; got $fired")
-    Seq(CreateHeld, UpdateUnheld, ReadUnheld, DeleteUnheld, GenerateRequested).foreach(r => assert(r.typeDefinition.ruleAspect.fold(false, _ => true)))
+    assert(fired == 12, s"six core rules and six Editor rules build the knowledge; got $fired")
+    Seq(CreateHeld, UpdateUnheld, ReadUnheld, DeleteUnheld, GenerateRequested, LatentMalformed).foreach(r => assert(r.typeDefinition.ruleAspect.fold(false, _ => true)))
+    // Since 2026-12-24 LatentMalformed joins a Latent with the held fact: a section the parser refuses is a Problem per reason.
+    assert(LatentMalformed.typeDefinition.ruleAspect.fold(Seq.empty[String], _.pattern.variables.map(e => TypeForm.text(e.valueType))) == Seq("Latent", "draco.dreams.editor.Accepted"))
     assert(Accepted.typeDefinition.ruleAspect.fold(true, _ => false) && Accepted.typeDefinition.dracoAspect.elements.map(_.name) == Seq("ontology"))
     val request = TypeName("Request", Seq("draco", "dreams", "user"))
     // Since 2026-12-24 Latent is a concrete request in Dev's meaning (name, members, sections; a factory) and

@@ -1,10 +1,10 @@
 # Development Handoff
 
-**Refreshed December 24, 2026 by Claude Code in the session that RECEIVED the handoff below, after its second increment:** the
+**Refreshed December 24, 2026 by Claude Code in the session that RECEIVED the handoff below, after its third increment:** the
 first point (the application globals on `Request`) is committed and pushed by Dev as beca13b after a gate of 1462 green; the second,
-`Latent` re-shaped to Dev's meaning with the user `Create` and `Update` deriving `Request` directly, is built with a direct run of
-1468 green and Dev's gate 1468 green, every headline identical (see the current checkpoint). The checkpoint that follows this paragraph's section was prepared the
-day before by the previous session and is kept as written:
+`Latent` re-shaped to Dev's meaning, as cf1fb73 after a gate of 1468 green; the third, the parser's refusal as data on a `Latent` and
+the Editor's rule `LatentMalformed`, is built with a direct run of 1473 green and Dev's gate of 1473 green on December 25 (see the current checkpoint). The
+checkpoint that follows this paragraph's section was prepared the day before by the previous session and is kept as written:
 
 **Prepared December 23, 2026 by Claude Code, at Dev's direction, for a NEW CLAUDE CODE SESSION.** The current checkpoint
 below is the handoff: HEAD 268664e on `dev`, pushed, the journal current through chapter 172, the baseline 1462 tests / 103
@@ -75,7 +75,47 @@ and November 4 checkpoints below, which stay as written as the history of this h
 kept as written. Git records, commits and journal chapters retain their historical evidence. No
 destination session has been launched or messaged, and no private agent memory is required.
 
-## Current checkpoint — Latent re-shaped to Dev's meaning, the second increment of the Editor's rewiring (Claude Code, December 24, 2026; direct run 1468 / 105; Dev's gate 1468 green on December 24; commit handed over)
+## Current checkpoint — the parser's refusal as data on a Latent, and LatentMalformed in editor, the third increment of the Editor's rewiring (Claude Code, December 24, 2026; direct run 1473 / 105; Dev's gate 1473 green on December 25)
+
+Branch `dev` at cf1fb73 (Latent re-shaped; Dev's gate 1468 green on December 24, committed and pushed by Dev, beca13b..cf1fb73, 22
+files); `main` at ccbe7ac. The tree holds this increment uncommitted: the `Latent` trio, the new `editor/LatentMalformed` trio, the
+Editor trio, LatentTest, EditorTest and DreamsTest, CHANGELOG.md, README.md, DRACO.md, this file, DEVELOPMENT_RESUME_PROMPT.md and
+the record `git-record-2026-12-24-2052`. Baseline before it: 1468 tests / 104 suites (Dev's gate of December 24 on cf1fb73); expected
+after it: 1473 / 104. 22 issues open; the owning issue is GitHub #12; the tracker untouched.
+
+- **Built, as accepted ("Accept, build it").** `Latent` gains `present(accepted)` and `refusals(accepted)`, the parser's refusal as
+  data against the held or initial form; `proposal` applies sections only when the refusals are empty, else proposes the accepted
+  ontology itself, so nothing is read lazily and the Editor's `changing` is false; `declaring`'s parameter is `base`.
+  `draco.dreams.editor.LatentMalformed` joins `var l Latent` with `var a draco.dreams.editor.Accepted` on
+  `!l.refusals(a.ontology).isEmpty`, one Problem per reason; the Editor registers it (twelve patterns) and lists it as its tenth
+  member; nothing else in the actor changes; the Dreams-package `UpdateMalformed` stays as scaffolding until step (4). Three trios
+  regenerated in the §6 order, stable; `DrakeCLI check` drift 0; no engine change. The Evrete skipped-insert warning for a Latent is
+  gone, the rule declaring the type.
+- **Tests.** LatentTest: refusals as data (one reason among two sections, the proposal the accepted ontology by reference, a name not
+  yet held judged against its initial form, well-formed Latents refusing nothing), the eleven element names, a malformed Latent denied
+  through the Editor with the parser's message and the state unchanged. EditorTest: LatentMalformed's two trio gates, ten members,
+  twelve rules, the rule's variables. DreamsTest: the Editor's dictionary size ten, the one failure of the first full run (1472 of
+  1473), a pin the recommendation had predicted and the build missed.
+- **Direct run.** Every discovered suite on compiled classes with current main, mods and test resources on the loader roots, the
+  class directory first (`target/scala-2.13/dv-classes`, `dv-test`): 1473 / 105 including discovery, zero failed, canceled, ignored,
+  pending or aborted, on its second run, every headline identical between the two runs. Headlines that move, by the one mods
+  definition and Latent's added lines: parse scope 139 + 88, surface losses 0 across 227 types, 30 rule sections, Uses 119, Definition
+  227 from 622 sections, Element 1406 (1727 lines), Expression 842, Slot 1379, TypeForm 2620, type leaves 2020, host text 21 of 4049;
+  every other headline identical to the direct run of cf1fb73.
+- **Dev's gate.** The full `sbt test` with the §1 grep on December 25: 1473 tests, zero failed, canceled, ignored or pending, every
+  headline identical to the direct run, green on its first run. The baseline is 1473 / 104.
+- **Next on this thread, none accepted.** Step (4): the explicit verbs `Create`, `Read`, `Update`, `Delete` and the four Held/Unheld
+  rules retired, Initialization sending `Latent`s, the Dreams-package scaffolding of December 19 (the Command family, the Answer
+  family, Held, the five rules) retired with the full spellings it forced. Then (5) the target's Problem rules as caller-supplied
+  pairs, the User actor owning persistence.
+- **Journal coverage.** Current through chapter 172. Uncovered: what follows source line 4505 of session `a235244f-…` and this
+  session, `e921d899-2623-430e-a702-5e41ae5b0953` (the receipt and three increments); offered to Dev with the first documentation
+  commit.
+- **Standing.** #11 paused; PON suspended; activation and .dcon deferred; the service's message domains are CUI and are never
+  described here; the dependency is the thin jar built in a clone (at the tag for a release), not a release artifact; no definition
+  outside the Scala domains spells a `scala.` name (six remain, open); a person and an AI model use the same dreams service.
+
+## Previous checkpoint — Latent re-shaped to Dev's meaning, the second increment of the Editor's rewiring (Claude Code, December 24, 2026; direct run 1468 / 105; Dev's gate 1468 green on December 24; committed by Dev as cf1fb73, pushed)
 
 Branch `dev` at beca13b (the application globals on `Request`; Dev's gate 1462 green on December 24, committed and pushed by Dev,
 1d4b133..beca13b, 24 files); `main` at ccbe7ac. The tree holds this increment uncommitted: four trios under

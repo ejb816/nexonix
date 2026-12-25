@@ -1,0 +1,17 @@
+type LatentMalformed
+uses [
+  draco Problem
+  draco drake Text
+  draco dreams user Latent
+]
+domain draco dreams editor Editor
+rule
+  pattern
+    variables
+      var l Latent
+      var a draco.dreams.editor.Accepted
+    conditions
+      con !l.refusals(a.ontology).isEmpty
+  action
+    loc reasons [Text] l.refusals(a.ontology)
+    mon reasons.foreach(\reason -> ctx.insert(Problem(l.name, reason)))

@@ -22,8 +22,10 @@ import scala.jdk.CollectionConverters._
   * held form; a held name alone is a read; a name not held alone comes into being in its initial form. Every
   * case is idempotent, and after every reading the target's Problem rules judge the result. A name not held WITH
   * sections, outside the five, is read as the type coming into being with those specifics. The Editor as it
-  * stands already carries a Latent: message type Request, `proposal`, `subject`, `contents`, the five core rules;
-  * a section the parser refuses still raises from `proposal` until `UpdateMalformed` moves into `editor`. */
+  * stands already carries a Latent: message type Request, `proposal`, `subject`, `contents`, the five core rules.
+  * A section the parser refuses is DATA since step (3): `refusals(accepted)` names each reason against the held or
+  * initial form, a Latent carrying one proposes the accepted ontology unchanged, and the Editor's rule
+  * `LatentMalformed` denies it with those reasons as Problems before anything is read. */
 class LatentTest extends AnyFunSuite {
   private def read(path: String): String = new String(Files.readAllBytes(Paths.get(path)), UTF_8)
   private def definitionAt(stem: String): TypeDefinition = io.circe.parser.parse(read(s"src/mods/resources/$stem.json"))
@@ -59,7 +61,7 @@ class LatentTest extends AnyFunSuite {
   test("the shape: name, members and sections, a factory defaulting the two lists, deriving Request and implementing its three dyns") {
     val td = Latent.typeDefinition
     assert(DracoAspect.parents(td.dracoAspect) == Seq(Request.typeDefinition.typeName))
-    assert(td.dracoAspect.elements.map(_.name).take(6) == Seq("name", "members", "sections", "proposal", "subject", "contents"))
+    assert(td.dracoAspect.elements.map(_.name) == Seq("name", "members", "sections", "proposal", "subject", "contents", "present", "refusals", "declaring", "placing", "dereferencing"))
     assert(td.dracoAspect.factory.parameters.map(_.name) == Seq("name", "members", "sections"))
     assert(Seq("[TypeName]", "[Text]") == td.dracoAspect.elements.slice(1, 3).map(e => TypeForm.text(e.valueType.json)))
     val bare = Latent(weather)
@@ -116,8 +118,13 @@ class LatentTest extends AnyFunSuite {
     val specifiedAtBirth = Latent(kelvin, _sections = Seq("elements\n  fix degrees Double")).proposal(withMember)
     assert(memberOf(specifiedAtBirth, kelvin).dracoAspect.elements.map(_.name) == Seq("degrees") && memberNames(specifiedAtBirth, weather) == Seq("Celsius", "Kelvin"),
       "a name not held with sections comes into being with those specifics")
-    assert(intercept[RuntimeException](memberOf(Latent(celsius, _sections = Seq("nonsense here")).proposal(skeleton), celsius)).getMessage.contains("unexpected section"),
-      "a section the parser refuses raises on the first read of the member, the application being lazy; UpdateMalformed over Latent is the next step")
+    val malformed = Latent(celsius, _sections = Seq("nonsense here", "elements\n  fix degrees Double"))
+    assert(malformed.refusals(skeleton) == Seq("Drake.parse: unexpected section 'nonsense' in Celsius"), "the parser's refusal as data, one reason per refused section")
+    assert((malformed.proposal(skeleton) eq skeleton) && malformed.subject(skeleton).asJson == memberOf(skeleton, celsius).asJson,
+      "a Latent carrying a refused section proposes the accepted ontology unchanged and reports the member as held; nothing is read lazily")
+    assert(Latent(kelvin, _sections = Seq("type Target")).refusals(withMember) == Seq("Drake.update: a section names Target, the held definition is Kelvin"),
+      "a name not yet held is judged against its initial form")
+    assert(Latent(celsius).refusals(skeleton).isEmpty && Latent(weather, Seq(celsius)).refusals(skeleton).isEmpty && sameLatent.refusals(skeleton).isEmpty)
   }
 
   private case class Delivered(actuals: Seq[Actual], ontologies: Seq[DomainOntology])
@@ -141,15 +148,19 @@ class LatentTest extends AnyFunSuite {
       Latent(weather, Seq(celsius, kelvin)),
       Latent(weather, Seq(celsius, kelvin)),
       Latent(kelvin, _sections = Seq("type Kelvin from acme weather Celsius")),
+      Latent(celsius, _sections = Seq("nonsense here")),
       Latent(weather, Seq(kelvin)),
       Latent(weather)), "latentEditor")
-    val Seq(first, again, specified, orphaning, reading) = declared.actuals
+    val Seq(first, again, specified, malformed, orphaning, reading) = declared.actuals
     assert(first.accepted && first.definition.typeName == weather && first.members.map(_.typeName.name) == Seq("Celsius", "Kelvin"), s"${first.problems.map(_.message)}")
     assert(again.accepted && again.members.size == 2)
     assert(specified.accepted && DracoAspect.parents(specified.definition.dracoAspect) == Seq(celsius))
+    assert(!malformed.accepted && malformed.problems.map(p => (p.subject.name, p.message)) == Seq(("Celsius", "Drake.parse: unexpected section 'nonsense' in Celsius")),
+      "LatentMalformed denies a section the parser refuses, before anything is read; the Editor keeps running")
+    assert(malformed.definition.typeName == celsius, "the Actual reports the member as held")
     assert(!orphaning.accepted && orphaning.problems.map(_.subject.name) == Seq("Kelvin"), "the dereference of Celsius would orphan Kelvin: DerivationResolvable refuses, the state is unchanged")
     assert(reading.accepted && reading.members.map(_.typeName.name) == Seq("Celsius", "Kelvin"), "a read afterwards shows both members still held")
-    assert(declared.ontologies.size == 2, "an ontology is delivered on an accepted CHANGE only: the skeleton and the specification, not the repeat, the refusal or the read")
+    assert(declared.ontologies.size == 2, "an ontology is delivered on an accepted CHANGE only: the skeleton and the specification, not the repeat, the two refusals or the read")
     assert(declared.ontologies.last.defines(celsius) && declared.ontologies.last.defines(kelvin))
   }
 }

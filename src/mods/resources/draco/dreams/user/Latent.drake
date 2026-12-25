@@ -7,8 +7,7 @@ type Latent from Request
       parameters
         par accepted DomainOntology
       body
-        fix present DomainOntology guard(accepted.defines(name)).ifThenElse(accepted, Request.creating(accepted, name))
-        fix value DomainOntology guard(!sections.isEmpty).ifThenElse(Request.updating(present, name, sections), guard(!members.isEmpty).ifThenElse(declaring(present), present))
+        fix value DomainOntology guard(!sections.isEmpty).ifThenElse(guard(refusals(accepted).isEmpty).ifThenElse(Request.updating(present(accepted), name, sections), accepted), guard(!members.isEmpty).ifThenElse(declaring(present(accepted)), present(accepted)))
     ]
     dyn subject TypeDefinition [
       parameters
@@ -22,14 +21,26 @@ type Latent from Request
       body
         fix value [TypeDefinition] proposal(accepted).holding(name).fold([], \d -> d.typeDictionary.elementTypes)
     ]
+    dyn present DomainOntology [
+      parameters
+        par accepted DomainOntology
+      body
+        fix value DomainOntology guard(accepted.defines(name)).ifThenElse(accepted, Request.creating(accepted, name))
+    ]
+    dyn refusals [Text] [
+      parameters
+        par accepted DomainOntology
+      body
+        fix value [Text] Request.refusals(present(accepted), name, sections)
+    ]
     dyn declaring DomainOntology [
       parameters
-        par present DomainOntology
+        par base DomainOntology
       body
-        fix listed [TypeName] present.holding(name).fold([], \d -> d.typeDictionary.elementTypes.map(\td -> td.typeName))
+        fix listed [TypeName] base.holding(name).fold([], \d -> d.typeDictionary.elementTypes.map(\td -> td.typeName))
         fix leaving [TypeName] listed.filter(\held -> !members.exists(\m -> m.namePath == held.namePath))
-        fix arriving [TypeName] members.filter(\m -> !present.defines(m))
-        fix value DomainOntology dereferencing(placing(present, arriving), leaving)
+        fix arriving [TypeName] members.filter(\m -> !base.defines(m))
+        fix value DomainOntology dereferencing(placing(base, arriving), leaving)
     ]
     dyn placing DomainOntology [
       parameters

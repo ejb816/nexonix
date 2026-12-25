@@ -18,6 +18,12 @@ the block below.
 
 ## [Unreleased]
 
+- A section the parser refuses is data on a `Latent`: `refusals(accepted)` names each reason against the held or initial form of
+  the type (`present(accepted)`), and a Latent carrying one proposes the accepted ontology unchanged, so nothing is read lazily.
+  `draco.dreams.editor.LatentMalformed`, the one command rule of the `Latent` reading, joins a `Latent` with the Editor's held
+  fact and inserts one Problem per reason; the Editor registers it beside its five and lists it as its tenth member, so a
+  malformed Latent is denied with the parser's message and the state is unchanged. The Dreams-package `UpdateMalformed` stays
+  as scaffolding until the family retires.
 - `draco.dreams.user.Latent` is a concrete request in Dev's meaning: `name TypeName`, `members [TypeName]` and `sections [Text]`
   with a factory defaulting the two lists, deriving `Request` and reading the held ontology by the five accepted cases in its
   `proposal` — a name not held with members is a domain's skeleton in initial forms; a held name with members is the skeleton

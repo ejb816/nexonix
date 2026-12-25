@@ -1,0 +1,121 @@
+{
+  "typeName": {
+    "name": "LatentMalformed",
+    "namePackage": [
+      "draco",
+      "dreams",
+      "editor"
+    ]
+  },
+  "uses": [
+    {
+      "name": "Problem",
+      "namePackage": [
+        "draco"
+      ]
+    },
+    {
+      "name": "Text",
+      "namePackage": [
+        "draco",
+        "drake"
+      ]
+    },
+    {
+      "name": "Latent",
+      "namePackage": [
+        "draco",
+        "dreams",
+        "user"
+      ]
+    }
+  ],
+  "domainAspect": {
+    "typeName": {
+      "name": "Editor",
+      "namePackage": [
+        "draco",
+        "dreams",
+        "editor"
+      ]
+    }
+  },
+  "ruleAspect": {
+    "pattern": {
+      "kind": "Pattern",
+      "variables": [
+        {
+          "kind": "Variable",
+          "name": "l",
+          "valueType": "Latent"
+        },
+        {
+          "kind": "Variable",
+          "name": "a",
+          "valueType": "draco.dreams.editor.Accepted"
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "Condition",
+          "value": {
+            ".": [
+              {
+                "()": [
+                  "!l.refusals",
+                  "a.ontology"
+                ]
+              },
+              "isEmpty"
+            ]
+          }
+        }
+      ]
+    },
+    "action": {
+      "kind": "Action",
+      "body": [
+        {
+          "kind": "Local",
+          "name": "reasons",
+          "valueType": {
+            "[]": [
+              "Text"
+            ]
+          },
+          "value": {
+            "()": [
+              "l.refusals",
+              "a.ontology"
+            ]
+          }
+        },
+        {
+          "kind": "Monadic",
+          "value": {
+            "()": [
+              "reasons.foreach",
+              {
+                "\\": [
+                  "reason",
+                  {
+                    "()": [
+                      "ctx.insert",
+                      {
+                        "()": [
+                          "Problem",
+                          "l.name",
+                          "reason"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

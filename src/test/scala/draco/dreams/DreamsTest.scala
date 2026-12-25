@@ -128,7 +128,7 @@ class DreamsTest extends AnyFunSuite {
     assert(!core.typeDictionary.contains(dreams.typeDefinition.typeName))
     assert(!service.typeDictionary.contains(dreams.typeDefinition.typeName))
     assert(ontology.domainDictionary.get(user.typeDefinition.typeName).exists(_.typeDictionary.size == 8))
-    assert(ontology.domainDictionary.get(editor.typeDefinition.typeName).exists(_.typeDictionary.size == 9))
+    assert(ontology.domainDictionary.get(editor.typeDefinition.typeName).exists(_.typeDictionary.size == 10))
     assert(ontology.domainDictionary.get(core.typeDefinition.typeName).exists(_.typeDictionary.nonEmpty))
     assert(ontology.domainDictionary.get(service.typeDefinition.typeName).exists(_.typeDictionary.size == 2))
     // Package nesting is not membership: Dreams does not define User's members, and

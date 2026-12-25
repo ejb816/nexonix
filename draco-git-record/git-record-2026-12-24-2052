@@ -1,0 +1,70 @@
+The parser's refusal is data on a Latent, and LatentMalformed is the Editor's one command rule for the Latent reading
+
+OWNING ISSUE: GitHub #12, the dreams thread; nothing on the tracker was touched. Not GitHub #11 work (#11 is open and PAUSED since
+2026-12-01).
+
+WHY. Step (3) of the Editor's rewiring on the `Latent` reading, after cf1fb73 (Latent re-shaped; Dev's gate 1468 green on 2026-12-24,
+committed and pushed by Dev, beca13b..cf1fb73). The record of cf1fb73 had shown two facts: the application is LAZY end to end, so a
+section the parser refuses raised on the first read of the member it would have changed, not from `proposal` — and the Editor binds
+`subject` strictly before firing, so a malformed Latent would raise inside the actor before any rule saw it; and Evrete logged a
+skipped insert for every Latent the Editor inserted, no rule of its knowledge declaring the type. MEASURED: the Editor registers
+eleven rules (six core, five of its own, EditorTest pinning the count), each of its own joining a verb with
+`draco.dreams.editor.Accepted`; the fact types its knowledge declares are the five verbs, `Accepted`, `TypeDefinition`,
+`DomainType`, `DomainOntology` and `Problem`, `Latent` among none of them; since cf1fb73 `Latent` is a sibling of the verbs under
+`Request`, so declaring it creates no inheritance pair (§6); the Dreams-package `UpdateMalformed` still stands as scaffolding, so a
+rule of that name in `editor` would collide under unique lookup; `LatentMalformed` was free across the corpus. Dev accepted "Accept,
+build it".
+
+WHAT IS BUILT. `draco.dreams.user.Latent` gains two dyns: `present(accepted)`, the ontology that holds the name — the accepted one
+when it defines the name, else `Request.creating(accepted, name)` — which `proposal` had computed as a binding; and
+`refusals(accepted)`, `Request.refusals(present(accepted), name, sections)`, the parser's refusal as data for the sections against
+the held or the initial form, one text per refused section, empty when every section applies or there are none. `proposal` applies
+sections only when `refusals(accepted)` is empty; otherwise it proposes the accepted ontology itself, so `subject` and `contents`
+read what is held, nothing is read lazily, and the Editor's `changing` is false. `declaring`'s parameter is renamed `base`, having
+shadowed the new dyn. `draco.dreams.editor.LatentMalformed`, one new trio listed by Editor: `var l Latent` (bare, `draco dreams user
+Latent` recorded, the name being unique) with `var a draco.dreams.editor.Accepted`, `con !l.refusals(a.ontology).isEmpty`, the
+action `loc reasons [Text]` then one `Problem(l.name, reason)` per reason — the shape of the Dreams-package `UpdateMalformed`
+(5cd0500) over the restored vocabulary. The Editor registers it beside its five (`mon LatentMalformed.ruleType.pattern(rules)`,
+twelve patterns) and lists it among its types; nothing else in the actor changes. The Dreams-package `UpdateMalformed` stays,
+scaffolding, until step (4) retires the family together. Three JSON `DrakeCLI parse`, three Scala `GeneratorCLI generate` in the §6
+order (Latent, then LatentMalformed compiled into the overlay, then its referrer the Editor), every file stable on regeneration,
+`DrakeCLI check` drift 0 over main and over mods; no engine change. The generated rule companion declares `Latent` as a fact type
+(`forEach("$l", classOf[Latent], "$a", classOf[Accepted])`), so the Editor's knowledge now maps a Latent and Evrete's skipped-insert
+warning for it is gone; the remaining warnings in a full run are SubtypeFactVisibilityTest's own measurement and two TypeDefinition
+inserts elsewhere, both pre-existing.
+
+TESTS. LatentTest: the lazy-raise case becomes refusals as data — one reason for a refused section among two, the proposal the
+accepted ontology by reference, the subject the member as held, a name not yet held judged against its initial form (`type Target`
+refused as naming another type), and every well-formed Latent refusing nothing; the shape case pins the eleven element names; the
+Editor case gains a malformed Latent denied with the parser's message as its one Problem, the Actual reporting the member as held,
+the state unchanged, still two ontologies delivered. EditorTest: the trio gates gain LatentMalformed (+2), the member list and size
+move to ten, the rule count to twelve, the new rule's variables pinned as `Latent` and `draco.dreams.editor.Accepted`. DreamsTest's
+pin of the Editor's dictionary size moves to ten — a restatement the recommendation predicted and the first full run caught (1472 of
+1473, the one failure that pin; nothing of the tree's). One corpus type added, mods.
+
+EVIDENCE. Direct run of every discovered suite on compiled classes with current main, mods and test resources on the loader roots,
+the class directory first on the classpath, the three regenerated companions and the three test files compiled into the overlay:
+1473 tests / 105 suites including discovery, zero failed, canceled, ignored, pending or aborted, green on its SECOND run (the first,
+1472 of 1473, failed DreamsTest's pin of the Editor's member count at nine, restated to ten; the two touched suites had run focused
+first, 44 green), 2 minutes 14 seconds, every headline identical between the two runs. HEADLINES: the one mods definition and
+Latent's added lines move parse scope to 139 + 88 with 0 held back, surface losses 0 across 227 types, 30 rule sections, Uses 119
+records, Definition 227 surfaces from 622 sections, Element 1406 elements (1727 lines), Expression 842 values (638 trees, 204 leaves),
+Slot 1379 slots (108 arrows), TypeForm 2620 forms (600 trees, 2020 leaves), type leaves 2020, host text 21 of 4049 in the 11 named
+seams; every other headline is identical to the direct run of cf1fb73: 139 aspect sections, GenDrake 137 of 137, 15 actor sections, 4
+codec sections, 36 formals, Refusal 0 refused, example gate 48 / 0, scenario 23 clean, the forest 1 of 2, GenDrake runs green, the
+PON pair 42 and 7 as suspended, the rete finding categorical. The tree afterwards holds the intended changes only (three trios, one
+of them new; three test files). Dev's full gate on 2026-12-25: 1473 tests, zero failed, canceled, ignored or pending, every
+headline identical to the direct run, green on its first run; the baseline is 1473 / 104.
+
+NOT CHANGED. The Editor's bindings and their order; `Read`, `Delete`, `Generate`, `Response`, `Actual`; the Dreams-package
+scaffolding beyond the Editor's registration; the engine; nothing on the tracker. REJECTED: retiring the Dreams `UpdateMalformed`
+now to keep its name (step (4) retires the whole scaffolding in one move); reordering the Editor's bindings so the rules fire before
+the subject is read (the guard inside Latent leaves the actor untouched and keeps every request's answer well defined).
+
+NEXT, none accepted: step (4) — the explicit verbs `Create`, `Read`, `Update`, `Delete` and the four Held/Unheld rules retired,
+Initialization sending `Latent`s, the Dreams-package scaffolding of December 19 (the Command family, the Answer family, Held, the
+five rules) retired with the full spellings it forced; then (5) the target's Problem rules as caller-supplied pairs, the User actor
+owning persistence. The journal is current through chapter 172; uncovered is what follows source line 4505 of session `a235244f-…`
+and this session (`e921d899-…`).
+
+Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>

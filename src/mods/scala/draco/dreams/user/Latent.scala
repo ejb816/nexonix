@@ -11,8 +11,7 @@ trait Latent extends Request {
   val sections: Seq[String]
   def proposal(_accepted: => draco.DomainOntology): draco.DomainOntology = {
     lazy val accepted: draco.DomainOntology = _accepted
-    lazy val present: draco.DomainOntology = (if (accepted.defines(name)) draco.drake.Present[Unit](()) else draco.drake.Absent[Unit]()).ifThenElse(accepted, Request.creating(accepted, name))
-    (if (!sections.isEmpty) draco.drake.Present[Unit](()) else draco.drake.Absent[Unit]()).ifThenElse(Request.updating(present, name, sections), (if (!members.isEmpty) draco.drake.Present[Unit](()) else draco.drake.Absent[Unit]()).ifThenElse(declaring(present), present))
+    (if (!sections.isEmpty) draco.drake.Present[Unit](()) else draco.drake.Absent[Unit]()).ifThenElse((if (refusals(accepted).isEmpty) draco.drake.Present[Unit](()) else draco.drake.Absent[Unit]()).ifThenElse(Request.updating(present(accepted), name, sections), accepted), (if (!members.isEmpty) draco.drake.Present[Unit](()) else draco.drake.Absent[Unit]()).ifThenElse(declaring(present(accepted)), present(accepted)))
   }
   def subject(_accepted: => draco.DomainOntology): draco.TypeDefinition = {
     lazy val accepted: draco.DomainOntology = _accepted
@@ -22,12 +21,20 @@ trait Latent extends Request {
     lazy val accepted: draco.DomainOntology = _accepted
     proposal(accepted).holding(name).fold(Seq.empty, d => d.typeDictionary.elementTypes)
   }
-  def declaring(_present: => draco.DomainOntology): draco.DomainOntology = {
-    lazy val present: draco.DomainOntology = _present
-    lazy val listed: Seq[draco.TypeName] = present.holding(name).fold(Seq.empty, d => d.typeDictionary.elementTypes.map(td => td.typeName))
+  def present(_accepted: => draco.DomainOntology): draco.DomainOntology = {
+    lazy val accepted: draco.DomainOntology = _accepted
+    (if (accepted.defines(name)) draco.drake.Present[Unit](()) else draco.drake.Absent[Unit]()).ifThenElse(accepted, Request.creating(accepted, name))
+  }
+  def refusals(_accepted: => draco.DomainOntology): Seq[String] = {
+    lazy val accepted: draco.DomainOntology = _accepted
+    Request.refusals(present(accepted), name, sections)
+  }
+  def declaring(_base: => draco.DomainOntology): draco.DomainOntology = {
+    lazy val base: draco.DomainOntology = _base
+    lazy val listed: Seq[draco.TypeName] = base.holding(name).fold(Seq.empty, d => d.typeDictionary.elementTypes.map(td => td.typeName))
     lazy val leaving: Seq[draco.TypeName] = listed.filter(held => !members.exists(m => m.namePath == held.namePath))
-    lazy val arriving: Seq[draco.TypeName] = members.filter(m => !present.defines(m))
-    dereferencing(placing(present, arriving), leaving)
+    lazy val arriving: Seq[draco.TypeName] = members.filter(m => !base.defines(m))
+    dereferencing(placing(base, arriving), leaving)
   }
   def placing(_held: => draco.DomainOntology, _names: => Seq[draco.TypeName]): draco.DomainOntology = {
     lazy val held: draco.DomainOntology = _held

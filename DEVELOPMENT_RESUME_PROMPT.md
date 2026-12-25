@@ -6,8 +6,12 @@ direct run 1462 / 104 green and Dev's gate 1462 green, every headline identical 
 as beca13b, pushed). Step (2) followed the same day, accepted and built: `Latent` is a concrete request in Dev's meaning (`name`,
 `members`, `sections`, a factory) reading the held ontology by the five accepted cases through the globals on `Request`, the user
 `Create` and `Update` derive `Request` directly, `LatentTest` is the 104th suite; direct run 1468 / 105 green and Dev's gate 1468 green
-(record `git-record-2026-12-24-1840`). The next point, not accepted, is step (3): `UpdateMalformed` over `Latent` in `editor`,
-registered by the Editor. The prompt below is kept as written:
+(record `git-record-2026-12-24-1840`; committed by Dev as cf1fb73, pushed). Step (3) followed, accepted and built: the parser's
+refusal is data on a `Latent` (`present`, `refusals`, a refused section leaving the proposal unchanged) and
+`draco.dreams.editor.LatentMalformed` is the Editor's one command rule for the reading, registered as its twelfth and listed as its
+tenth member; direct run 1473 / 105 green and Dev's gate 1473 green (record `git-record-2026-12-24-2052`). The next point, not accepted,
+is step (4): the explicit verbs, the Held/Unheld rules and the Dreams-package scaffolding retired, Initialization sending `Latent`s.
+The prompt below is kept as written:
 
 Continue Draco development in /Users/edwardburke/IdeaProjects/nexonix.
 

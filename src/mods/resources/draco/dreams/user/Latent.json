@@ -83,39 +83,6 @@
         "body": [
           {
             "kind": "Fixed",
-            "name": "present",
-            "valueType": "DomainOntology",
-            "value": {
-              "()": [
-                {
-                  ".": [
-                    {
-                      "()": [
-                        "guard",
-                        {
-                          "()": [
-                            "accepted.defines",
-                            "name"
-                          ]
-                        }
-                      ]
-                    },
-                    "ifThenElse"
-                  ]
-                },
-                "accepted",
-                {
-                  "()": [
-                    "Request.creating",
-                    "accepted",
-                    "name"
-                  ]
-                }
-              ]
-            }
-          },
-          {
-            "kind": "Fixed",
             "name": "value",
             "valueType": "DomainOntology",
             "value": {
@@ -133,10 +100,41 @@
                 },
                 {
                   "()": [
-                    "Request.updating",
-                    "present",
-                    "name",
-                    "sections"
+                    {
+                      ".": [
+                        {
+                          "()": [
+                            "guard",
+                            {
+                              ".": [
+                                {
+                                  "()": [
+                                    "refusals",
+                                    "accepted"
+                                  ]
+                                },
+                                "isEmpty"
+                              ]
+                            }
+                          ]
+                        },
+                        "ifThenElse"
+                      ]
+                    },
+                    {
+                      "()": [
+                        "Request.updating",
+                        {
+                          "()": [
+                            "present",
+                            "accepted"
+                          ]
+                        },
+                        "name",
+                        "sections"
+                      ]
+                    },
+                    "accepted"
                   ]
                 },
                 {
@@ -155,10 +153,20 @@
                     {
                       "()": [
                         "declaring",
-                        "present"
+                        {
+                          "()": [
+                            "present",
+                            "accepted"
+                          ]
+                        }
                       ]
                     },
-                    "present"
+                    {
+                      "()": [
+                        "present",
+                        "accepted"
+                      ]
+                    }
                   ]
                 }
               ]
@@ -282,12 +290,99 @@
       },
       {
         "kind": "Dynamic",
+        "name": "present",
+        "valueType": "DomainOntology",
+        "parameters": [
+          {
+            "kind": "Parameter",
+            "name": "accepted",
+            "valueType": "DomainOntology"
+          }
+        ],
+        "body": [
+          {
+            "kind": "Fixed",
+            "name": "value",
+            "valueType": "DomainOntology",
+            "value": {
+              "()": [
+                {
+                  ".": [
+                    {
+                      "()": [
+                        "guard",
+                        {
+                          "()": [
+                            "accepted.defines",
+                            "name"
+                          ]
+                        }
+                      ]
+                    },
+                    "ifThenElse"
+                  ]
+                },
+                "accepted",
+                {
+                  "()": [
+                    "Request.creating",
+                    "accepted",
+                    "name"
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "kind": "Dynamic",
+        "name": "refusals",
+        "valueType": {
+          "[]": [
+            "Text"
+          ]
+        },
+        "parameters": [
+          {
+            "kind": "Parameter",
+            "name": "accepted",
+            "valueType": "DomainOntology"
+          }
+        ],
+        "body": [
+          {
+            "kind": "Fixed",
+            "name": "value",
+            "valueType": {
+              "[]": [
+                "Text"
+              ]
+            },
+            "value": {
+              "()": [
+                "Request.refusals",
+                {
+                  "()": [
+                    "present",
+                    "accepted"
+                  ]
+                },
+                "name",
+                "sections"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "kind": "Dynamic",
         "name": "declaring",
         "valueType": "DomainOntology",
         "parameters": [
           {
             "kind": "Parameter",
-            "name": "present",
+            "name": "base",
             "valueType": "DomainOntology"
           }
         ],
@@ -306,7 +401,7 @@
                   ".": [
                     {
                       "()": [
-                        "present.holding",
+                        "base.holding",
                         "name"
                       ]
                     },
@@ -387,7 +482,7 @@
                     "m",
                     {
                       "()": [
-                        "!present.defines",
+                        "!base.defines",
                         "m"
                       ]
                     }
@@ -406,7 +501,7 @@
                 {
                   "()": [
                     "placing",
-                    "present",
+                    "base",
                     "arriving"
                   ]
                 },

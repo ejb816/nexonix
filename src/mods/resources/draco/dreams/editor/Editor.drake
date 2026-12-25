@@ -29,6 +29,7 @@ domain draco dreams editor Editor
     DeleteUnheld
     Generated
     GenerateRequested
+    LatentMalformed
     TransformBinding
     ReadUnheld
     UpdateUnheld
@@ -48,6 +49,7 @@ actor
     mon ReadUnheld.ruleType.pattern(rules)
     mon DeleteUnheld.ruleType.pattern(rules)
     mon GenerateRequested.ruleType.pattern(rules)
+    mon LatentMalformed.ruleType.pattern(rules)
     mut accepted DomainOntology initial
     fix accept (DomainOntology -> ()) \next -> accepted = next
   message

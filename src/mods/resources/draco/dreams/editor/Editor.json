@@ -165,6 +165,7 @@
       "DeleteUnheld",
       "Generated",
       "GenerateRequested",
+      "LatentMalformed",
       "TransformBinding",
       "ReadUnheld",
       "UpdateUnheld"
@@ -605,6 +606,15 @@
           "value": {
             "()": [
               "GenerateRequested.ruleType.pattern",
+              "rules"
+            ]
+          }
+        },
+        {
+          "kind": "Monadic",
+          "value": {
+            "()": [
+              "LatentMalformed.ruleType.pattern",
               "rules"
             ]
           }
