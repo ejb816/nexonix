@@ -1,7 +1,6 @@
 package draco.dreams
 
 import draco.dreams.editor.Editor
-import draco.dreams.user.Latent
 import draco.dreams.user.Response
 
 import draco._
@@ -16,17 +15,17 @@ trait Initialization extends DracoType {
   var ontology: draco.DomainOntology
   val note: Response => Unit
   val keep: draco.DomainOntology => Unit
-  def owns(_latent: => Latent, _typeName: => draco.TypeName): Boolean = {
-    lazy val latent: Latent = _latent
+  def owns(_latent: => draco.dreams.user.Create, _typeName: => draco.TypeName): Boolean = {
+    lazy val latent: draco.dreams.user.Create = _latent
     lazy val typeName: draco.TypeName = _typeName
     latent.definition.typeName.namePath == typeName.namePath || latent.members.exists(m => m.typeName.namePath == typeName.namePath)
   }
-  def parents(_latent: => Latent): Seq[draco.TypeName] = {
-    lazy val latent: Latent = _latent
+  def parents(_latent: => draco.dreams.user.Create): Seq[draco.TypeName] = {
+    lazy val latent: draco.dreams.user.Create = _latent
     latent.members.prepended(latent.definition).flatMap(td => draco.DracoAspect.parents(td.dracoAspect)).filter(p => !owns(latent, p))
   }
-  def ready(_latent: => Latent, _placed: => Seq[draco.dreams.user.Create]): Boolean = {
-    lazy val latent: Latent = _latent
+  def ready(_latent: => draco.dreams.user.Create, _placed: => Seq[draco.dreams.user.Create]): Boolean = {
+    lazy val latent: draco.dreams.user.Create = _latent
     lazy val placed: Seq[draco.dreams.user.Create] = _placed
     parents(latent).filter(p => domains.exists(l => owns(l, p))).forall(p => placed.exists(l => owns(l, p)))
   }

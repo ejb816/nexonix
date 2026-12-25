@@ -5,7 +5,7 @@ import draco._
 import io.circe.{Decoder, Encoder, Json}
 import io.circe.syntax.EncoderOps
 
-trait Create extends Latent {
+trait Create extends Request {
   val definition: draco.TypeDefinition
   val members: Seq[draco.TypeDefinition]
   def proposal(_accepted: => draco.DomainOntology): draco.DomainOntology = {

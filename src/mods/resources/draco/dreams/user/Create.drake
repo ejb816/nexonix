@@ -1,4 +1,4 @@
-type Create from Latent
+type Create from Request
   elements
     fix definition TypeDefinition
     fix members [TypeDefinition]

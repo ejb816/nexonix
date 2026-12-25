@@ -73,7 +73,7 @@ real defects in one August session were caught only by reading a headline that m
 new corpus data quietly adding to a known tail. See GitHub #62 for the enforced non-PON gates and the suspended remainder. A green
 suite does not mean nothing regressed.
 
-**The baselines, originating at `87a2bb9` (2026-08-31).** The current baseline is **1462 tests / 103 suites**, the direct run of 2026-12-24 for the nine application globals moved from the scaffolding `draco.dreams.Command` onto `draco.dreams.user.Request` (record `git-record-2026-12-24-0948`; Dev's gate 1462 green on 2026-12-24, every headline identical to the direct run): no test added, every headline identical to the direct run of f3448b6, six trios re-parsed and regenerated, `DrakeCLI check` drift 0; its direct run 1462 / 104 including discovery, green on its first run. Before it, the same **1462 tests / 103 suites**, the direct run of 2026-12-22 for `DomainDictionary` restored as the
+**The baselines, originating at `87a2bb9` (2026-08-31).** The current baseline is **1468 tests / 104 suites**, the direct run of 2026-12-24 for `Latent` re-shaped to Dev's meaning (record `git-record-2026-12-24-1840`; Dev's gate 1468 green on 2026-12-24, every headline identical to the direct run): `draco.dreams.user.Latent` carries `name`, `members` and `sections` with a factory and reads the held ontology by the five accepted cases, the user `Create` and `Update` derive `Request` directly, Initialization's three dyns typed by the user `Create`; six tests added (LatentTest, the 104th suite), three pins restated; Element 1395 (1710 lines), Expression 837, Slot 1371, TypeForm 2609, type leaves 2012, host text 21 of 4022, every other headline identical to the direct run of beca13b; its direct run 1468 / 105 including discovery, green on its first full run. Before it: **1462 tests / 103 suites**, the direct run of 2026-12-24 for the nine application globals moved from the scaffolding `draco.dreams.Command` onto `draco.dreams.user.Request` (record `git-record-2026-12-24-0948`, committed as beca13b, pushed; Dev's gate 1462 green on 2026-12-24, every headline identical to the direct run): no test added, every headline identical to the direct run of f3448b6, six trios re-parsed and regenerated, `DrakeCLI check` drift 0; its direct run 1462 / 104 including discovery, green on its first run. Before it, the same **1462 tests / 103 suites**, the direct run of 2026-12-22 for `DomainDictionary` restored as the
 ontology's explicit dictionary of domains (record `git-record-2026-12-22-1108`, committed as f3448b6, pushed; Dev's gate 1462 green, every headline identical to the direct run): `draco.DomainDictionary from Dictionary(TypeName, DomainType)`, `DomainOntology` a plain type holding
 `domainDictionary` beside `derivations`, every reader moved; six tests added (DomainOntologyTest's one and the five per-type gates of the one new main corpus type); parse scope 139 + 87, surface losses 0
 across 226 types, 139 aspect sections, GenDrake 137 of 137, Definition 226 from 618 sections, Element 1367, Expression 825, Slot 1342, TypeForm 2570, type leaves 1983, Uses 118, every other headline
@@ -1547,7 +1547,8 @@ claims against the code rather than treating a historical audit as permanent val
   After it: `DomainDictionary` restored as the ontology's explicit dictionary of domains, `DomainOntology` holding it beside `derivations` (record `git-record-2026-12-22-1108`; direct run 1462 green; Dev's gate 1462 green on 2026-12-22, every headline identical to the direct run; committed by Dev as f3448b6, pushed).
   After it, documentation only: journal chapters 170–172, the vocabulary reversal, the dictionary and dereference from the session's original record, with Dev's decisions of 2026-12-22 and 2026-12-23 folded into this file and the handoff (record `git-record-2026-12-23-1140`; committed by Dev as 268664e on 2026-12-23, pushed, f3448b6..268664e, 11 files).
   After it, documentation only: a HANDOFF TO A NEW CLAUDE CODE SESSION at Dev's direction, at the start of the Editor's rewiring, its first point recommended and not accepted (record `git-record-2026-12-23-2111`; committed by Dev as 1d4b133 on 2026-12-23, pushed).
-  After it, the first increment of the Editor's rewiring: the nine application globals moved from `draco.dreams.Command` onto `draco.dreams.user.Request`, the five scaffolding sites reading them there (record `git-record-2026-12-24-0948`; direct run 1462 green; Dev's gate 1462 green on 2026-12-24, every headline identical to the direct run).
+  After it, the first increment of the Editor's rewiring: the nine application globals moved from `draco.dreams.Command` onto `draco.dreams.user.Request`, the five scaffolding sites reading them there (record `git-record-2026-12-24-0948`; direct run 1462 green; Dev's gate 1462 green on 2026-12-24, every headline identical to the direct run; committed by Dev as beca13b, pushed).
+  After it, the second: `Latent` re-shaped to Dev's meaning, reading the held ontology by the five accepted cases, the user `Create` and `Update` deriving `Request` directly, `LatentTest` the 104th suite (record `git-record-2026-12-24-1840`; direct run 1468 green; Dev's gate 1468 green on 2026-12-24, every headline identical to the direct run).
   Before it, 2026-11-10 after the single type-form renderer (record `git-record-2026-11-10-1714`, committed by Dev as e8dbd11 after his gate of 1200 green, pushed): the emitter's string-era type
   respelling removed, sentient Path authored `Primal([Waypoint])`, `TypeLeafTest` asserting every type leaf is a name, #11 open.
   Before it, the same day, after the definition-backed assembly of the drake surface (record `git-record-2026-11-10-1527`):
@@ -4099,9 +4100,41 @@ December 19 are for `Create` and `Accepted`, which are not unique while two fami
 compiled classes with current main, mods and test resources on the loader roots, the class directory first on the classpath: 1462
 tests / 104 suites including discovery, zero failed, canceled, ignored, pending or aborted, green on its first run, every headline
 identical to the direct run of f3448b6 (the globals moved rather than changed); the tree afterwards held the eighteen intended files
-only. Dev's first full gate on 2026-12-24: 1462 tests, zero failed, canceled, ignored or pending, every headline identical to the direct run, green on its first run; the baseline stays 1462 / 103. Record `git-record-2026-12-24-0948`. NEXT on this thread, none accepted: step (2) of the rewiring order,
+only. Dev's first full gate on 2026-12-24: 1462 tests, zero failed, canceled, ignored or pending, every headline identical to the direct run, green on its first run; the baseline stays 1462 / 103. Committed by Dev as beca13b and pushed the same day (1d4b133..beca13b, 24 files). Record `git-record-2026-12-24-0948`. NEXT on this thread, none accepted: step (2) of the rewiring order,
 `Latent` re-shaped to Dev's meaning (`name`, `members [TypeName] []`, `sections [Text] []`, a factory), deriving `Request` and
 implementing `proposal`, `subject` and `contents` against the held ontology by the five accepted cases, the user `Create` and `Update`
 re-parented to `Request`. The journal is current through chapter 172; uncovered is what follows source line 4505 of session
 `a235244f-…` and this session. EgoActor and scripts/inspect-type.scala observed only; activation and .dcon deferred; PON suspended;
 #11 paused.
+
+**`Latent` is a concrete request in Dev's meaning, reading the held ontology by the five accepted cases; `Create` and `Update`
+derive `Request` directly (2026-12-24, Claude Code; GitHub #12, the owning issue, untouched).** Step (2) of the rewiring order,
+brought after beca13b (committed and pushed by Dev, 1d4b133..beca13b). MEASURED: `Latent` was the old candidate shape (`definition`,
+`members [TypeDefinition]`, abstract, no factory), `Create` and `Update` derived it, Initialization typed three dyns by it while
+calling them with the user `Create`, and four suites pinned the shape. Dev accepted "Accept, build it", the two readings outside the
+five cases included: a name not held WITH sections comes into being with those specifics; a skeleton's member is placed in the
+domain whose package it carries. BUILT: `draco.dreams.user.Latent` carries `fix name TypeName`, `fix members [TypeName]`, `fix sections
+[Text]` and a factory defaulting the two lists, derives `Request` and implements its three dyns through the globals on `Request` —
+`proposal`: `present` is the accepted ontology when it defines the name, else `Request.creating`; with sections `Request.updating`,
+else with members `declaring` (the skeleton: `arriving` names placed by `Request.creating`, `leaving` held members no longer listed
+DEREFERENCED by `Request.deleting`, two recursive dyns in Initialization's `order` idiom), else `present`; `subject` the named
+definition as the proposal holds it, `contents` the named domain's members. A held name alone proposes the accepted ontology itself,
+so the Editor's `changing` is false and nothing is delivered; every case is idempotent. `Create` and `Update` are `from Request`,
+bodies unchanged; Initialization's three dyns take `draco.dreams.user.Create` and its record drops `Latent`. Four trios re-parsed and
+regenerated in the §6 order, stable, `DrakeCLI check` drift 0; no engine change; nothing else wired — a `Latent` flows through the
+Editor as it stands because its message type is `Request`, judged by draco's five rules alone. TWO FACTS the build showed: the
+application is LAZY end to end, so a section the parser refuses raises on the first read of the member it would have changed, not
+from `proposal` (step (3) makes it `UpdateMalformed`'s Problem); and Evrete logs a skipped insert for a Latent the Editor inserts,
+no rule of its knowledge declaring the type, harmless until one does. `LatentTest` (6) is the 104th suite: the trio, the shape, the
+skeleton over Draco and Base, the re-declared skeleton with a dereference ProblemsOf judges, sections and the three one-name cases,
+and the Editor as it stands (a skeleton accepted and delivered, the repeat accepted delivering nothing, a dereference that would
+orphan a derived member denied naming it, two ontologies delivered in all); DreamsTest, EditorTest and InitializationTest restated.
+Three test corrections before the run, none of the tree's (the factory's `_sections` name; two equalities on generated instances
+compared by JSON shape; the parser's RuntimeException). Direct run of every discovered suite on compiled classes with current main,
+mods and test resources on the loader roots, the class directory first on the classpath: 1468 tests / 105 suites including
+discovery, zero failed, canceled, ignored, pending or aborted, green on its first full run; the six counts Latent's lines add to
+move (Element 1395, Expression 837, Slot 1371, TypeForm 2609, type leaves 2012, host text 21 of 4022), every other headline
+identical to the direct run of beca13b; the tree afterwards held the intended changes only. Dev's first full gate on 2026-12-24: 1468 tests, zero failed, canceled, ignored or pending, every headline identical to the direct run, green on its first run; the baseline is 1468 / 104. Record
+`git-record-2026-12-24-1840`. NEXT on this thread, none accepted: step (3), `UpdateMalformed` over `Latent` in `editor`, registered
+by the Editor. The journal is current through chapter 172; uncovered is what follows source line 4505 of session `a235244f-…` and
+this session. EgoActor and scripts/inspect-type.scala observed only; activation and .dcon deferred; PON suspended; #11 paused.

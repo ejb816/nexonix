@@ -2,9 +2,12 @@ Refreshed December 24, 2026 by Claude Code in the session that received the prom
 first point was verified, restated, accepted by Dev ("Accept, build it") and built — the nine application globals sit on
 `draco.dreams.user.Request`, `Command` keeps its bodiless `proposal`, the five scaffolding sites read `Request.…` with the identity
 recorded (the compact form writes a unique name bare; the full spelling the prompt names would have failed ResolutionRecordTest);
-direct run 1462 / 104 green and Dev's gate 1462 green, every headline identical (record `git-record-2026-12-24-0948`). The next point, not
-accepted, is step (2) of the order in DEVELOPMENT_HANDOFF.md's current checkpoint: `Latent` re-shaped to Dev's meaning. The prompt
-below is kept as written:
+direct run 1462 / 104 green and Dev's gate 1462 green, every headline identical (record `git-record-2026-12-24-0948`; committed by Dev
+as beca13b, pushed). Step (2) followed the same day, accepted and built: `Latent` is a concrete request in Dev's meaning (`name`,
+`members`, `sections`, a factory) reading the held ontology by the five accepted cases through the globals on `Request`, the user
+`Create` and `Update` derive `Request` directly, `LatentTest` is the 104th suite; direct run 1468 / 105 green and Dev's gate 1468 green
+(record `git-record-2026-12-24-1840`). The next point, not accepted, is step (3): `UpdateMalformed` over `Latent` in `editor`,
+registered by the Editor. The prompt below is kept as written:
 
 Continue Draco development in /Users/edwardburke/IdeaProjects/nexonix.
 

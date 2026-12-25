@@ -3,7 +3,7 @@ package draco.dreams
 import draco.scalatarget.DefinitionTrees._
 
 import draco._
-import draco.dreams.user.{Create, Latent}
+import draco.dreams.user.Create
 import io.circe.syntax._
 import org.apache.pekko.actor.typed.ActorSystem
 import org.scalatest.funsuite.AnyFunSuite
@@ -73,7 +73,7 @@ class InitializationTest extends AnyFunSuite {
     val domain = DomainBuilder.define(name, pkg)
     Create(domain.typeDefinition, domain.typeDictionary.elementTypes)
   }
-  private def name(latent: Latent): String = latent.definition.typeName.name
+  private def name(latent: Create): String = latent.definition.typeName.name
 
   test("the order is computed from the definitions: every domain follows the domains its parents reach, Draco first") {
     val client = Initialization(supplied)

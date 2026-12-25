@@ -1,11 +1,10 @@
 # Development Handoff
 
-**Refreshed December 24, 2026 by Claude Code in the session that RECEIVED the handoff below and built its first point:** the
-handoff commit (1d4b133) was found committed and pushed; the first point's measurement was verified against the tree and restated;
-Dev accepted it ("Accept, build it") and the nine application globals moved from `draco.dreams.Command` onto
-`draco.dreams.user.Request`, the direct run 1462 green and Dev's gate 1462 green with every headline identical (see the current
-checkpoint). The checkpoint that follows this paragraph's section was prepared the day before by the previous session and is kept
-as written:
+**Refreshed December 24, 2026 by Claude Code in the session that RECEIVED the handoff below, after its second increment:** the
+first point (the application globals on `Request`) is committed and pushed by Dev as beca13b after a gate of 1462 green; the second,
+`Latent` re-shaped to Dev's meaning with the user `Create` and `Update` deriving `Request` directly, is built with a direct run of
+1468 green and Dev's gate 1468 green, every headline identical (see the current checkpoint). The checkpoint that follows this paragraph's section was prepared the
+day before by the previous session and is kept as written:
 
 **Prepared December 23, 2026 by Claude Code, at Dev's direction, for a NEW CLAUDE CODE SESSION.** The current checkpoint
 below is the handoff: HEAD 268664e on `dev`, pushed, the journal current through chapter 172, the baseline 1462 tests / 103
@@ -76,7 +75,50 @@ and November 4 checkpoints below, which stay as written as the history of this h
 kept as written. Git records, commits and journal chapters retain their historical evidence. No
 destination session has been launched or messaged, and no private agent memory is required.
 
-## Current checkpoint — the application globals on Request, the first increment of the Editor's rewiring (Claude Code, December 24, 2026; direct run 1462 / 104; Dev's gate 1462 green on December 24; commit handed over)
+## Current checkpoint — Latent re-shaped to Dev's meaning, the second increment of the Editor's rewiring (Claude Code, December 24, 2026; direct run 1468 / 105; Dev's gate 1468 green on December 24; commit handed over)
+
+Branch `dev` at beca13b (the application globals on `Request`; Dev's gate 1462 green on December 24, committed and pushed by Dev,
+1d4b133..beca13b, 24 files); `main` at ccbe7ac. The tree holds this increment uncommitted: four trios under
+`src/mods/resources/draco/dreams` and `src/mods/scala/draco/dreams` (user/Latent, user/Create, user/Update, Initialization), the new
+suite `src/test/scala/draco/dreams/user/LatentTest.scala`, three restated suites (DreamsTest, InitializationTest, editor/EditorTest),
+CHANGELOG.md, README.md, DRACO.md, this file, DEVELOPMENT_RESUME_PROMPT.md and the record `git-record-2026-12-24-1840`. Baseline
+before it: 1462 tests / 103 suites (Dev's gate of December 24 on beca13b); expected after it: 1468 / 104. 22 issues open; the owning
+issue is GitHub #12; the tracker untouched.
+
+- **Built, as accepted ("Accept, build it").** `draco.dreams.user.Latent`: `name TypeName`, `members [TypeName]`, `sections [Text]`,
+  a factory defaulting the two lists, deriving `Request`; `proposal(accepted)` reads the held ontology by the five accepted cases
+  through the globals on `Request` (not held with members: a skeleton in initial forms; held with members: the skeleton re-declared,
+  arriving members created, omitted held members DEREFERENCED; held with sections: `Request.updating`; held alone: the accepted
+  ontology itself; not held alone: `Request.creating`), `subject` the named definition as proposed, `contents` the named domain's
+  members; the two readings outside the five, accepted with the point: not held with sections comes into being with those
+  specifics; a skeleton's member joins the domain of its own package. `Create` and `Update` are `from Request` directly, bodies
+  unchanged; Initialization's `owns`, `parents`, `ready` take `draco.dreams.user.Create`, its record dropping `Latent`. Four JSON
+  `DrakeCLI parse`, four Scala `GeneratorCLI generate` in the §6 order, stable; `DrakeCLI check` drift 0; no engine change.
+- **Two facts the build showed.** The application is lazy end to end: a section the parser refuses raises on the first read of the
+  member, not from `proposal` (step (3) makes it `UpdateMalformed`'s Problem ahead of any read). Evrete logs a skipped insert for a
+  Latent the Editor inserts, no rule declaring the type; harmless until one does.
+- **Tests.** `LatentTest` (6), the 104th suite: the trio, the shape, the skeleton, the re-declared skeleton with a dereference
+  judged by ProblemsOf, sections and the one-name cases, the Editor as it stands (skeleton accepted and delivered, repeat delivering
+  nothing, an orphaning dereference denied naming the dependent, a read afterwards, two ontologies in all). DreamsTest, EditorTest
+  and InitializationTest restated. Three test corrections before the run (the factory's `_sections`; JSON-shape equality for generated
+  instances; the parser's RuntimeException), none of the tree's.
+- **Direct run.** Every discovered suite on compiled classes with current main, mods and test resources on the loader roots, the
+  class directory first on the classpath (`target/scala-2.13/dv-classes`, `dv-test`): 1468 / 105 including discovery, zero failed,
+  canceled, ignored, pending or aborted, green on its first full run (the four touched suites 72 green focused first). Headlines
+  that move, by Latent's added lines: Element 1395 (1710 lines), Expression 837 (633 trees, 204 leaves), Slot 1371, TypeForm 2609
+  (597 trees, 2012 leaves), type leaves 2012, host text 21 of 4022; every other headline identical to the direct run of beca13b.
+- **Dev's gate.** The full `sbt test` with the §1 grep, run by Dev on December 24: 1468 tests, zero failed, canceled, ignored or pending, the six moved headlines as above, every other
+  identical to the direct run, green on its first run. The commit and push are handed over.
+- **Next on this thread, none accepted.** Step (3): `UpdateMalformed` re-authored over `Latent` in `editor` and registered by the
+  Editor. Then (4) the explicit verbs and the Dreams-package scaffolding retired, Initialization sending `Latent`s; (5) the target's
+  Problem rules as caller-supplied pairs, the User actor owning persistence.
+- **Journal coverage.** Current through chapter 172. Uncovered: what follows source line 4505 of session `a235244f-…` and this
+  session, `e921d899-2623-430e-a702-5e41ae5b0953` (the receipt, two increments); offered to Dev with the first documentation commit.
+- **Standing.** #11 paused; PON suspended; activation and .dcon deferred; the service's message domains are CUI and are never
+  described here; the dependency is the thin jar built in a clone (at the tag for a release), not a release artifact; no definition
+  outside the Scala domains spells a `scala.` name (six remain, open); a person and an AI model use the same dreams service.
+
+## Previous checkpoint — the application globals on Request, the first increment of the Editor's rewiring (Claude Code, December 24, 2026; direct run 1462 / 104; Dev's gate 1462 green on December 24; committed by Dev as beca13b, pushed)
 
 Branch `dev` at 1d4b133 (the handoff of December 23, committed and pushed by Dev); `main` at ccbe7ac. The tree holds this
 increment uncommitted: six trios under `src/mods/resources/draco/dreams` and `src/mods/scala/draco/dreams` (Command, Create, Update,
@@ -105,7 +147,7 @@ Delete, UpdateMalformed, user/Request), CHANGELOG.md, README.md, DRACO.md, this 
   headline identical to the direct run of f3448b6 (parse scope 139 + 87, surface losses 0 across 226, Element 1367, Expression 825,
   Slot 1342, TypeForm 2570, Uses 118, host text 21 of 3945, example gate 48 / 0, scenario 23 clean, PON 42 and 7, the rete finding
   categorical). The tree afterwards held the eighteen intended files only.
-- **Dev's gate.** The full `sbt test` with the §1 grep, run by Dev on December 24: 1462 tests, zero failed, canceled, ignored or pending, every headline identical to the direct run, green on its first run. The commit and push are handed over.
+- **Dev's gate.** The full `sbt test` with the §1 grep, run by Dev on December 24: 1462 tests, zero failed, canceled, ignored or pending, every headline identical to the direct run, green on its first run. Committed by Dev as beca13b and pushed (1d4b133..beca13b, 24 files).
 - **Next on this thread, none accepted.** Step (2) of the order below: `Latent` re-shaped to Dev's meaning, deriving `Request`,
   implementing `proposal`, `subject` and `contents` by the five accepted cases; the user `Create` and `Update` re-parented to
   `Request`. Then (3) `UpdateMalformed` over `Latent` in `editor`; (4) the explicit verbs and the Dreams-package scaffolding

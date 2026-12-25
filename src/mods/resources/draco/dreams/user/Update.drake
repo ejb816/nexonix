@@ -1,4 +1,4 @@
-type Update from Latent
+type Update from Request
   elements
     fix definition TypeDefinition
     fix members [TypeDefinition]

@@ -9,9 +9,28 @@
   },
   "uses": [
     {
+      "name": "DomainOntology",
+      "namePackage": [
+        "draco"
+      ]
+    },
+    {
       "name": "TypeDefinition",
       "namePackage": [
         "draco"
+      ]
+    },
+    {
+      "name": "TypeName",
+      "namePackage": [
+        "draco"
+      ]
+    },
+    {
+      "name": "Text",
+      "namePackage": [
+        "draco",
+        "drake"
       ]
     }
   ],
@@ -29,19 +48,526 @@
     "elements": [
       {
         "kind": "Fixed",
-        "name": "definition",
-        "valueType": "TypeDefinition"
+        "name": "name",
+        "valueType": "TypeName"
       },
       {
         "kind": "Fixed",
         "name": "members",
         "valueType": {
           "[]": [
-            "TypeDefinition"
+            "TypeName"
           ]
         }
+      },
+      {
+        "kind": "Fixed",
+        "name": "sections",
+        "valueType": {
+          "[]": [
+            "Text"
+          ]
+        }
+      },
+      {
+        "kind": "Dynamic",
+        "name": "proposal",
+        "valueType": "DomainOntology",
+        "parameters": [
+          {
+            "kind": "Parameter",
+            "name": "accepted",
+            "valueType": "DomainOntology"
+          }
+        ],
+        "body": [
+          {
+            "kind": "Fixed",
+            "name": "present",
+            "valueType": "DomainOntology",
+            "value": {
+              "()": [
+                {
+                  ".": [
+                    {
+                      "()": [
+                        "guard",
+                        {
+                          "()": [
+                            "accepted.defines",
+                            "name"
+                          ]
+                        }
+                      ]
+                    },
+                    "ifThenElse"
+                  ]
+                },
+                "accepted",
+                {
+                  "()": [
+                    "Request.creating",
+                    "accepted",
+                    "name"
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "kind": "Fixed",
+            "name": "value",
+            "valueType": "DomainOntology",
+            "value": {
+              "()": [
+                {
+                  ".": [
+                    {
+                      "()": [
+                        "guard",
+                        "!sections.isEmpty"
+                      ]
+                    },
+                    "ifThenElse"
+                  ]
+                },
+                {
+                  "()": [
+                    "Request.updating",
+                    "present",
+                    "name",
+                    "sections"
+                  ]
+                },
+                {
+                  "()": [
+                    {
+                      ".": [
+                        {
+                          "()": [
+                            "guard",
+                            "!members.isEmpty"
+                          ]
+                        },
+                        "ifThenElse"
+                      ]
+                    },
+                    {
+                      "()": [
+                        "declaring",
+                        "present"
+                      ]
+                    },
+                    "present"
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "kind": "Dynamic",
+        "name": "subject",
+        "valueType": "TypeDefinition",
+        "parameters": [
+          {
+            "kind": "Parameter",
+            "name": "accepted",
+            "valueType": "DomainOntology"
+          }
+        ],
+        "body": [
+          {
+            "kind": "Fixed",
+            "name": "value",
+            "valueType": "TypeDefinition",
+            "value": {
+              "()": [
+                {
+                  ".": [
+                    {
+                      "()": [
+                        "Request.definitionOf",
+                        {
+                          "()": [
+                            "proposal",
+                            "accepted"
+                          ]
+                        },
+                        "name"
+                      ]
+                    },
+                    "fold"
+                  ]
+                },
+                {
+                  "()": [
+                    "TypeDefinition",
+                    "name"
+                  ]
+                },
+                {
+                  "\\": [
+                    "td",
+                    "td"
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "kind": "Dynamic",
+        "name": "contents",
+        "valueType": {
+          "[]": [
+            "TypeDefinition"
+          ]
+        },
+        "parameters": [
+          {
+            "kind": "Parameter",
+            "name": "accepted",
+            "valueType": "DomainOntology"
+          }
+        ],
+        "body": [
+          {
+            "kind": "Fixed",
+            "name": "value",
+            "valueType": {
+              "[]": [
+                "TypeDefinition"
+              ]
+            },
+            "value": {
+              "()": [
+                {
+                  ".": [
+                    {
+                      "()": [
+                        {
+                          ".": [
+                            {
+                              "()": [
+                                "proposal",
+                                "accepted"
+                              ]
+                            },
+                            "holding"
+                          ]
+                        },
+                        "name"
+                      ]
+                    },
+                    "fold"
+                  ]
+                },
+                {
+                  "[]": [
+                  ]
+                },
+                {
+                  "\\": [
+                    "d",
+                    "d.typeDictionary.elementTypes"
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "kind": "Dynamic",
+        "name": "declaring",
+        "valueType": "DomainOntology",
+        "parameters": [
+          {
+            "kind": "Parameter",
+            "name": "present",
+            "valueType": "DomainOntology"
+          }
+        ],
+        "body": [
+          {
+            "kind": "Fixed",
+            "name": "listed",
+            "valueType": {
+              "[]": [
+                "TypeName"
+              ]
+            },
+            "value": {
+              "()": [
+                {
+                  ".": [
+                    {
+                      "()": [
+                        "present.holding",
+                        "name"
+                      ]
+                    },
+                    "fold"
+                  ]
+                },
+                {
+                  "[]": [
+                  ]
+                },
+                {
+                  "\\": [
+                    "d",
+                    {
+                      "()": [
+                        "d.typeDictionary.elementTypes.map",
+                        {
+                          "\\": [
+                            "td",
+                            "td.typeName"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "kind": "Fixed",
+            "name": "leaving",
+            "valueType": {
+              "[]": [
+                "TypeName"
+              ]
+            },
+            "value": {
+              "()": [
+                "listed.filter",
+                {
+                  "\\": [
+                    "held",
+                    {
+                      "()": [
+                        "!members.exists",
+                        {
+                          "\\": [
+                            "m",
+                            {
+                              "==": [
+                                "m.namePath",
+                                "held.namePath"
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "kind": "Fixed",
+            "name": "arriving",
+            "valueType": {
+              "[]": [
+                "TypeName"
+              ]
+            },
+            "value": {
+              "()": [
+                "members.filter",
+                {
+                  "\\": [
+                    "m",
+                    {
+                      "()": [
+                        "!present.defines",
+                        "m"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "kind": "Fixed",
+            "name": "value",
+            "valueType": "DomainOntology",
+            "value": {
+              "()": [
+                "dereferencing",
+                {
+                  "()": [
+                    "placing",
+                    "present",
+                    "arriving"
+                  ]
+                },
+                "leaving"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "kind": "Dynamic",
+        "name": "placing",
+        "valueType": "DomainOntology",
+        "parameters": [
+          {
+            "kind": "Parameter",
+            "name": "held",
+            "valueType": "DomainOntology"
+          },
+          {
+            "kind": "Parameter",
+            "name": "names",
+            "valueType": {
+              "[]": [
+                "TypeName"
+              ]
+            }
+          }
+        ],
+        "body": [
+          {
+            "kind": "Fixed",
+            "name": "value",
+            "valueType": "DomainOntology",
+            "value": {
+              "()": [
+                {
+                  ".": [
+                    {
+                      "()": [
+                        "guard",
+                        "names.isEmpty"
+                      ]
+                    },
+                    "ifThenElse"
+                  ]
+                },
+                "held",
+                {
+                  "()": [
+                    "placing",
+                    {
+                      "()": [
+                        "Request.creating",
+                        "held",
+                        "names.head"
+                      ]
+                    },
+                    "names.tail"
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "kind": "Dynamic",
+        "name": "dereferencing",
+        "valueType": "DomainOntology",
+        "parameters": [
+          {
+            "kind": "Parameter",
+            "name": "held",
+            "valueType": "DomainOntology"
+          },
+          {
+            "kind": "Parameter",
+            "name": "names",
+            "valueType": {
+              "[]": [
+                "TypeName"
+              ]
+            }
+          }
+        ],
+        "body": [
+          {
+            "kind": "Fixed",
+            "name": "value",
+            "valueType": "DomainOntology",
+            "value": {
+              "()": [
+                {
+                  ".": [
+                    {
+                      "()": [
+                        "guard",
+                        "names.isEmpty"
+                      ]
+                    },
+                    "ifThenElse"
+                  ]
+                },
+                "held",
+                {
+                  "()": [
+                    "dereferencing",
+                    {
+                      "()": [
+                        "Request.deleting",
+                        "held",
+                        "names.head"
+                      ]
+                    },
+                    "names.tail"
+                  ]
+                }
+              ]
+            }
+          }
+        ]
       }
-    ]
+    ],
+    "factory": {
+      "kind": "Factory",
+      "valueType": "Latent",
+      "parameters": [
+        {
+          "kind": "Parameter",
+          "name": "name",
+          "valueType": "TypeName"
+        },
+        {
+          "kind": "Parameter",
+          "name": "members",
+          "valueType": {
+            "[]": [
+              "TypeName"
+            ]
+          },
+          "value": {
+            "[]": [
+            ]
+          }
+        },
+        {
+          "kind": "Parameter",
+          "name": "sections",
+          "valueType": {
+            "[]": [
+              "Text"
+            ]
+          },
+          "value": {
+            "[]": [
+            ]
+          }
+        }
+      ]
+    }
   },
   "domainAspect": {
     "typeName": {

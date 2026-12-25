@@ -18,6 +18,13 @@ the block below.
 
 ## [Unreleased]
 
+- `draco.dreams.user.Latent` is a concrete request in Dev's meaning: `name TypeName`, `members [TypeName]` and `sections [Text]`
+  with a factory defaulting the two lists, deriving `Request` and reading the held ontology by the five accepted cases in its
+  `proposal` — a name not held with members is a domain's skeleton in initial forms; a held name with members is the skeleton
+  re-declared, an unlisted held member dereferenced; a held name with sections has its slots replaced by the parser; a held name
+  alone is a read; a name not held alone is its initial form — every case idempotent, `subject` and `contents` the named definition
+  and its members as proposed. The user `Create` and `Update` derive `Request` directly and Initialization types its three dyns by the
+  user `Create` it calls them with. `LatentTest` (6) is the 104th suite; a Latent already flows through the Editor as it stands.
 - The nine application globals that apply a request to a held ontology (`owner`, `initial`, `listing`, `delisting`, `definitionOf`,
   `refusals`, `creating`, `updating`, `deleting`) move verbatim from the scaffolding head `draco.dreams.Command` onto
   `draco.dreams.user.Request`, the head of the vocabulary Dev restored; `Command` keeps its bodiless `proposal` alone, and the five

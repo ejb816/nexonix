@@ -8,20 +8,20 @@ type Initialization
     fix keep (DomainOntology -> ())
     dyn owns Boolean [
       parameters
-        par latent Latent
+        par latent draco.dreams.user.Create
         par typeName TypeName
       body
         fix value Boolean latent.definition.typeName.namePath == typeName.namePath || latent.members.exists(\m -> m.typeName.namePath == typeName.namePath)
     ]
     dyn parents [TypeName] [
       parameters
-        par latent Latent
+        par latent draco.dreams.user.Create
       body
         fix value [TypeName] latent.members.prepended(latent.definition).flatMap(\td -> DracoAspect.parents(td.dracoAspect)).filter(\p -> !owns(latent, p))
     ]
     dyn ready Boolean [
       parameters
-        par latent Latent
+        par latent draco.dreams.user.Create
         par placed [draco.dreams.user.Create]
       body
         fix value Boolean parents(latent).filter(\p -> domains.exists(\l -> owns(l, p))).forall(\p -> placed.exists(\l -> owns(l, p)))
@@ -61,7 +61,6 @@ uses [
   draco DracoAspect
   draco TypeName
   draco dreams editor Editor
-  draco dreams user Latent
   draco dreams user Response
 ]
 domain draco dreams Dreams

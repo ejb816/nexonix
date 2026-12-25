@@ -1,0 +1,84 @@
+Latent is a concrete request in Dev's meaning, reading the held ontology by the five accepted cases; Create and Update derive Request directly
+
+OWNING ISSUE: GitHub #12, the dreams thread; nothing on the tracker was touched. Not GitHub #11 work (#11 is open and PAUSED since
+2026-12-01).
+
+WHY. Step (2) of the Editor's rewiring on the `Latent` reading Dev accepted for members on 2026-12-22, in the order the handoff of
+2026-12-23 recommended, after beca13b (the application globals on `Request`; Dev's gate 1462 green on 2026-12-24, committed and pushed
+by Dev, 1d4b133..beca13b). MEASURED before recommending: `Latent` was the old candidate SHAPE of 2026-10-14 — `definition
+TypeDefinition` and `members [TypeDefinition]`, deriving `Request`, abstract with no factory; the user `Create` and `Update` derived
+it, re-declared both elements and proposed `accepted.including(Domain(definition, members))`; Initialization typed `owns`, `parents`
+and `ready` by `Latent` while calling them with the user `Create`, and recorded `draco dreams user Latent`; the Editor is a membrane
+over `Request` (`msg.proposal(accepted)`, `msg.subject`, `msg.contents`) whose command rules join the four verbs, so any other
+`Request` is judged by draco's five rules alone; four suites pinned the old shape (DreamsTest, EditorTest, InitializationTest, and
+DrakeParseTest by text only). Dev accepted "Accept, build it" on 2026-12-24, the recommendation's two readings outside the five
+cases included (below).
+
+WHAT IS BUILT. `draco.dreams.user.Latent`, re-authored in drake: `fix name TypeName`, `fix members [TypeName]`, `fix sections [Text]`,
+a factory `name`, `members []`, `sections []`, still deriving `Request` and implementing its three dyns itself. `proposal(accepted)`
+reads the held ontology through the globals on `Request`: `present` is `accepted` when `accepted.defines(name)`, else
+`Request.creating(accepted, name)` — the name in its initial form, the first name in a package the domain itself; with `sections`,
+`Request.updating(present, name, sections)`; else with `members`, `declaring(present)`; else `present`. `declaring` is the skeleton:
+`listed`, the members the domain holds; `leaving`, the listed names no longer declared (by `namePath`); `arriving`, the declared names
+not yet defined; `dereferencing(placing(present, arriving), leaving)`, where `placing` recurses over `Request.creating` and
+`dereferencing` over `Request.deleting`, the recursive-dyn idiom Initialization's `order` uses. `subject(accepted)` is
+`Request.definitionOf(proposal(accepted), name)` with the bare stub as the fold's default, the named definition as the proposal
+holds it; `contents(accepted)` the members of the named domain in the proposal, none for a member. So the five accepted cases: a
+name not held with members is a skeleton, every name in its initial form; a held name with members is the skeleton re-declared,
+arriving members created and omitted members DEREFERENCED; a held name with sections has its slots replaced by the parser from the
+held form; a held name alone is a read (the proposal IS the accepted ontology, so the Editor's `changing` is false and nothing is
+delivered); a name not held alone comes into being in its initial form. Every case is idempotent. THE TWO READINGS OUTSIDE THE FIVE,
+accepted with the point: a name not held WITH sections comes into being with those specifics (created, then updated); a skeleton's
+member is placed in the domain whose package it carries, no rule added. The user `Create` and `Update` are `from Request` directly,
+their elements, factories and bodies unchanged; Initialization types its three dyns `draco.dreams.user.Create` (the name not
+unique while the Dreams scaffolding stands) and drops `draco dreams user Latent` from its record. Four JSON `DrakeCLI parse` of the
+surfaces, four Scala `GeneratorCLI generate` on the compiled classes of beca13b in the §6 order (Latent compiled into the overlay
+before the three), every file stable on regeneration, `DrakeCLI check` drift 0 over main and over mods; no engine change; no corpus
+type added. The generated Latent companion carries the codec the elements imply (the two lists elided when empty) and the factory
+with its two defaults. NOTHING ELSE IS WIRED: the Editor still runs on the user family and its four Held/Unheld rules still stand
+for the verbs; a `Latent` flows through it today because its message type is `Request`.
+
+TWO FACTS THE BUILD SHOWED, both recorded in LatentTest. (1) The application is LAZY end to end: `updating` builds the new domain
+through by-name factory arguments, so a section the parser refuses does not raise from `proposal` but on the first read of the
+member it would have changed (the Editor reads it when it binds `subject`); this stands until step (3) moves `UpdateMalformed` over
+`Latent` into `editor`, where the refusal is a Problem ahead of any read. (2) Evrete logs "Can not map type for
+draco.dreams.user.Latent$$anon$1, insert operation skipped" for every Latent the Editor inserts, since no rule of its knowledge
+declares the type; harmless and expected until a rule over Latent is registered.
+
+TESTS. `LatentTest` (6), the 104th suite, under `src/test/scala/draco/dreams/user`: the trio (drake/JSON canonical, Scala generated
+under the canonical scope); the shape (the three elements and the three dyns, the factory's three parameters, derivation from
+Request, the by-name argument evaluated once, the codec eliding and restoring the empty lists); the skeleton over Draco and Base
+(`acme.weather.Weather` self-declaring with Celsius and Kelvin in Source's shape, ProblemsOf quiet, subject and contents); the
+re-declared skeleton (idempotent when unchanged, Fahrenheit arriving, Celsius dereferenced, a dereference that would orphan a
+derived member judged by ProblemsOf naming Kelvin); sections (slots replaced, the domain untouched, idempotent by JSON shape, a
+member's subject with no contents, a read by reference, the initial form alone, the specifics at birth, the lazy refusal); and the
+Editor as it stands (a skeleton accepted and delivered, the same skeleton again accepted and delivering nothing, a specification
+accepted, a dereference its rules refuse denied naming Kelvin with the state unchanged, a read afterwards showing both members, two
+ontologies delivered in all). Three pins restated: DreamsTest (every verb and Latent deriving Request; Latent's first three
+elements and its factory), EditorTest (the same, `edit` taking `Seq[Request]`), InitializationTest (its helper typed by the user
+`Create`). THREE TEST CORRECTIONS before the run, none of the tree's: the generated factory names its parameters `_sections`; two
+equalities on generated instances compare by JSON shape (`TypeDefinition` and `DomainOntology` compare by reference, and `updating`
+builds a new ontology even when nothing changes); the parser's refusal is a RuntimeException.
+
+EVIDENCE. Direct run of every discovered suite on compiled classes with current main, mods and test resources on the loader roots,
+the class directory first on the classpath, the four regenerated companions and the four test files compiled into the overlay: 1468
+tests / 105 suites including discovery, zero failed, canceled, ignored, pending or aborted, green on its first full run (the four
+touched suites had been run focused first, 72 green), 2 minutes 10 seconds. HEADLINES: the six counts Latent's lines add to move —
+Element 1395 elements (1710 lines), Expression 837 values (633 trees, 204 leaves), Slot 1371 slots (108 arrows), TypeForm 2609 forms
+(597 trees, 2012 leaves), type leaves 2012, host text 21 of 4022 in the 11 named seams — and every other headline is identical to the
+direct run of beca13b: parse scope 139 + 87 with 0 held back, surface losses 0 across 226 types, 139 aspect sections, GenDrake 137
+of 137, Definition 226 surfaces from 618 sections, Uses 118, 29 rule and 15 actor sections, 4 codec sections, 36 formals, Refusal 0
+refused, example gate 48 / 0, scenario 23 clean, the forest 1 of 2, GenDrake runs green, the PON pair 42 and 7 as suspended, the rete
+finding categorical. The tree afterwards holds the intended changes only (four trios, three test files restated, one suite added).
+DEV'S GATE, the full `sbt test` with the §1 grep on 2026-12-24: 1468 tests, zero failed, canceled, ignored or pending, every headline identical to the direct run, green on its first run; the baseline is 1468 / 104.
+
+NOT CHANGED. The Editor and its rules; `Read`, `Delete`, `Generate`, `Response`, `Actual`; the Dreams-package scaffolding (still to
+retire); the engine; nothing on the tracker.
+
+NEXT, none accepted: step (3) — `UpdateMalformed` re-authored over `Latent` in `editor` and registered by the Editor, the one
+command rule that survives, so a section the parser refuses is a Problem before any read; then (4) the explicit verbs and the
+Dreams-package scaffolding retired, Initialization sending `Latent`s; (5) the target's Problem rules as caller-supplied pairs, the
+User actor owning persistence. The journal is current through chapter 172; uncovered is what follows source line 4505 of session
+`a235244f-…` and this session (`e921d899-…`).
+
+Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>

@@ -1,8 +1,59 @@
 type Latent from Request
   elements
-    fix definition TypeDefinition
-    fix members [TypeDefinition]
+    fix name TypeName
+    fix members [TypeName]
+    fix sections [Text]
+    dyn proposal DomainOntology [
+      parameters
+        par accepted DomainOntology
+      body
+        fix present DomainOntology guard(accepted.defines(name)).ifThenElse(accepted, Request.creating(accepted, name))
+        fix value DomainOntology guard(!sections.isEmpty).ifThenElse(Request.updating(present, name, sections), guard(!members.isEmpty).ifThenElse(declaring(present), present))
+    ]
+    dyn subject TypeDefinition [
+      parameters
+        par accepted DomainOntology
+      body
+        fix value TypeDefinition Request.definitionOf(proposal(accepted), name).fold(TypeDefinition(name), \td -> td)
+    ]
+    dyn contents [TypeDefinition] [
+      parameters
+        par accepted DomainOntology
+      body
+        fix value [TypeDefinition] proposal(accepted).holding(name).fold([], \d -> d.typeDictionary.elementTypes)
+    ]
+    dyn declaring DomainOntology [
+      parameters
+        par present DomainOntology
+      body
+        fix listed [TypeName] present.holding(name).fold([], \d -> d.typeDictionary.elementTypes.map(\td -> td.typeName))
+        fix leaving [TypeName] listed.filter(\held -> !members.exists(\m -> m.namePath == held.namePath))
+        fix arriving [TypeName] members.filter(\m -> !present.defines(m))
+        fix value DomainOntology dereferencing(placing(present, arriving), leaving)
+    ]
+    dyn placing DomainOntology [
+      parameters
+        par held DomainOntology
+        par names [TypeName]
+      body
+        fix value DomainOntology guard(names.isEmpty).ifThenElse(held, placing(Request.creating(held, names.head), names.tail))
+    ]
+    dyn dereferencing DomainOntology [
+      parameters
+        par held DomainOntology
+        par names [TypeName]
+      body
+        fix value DomainOntology guard(names.isEmpty).ifThenElse(held, dereferencing(Request.deleting(held, names.head), names.tail))
+    ]
+  factory
+    parameters
+      par name TypeName
+      par members [TypeName] []
+      par sections [Text] []
 uses [
+  draco DomainOntology
   draco TypeDefinition
+  draco TypeName
+  draco drake Text
 ]
 domain draco dreams user User

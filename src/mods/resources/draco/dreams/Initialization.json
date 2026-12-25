@@ -40,14 +40,6 @@
       ]
     },
     {
-      "name": "Latent",
-      "namePackage": [
-        "draco",
-        "dreams",
-        "user"
-      ]
-    },
-    {
       "name": "Response",
       "namePackage": [
         "draco",
@@ -120,7 +112,7 @@
           {
             "kind": "Parameter",
             "name": "latent",
-            "valueType": "Latent"
+            "valueType": "draco.dreams.user.Create"
           },
           {
             "kind": "Parameter",
@@ -174,7 +166,7 @@
           {
             "kind": "Parameter",
             "name": "latent",
-            "valueType": "Latent"
+            "valueType": "draco.dreams.user.Create"
           }
         ],
         "body": [
@@ -244,7 +236,7 @@
           {
             "kind": "Parameter",
             "name": "latent",
-            "valueType": "Latent"
+            "valueType": "draco.dreams.user.Create"
           },
           {
             "kind": "Parameter",

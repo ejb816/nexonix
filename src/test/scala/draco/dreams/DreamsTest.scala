@@ -80,17 +80,17 @@ class DreamsTest extends AnyFunSuite {
     assert(td.ruleAspect.fold(true, _ => false) && td.actorAspect.fold(true, _ => false) && CodecAspect.isEmpty(td.codecAspect))
     Seq(Create, Delete, Generate, Latent, Read, Request, Response, Update).foreach(m => assert(m.typeDefinition.domainAspect.typeName == td.typeName))
     // Request is the abstract head of the family (2026-10-13): no elements, no factory.
-    // Latent is the candidate SHAPE (definition + members), abstract since 2026-10-14, and
-    // Create and Update derive it — distinct intents, each refusing the other's case; Read
-    // and Delete derive Request directly. The Editor's message type is Request.
+    // Latent was the candidate SHAPE (definition + members), abstract since 2026-10-14, that
+    // Create and Update derived; since 2026-12-24 it is a concrete request in Dev's meaning — a
+    // domain's name skeleton (name, members) or one type's specifics (name, sections) — with a
+    // factory, and every verb derives Request directly. The Editor's message type is Request.
     // Since 2026-10-15 a request knows what it PROPOSES and what it REPORTS ON: three bodiless
     // dyns on Request — proposal, subject, contents, each over the accepted ontology — that
     // every verb implements, so the Editor actor needs no dispatch of its own.
     assert(Request.typeDefinition.dracoAspect.elements.map(_.name) == Seq("proposal", "subject", "contents"))
     assert(Request.typeDefinition.dracoAspect.factory.parameters.isEmpty)
-    Seq(Latent, Read, Delete, Generate).foreach(m => assert(DracoAspect.parents(m.typeDefinition.dracoAspect) == Seq(Request.typeDefinition.typeName)))
-    Seq(Create, Update).foreach(m => assert(DracoAspect.parents(m.typeDefinition.dracoAspect) == Seq(Latent.typeDefinition.typeName)))
-    assert(Latent.typeDefinition.dracoAspect.elements.map(_.name) == Seq("definition", "members") && Latent.typeDefinition.dracoAspect.factory.parameters.isEmpty)
+    Seq(Latent, Create, Update, Read, Delete, Generate).foreach(m => assert(DracoAspect.parents(m.typeDefinition.dracoAspect) == Seq(Request.typeDefinition.typeName)))
+    assert(Latent.typeDefinition.dracoAspect.elements.map(_.name).take(3) == Seq("name", "members", "sections") && Latent.typeDefinition.dracoAspect.factory.parameters.map(_.name) == Seq("name", "members", "sections"))
     Seq(Read, Delete).foreach(m => assert(m.typeDefinition.dracoAspect.elements.map(_.name) == Seq("domain", "proposal", "subject", "contents"),
       "a Read or Delete names one domain and knows what it proposes and reports on"))
     val loaded = DomainBuilder.define("User", userPkg)

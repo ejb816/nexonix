@@ -102,13 +102,12 @@ class EditorTest extends AnyFunSuite {
     Seq(CreateHeld, UpdateUnheld, ReadUnheld, DeleteUnheld, GenerateRequested).foreach(r => assert(r.typeDefinition.ruleAspect.fold(false, _ => true)))
     assert(Accepted.typeDefinition.ruleAspect.fold(true, _ => false) && Accepted.typeDefinition.dracoAspect.elements.map(_.name) == Seq("ontology"))
     val request = TypeName("Request", Seq("draco", "dreams", "user"))
-    val latent = TypeName("Latent", Seq("draco", "dreams", "user"))
-    Seq(Latent, Read, Delete).foreach(m => assert(DracoAspect.parents(m.typeDefinition.dracoAspect) == Seq(request)))
-    // Latent is the candidate SHAPE two verbs share (Dev, 2026-10-14): abstract, no factory.
-    Seq(Create, Update).foreach(m => assert(DracoAspect.parents(m.typeDefinition.dracoAspect) == Seq(latent)))
-    assert(Latent.typeDefinition.dracoAspect.factory.parameters.isEmpty)
-    val shape: Latent = Create(definition(Seq.empty))
-    assert(shape.isInstanceOf[Request] && Update(definition(Seq.empty)).isInstanceOf[Latent] && Read(fresh).isInstanceOf[Request] && Delete(fresh).isInstanceOf[Request])
+    // Since 2026-12-24 Latent is a concrete request in Dev's meaning (name, members, sections; a factory) and
+    // Create and Update derive Request directly; the five verbs and Latent are all Requests.
+    Seq(Latent, Create, Update, Read, Delete).foreach(m => assert(DracoAspect.parents(m.typeDefinition.dracoAspect) == Seq(request)))
+    assert(Latent.typeDefinition.dracoAspect.factory.parameters.map(_.name) == Seq("name", "members", "sections"))
+    val shape: Request = Create(definition(Seq.empty))
+    assert(shape.isInstanceOf[Request] && Update(definition(Seq.empty)).isInstanceOf[Request] && Latent(fresh).isInstanceOf[Request] && Read(fresh).isInstanceOf[Request] && Delete(fresh).isInstanceOf[Request])
     // A request knows what it proposes and what it reports on (User dyns, 2026-10-15).
     val held = reference
     assert(Read(fresh).proposal(held) eq held, "a Read proposes the ontology as it is — the same one, so the actor sees nothing changing")
@@ -187,7 +186,7 @@ class EditorTest extends AnyFunSuite {
     Delivered(actuals, ontologies.asScala.toSeq, order.asScala.toSeq)
   }
 
-  private def edit(initial: DomainOntology, latents: Seq[Latent], name: String): Seq[Actual] =
+  private def edit(initial: DomainOntology, latents: Seq[Request], name: String): Seq[Actual] =
     deliveries(initial, latents, name).actuals
 
   private def subjects(actual: Actual): Set[String] = actual.problems.map(_.subject.name).toSet

@@ -30,7 +30,7 @@
   "dracoAspect": {
     "derivation": [
       {
-        "name": "Latent",
+        "name": "Request",
         "namePackage": [
           "draco",
           "dreams",
