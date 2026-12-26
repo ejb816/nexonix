@@ -11,7 +11,7 @@ rule
   pattern
     variables
       var g Generate
-      var a draco.dreams.editor.Accepted
+      var a Accepted
   action
     now fix request Generate g
     now fix held DomainOntology a.ontology

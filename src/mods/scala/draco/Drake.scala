@@ -893,14 +893,14 @@ object Drake {
     * fragment of a surface, the header `type X from Parent` included, read by the section reader
     * `parse` uses and assigned to the held definition's slot, replacing what was there; a slot no
     * section names is kept, and `elements []` clears one. The one parser entry point that starts
-    * from a definition instead of from nothing; `draco.dreams.Update.proposal` applies it. */
+    * from a definition instead of from nothing; `draco.dreams.user.Request.updating` applies it. */
   def update(held: TypeDefinition, sections: Seq[String]): TypeDefinition =
     sections.foldLeft(held)((td, section) => parseDefinition(section, contextual = false, Some(td)))
 
   /** The parser's refusal of SECTIONS against a held definition, as data (2026-12-19): the message `update`
     * would raise for each section that does not apply, in order, empty when every section applies. The
     * parser's own failure form, kept where catching its own failure is the engine's business, so that
-    * `draco.dreams.UpdateMalformed` can be a rule and not an exception handler; the host's
+    * `draco.dreams.editor.LatentMalformed` can be a rule and not an exception handler; the host's
     * "requirement failed: " prefix is dropped, as the refusals of 2026-11-14 dropped it. A section that applies
     * becomes the held definition for the next, as in `update`; one that does not is skipped. */
   def refusals(held: TypeDefinition, sections: Seq[String]): Seq[String] = {

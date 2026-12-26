@@ -15,21 +15,7 @@
       ]
     },
     "elementTypeNames": [
-      "Accepted",
-      "Answer",
-      "Command",
-      "Create",
-      "CreateTaken",
-      "Delete",
-      "DeleteUnknown",
-      "Denied",
-      "Held",
-      "Initialization",
-      "Read",
-      "ReadUnknown",
-      "Update",
-      "UpdateMalformed",
-      "UpdateUnknown"
+      "Initialization"
     ]
   }
 }

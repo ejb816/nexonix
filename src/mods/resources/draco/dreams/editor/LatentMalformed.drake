@@ -9,7 +9,7 @@ rule
   pattern
     variables
       var l Latent
-      var a draco.dreams.editor.Accepted
+      var a Accepted
     conditions
       con !l.refusals(a.ontology).isEmpty
   action

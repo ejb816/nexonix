@@ -1,13 +1,14 @@
 type DeleteUnheld
 uses [
   draco Problem
+  draco dreams user Delete
 ]
 domain draco dreams editor Editor
 rule
   pattern
     variables
-      var d draco.dreams.user.Delete
-      var a draco.dreams.editor.Accepted
+      var d Delete
+      var a Accepted
     conditions
       con !a.ontology.holds(d.domain)
   action

@@ -1,19 +1,5 @@
 type Dreams
 domain draco dreams Dreams
   types [
-    Accepted
-    Answer
-    Command
-    Create
-    CreateTaken
-    Delete
-    DeleteUnknown
-    Denied
-    Held
     Initialization
-    Read
-    ReadUnknown
-    Update
-    UpdateMalformed
-    UpdateUnknown
   ]

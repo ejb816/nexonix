@@ -18,6 +18,13 @@ the block below.
 
 ## [Unreleased]
 
+- The Dreams-package scaffolding of December 19 is retired: `draco.dreams.Command` and its `Create`, `Read`, `Update` and `Delete`,
+  `Answer`, `Accepted` and `Denied`, `Held`, and the five rules `CreateTaken`, `ReadUnknown`, `UpdateUnknown`, `DeleteUnknown` and
+  `UpdateMalformed` — fourteen definitions nothing in the live path read, every capability of theirs having moved onto `user.Request`,
+  the editor's `Accepted` and `editor.LatentMalformed`. `Dreams` lists `Initialization` alone. The spellings the scaffolding forced
+  revert to the compact form: `Create` bare and recorded in Initialization and the four Held/Unheld rules, `Accepted` bare in the
+  Editor and its rules. ProposalTest is restated as `draco.dreams.user.RequestTest` over the globals themselves; CommandTest,
+  AnswerTest and CommandRulesTest go with their vocabulary. 1392 tests / 101 suites.
 - A section the parser refuses is data on a `Latent`: `refusals(accepted)` names each reason against the held or initial form of
   the type (`present(accepted)`), and a Latent carrying one proposes the accepted ontology unchanged, so nothing is read lazily.
   `draco.dreams.editor.LatentMalformed`, the one command rule of the `Latent` reading, joins a `Latent` with the Editor's held

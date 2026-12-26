@@ -559,7 +559,7 @@ Create/Update request (the ontology decides which, by identity; Read and Delete 
 abstract `Response` (`problems`, `accepted`) is what Editor's `Actual` derives and what a user consumes,
 so Editor depends on User and never the reverse — the ontology states that edge through derivation.
 The endogenous initialization client is draco acting as its own first User: `draco.dreams.Initialization`,
-the Dreams domain's first member (since 2026-12-19 beside the command vocabulary below), takes the canonical domains as Latents, orders them from their own
+the Dreams domain's one member (beside the command vocabulary of 2026-12-19 until that scaffolding retired on 2026-12-25), takes the canonical domains as Latents, orders them from their own
 definitions (a domain follows every supplied domain its named parents reach; Draco alone forms the first
 wave), mints the Editor over an empty ontology with its own consumers, sends the Latents, and keeps the
 last ontology delivered — draco's innate ontology, which defines the client itself. Its first run found
@@ -882,7 +882,11 @@ nine application globals (`owner`, `initial`, `listing`, `delisting`, `definitio
 accepted cases in its `proposal` (skeleton; re-declared skeleton with dereference; sections; read; initial form), the user `Create`
 and `Update` deriving `Request` directly, so a `Latent` already flows through the Editor as it stands; the third (December 24)
 made the parser's refusal data on the Latent (`refusals`, a refused section leaving the proposal unchanged) and gave the Editor
-its one command rule for the reading, `editor.LatentMalformed`, which denies such a Latent with one Problem per reason.
+its one command rule for the reading, `editor.LatentMalformed`, which denies such a Latent with one Problem per reason; the
+fourth (December 25) retired the Dreams-package scaffolding of December 19 — `Command` and its verbs, `Answer`, `Accepted`, `Denied`,
+`Held`, the five rules — nothing in the live path reading it, `Dreams` listing `Initialization` alone and the spellings the scaffolding
+had forced reverting to the compact form; the explicit user verbs and the Held/Unheld rules still stand, their retirement needing a
+`Latent`-sending Initialization first.
 
 Journal coverage reaches chapter 172 (December 23, 2026): chapters 170–172 continue the receiving session through the vocabulary reversal of December 20 (the old user and editor families stand, the Generate path preserved, `Latent` kept as a name skeleton or one type's sections), the idempotent-`Latent` direction and the restoration of `DomainDictionary` as the type the ontology holds (f3448b6), the `Latent` reading for members accepted, and Dev's devolution principle withdrawn for dereference with an explicit domain dereference deferred indefinitely — nothing under the reading built, every chapter from the original record with a hashed extract and audit. Before that: journal coverage reached chapter 169 (December 20, 2026): chapters 167–169 continue the receiving session through the five gated increments that build the Dreams side of the dreams layout — the command vocabulary (67a7e15), the answers (6f3f88b), the held fact and four command rules (6f555e9), the application of a command to the held ontology by its own `proposal`, a `create` writing the type in its initial form on Dev's Source-and-Target point (5d1938c), and the fifth rule over the parser's refusal as data (5cd0500) — nothing reading them yet, every chapter from the original record with a hashed extract and audit. Before that: journal coverage reached chapter 166 (December 19, 2026): chapters 164–166 continue the receiving session through the first
 commit on `dev` (dab1d30) and the conceptual refinement of the dreams layout on Dev's words — commands and answers in

@@ -9,8 +9,12 @@ as beca13b, pushed). Step (2) followed the same day, accepted and built: `Latent
 (record `git-record-2026-12-24-1840`; committed by Dev as cf1fb73, pushed). Step (3) followed, accepted and built: the parser's
 refusal is data on a `Latent` (`present`, `refusals`, a refused section leaving the proposal unchanged) and
 `draco.dreams.editor.LatentMalformed` is the Editor's one command rule for the reading, registered as its twelfth and listed as its
-tenth member; direct run 1473 / 105 green and Dev's gate 1473 green (record `git-record-2026-12-24-2052`). The next point, not accepted,
-is step (4): the explicit verbs, the Held/Unheld rules and the Dreams-package scaffolding retired, Initialization sending `Latent`s.
+tenth member; direct run 1473 / 105 green and Dev's gate 1473 green (record `git-record-2026-12-24-2052`; committed by Dev as 04b0c1e, pushed). Step (4) measured as two
+increments; its first half followed on December 25, accepted and built: the Dreams-package scaffolding of December 19 retired (fourteen
+trios, three suites, ProposalTest restated as `user.RequestTest`), the forced spellings reverted to the compact form; direct run
+1392 / 102 green and Dev's gate 1392 green (record `git-record-2026-12-25-1609`; commit pending). The next point, not accepted, is the second half, its
+question first: how the canonical domains' specifics reach the Editor as `Latent` sections from Initialization, before the explicit
+verbs and the Held/Unheld rules retire.
 The prompt below is kept as written:
 
 Continue Draco development in /Users/edwardburke/IdeaProjects/nexonix.

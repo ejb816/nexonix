@@ -1,18 +1,19 @@
-package draco.dreams
+package draco.dreams.user
 
 import draco._
 import io.circe.syntax._
 import org.scalatest.funsuite.AnyFunSuite
 
-/** How a command is APPLIED to the held ontology (Dev, 2026-12-19): each command's `proposal(held)` is the ontology
-  * the command asks for. A `create` writes the type in its INITIAL FORM — `type X` and its domain line, Source's
-  * shape, complete from the first command — onto the domain its package names, putting the name on that domain's
-  * `types` list (the inverse of delete); the first create in a package IS the domain, self-declaring. An `update`
-  * applies drake SECTIONS to the held definition through `Drake.update`, each section replacing its slot. A
-  * `delete` takes the name off the domain's `types` list and dictionary, or excludes a domain. A `read` proposes
-  * what is held. The Problem rules then judge the proposal: consistently ordered updates keep every definition
-  * complete, and an inconsistent order is what they report. Nothing wires this to the Editor yet. */
-class ProposalTest extends AnyFunSuite {
+/** The APPLICATION globals on `Request` (moved from the scaffolding `Command` on 2026-12-24, beca13b), which every request's
+  * `proposal(held)` reads: `creating` writes a type in its INITIAL FORM — `type X` and its domain line, Source's shape,
+  * complete from the first declaration — onto the domain its package names, putting the name on that domain's `types`
+  * list; the first name in a package IS the domain, self-declaring. `updating` applies drake SECTIONS to the held
+  * definition through `Drake.update`, each section replacing its slot. `deleting` takes the name off the domain's `types`
+  * list and dictionary, or excludes a domain. The Problem rules then judge the proposal: consistently ordered updates keep
+  * every definition complete, and an inconsistent order is what they report. `Latent` reads the held ontology through
+  * these (LatentTest); this suite pins the globals themselves. Restated on 2026-12-25 from ProposalTest, which exercised
+  * them through the Dreams-package commands retired that day. */
+class RequestTest extends AnyFunSuite {
   private val held: DomainOntology =
     DomainBuilder.ontology(DomainBuilder.define("Draco", Seq("draco")), DomainBuilder.define("Base", Seq("draco", "base")))
   private val weather  = TypeName("Weather", Seq("acme", "weather"))
@@ -45,8 +46,8 @@ class ProposalTest extends AnyFunSuite {
     assert(Drake.refusals(source, Seq("nonsense here", "type Target", "elements\n  fix degrees Double")) == Seq("Drake.parse: unexpected section 'nonsense' in Source", "Drake.update: a section names Target, the held definition is Source"))
   }
 
-  test("create: the first name in a package is a self-declaring domain in its initial form; the next is a member listed by it") {
-    val withDomain = Create(weather).proposal(held)
+  test("creating: the first name in a package is a self-declaring domain in its initial form; the next is a member listed by it") {
+    val withDomain = Request.creating(held, weather)
     val domain = domainOf(withDomain, weather)
     assert(domain.typeDefinition.domainAspect.typeName == weather, "self-declaring")
     assert(domain.typeDefinition.domainAspect.elementTypeNames.isEmpty && domain.typeDictionary.size == 0)
@@ -54,43 +55,44 @@ class ProposalTest extends AnyFunSuite {
     assert(Drake.emit(domain.typeDefinition) == "type Weather\ndomain acme weather Weather\n")
     assert(held.domainDictionary.domains.size == 2 && withDomain.domainDictionary.domains.size == 3, "the held ontology is untouched; the proposal has one more domain")
 
-    val withMember = Create(celsius).proposal(withDomain)
+    val withMember = Request.creating(withDomain, celsius)
     assert(domainOf(withMember, weather).typeDefinition.domainAspect.elementTypeNames == Seq("Celsius"), "the domain's types list gains the name")
     val member = memberOf(withMember, celsius)
     assert(member.typeName == celsius && member.domainAspect.typeName == weather && !TypeDefinition.isStub(member))
     assert(Drake.emit(member) == "type Celsius\ndomain acme weather Weather\n", "Source's shape")
     assert(ProblemsOf.problems(withMember).isEmpty, "domain first, then its member: every definition complete, the five core rules quiet")
-    assert(Create(celsius).proposal(withMember) != withMember, "a second create of the same name is the command rules' business, not the proposal's")
+    assert(Request.creating(withMember, celsius) != withMember, "a second creating of a held name re-includes the domain; a held name alone is a read in the Latent reading, which never calls this")
   }
 
-  test("update: sections applied to a held member or a held domain, the rest of the ontology untouched") {
-    val base = Create(celsius).proposal(Create(weather).proposal(held))
-    val updated = Update(celsius, Seq("elements\n  fix degrees Double", "factory\n  parameters\n    par degrees Double")).proposal(base)
+  test("updating: sections applied to a held member or a held domain, the rest of the ontology untouched") {
+    val base = Request.creating(Request.creating(held, weather), celsius)
+    val updated = Request.updating(base, celsius, Seq("elements\n  fix degrees Double", "factory\n  parameters\n    par degrees Double"))
     val member = memberOf(updated, celsius)
     assert(member.dracoAspect.elements.map(_.name) == Seq("degrees") && member.dracoAspect.factory.parameters.map(_.name) == Seq("degrees"))
     assert(member.domainAspect.typeName == weather, "the domain line is kept")
     assert(domainOf(updated, weather).typeDefinition == domainOf(base, weather).typeDefinition, "the domain's own definition is untouched")
     assert(ProblemsOf.problems(updated).isEmpty)
 
-    val listed = Update(weather, Seq("domain acme weather Weather\n  types [ Celsius Kelvin ]")).proposal(updated)
+    val listed = Request.updating(updated, weather, Seq("domain acme weather Weather\n  types [ Celsius Kelvin ]"))
     assert(domainOf(listed, weather).typeDefinition.domainAspect.elementTypeNames == Seq("Celsius", "Kelvin"))
     assert(ProblemsOf.problems(listed).map(_.subject.name) == Seq("Kelvin"), "listed before created: Completeness names the order")
-    val consistent = Create(kelvin).proposal(listed)
+    val consistent = Request.creating(listed, kelvin)
     assert(ProblemsOf.problems(consistent).isEmpty, "created: complete again")
-    assert(Update(TypeName("Nowhere", Seq("no", "such")), Seq("elements")).proposal(base) == base, "an unknown name proposes what is held; UpdateUnknown is the judgment")
+    assert(Request.updating(base, TypeName("Nowhere", Seq("no", "such")), Seq("elements")) == base, "an unknown name proposes what is held")
   }
 
-  test("delete: a member leaves its domain's types list and dictionary; a domain's own name excludes the domain; read proposes what is held") {
-    val base = Create(kelvin).proposal(Create(celsius).proposal(Create(weather).proposal(held)))
-    val without = Delete(celsius).proposal(base)
+  test("deleting: a member leaves its domain's types list and dictionary; a domain's own name excludes the domain; a held name alone proposes what is held") {
+    val base = Request.creating(Request.creating(Request.creating(held, weather), celsius), kelvin)
+    val without = Request.deleting(base, celsius)
     assert(domainOf(without, weather).typeDefinition.domainAspect.elementTypeNames == Seq("Kelvin"))
     assert(domainOf(without, weather).typeDictionary.elementTypes.map(_.typeName.name) == Seq("Kelvin"))
     assert(ProblemsOf.problems(without).isEmpty)
-    val gone = Delete(weather).proposal(base)
+    val gone = Request.deleting(base, weather)
     assert(gone.domainDictionary.domains.size == 2 && !gone.holds(weather) && gone.domainDictionary.domains.map(_.typeDefinition.typeName).toSet == held.domainDictionary.domains.map(_.typeDefinition.typeName).toSet)
-    assert(Delete(TypeName("Nowhere", Seq("no", "such"))).proposal(base) == base)
-    assert(Read(celsius).proposal(base) eq base, "a read changes nothing")
-    val proposals: Seq[Command] = Seq(Create(kelvin), Read(kelvin), Update(kelvin, Seq.empty), Delete(kelvin))
-    assert(proposals.map(_.proposal(base).domainDictionary.domains.size) == Seq(3, 3, 3, 3), "every command proposes through the one head")
+    assert(Request.deleting(base, TypeName("Nowhere", Seq("no", "such"))) == base)
+    assert(Latent(celsius).proposal(base) eq base, "a Latent of a held name alone is a read: it proposes what is held")
+    assert(Request.definitionOf(base, celsius).fold(false, _.typeName == celsius) && Request.definitionOf(base, weather).fold(false, _.typeName == weather),
+      "definitionOf: a member through its package's domain, a domain by its own name")
+    assert(Request.definitionOf(base, TypeName("Nowhere", Seq("no", "such"))).fold(true, _ => false), "an unknown name is absent")
   }
 }

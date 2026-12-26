@@ -344,7 +344,7 @@
           "value": {
             "()": [
               "session.insert",
-              "Seq(draco.dreams.editor.Accepted(accepted)): _*"
+              "Seq(Accepted(accepted)): _*"
             ]
           }
         },

@@ -13,6 +13,14 @@
       "namePackage": [
         "draco"
       ]
+    },
+    {
+      "name": "Read",
+      "namePackage": [
+        "draco",
+        "dreams",
+        "user"
+      ]
     }
   ],
   "domainAspect": {
@@ -32,12 +40,12 @@
         {
           "kind": "Variable",
           "name": "r",
-          "valueType": "draco.dreams.user.Read"
+          "valueType": "Read"
         },
         {
           "kind": "Variable",
           "name": "a",
-          "valueType": "draco.dreams.editor.Accepted"
+          "valueType": "Accepted"
         }
       ],
       "conditions": [

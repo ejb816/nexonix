@@ -18,7 +18,7 @@ object GenerateRequested extends App with DracoType {
 
   private lazy val action: RhsContext => Unit = (ctx: RhsContext) => {
       val g: Generate = ctx.get[Generate]("$g")
-      val a: draco.dreams.editor.Accepted = ctx.get[draco.dreams.editor.Accepted]("$a")
+      val a: Accepted = ctx.get[Accepted]("$a")
       val request: Generate = g
       val held: draco.DomainOntology = a.ontology
       val bindings: Seq[TransformBinding] = ctx.getRuntime().get("transforms")
@@ -37,7 +37,7 @@ object GenerateRequested extends App with DracoType {
     .newRule ("draco.dreams.editor.GenerateRequested")
     .forEach (
       "$g", classOf[Generate],
-      "$a", classOf[draco.dreams.editor.Accepted]
+      "$a", classOf[Accepted]
     )
 
     .execute (action(_))

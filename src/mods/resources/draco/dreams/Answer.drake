@@ -1,7 +1,0 @@
-type Answer
-  elements
-    fix name TypeName
-uses [
-  draco TypeName
-]
-domain draco dreams Dreams

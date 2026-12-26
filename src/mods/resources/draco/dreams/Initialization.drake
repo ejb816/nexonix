@@ -1,6 +1,6 @@
 type Initialization
   elements
-    fix domains [draco.dreams.user.Create]
+    fix domains [Create]
     fix initial DomainOntology
     fix responses [Response]+
     mut ontology DomainOntology
@@ -8,38 +8,38 @@ type Initialization
     fix keep (DomainOntology -> ())
     dyn owns Boolean [
       parameters
-        par latent draco.dreams.user.Create
+        par latent Create
         par typeName TypeName
       body
         fix value Boolean latent.definition.typeName.namePath == typeName.namePath || latent.members.exists(\m -> m.typeName.namePath == typeName.namePath)
     ]
     dyn parents [TypeName] [
       parameters
-        par latent draco.dreams.user.Create
+        par latent Create
       body
         fix value [TypeName] latent.members.prepended(latent.definition).flatMap(\td -> DracoAspect.parents(td.dracoAspect)).filter(\p -> !owns(latent, p))
     ]
     dyn ready Boolean [
       parameters
-        par latent draco.dreams.user.Create
-        par placed [draco.dreams.user.Create]
+        par latent Create
+        par placed [Create]
       body
         fix value Boolean parents(latent).filter(\p -> domains.exists(\l -> owns(l, p))).forall(\p -> placed.exists(\l -> owns(l, p)))
     ]
-    dyn order [draco.dreams.user.Create] [
+    dyn order [Create] [
       parameters
-        par placed [draco.dreams.user.Create]
-        par remaining [draco.dreams.user.Create]
+        par placed [Create]
+        par remaining [Create]
       body
-        fix wave [draco.dreams.user.Create] remaining.filter(\l -> ready(l, placed))
-        fix rest [draco.dreams.user.Create] remaining.filterNot(\l -> ready(l, placed))
-        fix value [draco.dreams.user.Create] guard(wave.isEmpty).ifThenElse(placed ++ remaining, order(placed ++ wave, rest))
+        fix wave [Create] remaining.filter(\l -> ready(l, placed))
+        fix rest [Create] remaining.filterNot(\l -> ready(l, placed))
+        fix value [Create] guard(wave.isEmpty).ifThenElse(placed ++ remaining, order(placed ++ wave, rest))
     ]
-    dyn ordered [draco.dreams.user.Create] order([], domains)
+    dyn ordered [Create] order([], domains)
     dyn editorType ActorType Editor.actorType(initial, note, keep)
     dyn run () [
       parameters
-        par editor (draco.dreams.user.Create -> ())
+        par editor (Create -> ())
       body
         fix value () ordered.foreach(editor)
     ]
@@ -47,9 +47,9 @@ type Initialization
     dyn accepted Boolean complete && responses.forall(\r -> r.accepted)
   factory
     parameters
-      par domains [draco.dreams.user.Create] []
+      par domains [Create] []
     body
-      fix domains [draco.dreams.user.Create] _domains
+      fix domains [Create] _domains
       fix initial DomainOntology DomainOntology()
       fix responses [Response]+ empty()
       mut ontology DomainOntology initial
@@ -61,6 +61,7 @@ uses [
   draco DracoAspect
   draco TypeName
   draco dreams editor Editor
+  draco dreams user Create
   draco dreams user Response
 ]
 domain draco dreams Dreams

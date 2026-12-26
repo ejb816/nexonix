@@ -102,7 +102,7 @@ class EditorTest extends AnyFunSuite {
     assert(fired == 12, s"six core rules and six Editor rules build the knowledge; got $fired")
     Seq(CreateHeld, UpdateUnheld, ReadUnheld, DeleteUnheld, GenerateRequested, LatentMalformed).foreach(r => assert(r.typeDefinition.ruleAspect.fold(false, _ => true)))
     // Since 2026-12-24 LatentMalformed joins a Latent with the held fact: a section the parser refuses is a Problem per reason.
-    assert(LatentMalformed.typeDefinition.ruleAspect.fold(Seq.empty[String], _.pattern.variables.map(e => TypeForm.text(e.valueType))) == Seq("Latent", "draco.dreams.editor.Accepted"))
+    assert(LatentMalformed.typeDefinition.ruleAspect.fold(Seq.empty[String], _.pattern.variables.map(e => TypeForm.text(e.valueType))) == Seq("Latent", "Accepted"))
     assert(Accepted.typeDefinition.ruleAspect.fold(true, _ => false) && Accepted.typeDefinition.dracoAspect.elements.map(_.name) == Seq("ontology"))
     val request = TypeName("Request", Seq("draco", "dreams", "user"))
     // Since 2026-12-24 Latent is a concrete request in Dev's meaning (name, members, sections; a factory) and

@@ -1,9 +1,11 @@
 # Development Handoff
 
-**Refreshed December 24, 2026 by Claude Code in the session that RECEIVED the handoff below, after its third increment:** the
+**Refreshed December 25, 2026 by Claude Code in the session that RECEIVED the handoff below, after its fourth increment:** the
 first point (the application globals on `Request`) is committed and pushed by Dev as beca13b after a gate of 1462 green; the second,
 `Latent` re-shaped to Dev's meaning, as cf1fb73 after a gate of 1468 green; the third, the parser's refusal as data on a `Latent` and
-the Editor's rule `LatentMalformed`, is built with a direct run of 1473 green and Dev's gate of 1473 green on December 25 (see the current checkpoint). The
+the Editor's rule `LatentMalformed`, as 04b0c1e after a gate of 1473 green on December 25; the fourth, the Dreams-package scaffolding of
+December 19 retired with the spellings it forced, is built with a direct run of 1392 green and Dev's gate 1392 green on December 25,
+its commit pending (see the current checkpoint). The
 checkpoint that follows this paragraph's section was prepared the day before by the previous session and is kept as written:
 
 **Prepared December 23, 2026 by Claude Code, at Dev's direction, for a NEW CLAUDE CODE SESSION.** The current checkpoint
@@ -75,7 +77,54 @@ and November 4 checkpoints below, which stay as written as the history of this h
 kept as written. Git records, commits and journal chapters retain their historical evidence. No
 destination session has been launched or messaged, and no private agent memory is required.
 
-## Current checkpoint — the parser's refusal as data on a Latent, and LatentMalformed in editor, the third increment of the Editor's rewiring (Claude Code, December 24, 2026; direct run 1473 / 105; Dev's gate 1473 green on December 25)
+## Current checkpoint — the Dreams-package scaffolding of December 19 retired, the first half of step (4) of the Editor's rewiring (Claude Code, December 25, 2026; direct run 1392 / 102; Dev's gate 1392 green on December 25; commit pending)
+
+Branch `dev` at 04b0c1e (LatentMalformed; Dev's gate 1473 green on December 25, committed and pushed by Dev, cf1fb73..04b0c1e, 18
+files); `main` at ccbe7ac. The tree holds this increment uncommitted, the deletions and the rename STAGED: the fourteen
+Dreams-package trios deleted (`src/mods/resources/draco/dreams/{Command,Create,Read,Update,Delete,Answer,Accepted,Denied,Held,
+CreateTaken,ReadUnknown,UpdateUnknown,DeleteUnknown,UpdateMalformed}.{drake,json}` and their Scala), the Dreams, Initialization,
+Editor, GenerateRequested, LatentMalformed, CreateHeld, ReadUnheld, UpdateUnheld and DeleteUnheld trios regenerated, Drake.scala's two
+comments, CommandTest, AnswerTest and CommandRulesTest deleted, ProposalTest renamed `user/RequestTest.scala` and restated, DreamsTest
+and EditorTest restated, CHANGELOG.md, README.md, DRACO.md, this file, DEVELOPMENT_RESUME_PROMPT.md and the record
+`git-record-2026-12-25-1609`. Baseline before it: 1473 tests / 104 suites (Dev's gate of December 25 on 04b0c1e); after it:
+1392 / 101, Dev's gate of December 25. 22 issues open; the owning issue is GitHub #12; the tracker untouched.
+
+- **Why two increments.** Step (4) as handed off held two independent pieces: the fourteen scaffolding trios, read by nothing in the
+  live path (Dreams listed them, two Drake.scala comments named them, four suites pinned them), every capability of theirs moved
+  already; and the live path — Initialization sending `user.Create` with whole definitions, the Editor's four Held/Unheld rules —
+  whose retirement needs a `Latent`-sending Initialization and so a design question first. The removal went first; Dev accepted
+  "Accept, build it".
+- **Built, as accepted.** The fourteen trios deleted; `Dreams` lists `Initialization` alone; the comments name `Request.updating` and
+  `LatentMalformed`. The forced spellings revert, ResolutionRecordTest requiring it in the same increment: `Create` bare and recorded
+  at twelve sites in Initialization and in the four Held/Unheld rules (each its verb), `Accepted` bare and unrecorded at seven sites in
+  the Editor, GenerateRequested, LatentMalformed and the four rules. Nine trios re-parsed and regenerated on the compiled engine with
+  the retired classes removed from the overlay first (§6), stable; `DrakeCLI check` drift 0; no engine change beyond the comments.
+- **Tests.** CommandTest (14), AnswerTest (10) and CommandRulesTest (15) deleted, their refusal cases LatentMalformed's since 04b0c1e;
+  ProposalTest (4) restated as `draco.dreams.user.RequestTest` over the globals themselves (`Request.creating`, `updating`, `deleting`,
+  `definitionOf`, `Drake.update`, `Drake.refusals`, a Latent of a held name alone proposing what is held by reference). DreamsTest's
+  three pins move to one Dreams member; EditorTest's pin of LatentMalformed's variables reads `Accepted` bare (the one failure of the
+  focused run, 92 of 93, restated before the full run). The recommendation counted CommandRulesTest at 13; it held 15.
+- **Direct run.** Every discovered suite on compiled classes with current main, mods and test resources on the loader roots, the class
+  directory first (`target/scala-2.13/dv-classes`, `dv-test`, rebuilt from the classes of Dev's gate on 04b0c1e): 1392 / 102 including
+  discovery, zero failed, canceled, ignored, pending or aborted, green on its first full run; the per-suite diff against 04b0c1e's run
+  is exactly the retirement (the three suites, the rename, DrakeGenTest 227 to 213, DrakeParseTest 469 to 441), every other count
+  identical. Headlines that move, by the fourteen mods definitions: parse scope 139 + 74, surface losses 0 across 213 types, 25 rule
+  sections, Uses 105, Definition 213 from 575 sections, Element 1352 (1659 lines), Expression 827, Slot 1328, TypeForm 2546, type
+  leaves 1951, host text 21 of 3997; every other headline identical to the direct run of 04b0c1e.
+- **Dev's gate.** The full `sbt test` with the §1 grep, run by Dev on December 25: 1392 tests, zero failed, canceled, ignored or
+  pending, every headline identical to the direct run, green on its first run. The commit takes NO pathspec: the deletions and the rename are staged, and `git status --short` is read first.
+- **Next on this thread, none accepted.** The second half of step (4), its question put to Dev first: Initialization sending
+  `Latent`s, which carry names and drake text, so how the eighteen canonical domains' specifics reach the Editor as sections is to be
+  settled before the explicit verbs `Create`, `Read`, `Update`, `Delete` and the four Held/Unheld rules retire. Then (5) the target's
+  Problem rules as caller-supplied pairs, the User actor owning persistence.
+- **Journal coverage.** Current through chapter 172. Uncovered: what follows source line 4505 of session `a235244f-…` and this
+  session, `e921d899-2623-430e-a702-5e41ae5b0953` (the receipt and four increments); offered to Dev with the first documentation
+  commit.
+- **Standing.** #11 paused; PON suspended; activation and .dcon deferred; the service's message domains are CUI and are never
+  described here; the dependency is the thin jar built in a clone (at the tag for a release), not a release artifact; no definition
+  outside the Scala domains spells a `scala.` name (six remain, open); a person and an AI model use the same dreams service.
+
+## Previous checkpoint — the parser's refusal as data on a Latent, and LatentMalformed in editor, the third increment of the Editor's rewiring (Claude Code, December 24, 2026; direct run 1473 / 105; Dev's gate 1473 green on December 25; committed by Dev as 04b0c1e, pushed)
 
 Branch `dev` at cf1fb73 (Latent re-shaped; Dev's gate 1468 green on December 24, committed and pushed by Dev, beca13b..cf1fb73, 22
 files); `main` at ccbe7ac. The tree holds this increment uncommitted: the `Latent` trio, the new `editor/LatentMalformed` trio, the

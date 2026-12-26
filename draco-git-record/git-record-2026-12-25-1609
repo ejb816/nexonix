@@ -1,0 +1,72 @@
+The Dreams-package scaffolding of December 19 is retired; the spellings it forced revert to the compact form
+
+OWNING ISSUE: GitHub #12, the dreams thread; nothing on the tracker was touched. Not GitHub #11 work (#11 is open and PAUSED since
+2026-12-01).
+
+WHY. The first half of step (4) of the Editor's rewiring on the `Latent` reading, after 04b0c1e (LatentMalformed; Dev's gate 1473
+green on 2026-12-25, committed and pushed by Dev, cf1fb73..04b0c1e). The handoff named step (4) as one move — the explicit verbs
+and the Held/Unheld rules retired, Initialization sending `Latent`s, the Dreams-package scaffolding retired — and the tree, MEASURED,
+showed two independent pieces: the fourteen Dreams-package trios of December 19 (`Command` and its `Create`, `Read`, `Update`,
+`Delete`; `Answer`, `Accepted`, `Denied`; `Held`; `CreateTaken`, `ReadUnknown`, `UpdateUnknown`, `DeleteUnknown`, `UpdateMalformed`),
+read by nothing in the live path — Dreams listed them, two comments in Drake.scala named them, four test suites pinned them
+(CommandTest 14, AnswerTest 10, CommandRulesTest 15, ProposalTest 4) — every capability they carried having moved (the application
+globals onto `user.Request` at beca13b, the held fact being the editor's `Accepted`, the malformed-section rule `LatentMalformed` at
+04b0c1e); and the live path, where Initialization sends `user.Create` with whole definitions and the Editor registers the four
+Held/Unheld rules, whose retirement needs a `Latent`-sending Initialization and so a design question first (a `Latent` carries names
+and drake text, not definitions). Recommended as two increments, the pure removal first; Dev accepted "Accept, build it". The
+recommendation had counted CommandRulesTest at 13; it held 15.
+
+WHAT IS BUILT. The fourteen trios are deleted (42 files under `src/mods/resources/draco/dreams` and `src/mods/scala/draco/dreams`);
+`Dreams` lists `Initialization` alone. The two Drake.scala comments name `draco.dreams.user.Request.updating` and
+`draco.dreams.editor.LatentMalformed` in place of the retired `Update.proposal` and `UpdateMalformed`. THE FORCED SPELLINGS REVERT,
+which ResolutionRecordTest requires in the same increment (every definition is asserted to be its compact form, and the compact form
+writes a simple name unique across the ontology and the vocabulary bare): `draco.dreams.user.Create`, at twelve sites in
+Initialization, is bare `Create` with `draco dreams user Create` recorded; the four Held/Unheld rules spell their verb bare with its
+identity recorded; and `draco.dreams.editor.Accepted`, at seven sites (Editor's insert, GenerateRequested, LatentMalformed, the four
+rules), is bare `Accepted`, own package, no record. Nine JSON `DrakeCLI parse`, nine Scala `GeneratorCLI generate` on the compiled
+engine with the retired classes removed from the overlay first (the engine's `shadowedByHost` spells a name bare only once no
+other class of that simple name is on the classpath, §6), every file stable on regeneration, `DrakeCLI check` drift 0 over main and
+over mods. The regenerated files gain `import draco.dreams.user.Create` and spell `Create` and `Accepted` bare where they spelled
+the path; no engine change beyond the comments; the Editor's registration, the user family and the Held/Unheld rules stand.
+
+TESTS. CommandTest, AnswerTest and CommandRulesTest are deleted — their refusal cases are LatentMalformed's in LatentTest and
+EditorTest since 04b0c1e, their vocabulary gone. ProposalTest is RESTATED as `draco.dreams.user.RequestTest` (`git mv`), its four
+cases pinning the globals themselves: `Drake.update` and `Drake.refusals` unchanged; `Request.creating` (the self-declaring domain
+in its initial form, then a member listed by it, ProblemsOf quiet; a second creating of a held name re-includes the domain, which
+the Latent reading never asks for); `Request.updating` (sections on a member and on a domain, a member listed before it is created
+named by Completeness, an unknown name proposing what is held); `Request.deleting` (a member off the list and dictionary, a domain
+excluded, an unknown name a no-op), with a `Latent` of a held name alone proposing what is held by reference and `definitionOf`
+pinned for a member, a domain and an unknown name. DreamsTest's three pins of Dreams' members move to Initialization alone; EditorTest's
+pin of LatentMalformed's variables reads `Accepted` bare — the one failure of the focused run (92 of 93), restated before the full
+run. Fourteen corpus types fewer, all mods; no suite added, three fewer and one renamed.
+
+EVIDENCE. Direct run of every discovered suite on compiled classes with current main, mods and test resources on the loader roots,
+the class directory first on the classpath, the overlay rebuilt from the classes of Dev's gate on 04b0c1e with the retired classes
+and resources removed, the nine regenerated companions, Drake.scala and the six dreams test files compiled in: 1392 tests / 102
+suites including discovery, zero failed, canceled, ignored, pending or aborted, green on its FIRST full run (the six dreams suites
+with ResolutionRecordTest and HostTextTest had run focused first, 92 of 93, the one EditorTest pin restated). The per-suite diff
+against the direct run of 04b0c1e is exactly the retirement: AnswerTest 10, CommandRulesTest 15 and CommandTest 14 gone, ProposalTest
+4 renamed RequestTest 4, DrakeGenTest 227 to 213 and DrakeParseTest 469 to 441 (the fourteen definitions' one and two per-type
+gates); every other suite's count identical. HEADLINES: parse scope 139 + 74 with 0 held back, surface losses 0 across 213 types, 25
+rule sections, Uses 105 records, Definition 213 surfaces from 575 sections, Element 1352 elements (1659 lines), Expression 827 values
+(624 trees, 203 leaves), Slot 1328 slots (108 arrows), TypeForm 2546 forms (595 trees, 1951 leaves), type leaves 1951, host text 21 of
+3997 in the 11 named seams; every other headline identical to the direct run of 04b0c1e: 139 aspect sections, GenDrake 137 of 137,
+15 actor sections, 4 codec sections, 36 formals, Refusal 0 refused, example gate 48 / 0, scenario 23 clean, the forest 1 of 2,
+GenDrake runs green, the PON pair 42 and 7 as suspended, the rete finding categorical. The run's warnings are the pre-existing ones
+(SubtypeFactVisibilityTest's measurement, two TypeDefinition inserts). The tree afterwards holds the intended changes only: 42
+deletions, 27 modified trio files (nine trios), Drake.scala, three test deletions, one test rename, two test files restated, the documents. The
+deletions and the rename are STAGED (`git rm`, `git mv`), so the commit takes no pathspec (§1: a staged rename cannot be
+path-scoped); `git status --short` is to be read before it. Dev's full gate on 2026-12-25: 1392 tests, zero failed, canceled,
+ignored or pending, every headline identical to the direct run, green on its first run.
+
+NOT CHANGED. The user family (`Request`, `Latent`, `Create`, `Read`, `Update`, `Delete`, `Generate`, `Response`); the Editor's
+registration and the four Held/Unheld rules; Initialization's reading of `user.Create`; `Drake.update` and `Drake.refusals`; the
+engine; nothing on the tracker. REJECTED: the whole of step (4) in one increment (a pure removal and an open design question under
+one gate); leaving the scaffolding until the verbs retire (fourteen dead definitions and the forced spellings through another
+increment). NEXT on this thread, none accepted: the second half of step (4), with its question put to Dev first — Initialization
+sending `Latent`s, which carry names and drake text, so how the eighteen canonical domains' specifics reach the Editor as sections is
+to be settled before the explicit verbs and the Held/Unheld rules retire; then (5) the target's Problem rules as caller-supplied
+pairs, the User actor owning persistence. The journal is current through chapter 172; uncovered is what follows source line 4505 of
+session `a235244f-…` and this session (`e921d899-…`), to be offered with the first documentation commit.
+
+Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>

@@ -67,7 +67,7 @@ object Editor extends App with DracoType {
       session.set("transforms", transforms)
       session.set("responses", responses)
       session.insert(Seq(msg): _*)
-      session.insert(Seq(draco.dreams.editor.Accepted(accepted)): _*)
+      session.insert(Seq(Accepted(accepted)): _*)
       session.insert(provisional.domainDictionary.domains: _*)
       session.insert(definitions.toSeq: _*)
       session.insert(Seq(provisional): _*)

@@ -52,7 +52,7 @@
         {
           "kind": "Variable",
           "name": "a",
-          "valueType": "draco.dreams.editor.Accepted"
+          "valueType": "Accepted"
         }
       ],
       "conditions": [
