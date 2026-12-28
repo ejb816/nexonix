@@ -18,6 +18,8 @@ the block below.
 
 ## [Unreleased]
 
+- Journal chapters 179–180: Initialization over flat definitions and the retirement of the explicit dreams verbs, from the session's
+  original record with a hashed extract and audit; the documentation markers advance to chapter 180.
 - The explicit dreams verbs are retired: `draco.dreams.user.Create`, `Read`, `Update` and `Delete` and the Editor's intent rules
   `CreateHeld`, `ReadUnheld`, `UpdateUnheld` and `DeleteUnheld` are deleted. A request is a `Latent` or a `Generate`; the Editor
   registers eight rules and lists six members, `User` lists `Generate`, `Latent`, `Request` and `Response`. A held name sent alone

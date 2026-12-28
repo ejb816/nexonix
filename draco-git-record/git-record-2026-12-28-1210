@@ -1,0 +1,52 @@
+Journal chapters 179–180: Initialization over flat definitions and the explicit verbs' retirement from the session's original record; 795c597 folded in
+
+OWNING ISSUE: GitHub #12, the dreams thread, open; nothing on the tracker was touched. Documentation only.
+
+WHY. After 795c597 (the explicit user verbs and the four Held/Unheld rules retired; Dev's gate 1354 green on 2026-12-28, every
+headline identical to the direct run; committed and pushed by Dev, 962cd34..795c597, 43 files) step (4) of the Editor's rewiring was
+complete and the journal stood at chapter 178, three commits behind. The journal was recommended before step (5), which opens a new
+subject, and Dev answered "Journal first".
+
+WHAT IS WRITTEN.
+- Chapter 179 (December 28): the journal update for chapters 173–178 reported and committed as aa1c22a; the next rewiring point
+  measured as two pieces; Initialization taking the canonical definitions flat, accepted, built, gated at 1394 and committed as
+  962cd34; the retirement measured, probed through the Editor with `Latent`s alone, and recommended with three consequences stated.
+- Chapter 180 (December 28): the retirement accepted and built; the first full run's three lower-bound failures and the estimate
+  that was two tests low, both reported; two observations not acted on; Dev's gate 1354; 795c597; the journal recommended before
+  step (5) and "Journal first" as the open turn.
+- One bounded extract and its audit under `draco-dev-journal/sources/`,
+  `claude-2026-12-28-flat-definitions-and-verbs-retired`: 17 original records from session `e921d899-2623-430e-a702-5e41ae5b0953`,
+  source lines 3648 (the previous extract's open turn, repeated) to 5351; 9 Dev-side (4 assertive, 5 responsive) and 8 final
+  replies; 8 completed exchanges and one open turn. Excluded with tools, reasoning and system records: five intermediate progress
+  texts, three background task notifications, three records of a local `/compact` command and two compaction summaries.
+- The introduction: 180 chapters, a December 28 checkpoint paragraph for this range, the Dreams entry carried through step (4), two
+  index entries.
+- DRACO.md (the markers at chapter 180, the §5 entry, a dated paragraph, the fold of 795c597), README (the coverage sentence and
+  marker), CHANGELOG, DEVELOPMENT_HANDOFF.md and DEVELOPMENT_RESUME_PROMPT.md.
+
+VERIFIED BY SCRIPT. Every selected record re-read from its physical source line and matched on uuid, timestamp and text hash, 17 of
+17; every quoted text verbatim in its chapter, 12 of 12 (the four assertive messages as typed, the eight replies with repository-local
+link destinations rewritten relative to the journal directory); the five pastes summarized as delegated-action notes, each naming its
+record, source line and event time, their figures confirmed against the paste (the `Tests:` lines, the three commits' first lines
+and file counts, the files created and deleted, the three push ranges); record 1 equal to the previous extract's record 49 by uuid
+and hash; the earlier frozen prefix of the session file unchanged by hash; chapter and audit links 0 bad; the repository link
+checker clean; `git diff --check` clean.
+
+WHAT THE ORIGINALS SHOW. All four of Dev's messages in the range are button replies to a next-step question, quoted in context
+notes; Dev typed nothing. Two compaction boundaries fall in the range: an automatic one fifty seconds after "Journal first" of the
+morning, inside the turn that wrote chapters 173–178, and Dev's own `/compact`, fifteen seconds after the reply to the gate of
+962cd34 and before that commit was run; originals stand on both sides of each and no summary is quoted. Two exchanges did not run
+as one turn: each ended on a progress text while a direct run of every suite was in the background and was resumed by the app's
+notice that the run had exited. Two replies carry a figure that the same or the next reply corrects — a commit's file count (16 for
+15) and an estimate (about 1352 tests for 1354) — and are reproduced as written. Nothing in the range describes the CUI message
+domains; the extract was searched and read for it.
+
+NOT CHANGED: no build, source, definition or test file; no sbt gate is needed; the baseline stays 1354 tests / 101 suites. The
+`draco-docs-synced-through` markers advance to chapter 180, each chapter's Status having been read against DRACO.md and README,
+whose dated paragraphs already carry both increments.
+
+NEXT, none accepted and nothing measured: step (5) of the rewiring, the target's Problem rules as caller-supplied pairs with
+draco's own until a bridge, and the User actor owning persistence. Uncovered by the journal: what follows source line 5351 of
+session `e921d899-…`, this update.
+
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
