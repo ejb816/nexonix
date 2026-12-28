@@ -1,0 +1,75 @@
+The bridge: a target ontology is judged by draco's rules until it holds a definition deriving Bridge, then by the Problem rules its caller supplied
+
+OWNING ISSUE: GitHub #12, the dreams thread, open; nothing on the tracker was touched. Not GitHub #11 work (#11 is open and PAUSED
+since 2026-12-01).
+
+WHY. The first increment of step (5) of the Editor's rewiring, after a32b8db (journal chapters 179–180; committed and pushed by Dev
+on 2026-12-28, 795c597..a32b8db, 11 files). The design is Dev's, settled in conversation on 2026-12-18 and 2026-12-19 (journal
+chapters 165–166): Problem rules are owned by the target ontology; they reach the Editor as definition-and-executable pairs supplied
+by the caller that mints it, the Generate form reused; "the draco rules are in effect when introducing new Problem rules into the
+target ontology until a bridge rule is introduced that can switch the target ontology to using it's own rules"; the bridge a rule
+deriving one abstract type, the Editor's mark read from the derivation edges, and "switch" as REPLACE ("Let's try it").
+
+MEASURED before recommending. The Editor builds ONE knowledge in its `start` block and a session per message (the reply of December
+18 had said a knowledge per command); a knowledge per judgment costs about 160 ms (ProblemsOf over Draco and User, four calls)
+against about 27 ms a message today, so the two rule sets are two knowledges built once. No rule definition in the corpus derives a
+type; probed through the Editor with `Latent`s, a rule definition `from` another type is accepted, the held ontology projects the
+edge, and DerivationResolvable refuses it when the parent's domain is not held. `Bridge` was free as a definition's simple name.
+`TransformBinding` already carries `rules [(TypeDefinition, RuleType)]`. Dev accepted "Accept, build it" on the recommendation and
+its three readings: the message that introduces the bridge is judged by draco's rules; a held bridge with no pairs supplied does not
+switch; the ownership check of the pairs is the next point, not this one.
+
+WHAT IS BUILT.
+- `draco.dreams.user.Bridge`, one new trio: the abstract mark, its name and its domain line, listed by `User` (five members).
+- `draco.dreams.editor.Accepted` gains `dyn bridged Boolean`: the held ontology has a derivation edge whose parent is the mark. Its
+  record gains `draco dreams user Bridge`.
+- `draco.dreams.editor.Editor`: the factory takes a fifth parameter, `par problemRules [(TypeDefinition, RuleType)] []`; the `start`
+  block builds a second knowledge, `own`, registering the supplied pairs by one `foreach` and then `CollectProblems`,
+  `GenerateRequested` and `LatentMalformed`; the message body binds the held fact once (`now fix held Accepted Accepted(accepted)`),
+  `now fix bridged Boolean problemRules.nonEmpty && held.bridged`, `fix regime Knowledge guard(bridged).ifThenElse(own, rules)`, and
+  opens its session on `regime`. Its record gains `draco RuleType`. Draco's knowledge and everything else in the actor are unchanged.
+JSON is `DrakeCLI parse` of each surface, every new value a full tree; Scala is `GeneratorCLI generate` in the §6 order (Bridge
+compiled before User and Accepted, Accepted before the Editor), all four stable on regeneration; `DrakeCLI check` reads drift 0 over
+main and mods. No engine change. HostTextTest's seams unchanged.
+
+THE BEHAVIOUR, as accepted. Switch is REPLACE: once the accepted ontology holds a definition deriving the mark, and pairs were
+supplied, draco's rules do not fire over the target; a target that wants one supplies it. The regime is chosen from the ACCEPTED
+ontology, so the message that introduces the bridge is judged by draco's rules. With no pairs supplied the Editor never switches.
+A target must hold the `User` domain to declare a bridge. NOT BUILT, flagged: the pairs are not matched against the rule
+definitions the ontology holds, so after the bridge a supplied pair fires whether or not its definition is held.
+
+UNCHANGED FOR EVERY EXISTING CALLER: no corpus definition derives the mark, and the pairs default to none. `Initialization` supplies
+none; its client now sends 183 `Latent`s, the mark being one more definition of `User`.
+
+TESTS. EditorTest +2: the bridge (a target over Draco and User with one hand-built supplied rule that forbids a name — before the
+bridge Completeness refuses a listed name nothing declared and the forbidden name is accepted; the bridge, a rule definition deriving
+the mark, is accepted under draco's rules; after it the listing Completeness refused is accepted and the forbidden name is denied by
+the supplied rule, collected by the Editor's own `CollectProblems`; `Accepted.bridged` read before and after); and a held bridge with
+no pairs supplied not switching, with a target that does not hold `User` refused its bridge by DerivationResolvable. Its domain pin
+reads eleven registrations, three of them on `own`, and the factory's five parameters. DreamsTest +2 (Bridge's trio gates) and its
+User pins at five members.
+
+A HARNESS SLIP, not the tree's: the first focused run aborted with a missing method, the compiled callers of the Editor's factory
+(`Initialization`, three suites) being stale against its new signature; recompiled, the run was green. DRACO.md §6 carries the rule.
+
+EVIDENCE. Direct run of every discovered suite on compiled classes with current main, mods and test resources on the loader roots,
+the class directory first on the classpath: 1361 tests / 102 suites including discovery, zero failed, canceled, ignored, pending or
+aborted, green on its first full run, the figure the recommendation estimated. Per-suite difference from the run of 795c597's tree:
+DrakeGenTest 205 to 206, DrakeParseTest 425 to 427, DreamsTest 16 to 18, EditorTest 30 to 32; every other suite identical.
+HEADLINES, one mods definition more: parse scope 139 + 67, surface losses 0 across 206 types, Definition 206 from 549 sections,
+Element 1310 (1593 lines), Expression 817 (619 trees, 198 leaves), Slot 1290, TypeForm 2493 (595 trees, 1898 leaves), type leaves
+1898, host text 21 of 3991 in the 11 named seams; 21 rule sections, Uses 97, 15 actor sections and every main-corpus headline
+unchanged (139 aspect sections, GenDrake 137 of 137, example gate 48 / 0, scenario 23 clean, PON 42 and 7 as suspended, the rete
+finding categorical). The tree afterwards held the intended changes only. Dev's first full gate on 2026-12-28: 1361 tests, zero failed, canceled, ignored or pending, 101 suites, every headline identical to the direct run, green on its first run; the baseline is 1361 / 101.
+
+OBSERVED, not pursued: in the probe, unscoped generation of a rule definition with a cross-package parent wrote the parent bare with
+no import; a consumer's concern when it generates its bridge, not the Editor's.
+
+THE DOCUMENTS. CHANGELOG, README, the dreams README (a section on the bridge), DRACO.md (§1, §3's note, §5, §6, a dated paragraph),
+the handoff and the resume prompt carry the increment; the fold of a32b8db rides in this commit.
+
+NEXT, none accepted: the ownership check of the supplied pairs — when it is judged, given that an ontology that starts empty owns
+none of its rules at minting — and then the User actor owning persistence. The journal is current through chapter 180; uncovered is
+what follows source line 5351 of session `e921d899-…`.
+
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>

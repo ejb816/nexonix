@@ -2,7 +2,7 @@ package draco.dreams
 
 import draco._
 import draco.dreams.editor.{Actual, Editor}
-import draco.dreams.user.{Generate, Latent, Request, Response, User}
+import draco.dreams.user.{Bridge, Generate, Latent, Request, Response, User}
 import io.circe.syntax._
 import org.scalatest.funsuite.AnyFunSuite
 
@@ -27,6 +27,7 @@ class DreamsTest extends AnyFunSuite {
   private val trios = Seq(
     ("Dreams", Seq("draco", "dreams"), () => Dreams.typeDefinition),
     ("User", userPkg, () => User.typeDefinition),
+    ("Bridge", userPkg, () => Bridge.typeDefinition),
     ("Generate", userPkg, () => Generate.typeDefinition),
     ("Latent", userPkg, () => Latent.typeDefinition),
     ("Request", userPkg, () => Request.typeDefinition),
@@ -69,14 +70,16 @@ class DreamsTest extends AnyFunSuite {
       Set(td.typeName, TypeName("Initialization", Seq("draco", "dreams"))))
   }
 
-  test("User is the request domain: Request the head, Latent and Generate the requests, and Response") {
+  test("User is the request domain: Request the head, Latent and Generate the requests, Response, and the Bridge mark") {
     val td = User.typeDefinition
     assert(td.typeName == TypeName("User", userPkg))
     assert(td.domainAspect.typeName == td.typeName)
-    assert(User.elementTypeNames == Seq("Generate", "Latent", "Request", "Response"))
-    assert(User.domainType.typeDictionary.size == 4)
+    assert(User.elementTypeNames == Seq("Bridge", "Generate", "Latent", "Request", "Response"))
+    assert(User.domainType.typeDictionary.size == 5)
     assert(td.ruleAspect.fold(true, _ => false) && td.actorAspect.fold(true, _ => false) && CodecAspect.isEmpty(td.codecAspect))
-    Seq(Generate, Latent, Request, Response).foreach(m => assert(m.typeDefinition.domainAspect.typeName == td.typeName))
+    Seq(Bridge, Generate, Latent, Request, Response).foreach(m => assert(m.typeDefinition.domainAspect.typeName == td.typeName))
+    // Bridge (2026-12-28) is the abstract mark a target's bridge rule derives: nothing but its name and domain line.
+    assert(DracoAspect.isEmpty(definitionAt("draco/dreams/user/Bridge").dracoAspect) && Bridge.typeDefinition.ruleAspect.fold(true, _ => false))
     // Request is the abstract head of the family (2026-10-13): no elements, no factory.
     // Latent was the candidate SHAPE (definition + members), abstract since 2026-10-14, that
     // Create and Update derived; since 2026-12-24 it is a concrete request in Dev's meaning — a
@@ -95,7 +98,7 @@ class DreamsTest extends AnyFunSuite {
     assert(loaded.typeDictionary.elementTypes.forall(m => !TypeDefinition.isStub(m)))
     assert(DomainBuilder.validate(loaded).isEmpty)
     assert(DomainBuilder.generate("User", userPkg).keySet ==
-      Set(td.typeName, Generate.typeDefinition.typeName, Latent.typeDefinition.typeName, Request.typeDefinition.typeName, Response.typeDefinition.typeName))
+      Set(td.typeName, Bridge.typeDefinition.typeName, Generate.typeDefinition.typeName, Latent.typeDefinition.typeName, Request.typeDefinition.typeName, Response.typeDefinition.typeName))
   }
 
   test("Response is the abstract reply: elements without a factory, accepted iff no problems; Actual is one") {
@@ -124,7 +127,7 @@ class DreamsTest extends AnyFunSuite {
     assert(ontology.domainDictionary.get(dreams.typeDefinition.typeName).exists(_.typeDictionary.size == 1))
     assert(!core.typeDictionary.contains(dreams.typeDefinition.typeName))
     assert(!service.typeDictionary.contains(dreams.typeDefinition.typeName))
-    assert(ontology.domainDictionary.get(user.typeDefinition.typeName).exists(_.typeDictionary.size == 4))
+    assert(ontology.domainDictionary.get(user.typeDefinition.typeName).exists(_.typeDictionary.size == 5))
     assert(ontology.domainDictionary.get(editor.typeDefinition.typeName).exists(_.typeDictionary.size == 6))
     assert(ontology.domainDictionary.get(core.typeDefinition.typeName).exists(_.typeDictionary.nonEmpty))
     assert(ontology.domainDictionary.get(service.typeDefinition.typeName).exists(_.typeDictionary.size == 2))

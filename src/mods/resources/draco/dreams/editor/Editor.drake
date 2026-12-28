@@ -5,6 +5,7 @@ type Editor
       par actual (Response -> ())
       par ontology (DomainOntology -> ())
       par transforms [TransformBinding] []
+      par problemRules [(TypeDefinition, RuleType)] []
 uses [
   draco ActorType
   draco CollectProblems
@@ -14,6 +15,7 @@ uses [
   draco FactDisjointness
   draco Problem
   draco Rule
+  draco RuleType
   draco SelfDeclaration
   draco TypeDefinition
   draco Uniqueness
@@ -42,6 +44,11 @@ actor
     mon CollectProblems.ruleType.pattern(rules)
     mon GenerateRequested.ruleType.pattern(rules)
     mon LatentMalformed.ruleType.pattern(rules)
+    fix own Knowledge Rule.knowledgeService.newKnowledge("EditorOwn")
+    mon problemRules.foreach(\r -> r._2.pattern(own))
+    mon CollectProblems.ruleType.pattern(own)
+    mon GenerateRequested.ruleType.pattern(own)
+    mon LatentMalformed.ruleType.pattern(own)
     mut accepted DomainOntology initial
     fix accept (DomainOntology -> ()) \next -> accepted = next
   message
@@ -49,15 +56,18 @@ actor
     now fix subject TypeDefinition msg.subject(accepted)
     now fix contents [TypeDefinition] msg.contents(accepted)
     now fix changing Boolean provisional.domainDictionary.domains != accepted.domainDictionary.domains
+    now fix held Accepted Accepted(accepted)
+    now fix bridged Boolean problemRules.nonEmpty && held.bridged
+    fix regime Knowledge guard(bridged).ifThenElse(own, rules)
     fix definitions [TypeDefinition] provisional.domainDictionary.domains.flatMap(\domain -> domain.typeDictionary.elementTypes.prepended(domain.typeDefinition))
     fix problems [Problem]+ empty()
     fix responses [[Problem] -> Response]+ empty()
-    fix session StatefulSession rules.newStatefulSession(org.evrete.api.ActivationMode.CONTINUOUS)
+    fix session StatefulSession regime.newStatefulSession(org.evrete.api.ActivationMode.CONTINUOUS)
     mon session.set("problems", problems)
     mon session.set("transforms", transforms)
     mon session.set("responses", responses)
     mon session.insert(Seq(msg): _*)
-    mon session.insert(Seq(Accepted(accepted)): _*)
+    mon session.insert(Seq(held): _*)
     mon session.insert(provisional.domainDictionary.domains: _*)
     mon session.insert(definitions.toSeq: _*)
     mon session.insert(Seq(provisional): _*)

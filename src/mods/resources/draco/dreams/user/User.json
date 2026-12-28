@@ -17,6 +17,7 @@
       ]
     },
     "elementTypeNames": [
+      "Bridge",
       "Generate",
       "Latent",
       "Request",

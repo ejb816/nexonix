@@ -57,6 +57,12 @@
       ]
     },
     {
+      "name": "RuleType",
+      "namePackage": [
+        "draco"
+      ]
+    },
+    {
       "name": "SelfDeclaration",
       "namePackage": [
         "draco"
@@ -145,6 +151,24 @@
             "[]": [
             ]
           }
+        },
+        {
+          "kind": "Parameter",
+          "name": "problemRules",
+          "valueType": {
+            "[]": [
+              {
+                "(,)": [
+                  "TypeDefinition",
+                  "RuleType"
+                ]
+              }
+            ]
+          },
+          "value": {
+            "[]": [
+            ]
+          }
         }
       ]
     }
@@ -225,6 +249,52 @@
         },
         {
           "kind": "Fixed",
+          "name": "held",
+          "valueType": "Accepted",
+          "value": {
+            "()": [
+              "Accepted",
+              "accepted"
+            ]
+          },
+          "now": true
+        },
+        {
+          "kind": "Fixed",
+          "name": "bridged",
+          "valueType": "Boolean",
+          "value": {
+            "&&": [
+              "problemRules.nonEmpty",
+              "held.bridged"
+            ]
+          },
+          "now": true
+        },
+        {
+          "kind": "Fixed",
+          "name": "regime",
+          "valueType": "Knowledge",
+          "value": {
+            "()": [
+              {
+                ".": [
+                  {
+                    "()": [
+                      "guard",
+                      "bridged"
+                    ]
+                  },
+                  "ifThenElse"
+                ]
+              },
+              "own",
+              "rules"
+            ]
+          }
+        },
+        {
+          "kind": "Fixed",
           "name": "definitions",
           "valueType": {
             "[]": [
@@ -291,7 +361,7 @@
           "valueType": "StatefulSession",
           "value": {
             "()": [
-              "rules.newStatefulSession",
+              "regime.newStatefulSession",
               "org.evrete.api.ActivationMode.CONTINUOUS"
             ]
           }
@@ -340,7 +410,7 @@
           "value": {
             "()": [
               "session.insert",
-              "Seq(Accepted(accepted)): _*"
+              "Seq(held): _*"
             ]
           }
         },
@@ -576,6 +646,63 @@
             "()": [
               "LatentMalformed.ruleType.pattern",
               "rules"
+            ]
+          }
+        },
+        {
+          "kind": "Fixed",
+          "name": "own",
+          "valueType": "Knowledge",
+          "value": {
+            "()": [
+              "Rule.knowledgeService.newKnowledge",
+              "\"EditorOwn\""
+            ]
+          }
+        },
+        {
+          "kind": "Monadic",
+          "value": {
+            "()": [
+              "problemRules.foreach",
+              {
+                "\\": [
+                  "r",
+                  {
+                    "()": [
+                      "r._2.pattern",
+                      "own"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "kind": "Monadic",
+          "value": {
+            "()": [
+              "CollectProblems.ruleType.pattern",
+              "own"
+            ]
+          }
+        },
+        {
+          "kind": "Monadic",
+          "value": {
+            "()": [
+              "GenerateRequested.ruleType.pattern",
+              "own"
+            ]
+          }
+        },
+        {
+          "kind": "Monadic",
+          "value": {
+            "()": [
+              "LatentMalformed.ruleType.pattern",
+              "own"
             ]
           }
         },

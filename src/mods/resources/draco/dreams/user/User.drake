@@ -1,6 +1,7 @@
 type User
 domain draco dreams user User
   types [
+    Bridge
     Generate
     Latent
     Request

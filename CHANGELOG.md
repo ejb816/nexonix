@@ -18,6 +18,11 @@ the block below.
 
 ## [Unreleased]
 
+- The bridge: `draco.dreams.user.Bridge` is an abstract mark, and the Editor's factory takes a target ontology's own Problem rules as
+  definition-and-executable pairs (`problemRules`, none by default). A target is judged by draco's rules until its accepted ontology
+  holds a definition deriving the mark; from the next message on the supplied rules judge instead. A held bridge with no pairs
+  supplied does not switch, and the pairs are not yet matched against the ontology. Existing callers are unchanged. One mods
+  definition more; 1361 tests / 101 suites.
 - Journal chapters 179–180: Initialization over flat definitions and the retirement of the explicit dreams verbs, from the session's
   original record with a hashed extract and audit; the documentation markers advance to chapter 180.
 - The explicit dreams verbs are retired: `draco.dreams.user.Create`, `Read`, `Update` and `Delete` and the Editor's intent rules

@@ -1,10 +1,12 @@
 type Accepted
   elements
     fix ontology DomainOntology
+    dyn bridged Boolean ontology.derivations.exists(\e -> e.parent.namePath == Bridge.typeDefinition.typeName.namePath)
   factory
     parameters
       par ontology DomainOntology
 uses [
   draco DomainOntology
+  draco dreams user Bridge
 ]
 domain draco dreams editor Editor

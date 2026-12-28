@@ -13,6 +13,14 @@
       "namePackage": [
         "draco"
       ]
+    },
+    {
+      "name": "Bridge",
+      "namePackage": [
+        "draco",
+        "dreams",
+        "user"
+      ]
     }
   ],
   "dracoAspect": {
@@ -21,6 +29,27 @@
         "kind": "Fixed",
         "name": "ontology",
         "valueType": "DomainOntology"
+      },
+      {
+        "kind": "Dynamic",
+        "name": "bridged",
+        "valueType": "Boolean",
+        "value": {
+          "()": [
+            "ontology.derivations.exists",
+            {
+              "\\": [
+                "e",
+                {
+                  "==": [
+                    "e.parent.namePath",
+                    "Bridge.typeDefinition.typeName.namePath"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
       }
     ],
     "factory": {

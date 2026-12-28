@@ -242,3 +242,33 @@ What follows from the reading, each pinned by EditorTest:
 
 `Initialization` is the first acting user: it sends, per ordered domain, the skeleton and
 then one whole-surface `Latent` per definition (above).
+
+## The bridge: a target's own Problem rules (2026-12-28)
+
+Dev's design of December 18–19, the first increment of step (5). Problem rules are owned by
+the target ontology; draco's rules are draco's own and are in effect over a target only
+until the target hands over.
+
+- `draco.dreams.user.Bridge` is an abstract mark: a name and a domain line. A target declares
+  its bridge as a rule definition `from draco dreams user Bridge`, authored like any other
+  definition, through a `Latent`. The target must hold the `User` domain for that parent to
+  resolve; DerivationResolvable refuses the bridge otherwise.
+- The Editor's factory takes a fifth argument, `problemRules [(TypeDefinition, RuleType)]`,
+  none by default: the target's Problem rules as definition-and-executable pairs supplied by
+  the caller that mints the Editor, the form `TransformBinding` carries for Generate.
+  Supplying a pair is what makes a rule a Problem rule.
+- The Editor builds two knowledges once, in its `start` block: draco's (the six core rules,
+  `GenerateRequested`, `LatentMalformed`) and `own` (the supplied pairs, `CollectProblems`,
+  `GenerateRequested`, `LatentMalformed`). Each message is judged by one of them:
+  `own` when pairs were supplied and `Accepted(accepted).bridged` — the accepted ontology
+  holds a derivation edge whose parent is the mark — and draco's otherwise.
+- The switch REPLACES: after the bridge draco's rules do not fire over the target. A target
+  that still wants one supplies it among its pairs.
+- The message that introduces the bridge is judged by draco's rules; the switch applies from
+  the next message.
+- A held bridge with no pairs supplied does not switch.
+
+Not built yet: matching the supplied pairs against the rule definitions the ontology holds.
+Until then a supplied pair fires after the bridge whether or not the ontology holds its
+definition. Every existing caller is unchanged: no corpus definition derives the mark, and
+`Initialization` supplies no pairs.
