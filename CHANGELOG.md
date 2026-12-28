@@ -18,6 +18,11 @@ the block below.
 
 ## [Unreleased]
 
+- The explicit dreams verbs are retired: `draco.dreams.user.Create`, `Read`, `Update` and `Delete` and the Editor's intent rules
+  `CreateHeld`, `ReadUnheld`, `UpdateUnheld` and `DeleteUnheld` are deleted. A request is a `Latent` or a `Generate`; the Editor
+  registers eight rules and lists six members, `User` lists `Generate`, `Latent`, `Request` and `Response`. A held name sent alone
+  reads; a name not held sent alone comes into being, where it was a Problem; a declaration sent again is no Problem; a member leaves
+  when its domain's skeleton no longer lists it; no request removes a domain. Eight mods definitions fewer; 1354 tests / 101 suites.
 - `draco.dreams.Initialization` takes the canonical definitions as one flat list, `definitions [TypeDefinition]`, in place of a user
   `Create` per domain, and reads the grouping from the definitions themselves: `domains` are the supplied definitions that
   self-declare, `members(domain)` the supplied definitions whose domain pointer names it; a definition whose domain is not supplied

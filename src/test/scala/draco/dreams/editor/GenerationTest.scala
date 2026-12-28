@@ -4,7 +4,7 @@ import draco.scalatarget.DefinitionTrees._
 
 import draco._
 import draco.dreams.editor.{Generated => GenerationResponse}
-import draco.dreams.user.{Create, Generate, Read, Request, Response, Update}
+import draco.dreams.user.{Generate, Latent, Request, Response}
 import draco.gendrake.Emit
 import draco.generator.EmissionReceived
 import io.circe.syntax._
@@ -60,7 +60,7 @@ class GenerationTest extends AnyFunSuite {
   test("GenDrake generates the held domain and every member through the Response consumer, in fresh sessions") {
     val held = ontology
     val request = Generate(name, transformName)
-    val (responses, deliveries) = deliver(held, Seq(request, request, Read(name)), Seq(binding))
+    val (responses, deliveries) = deliver(held, Seq(request, request, Latent(name)), Seq(binding))
     val expected = Set(Drake.emit(definition), Drake.emit(member))
     responses.take(2).foreach { response =>
       val generated = response.asInstanceOf[GenerationResponse]
@@ -116,7 +116,7 @@ class GenerationTest extends AnyFunSuite {
     val counted = Rule[Emit](k => { runs.incrementAndGet(); Emit.ruleType.pattern(k) }, _ => ())
     val b = TransformBinding(transform, Seq(generator), Seq((Emit.typeDefinition, counted), (EmissionReceived.typeDefinition, EmissionReceived.ruleType)),
       Seq("String" -> TypeName("String")))
-    val (responses, deliveries) = deliver(held, Seq(Create(definition, Seq(member)), Update(definition, Seq(changed)), Generate(name, transformName)), Seq(b))
+    val (responses, deliveries) = deliver(held, Seq(Latent(name, Seq(memberName)), Latent(memberName, _sections = Seq("elements\n  fix label String \"new\"")), Generate(name, transformName)), Seq(b))
     assert(runs.get() == 1, "only the explicit Generate executes a binding")
     assert(responses.take(2).forall(r => r.accepted && r.isInstanceOf[Actual]))
     val generated = responses.last.asInstanceOf[GenerationResponse]
@@ -130,7 +130,7 @@ class GenerationTest extends AnyFunSuite {
     broken.foreach { rule =>
       val b = TransformBinding(transform, Seq(generator), Seq((Emit.typeDefinition, rule), (EmissionReceived.typeDefinition, EmissionReceived.ruleType)))
       assert(b.matches(ontology))
-      val (responses, deliveries) = deliver(ontology, Seq(Generate(name, transformName), Read(name)), Seq(b))
+      val (responses, deliveries) = deliver(ontology, Seq(Generate(name, transformName), Latent(name)), Seq(b))
       val generated = responses.head.asInstanceOf[GenerationResponse]
       assert(!generated.accepted && generated.emissions.isEmpty)
       assert(generated.problems.exists(_.message.startsWith("generation failed:")))
@@ -147,7 +147,7 @@ class GenerationTest extends AnyFunSuite {
     val generated = good.head.asInstanceOf[GenerationResponse]
     assert(generated.accepted, generated.problems.map(_.message).mkString(", "))
     assert(generated.emissions.exists(_.value.contains("fix content Dracon")))
-    val (bad, deliveries) = deliver(withMember, Seq(Generate(name, transformName), Read(name)), Seq(binding))
+    val (bad, deliveries) = deliver(withMember, Seq(Generate(name, transformName), Latent(name)), Seq(binding))
     val rejected = bad.head.asInstanceOf[GenerationResponse]
     assert(!rejected.accepted && rejected.emissions.isEmpty)
     assert(rejected.problems.exists(_.message.contains("Unknown type 'Dracon'")))

@@ -2,7 +2,7 @@ package draco.dreams
 
 import draco._
 import draco.dreams.editor.{Actual, Editor}
-import draco.dreams.user.{Create, Delete, Generate, Latent, Read, Request, Response, Update, User}
+import draco.dreams.user.{Generate, Latent, Request, Response, User}
 import io.circe.syntax._
 import org.scalatest.funsuite.AnyFunSuite
 
@@ -15,7 +15,9 @@ import java.nio.file.{Files, Paths}
   * REQUEST vocabulary (Dev's CRUD reading: User defines the requests, Editor the
   * responses): `Latent`, the Create/Update request, moved here from Editor, and
   * `Response` is the abstract reply — `problems`, `accepted` — that Editor's `Actual`
-  * derives, so the dependency between the two domains runs one way. */
+  * derives, so the dependency between the two domains runs one way. Since 2026-12-28
+  * the family is `Request`, `Latent` and `Generate`: the explicit verbs `Create`, `Read`,
+  * `Update` and `Delete` are retired, a `Latent` being read by the Editor against what it holds. */
 class DreamsTest extends AnyFunSuite {
   private def read(path: String): String = new String(Files.readAllBytes(Paths.get(path)), UTF_8)
   private def definitionAt(stem: String): TypeDefinition = io.circe.parser.parse(read(s"src/mods/resources/$stem.json"))
@@ -25,14 +27,10 @@ class DreamsTest extends AnyFunSuite {
   private val trios = Seq(
     ("Dreams", Seq("draco", "dreams"), () => Dreams.typeDefinition),
     ("User", userPkg, () => User.typeDefinition),
-    ("Create", userPkg, () => Create.typeDefinition),
-    ("Delete", userPkg, () => Delete.typeDefinition),
     ("Generate", userPkg, () => Generate.typeDefinition),
     ("Latent", userPkg, () => Latent.typeDefinition),
-    ("Read", userPkg, () => Read.typeDefinition),
     ("Request", userPkg, () => Request.typeDefinition),
-    ("Response", userPkg, () => Response.typeDefinition),
-    ("Update", userPkg, () => Update.typeDefinition)
+    ("Response", userPkg, () => Response.typeDefinition)
   )
 
   trios.foreach { case (name, pkg, companion) =>
@@ -71,34 +69,33 @@ class DreamsTest extends AnyFunSuite {
       Set(td.typeName, TypeName("Initialization", Seq("draco", "dreams"))))
   }
 
-  test("User is the request domain: the Request family as verbs (Create, Update, Read, Delete) over the Latent shape, and Response") {
+  test("User is the request domain: Request the head, Latent and Generate the requests, and Response") {
     val td = User.typeDefinition
     assert(td.typeName == TypeName("User", userPkg))
     assert(td.domainAspect.typeName == td.typeName)
-    assert(User.elementTypeNames == Seq("Create", "Delete", "Generate", "Latent", "Read", "Request", "Response", "Update"))
-    assert(User.domainType.typeDictionary.size == 8)
+    assert(User.elementTypeNames == Seq("Generate", "Latent", "Request", "Response"))
+    assert(User.domainType.typeDictionary.size == 4)
     assert(td.ruleAspect.fold(true, _ => false) && td.actorAspect.fold(true, _ => false) && CodecAspect.isEmpty(td.codecAspect))
-    Seq(Create, Delete, Generate, Latent, Read, Request, Response, Update).foreach(m => assert(m.typeDefinition.domainAspect.typeName == td.typeName))
+    Seq(Generate, Latent, Request, Response).foreach(m => assert(m.typeDefinition.domainAspect.typeName == td.typeName))
     // Request is the abstract head of the family (2026-10-13): no elements, no factory.
     // Latent was the candidate SHAPE (definition + members), abstract since 2026-10-14, that
     // Create and Update derived; since 2026-12-24 it is a concrete request in Dev's meaning — a
     // domain's name skeleton (name, members) or one type's specifics (name, sections) — with a
-    // factory, and every verb derives Request directly. The Editor's message type is Request.
+    // factory. Since 2026-12-28 the explicit verbs are retired and the requests are Latent and
+    // Generate, each deriving Request directly. The Editor's message type is Request.
     // Since 2026-10-15 a request knows what it PROPOSES and what it REPORTS ON: three bodiless
     // dyns on Request — proposal, subject, contents, each over the accepted ontology — that
-    // every verb implements, so the Editor actor needs no dispatch of its own.
+    // every request implements, so the Editor actor needs no dispatch of its own.
     assert(Request.typeDefinition.dracoAspect.elements.map(_.name) == Seq("proposal", "subject", "contents"))
     assert(Request.typeDefinition.dracoAspect.factory.parameters.isEmpty)
-    Seq(Latent, Create, Update, Read, Delete, Generate).foreach(m => assert(DracoAspect.parents(m.typeDefinition.dracoAspect) == Seq(Request.typeDefinition.typeName)))
+    Seq(Latent, Generate).foreach(m => assert(DracoAspect.parents(m.typeDefinition.dracoAspect) == Seq(Request.typeDefinition.typeName)))
     assert(Latent.typeDefinition.dracoAspect.elements.map(_.name).take(3) == Seq("name", "members", "sections") && Latent.typeDefinition.dracoAspect.factory.parameters.map(_.name) == Seq("name", "members", "sections"))
-    Seq(Read, Delete).foreach(m => assert(m.typeDefinition.dracoAspect.elements.map(_.name) == Seq("domain", "proposal", "subject", "contents"),
-      "a Read or Delete names one domain and knows what it proposes and reports on"))
+    assert(Generate.typeDefinition.dracoAspect.elements.map(_.name).take(2) == Seq("domain", "transform"), "a Generate names the held domain and the transform")
     val loaded = DomainBuilder.define("User", userPkg)
     assert(loaded.typeDictionary.elementTypes.forall(m => !TypeDefinition.isStub(m)))
     assert(DomainBuilder.validate(loaded).isEmpty)
     assert(DomainBuilder.generate("User", userPkg).keySet ==
-      Set(td.typeName, Create.typeDefinition.typeName, Delete.typeDefinition.typeName, Generate.typeDefinition.typeName, Latent.typeDefinition.typeName,
-        Read.typeDefinition.typeName, Request.typeDefinition.typeName, Response.typeDefinition.typeName, Update.typeDefinition.typeName))
+      Set(td.typeName, Generate.typeDefinition.typeName, Latent.typeDefinition.typeName, Request.typeDefinition.typeName, Response.typeDefinition.typeName))
   }
 
   test("Response is the abstract reply: elements without a factory, accepted iff no problems; Actual is one") {
@@ -127,8 +124,8 @@ class DreamsTest extends AnyFunSuite {
     assert(ontology.domainDictionary.get(dreams.typeDefinition.typeName).exists(_.typeDictionary.size == 1))
     assert(!core.typeDictionary.contains(dreams.typeDefinition.typeName))
     assert(!service.typeDictionary.contains(dreams.typeDefinition.typeName))
-    assert(ontology.domainDictionary.get(user.typeDefinition.typeName).exists(_.typeDictionary.size == 8))
-    assert(ontology.domainDictionary.get(editor.typeDefinition.typeName).exists(_.typeDictionary.size == 10))
+    assert(ontology.domainDictionary.get(user.typeDefinition.typeName).exists(_.typeDictionary.size == 4))
+    assert(ontology.domainDictionary.get(editor.typeDefinition.typeName).exists(_.typeDictionary.size == 6))
     assert(ontology.domainDictionary.get(core.typeDefinition.typeName).exists(_.typeDictionary.nonEmpty))
     assert(ontology.domainDictionary.get(service.typeDefinition.typeName).exists(_.typeDictionary.size == 2))
     // Package nesting is not membership: Dreams does not define User's members, and

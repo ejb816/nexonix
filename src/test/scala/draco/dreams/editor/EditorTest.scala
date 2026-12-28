@@ -4,7 +4,7 @@ import draco.scalatarget.DefinitionTrees._
 
 import draco._
 import draco.dreams.editor.{Generated => GenerationResponse}
-import draco.dreams.user.{Create, Delete, Latent, Read, Request, Response, Update}
+import draco.dreams.user.{Generate, Latent, Request, Response}
 import io.circe.Json
 import io.circe.syntax._
 import org.apache.pekko.actor.typed.ActorSystem
@@ -47,6 +47,14 @@ import scala.jdk.CollectionConverters._
   * consumer is typed `Response -> Unit` for that reason; these tests narrow to Actual
   * because they inspect the definitions, which only the Editor's side knows.
   *
+  * Since 2026-12-28 the requests these tests send are `Latent`s alone (Dev's reading, accepted for members on
+  * 2026-12-22): a domain's name skeleton, or one type's specifics as drake sections, read by the Editor against
+  * what it holds. The explicit verbs `Create`, `Read`, `Update` and `Delete` and the four Held/Unheld intent rules
+  * are retired; `LatentMalformed` is the Editor's one rule over a Latent, `GenerateRequested` its one over a
+  * Generate, and the core rules judge every proposal as before. A declaration is idempotent, so a name declared
+  * again is no Problem; a name not held, sent alone, comes into being; a member leaves when its domain's skeleton
+  * no longer lists it; no request removes a domain (Dev, 2026-12-23).
+  *
   * Staged definitions are outside the main-corpus discovery gates, so the trio
   * checks live here. */
 class EditorTest extends AnyFunSuite {
@@ -54,10 +62,6 @@ class EditorTest extends AnyFunSuite {
   private val trios = Seq(
     ("Accepted", () => Accepted.typeDefinition),
     ("Actual", () => Actual.typeDefinition),
-    ("CreateHeld", () => CreateHeld.typeDefinition),
-    ("UpdateUnheld", () => UpdateUnheld.typeDefinition),
-    ("ReadUnheld", () => ReadUnheld.typeDefinition),
-    ("DeleteUnheld", () => DeleteUnheld.typeDefinition),
     ("Generated", () => GenerationResponse.typeDefinition),
     ("GenerateRequested", () => GenerateRequested.typeDefinition),
     ("LatentMalformed", () => LatentMalformed.typeDefinition),
@@ -86,11 +90,11 @@ class EditorTest extends AnyFunSuite {
     }
   }
 
-  test("Editor is a domain of ten members — response types, binding, five intent rules and the Latent rule — and a thin actor over User's Request family") {
+  test("Editor is a domain of six members — the held fact, the two responses, the binding and its two rules — and a thin actor over User's Request family") {
     val td = Editor.typeDefinition
     assert(td.domainAspect.typeName == td.typeName)
-    assert(Editor.elementTypeNames == Seq("Accepted", "Actual", "CreateHeld", "DeleteUnheld", "Generated", "GenerateRequested", "LatentMalformed", "TransformBinding", "ReadUnheld", "UpdateUnheld"))
-    assert(Editor.domainType.typeDictionary.size == 10)
+    assert(Editor.elementTypeNames == Seq("Accepted", "Actual", "Generated", "GenerateRequested", "LatentMalformed", "TransformBinding"))
+    assert(Editor.domainType.typeDictionary.size == 6)
     assert(td.actorAspect.fold(false, _ => true))
     assert(td.actorAspect.fold(ActorAspect.Null, identity).messageType == TypeName("Request", Seq("draco", "dreams", "user")))
     // Since 2026-10-15 the actor is the membrane and the knowledge is RULES: no case branches,
@@ -98,24 +102,26 @@ class EditorTest extends AnyFunSuite {
     // ontology with its definitions, fires, and reads the Actual back out of the problems.
     assert(!td.actorAspect.fold(ActorAspect.Null, identity).message.body.exists(_.isInstanceOf[Case]), "no dispatch in the actor: which rule matches is the dispatch")
     assert(td.dracoAspect.globalElements.isEmpty, "no judgment in the actor: the rules judge")
-    val fired = td.actorAspect.fold(ActorAspect.Null, identity).start.body.map(e => TypeForm.text(e.valueType) + " " + e.value.noSpaces).count(_.contains("ruleType.pattern"))
-    assert(fired == 12, s"six core rules and six Editor rules build the knowledge; got $fired")
-    Seq(CreateHeld, UpdateUnheld, ReadUnheld, DeleteUnheld, GenerateRequested, LatentMalformed).foreach(r => assert(r.typeDefinition.ruleAspect.fold(false, _ => true)))
+    val registered = td.actorAspect.fold(ActorAspect.Null, identity).start.body.map(e => TypeForm.text(e.valueType) + " " + e.value.noSpaces).filter(_.contains("ruleType.pattern"))
+    assert(registered.size == 8, s"six core rules and two Editor rules build the knowledge; got ${registered.size}")
+    assert(registered.exists(_.contains("Uniqueness")), "Uniqueness stays registered, though no Latent can make two domains own one name")
+    Seq(GenerateRequested, LatentMalformed).foreach(r => assert(r.typeDefinition.ruleAspect.fold(false, _ => true)))
     // Since 2026-12-24 LatentMalformed joins a Latent with the held fact: a section the parser refuses is a Problem per reason.
     assert(LatentMalformed.typeDefinition.ruleAspect.fold(Seq.empty[String], _.pattern.variables.map(e => TypeForm.text(e.valueType))) == Seq("Latent", "Accepted"))
     assert(Accepted.typeDefinition.ruleAspect.fold(true, _ => false) && Accepted.typeDefinition.dracoAspect.elements.map(_.name) == Seq("ontology"))
     val request = TypeName("Request", Seq("draco", "dreams", "user"))
-    // Since 2026-12-24 Latent is a concrete request in Dev's meaning (name, members, sections; a factory) and
-    // Create and Update derive Request directly; the five verbs and Latent are all Requests.
-    Seq(Latent, Create, Update, Read, Delete).foreach(m => assert(DracoAspect.parents(m.typeDefinition.dracoAspect) == Seq(request)))
+    // Since 2026-12-28 the Request family is Latent and Generate; the explicit verbs are retired.
+    Seq(Latent, Generate).foreach(m => assert(DracoAspect.parents(m.typeDefinition.dracoAspect) == Seq(request)))
     assert(Latent.typeDefinition.dracoAspect.factory.parameters.map(_.name) == Seq("name", "members", "sections"))
-    val shape: Request = Create(definition(Seq.empty))
-    assert(shape.isInstanceOf[Request] && Update(definition(Seq.empty)).isInstanceOf[Request] && Latent(fresh).isInstanceOf[Request] && Read(fresh).isInstanceOf[Request] && Delete(fresh).isInstanceOf[Request])
+    val shape: Request = Latent(fresh)
+    assert(shape.isInstanceOf[Request] && Generate(fresh, fresh).isInstanceOf[Request])
     // A request knows what it proposes and what it reports on (User dyns, 2026-10-15).
     val held = reference
-    assert(Read(fresh).proposal(held) eq held, "a Read proposes the ontology as it is — the same one, so the actor sees nothing changing")
-    assert(Delete(fresh).proposal(held).domainDictionary.domains.size == held.domainDictionary.domains.size, "deleting what is not held proposes the same contents")
-    assert(Read(fresh).subject(held).typeName == fresh && Read(fresh).contents(held).isEmpty)
+    val draco = TypeName("Draco", Seq("draco"))
+    assert(Latent(draco).proposal(held) eq held, "a held name alone proposes the ontology as it is — the same one, so the actor sees nothing changing")
+    assert(Latent(draco).subject(held).typeName == draco && Latent(draco).contents(held).size == Draco.elementTypeNames.size)
+    assert(Latent(fresh).proposal(held).defines(fresh) && !held.defines(fresh), "a name not held, sent alone, is proposed in its initial form; what is held is untouched")
+    assert(Latent(fresh).subject(held).typeName == fresh && Latent(fresh).contents(held).isEmpty)
     assert(td.ruleAspect.fold(true, _ => false))
     val loaded = DomainBuilder.define("Editor", Seq("draco", "dreams", "editor"))
     assert(DomainBuilder.validate(loaded).isEmpty)
@@ -148,15 +154,17 @@ class EditorTest extends AnyFunSuite {
       _domainAspect = DomainAspect(fresh))
   private val primal = TypeName("Primal", Seq("draco"))
   private def reference: DomainOntology = DomainBuilder.ontology(DomainBuilder.define("Draco", Seq("draco")))
-  private def definitionOf(domain: TypeName, members: String*): TypeDefinition =
-    TypeDefinition(domain, _domainAspect = DomainAspect(domain, members))
-  private def memberOf(domain: TypeName, name: String, parents: TypeName*): TypeDefinition =
-    TypeDefinition(TypeName(name, domain.namePackage),
-      _dracoAspect = DracoAspect(_derivation = parents.map(TypeName.encoder(_))),
-      _domainAspect = DomainAspect(domain))
   private val other = TypeName("Other", Seq("example", "other"))
   private val root = TypeName("Root", pkg)
   private val leaf = TypeName("Leaf", pkg)
+  private val twig = TypeName("Twig", other.namePackage)
+  private val draco = TypeName("Draco", Seq("draco"))
+  private def words(name: TypeName): String = (name.namePackage :+ name.name).mkString(" ")
+  /** One type's specifics: the header section giving `child` the one named parent. */
+  private def deriving(child: TypeName, parent: TypeName): Latent = Latent(child, _sections = Seq(s"type ${child.name} from ${words(parent)}"))
+  /** One domain's specifics: its domain section listing `members`, bare, in its own package. */
+  private def listing(domain: TypeName, members: String*): Latent =
+    Latent(domain, _sections = Seq(s"domain ${words(domain)}\n  types [\n${members.map("    " + _ + "\n").mkString}  ]"))
 
   /** What one Editor delivered to its two consumers: the Actuals in order, one per
     * Latent; the ontologies in order, one per ACCEPTANCE (2026-10-12: the grown
@@ -194,173 +202,168 @@ class EditorTest extends AnyFunSuite {
 
   private def subjects(actual: Actual): Set[String] = actual.problems.map(_.subject.name).toSet
 
-  test("a well-formed Latent is accepted and its Actual domain is populated from the supplied members") {
-    val latent = Create(definition(Seq("Root", "Leaf")), Seq(member("Root", primal), member("Leaf", TypeName("Root", pkg))))
-    val Seq(actual) = edit(reference, Seq(latent), "editorAccepts")
-    assert(actual.accepted, s"expected acceptance; got ${actual.problems.map(_.message)}")
+  test("a skeleton and its members' specifics are accepted, and the Actual of a read is the domain populated with the held members") {
+    val actuals = edit(reference, Seq(Latent(fresh, Seq(root, leaf)), deriving(root, primal), deriving(leaf, root), Latent(fresh)), "editorAccepts")
+    assert(actuals.forall(_.accepted), s"expected acceptance; got ${actuals.map(_.problems.map(_.message))}")
+    assert(actuals.head.definition.typeName == fresh && actuals.head.members.map(_.typeName.name) == Seq("Root", "Leaf"), "the skeleton's Actual: the domain and every member in its initial form")
+    assert(actuals(1).definition.typeName == root && actuals(1).members.isEmpty, "a member's Actual reports the member; a member has no contents")
+    val actual = actuals.last
     assert(actual.definition.typeName == fresh)
     val domain = actual.domain
     assert(domain.typeDefinition.typeName == fresh)
     assert(domain.typeDictionary.size == 2)
-    assert(domain.typeDictionary.elementTypes.forall(m => !TypeDefinition.isStub(m)), "members are the supplied definitions, not placeholders")
+    assert(domain.typeDictionary.elementTypes.forall(m => !TypeDefinition.isStub(m)), "members are held definitions, not placeholders")
     assert(DracoAspect.parents(domain.typeDictionary(TypeName("Leaf", pkg)).dracoAspect).map(_.name) == Seq("Root"))
   }
 
-  test("a member named but not supplied is a placeholder in the candidate, and a Completeness problem — not accepted") {
-    val latent = Create(definition(Seq("Root", "Ghost")), Seq(member("Root", primal)))
-    val Seq(actual) = edit(reference, Seq(latent), "editorIncomplete")
-    assert(!actual.accepted)
-    assert(subjects(actual) == Set("Ghost"), s"got ${actual.problems.map(_.message)}")
-    assert(actual.members.size == 1, "the Actual echoes exactly the members that were examined")
+  test("a member a domain lists but nothing declared is a placeholder in the proposal, and a Completeness problem — not accepted") {
+    val Seq(declared, listed, reading) = edit(reference, Seq(Latent(fresh, Seq(root)), listing(fresh, "Root", "Ghost"), Latent(fresh)), "editorIncomplete")
+    assert(declared.accepted)
+    assert(!listed.accepted)
+    assert(subjects(listed) == Set("Ghost"), s"got ${listed.problems.map(_.message)}")
+    assert(listed.members.map(_.typeName.name) == Seq("Root", "Ghost"), "the Actual echoes the members that were examined")
+    assert(reading.accepted && reading.members.map(_.typeName.name) == Seq("Root"), "the denied listing left the held domain as it was")
   }
 
   test("a member deriving from a type the ontology does not define is a DerivationResolvable problem") {
-    val latent = Create(definition(Seq("Leaf")), Seq(member("Leaf", TypeName("Nonexistent", Seq("draco")))))
-    val Seq(actual) = edit(reference, Seq(latent), "editorDangling")
-    assert(!actual.accepted)
-    assert(subjects(actual) == Set("Leaf"), s"got ${actual.problems.map(_.message)}")
+    val Seq(declared, dangling) = edit(reference, Seq(Latent(fresh, Seq(leaf)), deriving(leaf, TypeName("Nonexistent", Seq("draco")))), "editorDangling")
+    assert(declared.accepted)
+    assert(!dangling.accepted)
+    assert(subjects(dangling) == Set("Leaf"), s"got ${dangling.problems.map(_.message)}")
   }
 
-  test("a domain whose self-declaration names another definition is a SelfDeclaration problem; omitting its type parameter is not") {
-    val elsewhere = Create(definition(Seq("Root"), self = TypeName("Elsewhere", pkg)), Seq(member("Root", primal)))
-    val generic = TypeName("Fresh", pkg, Seq(Json.fromString("T")))
-    val parameterized = Create(definition(Seq("Root"), self = fresh, identity = generic), Seq(member("Root", primal)))
-    val Seq(misdeclared, bare) = edit(reference, Seq(elsewhere, parameterized), "editorMisdeclared")
+  test("a domain whose self-declaration names another definition is a SelfDeclaration problem; a header's type parameter is not") {
+    val elsewhere = Latent(fresh, _sections = Seq("domain example fresh Elsewhere"))
+    val parameterized = Latent(fresh, _sections = Seq("type Fresh(T)"))
+    val Seq(declared, misdeclared, bare) = edit(reference, Seq(Latent(fresh), elsewhere, parameterized), "editorMisdeclared")
+    assert(declared.accepted)
     assert(!misdeclared.accepted)
     assert(subjects(misdeclared) == Set("Fresh"), s"got ${misdeclared.problems.map(_.message)}")
     // Parameters compose references, not definitions (Dev, 2026-10-12): a self-declaration
     // points at the definition, keyed bare — Format(F) self-declares as Format.
     assert(bare.accepted, s"got ${bare.problems.map(_.message)}")
+    assert(bare.definition.dracoAspect.typeParameters.map(_.name) == Seq("T") && bare.definition.domainAspect.typeName == fresh)
   }
 
   test("an accepted domain joins the Editor's ontology: a later Latent resolves against it; the given ontology is untouched") {
     val ontology = reference
     val before = ontology.domainDictionary.domains.size
-    val first = Create(definitionOf(fresh, "Root"), Seq(memberOf(fresh, "Root", primal)))
-    val second = Create(definitionOf(other, "Twig"), Seq(memberOf(other, "Twig", root)))
-    val actuals = edit(ontology, Seq(second, first, second), "editorComposes")
-    assert(actuals.map(_.accepted) == Seq(false, true, true),
-      s"Twig resolves only once Fresh is accepted; got ${actuals.map(_.problems.map(_.message))}")
-    assert(subjects(actuals.head) == Set("Twig"))
+    val actuals = edit(ontology, Seq(Latent(other, Seq(twig)), deriving(twig, root), Latent(fresh, Seq(root)), deriving(twig, root)), "editorComposes")
+    assert(actuals.map(_.accepted) == Seq(true, false, true, true),
+      s"Twig's parent resolves only once Fresh holds Root; got ${actuals.map(_.problems.map(_.message))}")
+    assert(subjects(actuals(1)) == Set("Twig"))
     assert(ontology.domainDictionary.domains.size == before && !ontology.defines(root), "the ontology the Editor was given is never mutated")
   }
 
-  test("a Latent owning a name an accepted domain already owns is refused by Uniqueness") {
+  test("a name lives in the one domain its package names: no Latent makes two domains own it, and the same simple name elsewhere is a distinct definition") {
     val shadow = TypeName("Shadow", Seq("draco"))
-    val claim = Create(definitionOf(shadow, "Primal"), Seq(memberOf(shadow, "Primal")))
-    val asDomain = Create(definitionOf(primal))              // a DOMAIN named like Draco's member
     val elsewhere = TypeName("Shadow", Seq("example", "shadow"))
-    val distinct = Create(definitionOf(elsewhere, "Primal"), Seq(memberOf(elsewhere, "Primal")))
-    val actuals = edit(reference, Seq(claim, asDomain, distinct), "editorUniqueness")
-    assert(actuals.map(_.accepted) == Seq(false, false, true), s"got ${actuals.map(_.problems.map(_.message))}")
-    assert(subjects(actuals(0)) == Set("Primal") && subjects(actuals(1)) == Set("Primal"))
+    val delivered = deliveries(reference, Seq(
+      Latent(shadow, Seq(primal)),                                   // draco's package already has its domain: no second one comes into being
+      Latent(fresh),
+      listing(fresh, "Primal"),                                      // a bare name in Fresh's list is example.fresh.Primal, which nothing declared
+      Latent(elsewhere, Seq(TypeName("Primal", elsewhere.namePackage)))), "editorUniqueness")
+    assert(delivered.actuals.map(_.accepted) == Seq(true, true, false, true), s"got ${delivered.actuals.map(_.problems.map(_.message))}")
+    assert(subjects(delivered.actuals(2)) == Set("Primal") && delivered.actuals(2).problems.forall(_.message.contains("unauthored")),
+      "Completeness speaks, not Uniqueness: the listed name is another identity")
+    val last = delivered.ontologies.last
+    def owners(name: TypeName): Seq[String] = last.domainDictionary.domains.filter(_.typeDictionary.elementTypes.exists(_.typeName.namePath == name.namePath)).map(_.typeDefinition.typeName.name)
+    assert(owners(primal) == Seq("Draco") && owners(TypeName("Primal", elsewhere.namePackage)) == Seq("Shadow"))
+    assert(last.domainDictionary.domains.size == reference.domainDictionary.domains.size + 2 && !last.domainDictionary.domains.exists(_.typeDefinition.typeName.namePath == shadow.namePath),
+      "Fresh and example.shadow.Shadow joined; draco.Shadow is no domain")
   }
 
-  test("an update replaces the domain of the same identity in place, and cannot orphan a dependent") {
+  test("a re-declared skeleton changes the domain in place, and a dereference cannot orphan a dependent") {
     val steps = Seq(
-      Create(definitionOf(fresh, "Root"), Seq(memberOf(fresh, "Root", primal))),
-      Update(definitionOf(fresh, "Root", "Leaf"), Seq(memberOf(fresh, "Root", primal), memberOf(fresh, "Leaf", root))),
-      Create(definitionOf(other, "Twig"), Seq(memberOf(other, "Twig", leaf))),
-      Update(definitionOf(fresh, "Root"), Seq(memberOf(fresh, "Root", primal))),   // drops Leaf: Twig would dangle
-      Update(definitionOf(fresh, "Root", "Leaf", "Branch"),
-        Seq(memberOf(fresh, "Root", primal), memberOf(fresh, "Leaf", root), memberOf(fresh, "Branch", leaf))))
-    val actuals = edit(reference, steps, "editorUpdates")
-    assert(actuals.map(_.accepted) == Seq(true, true, true, false, true),
+      Latent(fresh, Seq(root)), deriving(root, primal),
+      Latent(fresh, Seq(root, leaf)), deriving(leaf, root),
+      Latent(other, Seq(twig)), deriving(twig, leaf),
+      Latent(fresh, Seq(root)),                                      // Leaf no longer listed: Twig would dangle
+      Latent(fresh, Seq(root, leaf, TypeName("Branch", pkg))))
+    val delivered = deliveries(reference, steps, "editorUpdates")
+    val actuals = delivered.actuals
+    assert(actuals.map(_.accepted) == Seq(true, true, true, true, true, true, false, true),
       s"got ${actuals.map(_.problems.map(p => s"${p.subject.name}: ${p.message}"))}")
-    assert(subjects(actuals(3)) == Set("Twig"), "the refused update names the dependent it would orphan, not itself")
-    assert(actuals(4).domain.typeDictionary.size == 3)
+    assert(subjects(actuals(6)) == Set("Twig"), "the refused dereference names the dependent it would orphan, not itself")
+    assert(actuals(7).domain.typeDictionary.size == 3)
+    assert(delivered.ontologies.last.domainDictionary.domains.count(_.typeDefinition.typeName == fresh) == 1, "re-declared in place: no second Fresh")
+    assert(DracoAspect.parents(actuals(7).domain.typeDictionary(leaf).dracoAspect) == Seq(root), "a member that stays listed keeps its specifics")
   }
 
-  test("the grown ontology reaches the caller through the Editor's ontology consumer: once per acceptance, after the Actual, never on a rejection") {
-    val first = Create(definitionOf(fresh, "Root"), Seq(memberOf(fresh, "Root", primal)))
-    val second = Create(definitionOf(other, "Twig"), Seq(memberOf(other, "Twig", root)))
-    val delivered = deliveries(reference, Seq(second, first, second), "editorDelivers")
-    assert(delivered.actuals.map(_.accepted) == Seq(false, true, true))
-    assert(delivered.ontologies.size == 2, "one ontology per acceptance; the rejection delivers none")
-    assert(delivered.order == Seq("actual", "actual", "ontology", "actual", "ontology"),
+  test("the grown ontology reaches the caller through the Editor's ontology consumer: once per accepted change, after the Actual, never on a rejection or a repeat") {
+    val delivered = deliveries(reference, Seq(Latent(other, Seq(twig)), deriving(twig, root), Latent(fresh, Seq(root)), deriving(twig, root), Latent(fresh, Seq(root))), "editorDelivers")
+    assert(delivered.actuals.map(_.accepted) == Seq(true, false, true, true, true))
+    assert(delivered.ontologies.size == 3, "one ontology per accepted change; the rejection and the repeated skeleton deliver none")
+    assert(delivered.order == Seq("actual", "ontology", "actual", "actual", "ontology", "actual", "ontology", "actual"),
       "the Actual is delivered first, then the ontology, and only when the state changed")
-    assert(delivered.ontologies.head.defines(root) && !delivered.ontologies.head.defines(TypeName("Twig", other.namePackage)),
-      "the first delivery is the state after Fresh alone")
-    assert(delivered.ontologies.last.defines(root) && delivered.ontologies.last.defines(TypeName("Twig", other.namePackage)),
+    assert(delivered.ontologies.head.defines(twig) && !delivered.ontologies.head.defines(root), "the first delivery is the state after Other alone")
+    assert(delivered.ontologies.last.defines(root) && delivered.ontologies.last.defines(twig),
       "the last delivery is the whole accepted state: the caller keeping its last ontology holds the current one")
     assert(delivered.ontologies.last.domainDictionary.domains.size == reference.domainDictionary.domains.size + 2)
   }
 
-  test("a delivered ontology is the composed state, not a copy of the initial one: an update's delivery carries the replacement") {
-    val steps = Seq(
-      Create(definitionOf(fresh, "Root"), Seq(memberOf(fresh, "Root", primal))),
-      Update(definitionOf(fresh, "Root", "Leaf"), Seq(memberOf(fresh, "Root", primal), memberOf(fresh, "Leaf", root))))
-    val delivered = deliveries(reference, steps, "editorDeliversUpdate")
+  test("a delivered ontology is the composed state, not a copy of the initial one: a re-declared skeleton's delivery carries the change") {
+    val delivered = deliveries(reference, Seq(Latent(fresh, Seq(root)), Latent(fresh, Seq(root, leaf))), "editorDeliversUpdate")
     assert(delivered.actuals.forall(_.accepted))
     val Seq(before, after) = delivered.ontologies
     assert(!before.defines(leaf) && after.defines(leaf))
-    assert(before.domainDictionary.domains.size == after.domainDictionary.domains.size, "an update replaces in place; the delivered ontology has no second Fresh")
+    assert(before.domainDictionary.domains.size == after.domainDictionary.domains.size, "a re-declaration replaces in place; the delivered ontology has no second Fresh")
     assert(after.domainDictionary.domains.find(_.typeDefinition.typeName == fresh).map(_.typeDictionary.size).contains(2))
     assert(!reference.defines(root), "the initial ontology is never mutated or delivered")
   }
 
-  test("a Read names one domain: an Actual of its definition and members from the accepted ontology, or a Problem when it owns none; no ontology is delivered") {
-    val create = Create(definitionOf(fresh, "Root", "Leaf"), Seq(memberOf(fresh, "Root", primal), memberOf(fresh, "Leaf", root)))
-    val draco = TypeName("Draco", Seq("draco"))
+  test("a held name alone reads: an Actual of the definition and members as held, no ontology delivered; a name not held alone comes into being") {
     val nowhere = TypeName("Nowhere", Seq("example", "nowhere"))
-    val delivered = deliveries(reference, Seq(Read(fresh), create, Read(fresh), Read(draco), Read(nowhere)), "editorReads")
-    val Seq(before, created, after, core, missing) = delivered.actuals
-    assert(!before.accepted && subjects(before) == Set("Fresh"), "before acceptance Fresh is not owned: one Problem naming it, a stub definition, no members")
-    assert(before.definition.typeName == fresh && before.members.isEmpty)
-    assert(created.accepted)
-    assert(after.accepted && after.definition.typeName == fresh && after.members.map(_.typeName.name) == Seq("Root", "Leaf"),
-      "after acceptance the Read answers with the domain as the ontology holds it")
-    assert(core.accepted && core.definition.typeName == draco && core.members.size == Draco.elementTypeNames.size,
+    val delivered = deliveries(reference, Seq(Latent(fresh, Seq(root, leaf)), Latent(fresh), Latent(draco), Latent(root), Latent(nowhere), Latent(nowhere)), "editorReads")
+    val Seq(created, domain, core, member, born, again) = delivered.actuals
+    assert(delivered.actuals.forall(_.accepted), s"got ${delivered.actuals.map(_.problems.map(_.message))}")
+    assert(created.members.map(_.typeName.name) == Seq("Root", "Leaf"))
+    assert(domain.definition.typeName == fresh && domain.members.map(_.typeName.name) == Seq("Root", "Leaf"), "the read answers with the domain as the ontology holds it")
+    assert(core.definition.typeName == draco && core.members.size == Draco.elementTypeNames.size,
       "a domain of the initial ontology reads too: draco's own definition and every member")
-    assert(!missing.accepted && subjects(missing) == Set("Nowhere"))
-    assert(delivered.ontologies.size == 1 && delivered.order == Seq("actual", "actual", "ontology", "actual", "actual", "actual"),
-      "a Read never changes the state, so only the one acceptance delivered an ontology")
+    assert(member.definition.typeName == root && member.members.isEmpty, "a member reads as its own definition")
+    assert(born.definition.typeName == nowhere && born.members.isEmpty && again.definition.typeName == nowhere,
+      "a name not held is no Problem (ReadUnheld is retired): it comes into being in its initial form, and reads thereafter")
+    assert(delivered.ontologies.size == 2 && delivered.order == Seq("actual", "ontology", "actual", "actual", "actual", "actual", "ontology", "actual"),
+      "a read never changes the state: only the skeleton and the new name delivered an ontology")
+    assert(delivered.ontologies.last.defines(nowhere))
   }
 
-  test("a Delete names one domain: removed when nothing depends on it, refused naming the dependent when something does, refused when not owned") {
-    val draco = TypeName("Draco", Seq("draco"))
-    val nowhere = TypeName("Nowhere", Seq("example", "nowhere"))
+  test("a member leaves when its domain's skeleton no longer lists it: dereferenced when nothing depends on it, refused naming the dependent when something does; no request removes a domain") {
     val steps = Seq(
-      Delete(nowhere),                                                                   // not owned
-      Create(definitionOf(fresh, "Root"), Seq(memberOf(fresh, "Root", primal))),       // accepted
-      Create(definitionOf(other, "Twig"), Seq(memberOf(other, "Twig", root))),         // accepted; Twig derives Root
-      Delete(draco),                                                                     // Root derives Primal: refused naming Root
-      Delete(fresh),                                                                     // Twig derives Root: refused naming Twig
-      Delete(other),                                                                     // nothing depends on Other: removed
-      Delete(fresh))                                                                     // now nothing depends on Fresh: removed
-    val delivered = deliveries(reference, steps, "editorDeletes")
+      Latent(fresh, Seq(root, leaf)),                                // accepted
+      Latent(other, Seq(twig)), deriving(twig, root),                // accepted; Twig derives Root
+      Latent(fresh, Seq(leaf)),                                      // Root would leave: refused naming Twig
+      Latent(fresh, Seq(root)))                                      // Leaf leaves: nothing depends on it
+    val delivered = deliveries(reference, steps, "editorDereferences")
     val actuals = delivered.actuals
-    assert(actuals.map(_.accepted) == Seq(false, true, true, false, false, true, true),
+    assert(actuals.map(_.accepted) == Seq(true, true, true, false, true),
       s"got ${actuals.map(a => a.problems.map(p => s"${p.subject.name}: ${p.message}"))}")
-    assert(subjects(actuals(0)) == Set("Nowhere") && actuals(0).members.isEmpty)
-    assert(subjects(actuals(3)) == Set("Root"), "the framework's own core cannot be deleted while anything derives from it")
-    assert(subjects(actuals(4)) == Set("Twig"), "a refused deletion names the dependent it would orphan")
-    assert(actuals(5).definition.typeName == other && actuals(5).members.map(_.typeName.name) == Seq("Twig"),
-      "the Actual of an accepted deletion carries the domain as the ontology held it")
-    assert(delivered.ontologies.size == 4, "two acceptances and two deletions delivered an ontology; the refusals did not")
+    assert(subjects(actuals(3)) == Set("Twig"), "a refused dereference names the dependent it would orphan")
+    assert(actuals(4).definition.typeName == fresh && actuals(4).members.map(_.typeName.name) == Seq("Root"), "the Actual of an accepted dereference carries the domain as now held")
+    assert(delivered.ontologies.size == 4, "the four accepted changes delivered an ontology; the refusal did not")
     val last = delivered.ontologies.last
-    assert(last.domainDictionary.domains.size == reference.domainDictionary.domains.size && !last.defines(root) && last.defines(primal), "the shrunk ontology is Draco alone again")
-    assert(reference.defines(primal) && reference.domainDictionary.domains.size == last.domainDictionary.domains.size, "the initial ontology was never mutated")
+    assert(!last.defines(leaf) && last.defines(root) && last.defines(twig))
+    assert(last.domainDictionary.domains.size == reference.domainDictionary.domains.size + 2, "both domains stay held")
+    assert(reference.defines(primal) && !reference.defines(root), "the initial ontology was never mutated")
   }
 
-  test("Create and Update are distinct intents: a Create of an owned identity is refused, an Update of an unowned one is refused") {
-    val root = Seq(memberOf(fresh, "Root", primal))
-    val steps = Seq(
-      Update(definitionOf(fresh, "Root"), root),    // nothing to update yet
-      Create(definitionOf(fresh, "Root"), root),    // created
-      Create(definitionOf(fresh, "Root"), root),    // already owned: refused, not silently updated
-      Update(definitionOf(fresh, "Root"), root))    // now an update
-    val delivered = deliveries(reference, steps, "editorIntents")
-    assert(delivered.actuals.map(_.accepted) == Seq(false, true, false, true),
-      s"got ${delivered.actuals.map(_.problems.map(_.message))}")
-    assert(delivered.actuals(0).problems.map(_.message) == Seq("domain Fresh is not in the accepted ontology"))
-    assert(delivered.actuals(2).problems.map(_.message) == Seq("domain Fresh is already in the accepted ontology"))
-    assert(delivered.ontologies.size == 2, "the two refusals delivered nothing")
+  test("a declaration is idempotent in its effect: a skeleton or a section sent again is accepted, is no Problem, and holds the same state") {
+    val steps = Seq(Latent(fresh, Seq(root)), Latent(fresh, Seq(root)), deriving(root, primal), deriving(root, primal), Latent(fresh))
+    val delivered = deliveries(reference, steps, "editorIdempotent")
+    assert(delivered.actuals.forall(_.accepted), s"got ${delivered.actuals.map(_.problems.map(_.message))}")
+    assert(DracoAspect.parents(delivered.actuals(3).definition.dracoAspect) == Seq(primal) && delivered.actuals.last.members.map(_.typeName.name) == Seq("Root"))
+    // A repeated skeleton proposes the held ontology itself, so nothing is delivered. A repeated section is parsed
+    // again into an equal definition, and the Editor, comparing the domains it holds by instance, delivers the
+    // equal ontology once more (observed 2026-12-28, as the retired Update always delivered).
+    assert(delivered.order == Seq("actual", "ontology", "actual", "actual", "ontology", "actual", "ontology", "actual"))
+    def shape(ontology: DomainOntology) = ontology.domainDictionary.domains.map(d => (d.typeDefinition.asJson, d.typeDictionary.elementTypes.map(_.asJson)))
+    assert(shape(delivered.ontologies(1)) == shape(delivered.ontologies(2)), "the state after the repeated section is the state before it")
   }
 
-  test("the intent rules are Editor-domain rules: they fire over the request and the Accepted fact in a bare session, no actor needed") {
+  test("LatentMalformed is an Editor-domain rule: it fires over a Latent and the Accepted fact in a bare session, no actor needed") {
     val knowledge = Rule.knowledgeService.newKnowledge("EditorRulesProbe")
-    Seq(CreateHeld.ruleType, UpdateUnheld.ruleType, ReadUnheld.ruleType, DeleteUnheld.ruleType, CollectProblems.ruleType).foreach(_.pattern(knowledge))
+    Seq(LatentMalformed.ruleType, CollectProblems.ruleType).foreach(_.pattern(knowledge))
     def judged(request: Request): Seq[String] = {
       val problems = scala.collection.mutable.ArrayBuffer.empty[Problem]
       val session = knowledge.newStatefulSession(org.evrete.api.ActivationMode.CONTINUOUS)
@@ -371,26 +374,22 @@ class EditorTest extends AnyFunSuite {
       session.close()
       problems.map(_.message).toSeq
     }
-    val draco = TypeName("Draco", Seq("draco"))
-    assert(judged(Create(definitionOf(draco))) == Seq("domain Draco is already in the accepted ontology"), "CreateHeld")
-    assert(judged(Create(definitionOf(fresh))).isEmpty)
-    assert(judged(Update(definitionOf(fresh))) == Seq("domain Fresh is not in the accepted ontology"), "UpdateUnheld")
-    assert(judged(Update(definitionOf(draco))).isEmpty)
-    assert(judged(Read(fresh)) == Seq("domain Fresh is not in the accepted ontology"), "ReadUnheld")
-    assert(judged(Read(draco)).isEmpty)
-    assert(judged(Delete(fresh)) == Seq("domain Fresh is not in the accepted ontology"), "DeleteUnheld")
-    assert(judged(Delete(draco)).isEmpty, "DeleteUnheld is silent on a held domain; whether it may go is the core rules' judgment")
+    assert(judged(Latent(primal, _sections = Seq("nonsense here"))) == Seq("Drake.parse: unexpected section 'nonsense' in Primal"), "a held name: the parser's refusal against the held form")
+    assert(judged(Latent(fresh, _sections = Seq("type Target"))) == Seq("Drake.update: a section names Target, the held definition is Fresh"), "a name not held: against its initial form")
+    assert(judged(Latent(fresh, _sections = Seq("nonsense here", "type Fresh", "more nonsense"))).size == 2, "one Problem per refused section")
+    assert(judged(Latent(fresh, _sections = Seq("type Fresh"))).isEmpty && judged(Latent(fresh)).isEmpty && judged(Latent(fresh, Seq(root))).isEmpty && judged(Latent(draco)).isEmpty,
+      "silent on sections that parse, on a skeleton and on a name alone, held or not")
   }
 
   test("Latent and Actual round-trip through JSON; Actual's domain is derived, not carried") {
-    val latent = Create(definition(Seq("Root")), Seq(member("Root", primal)))
-    val decodedLatent = latent.asJson.as[Create].fold(error => fail(error.toString), identity)
-    assert(decodedLatent.definition.typeName == fresh)
-    assert(decodedLatent.members.map(_.typeName) == Seq(TypeName("Root", pkg)))
+    val skeleton = Latent(fresh, Seq(root)).asJson.as[Latent].fold(error => fail(error.toString), identity)
+    assert(skeleton.name == fresh && skeleton.members == Seq(root) && skeleton.sections.isEmpty)
+    val specifics = deriving(root, primal).asJson.as[Latent].fold(error => fail(error.toString), identity)
+    assert(specifics.name == root && specifics.members.isEmpty && specifics.sections == Seq("type Root from draco Primal"))
     val problem = Problem(TypeName("Root", pkg), "example")
-    val actual = Actual(latent.definition, latent.members, Seq(problem))
+    val actual = Actual(definition(Seq("Root")), Seq(member("Root", primal)), Seq(problem))
     assert(!actual.accepted)
-    assert(Actual(latent.definition, latent.members).accepted)
+    assert(Actual(definition(Seq("Root")), Seq(member("Root", primal))).accepted)
     val json = actual.asJson
     assert(json.hcursor.downField("domain").failed, "the populated domain is a dyn on the Actual, not a JSON field")
     val decoded = json.as[Actual].fold(error => fail(error.toString), identity)

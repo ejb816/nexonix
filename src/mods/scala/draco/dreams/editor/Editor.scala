@@ -16,18 +16,14 @@ object Editor extends App with DracoType {
   override lazy val typeDefinition: TypeDefinition = TypeLoader.loadType(TypeName ("Editor", _namePackage = Seq ("draco", "dreams", "editor")))
   lazy val dracoType: Type[Editor] = Type[Editor] (typeDefinition)
 
-  lazy val elementTypeNames: Seq[String] = Seq ("Accepted", "Actual", "CreateHeld", "DeleteUnheld", "Generated", "GenerateRequested", "LatentMalformed", "TransformBinding", "ReadUnheld", "UpdateUnheld")
+  lazy val elementTypeNames: Seq[String] = Seq ("Accepted", "Actual", "Generated", "GenerateRequested", "LatentMalformed", "TransformBinding")
 
   lazy val domainType: Domain[Editor] = Domain[Editor] (typeDefinition)
 
   private lazy val knowledge: Knowledge = {
     val k = Rule.knowledgeService.newKnowledge("Editor")
-    CreateHeld.ruleType.pattern(k)
-    DeleteUnheld.ruleType.pattern(k)
     GenerateRequested.ruleType.pattern(k)
     LatentMalformed.ruleType.pattern(k)
-    ReadUnheld.ruleType.pattern(k)
-    UpdateUnheld.ruleType.pattern(k)
     k
   }
 
@@ -45,10 +41,6 @@ object Editor extends App with DracoType {
     draco.Uniqueness.ruleType.pattern(rules)
     draco.FactDisjointness.ruleType.pattern(rules)
     draco.CollectProblems.ruleType.pattern(rules)
-    CreateHeld.ruleType.pattern(rules)
-    UpdateUnheld.ruleType.pattern(rules)
-    ReadUnheld.ruleType.pattern(rules)
-    DeleteUnheld.ruleType.pattern(rules)
     GenerateRequested.ruleType.pattern(rules)
     LatentMalformed.ruleType.pattern(rules)
     var accepted: draco.DomainOntology = initial

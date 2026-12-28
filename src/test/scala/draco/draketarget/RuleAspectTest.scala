@@ -85,7 +85,8 @@ class RuleAspectTest extends AnyFunSuite with PersistentTestLog {
       if (td.ruleAspect.fold(false, _ => true)) rules += 1
       assert(render(td) == expected, s"rule section differs: $path")
     }
-    assert(rules >= 24, s"only $rules rule sections found")
+    // 21 since 2026-12-28: the four Held/Unheld intent rules retired with the explicit user verbs (25 before).
+    assert(rules >= 21, s"only $rules rule sections found")
     console.info(s"RuleAspect over the corpus: ${paths.size} definitions, $rules rule sections reproduced, 0 skipped")
   }
 

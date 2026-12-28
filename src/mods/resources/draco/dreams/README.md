@@ -6,8 +6,8 @@ definition-backed domains name the layer surrounding the Draco core:
 | Domain | Intended direction; no members implemented yet |
 |---|---|
 | draco.dreams.Dreams | Construction and evolution of Draco-defined systems. Since 2026-10-12: `Initialization`, the endogenous client (below). |
-| draco.dreams.editor.Editor | Definition-authoring operations and editing workflows. Since 2026-10-09: Actual and the Editor actor; since 2026-10-15: `Accepted` and four intent RULES — `CreateHeld`, `UpdateUnheld`, `ReadUnheld`, `DeleteUnheld` (below). |
-| draco.dreams.user.User | User-facing participation and interaction. Since 2026-10-12: the editing REQUEST vocabulary — the abstract `Request` family (2026-10-13): `Create` and `Update` over the abstract `Latent` shape, `Read` and `Delete`; and the abstract `Response` (below). |
+| draco.dreams.editor.Editor | Definition-authoring operations and editing workflows. Since 2026-10-09: Actual and the Editor actor; since 2026-10-15: `Accepted` and four intent RULES — `CreateHeld`, `UpdateUnheld`, `ReadUnheld`, `DeleteUnheld` (below), RETIRED on 2026-12-28; since 2026-12-24 `LatentMalformed`. Six members today: `Accepted`, `Actual`, `Generated`, `GenerateRequested`, `LatentMalformed`, `TransformBinding`. |
+| draco.dreams.user.User | User-facing participation and interaction. Since 2026-10-12: the editing REQUEST vocabulary — the abstract `Request` family (2026-10-13): `Create` and `Update` over the abstract `Latent` shape, `Read` and `Delete` — the four verbs RETIRED on 2026-12-28 — and the abstract `Response` (below). Four members today: `Generate`, `Latent`, `Request`, `Response`. |
 
 Each domain has a canonical Drake/JSON/generated Scala trio under
 src/mods/{resources,scala}/draco/dreams. The build's existing staging paths already
@@ -200,3 +200,45 @@ without a scope retain their qualified bootstrap emission. See README for scoped
 JSON and Scala API examples. Direct full probe: 835 passed, every headline unchanged.
 Dev's October 20 full gate confirmed 835 / 58, zero failures or aborts, every headline
 unchanged and zero pending mods actors.
+
+## The Latent reading; the explicit verbs retired (2026-12-24 to 2026-12-28)
+
+The sections above are dated and describe each increment as it was built. What stands
+since 2026-12-28:
+
+A request is a `Latent` or a `Generate`, each deriving `Request`. A `Latent` (Dev's meaning,
+accepted for members on 2026-12-22) is a declaration of state the Editor reads against the
+ontology it holds: `name` with `members` is a domain's name SKELETON; `name` with `sections`
+is one type's specifics, each section a keyword-headed fragment of the drake surface that
+replaces its slot of the held definition (a whole surface is one section); `name` alone
+names what is held or what comes into being.
+
+- A name not held with members: the skeleton, every name in its initial form (its name and
+  domain line), the domain found by the name's package.
+- A held name with members: the skeleton re-declared; a listed member not yet held comes
+  into being, a held member no longer listed is DEREFERENCED.
+- A held name with sections: its slots replaced from the held form.
+- A held name alone: a read; nothing changes and no ontology is delivered.
+- A name not held alone: it comes into being in its initial form.
+
+The verbs `Create`, `Read`, `Update` and `Delete` and the intent rules `CreateHeld`,
+`ReadUnheld`, `UpdateUnheld` and `DeleteUnheld` are deleted: there is no verb left for the
+held state to contradict, so a declaration sent again is no Problem. The Editor registers
+eight rules: core's Completeness, SelfDeclaration, DerivationResolvable, Uniqueness,
+FactDisjointness and CollectProblems, which judge every proposal as before; `GenerateRequested`;
+and `LatentMalformed`, which denies a Latent carrying a section the parser refuses, one
+Problem per reason, the held state unchanged.
+
+What follows from the reading, each pinned by EditorTest:
+
+- A name lives in the one domain its package names, so no Latent makes two domains own it.
+  Uniqueness stays registered and is exercised by UniquenessRulesTest and ProblemsOfTest.
+- A dereference is judged like any change: one that would orphan a dependent is denied
+  naming the dependent.
+- No request removes a domain (Dev, 2026-12-23).
+- Observed, not changed: a section sent again is parsed into an equal definition and the
+  Editor, comparing the domains it holds by instance, delivers the equal ontology again;
+  a skeleton sent again proposes the held ontology itself and delivers nothing.
+
+`Initialization` is the first acting user: it sends, per ordered domain, the skeleton and
+then one whole-surface `Latent` per definition (above).

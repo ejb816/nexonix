@@ -17,14 +17,10 @@
       ]
     },
     "elementTypeNames": [
-      "Create",
-      "Delete",
       "Generate",
       "Latent",
-      "Read",
       "Request",
-      "Response",
-      "Update"
+      "Response"
     ]
   }
 }

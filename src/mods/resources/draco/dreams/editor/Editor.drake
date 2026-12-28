@@ -25,14 +25,10 @@ domain draco dreams editor Editor
   types [
     Accepted
     Actual
-    CreateHeld
-    DeleteUnheld
     Generated
     GenerateRequested
     LatentMalformed
     TransformBinding
-    ReadUnheld
-    UpdateUnheld
   ]
 actor
   messageType draco dreams user Request
@@ -44,10 +40,6 @@ actor
     mon Uniqueness.ruleType.pattern(rules)
     mon FactDisjointness.ruleType.pattern(rules)
     mon CollectProblems.ruleType.pattern(rules)
-    mon CreateHeld.ruleType.pattern(rules)
-    mon UpdateUnheld.ruleType.pattern(rules)
-    mon ReadUnheld.ruleType.pattern(rules)
-    mon DeleteUnheld.ruleType.pattern(rules)
     mon GenerateRequested.ruleType.pattern(rules)
     mon LatentMalformed.ruleType.pattern(rules)
     mut accepted DomainOntology initial

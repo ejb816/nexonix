@@ -1,0 +1,86 @@
+The explicit user verbs and the four Held/Unheld rules are retired; a request is a Latent or a Generate
+
+OWNING ISSUE: GitHub #12, the dreams thread, open; nothing on the tracker was touched. Not GitHub #11 work (#11 is open and PAUSED
+since 2026-12-01).
+
+WHY. The last piece of step (4) of the Editor's rewiring on the `Latent` reading, after 962cd34 (Initialization taking the canonical
+definitions flat; committed and pushed by Dev on 2026-12-28, aa1c22a..962cd34, 11 files). Since ce83a34 nothing in the live path sent
+a verb, and since 962cd34 nothing in the definitions but the verbs' own readers named one. MEASURED before recommending: outside their
+own eight trios the verbs and the four rules were named by `User.drake` (four list entries), `Editor.drake` (four list entries, four
+registrations) and three suites (EditorTest, GenerationTest, DreamsTest); no hand-written engine file named them. PROBED through the
+Editor on compiled classes with `Latent`s alone, case by case against EditorTest's verb cases: a skeleton and its members' sections
+are accepted; Completeness answers a domain's `types` section listing a name nothing declared; DerivationResolvable a `type … from`
+section naming an undefined parent; SelfDeclaration a domain's `domain` section naming another definition; a cross-domain parent
+resolves once its domain holds it; a re-declared skeleton that would orphan a dependent is denied naming the dependent; a held name
+alone reads and delivers nothing; a name not held alone comes into being. Dev accepted "Accept, build it", with three consequences
+stated in the recommendation: a name not held, sent alone, comes into being where `ReadUnheld` answered a Problem (the fifth case Dev
+accepted on 2026-12-22); Uniqueness is not reachable through a `Latent`; no request removes a domain once `Delete` is gone (Dev's
+decision of 2026-12-23).
+
+WHAT IS BUILT.
+- DELETED, eight trios, 24 files: `draco.dreams.user.Create`, `Read`, `Update`, `Delete` and `draco.dreams.editor.CreateHeld`,
+  `ReadUnheld`, `UpdateUnheld`, `DeleteUnheld`.
+- `draco.dreams.editor.Editor`: its `types` list is `Accepted`, `Actual`, `Generated`, `GenerateRequested`, `LatentMalformed`,
+  `TransformBinding`, six members; its `start` block registers eight rules — core's Completeness, SelfDeclaration,
+  DerivationResolvable, Uniqueness, FactDisjointness and CollectProblems, then `GenerateRequested` and `LatentMalformed`. Nothing else
+  in the actor changes: message type `Request`, the strict bindings, the session, the swap, the two consumers.
+- `draco.dreams.user.User`: its `types` list is `Generate`, `Latent`, `Request`, `Response`.
+JSON is `DrakeCLI parse` of each surface and Scala `GeneratorCLI generate` of each JSON, with the retired classes and resources
+removed from the overlay first; both files stable on regeneration, the Scala differences confined to the member lists and the four
+registrations; `DrakeCLI check` reads drift 0 over main and mods. No engine change. No other definition's compact form moved.
+
+NOT CHANGED: `Request` and its nine globals (`deleting` still excludes a domain's own name; no request reaches that branch now, and
+RequestTest still pins it), `Latent`, `Generate` and the Generate path (`GenerateRequested`, `Generated`, `TransformBinding`),
+`Response`, `Actual`, `Accepted`, `LatentMalformed`, Initialization, core's `DomainOntology.excluding`.
+
+TESTS.
+- EditorTest restated over `Latent`, the same sixteen named tests, its trio gates eleven to seven. Two helpers build a request from
+  drake text: `deriving(child, parent)` (the header section `type Child from <parent>`) and `listing(domain, members…)` (the domain
+  section with its `types`). Each core-rule case is reached as probed. Restated in meaning: the Read test (a held name alone reads a
+  domain, a member or draco's own definition; a name not held comes into being and is delivered once); the Delete test (a member
+  leaves when its domain's skeleton no longer lists it, refused naming the dependent, both domains still held); the Uniqueness test
+  (a name lives in the one domain its package names: `Latent(draco.Shadow, [draco.Primal])` makes no second domain, a bare `Primal`
+  in Fresh's list is another identity and Completeness speaks, the same simple name in another package is distinct; one domain owns
+  `draco.Primal` at the end); the intents test (a declaration sent again is no Problem); the intent-rules test (`LatentMalformed`
+  alone in a bare session: one Problem per refused section, against the held or the initial form, silent otherwise); the JSON
+  round-trip (a skeleton and a specifics `Latent`).
+- GenerationTest: its four verb sites send `Latent`s — `Latent(name)` where it read, a skeleton and one `elements` section where it
+  created and updated; every assertion unchanged, the emissions included.
+- DreamsTest: the four verb trios leave its list, and the User and peer-composition pins read four and six members.
+- THREE CORPUS LOWER BOUNDS restated, the failures of the first full run (1351 of 1354), nothing of the tree's: RuleAspectTest's
+  rule sections 24 to 21, TypeSpellingOfTest's definitions 207 to 205, ValueSpellingOfTest's 210 to 205. FormalsRefusalOfTest's
+  bound of 205 is met exactly.
+- TWO PINS corrected on the focused run before the full one: DreamsTest's member counts in the peer-composition test, and the new
+  idempotence test's claim that a repeated section delivers nothing.
+
+OBSERVED while restating, none acted on.
+(1) A SECTION sent again is parsed into an equal definition and the Editor delivers the equal ontology again: its `changing`
+compares the domains it holds by instance. A skeleton sent again proposes the held ontology itself and delivers nothing. The retired
+`Update` always delivered, so this is no change; EditorTest pins it as observed, with the two states compared equal by content.
+(2) A skeleton cannot dereference a domain's LAST member: a `Latent` with no members is a name alone, which reads.
+(3) A `domain` section sent for a held MEMBER re-points its domain line and no rule objects (the reciprocity gap noted on
+2026-10-09), reported with the recommendation.
+
+EVIDENCE. Direct run of every discovered suite on compiled classes with current main, mods and test resources on the loader roots,
+the class directory first on the classpath: 1354 tests / 102 suites including discovery, zero failed, canceled, ignored, pending or
+aborted, green on its second run. The per-suite difference from the run of 962cd34's tree is exactly the retirement: DrakeGenTest
+213 to 205, DrakeParseTest 441 to 425, DreamsTest 24 to 16, EditorTest 38 to 30; every other suite identical. The recommendation
+estimated about 1352; the restated suites kept every named test, so the figure is 1394 less the 40 corpus and trio gates. HEADLINES,
+eight mods definitions fewer: parse scope 139 + 66, surface losses 0 across 205 types, 21 rule sections, 15 actor sections, 4 codec
+sections, Uses 97, Definition 205 from 547 sections, Element 1300 (1583 lines), Expression 807 (609 trees, 198 leaves), Slot 1284,
+TypeForm 2484 (593 trees, 1891 leaves), type leaves 1891, host text 21 of 3966 in the 11 named seams, Formal 36, Refusal 205; the
+main-corpus headlines unchanged (139 aspect sections, GenDrake 137 of 137, example gate 48 / 0, scenario 23 clean, PON 42 and 7 as
+suspended, the rete finding categorical). The tree afterwards held the intended changes only: 24 deletions, 17 modified files, this
+record and the changelog. Dev's first full gate on 2026-12-28: 1354 tests, zero failed, canceled, ignored or pending, every headline identical to the direct run, green on its first run; the
+baseline is 1354 / 101.
+
+THE DOCUMENTS. CHANGELOG, README, the dreams README (a section on what stands), DRACO.md (§1, §3's retired list and a note on the
+dated paragraphs, §5, a dated paragraph), the handoff and the resume prompt carry the increment; the fold of 962cd34 rides in this
+commit. The deletions are unstaged working-tree deletions of tracked files, so the commit is path-scoped, the record staged first.
+
+WITH THIS step (4) of the rewiring order is complete: the live path, the Editor's rules and the User vocabulary run on the `Latent`
+reading alone. NEXT, none accepted: step (5), the target's Problem rules as caller-supplied pairs, draco's until a bridge, and the
+User actor owning persistence. The journal is current through chapter 178; uncovered is what follows source line 3648 of session
+`e921d899-…`.
+
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>

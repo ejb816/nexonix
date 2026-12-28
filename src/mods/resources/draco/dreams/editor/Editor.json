@@ -161,14 +161,10 @@
     "elementTypeNames": [
       "Accepted",
       "Actual",
-      "CreateHeld",
-      "DeleteUnheld",
       "Generated",
       "GenerateRequested",
       "LatentMalformed",
-      "TransformBinding",
-      "ReadUnheld",
-      "UpdateUnheld"
+      "TransformBinding"
     ]
   },
   "actorAspect": {
@@ -561,42 +557,6 @@
           "value": {
             "()": [
               "CollectProblems.ruleType.pattern",
-              "rules"
-            ]
-          }
-        },
-        {
-          "kind": "Monadic",
-          "value": {
-            "()": [
-              "CreateHeld.ruleType.pattern",
-              "rules"
-            ]
-          }
-        },
-        {
-          "kind": "Monadic",
-          "value": {
-            "()": [
-              "UpdateUnheld.ruleType.pattern",
-              "rules"
-            ]
-          }
-        },
-        {
-          "kind": "Monadic",
-          "value": {
-            "()": [
-              "ReadUnheld.ruleType.pattern",
-              "rules"
-            ]
-          }
-        },
-        {
-          "kind": "Monadic",
-          "value": {
-            "()": [
-              "DeleteUnheld.ruleType.pattern",
               "rules"
             ]
           }

@@ -172,7 +172,8 @@ class ValueSpellingOfTest extends AnyFunSuite with PersistentTestLog {
         .filter(p => p.toString.endsWith(".json") && p.getFileName.toString != ".json") // the nameless domain's anchor
         .map(_.toString).toSeq
     }.sorted
-    assert(definitions.size >= 210, s"the corpus walk found only ${definitions.size} definitions")
+    // 205 since 2026-12-28: the four user verbs and the four Held/Unheld rules retired (213 before).
+    assert(definitions.size >= 205, s"the corpus walk found only ${definitions.size} definitions")
 
     var trees    = 0
     var leaves   = 0
