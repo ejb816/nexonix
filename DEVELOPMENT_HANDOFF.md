@@ -1,11 +1,14 @@
 # Development Handoff
 
-**Refreshed December 25, 2026 by Claude Code in the session that RECEIVED the handoff below, after its fourth increment:** the
+**Refreshed December 25, 2026 by Claude Code in the session that RECEIVED the handoff below, after its fifth increment:** the
 first point (the application globals on `Request`) is committed and pushed by Dev as beca13b after a gate of 1462 green; the second,
 `Latent` re-shaped to Dev's meaning, as cf1fb73 after a gate of 1468 green; the third, the parser's refusal as data on a `Latent` and
 the Editor's rule `LatentMalformed`, as 04b0c1e after a gate of 1473 green on December 25; the fourth, the Dreams-package scaffolding of
 December 19 retired with the spellings it forced, is built with a direct run of 1392 green and Dev's gate 1392 green on December 25,
-its commit pending (see the current checkpoint). The
+committed and pushed by Dev as ceab043 (04b0c1e..ceab043, 82 files); the fifth, Initialization sending `Latent`s — a skeleton per canonical
+domain, then one whole-surface `Latent` per definition — is built with a direct run of 1393 green; Dev's first gate on December 27 passed 1392 and failed one example actor test outside the
+increment on a fixed wait, which is bounded since in a commit of its own (record `git-record-2026-12-27-1109`); Dev's gate over both
+is 1393 green on December 28, the two commits handed over (see the current checkpoint). The
 checkpoint that follows this paragraph's section was prepared the day before by the previous session and is kept as written:
 
 **Prepared December 23, 2026 by Claude Code, at Dev's direction, for a NEW CLAUDE CODE SESSION.** The current checkpoint
@@ -77,10 +80,72 @@ and November 4 checkpoints below, which stay as written as the history of this h
 kept as written. Git records, commits and journal chapters retain their historical evidence. No
 destination session has been launched or messaged, and no private agent memory is required.
 
-## Current checkpoint — the Dreams-package scaffolding of December 19 retired, the first half of step (4) of the Editor's rewiring (Claude Code, December 25, 2026; direct run 1392 / 102; Dev's gate 1392 green on December 25; commit pending)
+## Current checkpoint — Initialization sends `Latent`s, the second half of step (4) of the Editor's rewiring (Claude Code, December 25–27, 2026; direct run 1393 / 102; first gate 1392 and 1 failed outside the increment, the fixed waits bounded; Dev's gate 1393 green on December 28; the two commits handed over)
 
-Branch `dev` at 04b0c1e (LatentMalformed; Dev's gate 1473 green on December 25, committed and pushed by Dev, cf1fb73..04b0c1e, 18
-files); `main` at ccbe7ac. The tree holds this increment uncommitted, the deletions and the rename STAGED: the fourteen
+Branch `dev` at ceab043 (the scaffolding retired; Dev's gate 1392 green on December 25, committed and pushed by Dev, 04b0c1e..ceab043,
+82 files); `main` at ccbe7ac. The tree holds this increment uncommitted: the `draco.dreams.Initialization` trio re-authored, re-parsed
+and regenerated, `src/test/scala/draco/dreams/InitializationTest.scala` restated, CHANGELOG.md, README.md, DRACO.md, this file,
+DEVELOPMENT_RESUME_PROMPT.md, the record `git-record-2026-12-25-2117`, and the fold of ceab043 into DRACO.md, this file and the resume
+prompt. With it, uncommitted in the same tree and committed AHEAD of it: the bounded wait of the six example actor tests
+(`src/test/scala/domains/BoundedWait.scala`, the six tests, the record `git-record-2026-12-27-1109`). Baseline before both: 1392 tests /
+101 suites (Dev's gate of December 25 on ceab043); after both: 1393 / 101 (Dev's gate of December 28). 22 issues
+open; the owning issue is GitHub #12; the tracker untouched.
+
+- **The question, and its measurement.** A `Latent` carries names and drake text, so how do the eighteen canonical domains' specifics
+  reach the Editor as sections? Measured: the client's order needs definitions (`owns`, `parents`, `ready`); a WHOLE SURFACE IS ONE
+  SECTION — `Drake.update(initial, [Drake.emit(td)])`, `initial` the name and its domain line, has no refusals and equals
+  `Drake.parse(Drake.emit(td))` exactly for six probed definitions, the loader's rooting the only difference from the loaded form; the
+  SKELETON MUST COME FIRST, since a domain's surface lists its members in `types` and a listed name not yet held is a placeholder
+  Completeness denies. Dev accepted "Accept, build it".
+- **Built, as accepted.** Initialization keeps taking the canonical domains as definitions (the user `Create` still the carrier) and
+  orders them as before; `fix messages [Latent]`, bound once in the factory, is for each ordered domain its `skeleton` (the name and
+  its members' names) followed by its `specifics`, one `Latent(td.typeName, [], [draco.Drake.emit(td)])` for the domain's own
+  definition and each member; `run` takes `(Latent -> ())` and sends `messages`; `complete` counts them. 182 messages over the
+  eighteen domains (18 skeletons, 164 surfaces), every one accepted by the Editor as it stands. JSON `DrakeCLI parse`, Scala
+  `GeneratorCLI generate`, stable, `DrakeCLI check` drift 0; no engine change; the Editor, the explicit verbs and the Held/Unheld rules
+  untouched. REJECTED: the client taking drake text; a `Latent` carrying definitions.
+- **The rooting, decided while building.** A definition the Editor holds from a `Latent` is the PARSED form, not rooted: the initial
+  form a skeleton creates is unrooted already, and rooting is the loader's convention for a file. The held `derivations` carry no root
+  edges; a domain depends on Draco through a named parent only (Base through Cardinal → Primal, the pin unchanged); `ordered` is
+  unchanged because the client orders the supplied, loaded definitions.
+- **Tests.** InitializationTest +1 — the messages: the count, Draco's skeleton first, per domain the skeleton then one surface per
+  definition equal to `Drake.emit(td)`, the client declaring itself; the run's completion counts `messages`, the JSON round-trip asserts
+  `messages` is not carried; the seven tests run in about five seconds. One test-compile correction (a by-name method eta-expanded,
+  written as a lambda). No corpus type or suite added.
+- **Direct run.** Every discovered suite on compiled classes with current main, mods and test resources on the loader roots, the class
+  directory first (`target/scala-2.13/dv-classes`, `dv-test`, the overlay of ceab043's run with the companion and the test compiled
+  in): 1393 / 102 including discovery, zero failed, canceled, ignored, pending or aborted, green on its first full run; the per-suite
+  diff against ceab043's run is InitializationTest 6 to 7 alone. Headlines that move, by the eleven added lines: Element 1363 (1679
+  lines), Expression 831 (628 trees, 203 leaves), Slot 1339, TypeForm 2563 (601 trees, 1962 leaves), type leaves 1962, host text 21 of
+  4019; every other headline identical to the direct run of ceab043.
+- **Dev's first gate, December 27: 1392 passed, 1 failed.** `domains.terrestrial.TerrestrialChainTest`, an example actor test the
+  increment does not touch, on its fixed 300 ms wait (`recorded.exists(_.contains("NX5500")) was false`); every headline identical to
+  the direct run. Measured: the report reaches the sink 82 to 88 ms after the send idle, 126 to 170 ms saturated; the suite was the
+  first in the forked test process; the miss was not reproduced.
+- **The bounded wait, accepted and built as its own commit (record `git-record-2026-12-27-1109`).** `domains.BoundedWait` in the test
+  tree: `until` polls to a ten-second deadline; four tests wait on the sink they assert; the two aerial tests wait on a count of what
+  their Consumer has processed (`counting`, an interceptor in the test's construction), its sink filling only on stop — a deviation
+  from the accepted wording, reported. `DracoActorTest` (1000 ms) and `NaturalActorTest` (100 ms) left alone, observed. Six suites
+  green idle and under load; direct run 1393 / 102 green, every headline identical; no test added.
+- **Dev's gate, the rerun, December 28: 1393 green.** One run over both changes, zero failed, canceled, ignored or pending, every
+  headline identical to the direct run, green on its first run; TerrestrialChainTest was again the first suite of the forked process
+  and passed. TWO path-scoped commits are handed over: the bounded wait first (its record, the helper, the six tests, 8 files), then
+  Initialization with every shared document (10 files); then one push. Their hashes are folded in with the next change.
+- **Next on this thread, none accepted.** The explicit user verbs `Create`, `Read`, `Update`, `Delete` and the four Held/Unheld rules
+  retired, Initialization's carrier of a definition with its members no longer the user `Create` (a core shape to choose: the
+  `DomainType` has no codec, so the client's JSON round-trip is part of the question). Then (5) the target's Problem rules as
+  caller-supplied pairs, the User actor owning persistence.
+- **Journal coverage.** Current through chapter 172. Uncovered: what follows source line 4505 of session `a235244f-…` and this
+  session, `e921d899-2623-430e-a702-5e41ae5b0953` (the receipt and five increments); offered to Dev with the first documentation
+  commit.
+- **Standing.** #11 paused; PON suspended; activation and .dcon deferred; the service's message domains are CUI and are never
+  described here; the dependency is the thin jar built in a clone (at the tag for a release), not a release artifact; no definition
+  outside the Scala domains spells a `scala.` name (six remain, open); a person and an AI model use the same dreams service.
+
+## Previous checkpoint — the Dreams-package scaffolding of December 19 retired, the first half of step (4) of the Editor's rewiring (Claude Code, December 25, 2026; direct run 1392 / 102; Dev's gate 1392 green on December 25; committed by Dev as ceab043, pushed)
+
+Branch `dev` at ceab043 (this increment; Dev's gate 1392 green on December 25, committed and pushed by Dev, 04b0c1e..ceab043, 82
+files); `main` at ccbe7ac. The tree is clean but for this fold. The increment: the fourteen
 Dreams-package trios deleted (`src/mods/resources/draco/dreams/{Command,Create,Read,Update,Delete,Answer,Accepted,Denied,Held,
 CreateTaken,ReadUnknown,UpdateUnknown,DeleteUnknown,UpdateMalformed}.{drake,json}` and their Scala), the Dreams, Initialization,
 Editor, GenerateRequested, LatentMalformed, CreateHeld, ReadUnheld, UpdateUnheld and DeleteUnheld trios regenerated, Drake.scala's two

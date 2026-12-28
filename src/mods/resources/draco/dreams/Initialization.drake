@@ -1,6 +1,7 @@
 type Initialization
   elements
     fix domains [Create]
+    fix messages [Latent]
     fix initial DomainOntology
     fix responses [Response]+
     mut ontology DomainOntology
@@ -36,20 +37,39 @@ type Initialization
         fix value [Create] guard(wave.isEmpty).ifThenElse(placed ++ remaining, order(placed ++ wave, rest))
     ]
     dyn ordered [Create] order([], domains)
+    dyn skeleton Latent [
+      parameters
+        par latent Create
+      body
+        fix value Latent Latent(latent.definition.typeName, latent.members.map(\m -> m.typeName))
+    ]
+    dyn specifics [Latent] [
+      parameters
+        par latent Create
+      body
+        fix value [Latent] latent.members.prepended(latent.definition).map(\td -> Latent(td.typeName, [], [draco.Drake.emit(td)]))
+    ]
+    dyn latents [Latent] [
+      parameters
+        par latent Create
+      body
+        fix value [Latent] specifics(latent).prepended(skeleton(latent))
+    ]
     dyn editorType ActorType Editor.actorType(initial, note, keep)
     dyn run () [
       parameters
-        par editor (Create -> ())
+        par editor (Latent -> ())
       body
-        fix value () ordered.foreach(editor)
+        fix value () messages.foreach(editor)
     ]
-    dyn complete Boolean responses.size == domains.size
+    dyn complete Boolean responses.size == messages.size
     dyn accepted Boolean complete && responses.forall(\r -> r.accepted)
   factory
     parameters
       par domains [Create] []
     body
       fix domains [Create] _domains
+      fix messages [Latent] ordered.flatMap(\l -> latents(l))
       fix initial DomainOntology DomainOntology()
       fix responses [Response]+ empty()
       mut ontology DomainOntology initial
@@ -62,6 +82,7 @@ uses [
   draco TypeName
   draco dreams editor Editor
   draco dreams user Create
+  draco dreams user Latent
   draco dreams user Response
 ]
 domain draco dreams Dreams

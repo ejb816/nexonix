@@ -12,9 +12,13 @@ refusal is data on a `Latent` (`present`, `refusals`, a refused section leaving 
 tenth member; direct run 1473 / 105 green and Dev's gate 1473 green (record `git-record-2026-12-24-2052`; committed by Dev as 04b0c1e, pushed). Step (4) measured as two
 increments; its first half followed on December 25, accepted and built: the Dreams-package scaffolding of December 19 retired (fourteen
 trios, three suites, ProposalTest restated as `user.RequestTest`), the forced spellings reverted to the compact form; direct run
-1392 / 102 green and Dev's gate 1392 green (record `git-record-2026-12-25-1609`; commit pending). The next point, not accepted, is the second half, its
-question first: how the canonical domains' specifics reach the Editor as `Latent` sections from Initialization, before the explicit
-verbs and the Held/Unheld rules retire.
+1392 / 102 green and Dev's gate 1392 green (record `git-record-2026-12-25-1609`; committed by Dev as ceab043, pushed). The second half followed the
+same day, its question answered and accepted: Initialization keeps its definitions and sends, per canonical domain in order, a skeleton `Latent`
+and then one whole-surface `Latent` per definition through `draco.Drake.emit` (182 messages, the Editor untouched, held definitions the parsed
+form and unrooted); direct run 1393 / 102 green (record `git-record-2026-12-25-2117`); Dev's first gate on December 27 passed 1392 and failed one
+example actor test outside the increment on a fixed 300 ms wait, so the six example actor tests now wait on what they assert
+(`domains.BoundedWait`, test tree only, record `git-record-2026-12-27-1109`, direct run 1393 / 102 green), and Dev's gate over both is 1393 green on December 28, every headline identical to the direct run; the two commits are handed over (the bounded wait first). The next point, not accepted, is the
+retirement of the explicit user verbs and the four Held/Unheld rules, Initialization's carrier no longer the user `Create`.
 The prompt below is kept as written:
 
 Continue Draco development in /Users/edwardburke/IdeaProjects/nexonix.

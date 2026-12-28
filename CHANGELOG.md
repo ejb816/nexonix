@@ -18,6 +18,16 @@ the block below.
 
 ## [Unreleased]
 
+- The six example actor tests (the Terrestrial, Marine and Ethereal chains, the Aerial and World assemblies, the Aerial actor) wait
+  until what they assert has happened, or a ten-second deadline, instead of sleeping a fixed 200 or 300 ms: `domains.BoundedWait` in
+  the test tree, the two aerial tests counting what their Consumer has processed since its sink fills only on stop. Test support only;
+  1393 tests / 101 suites.
+- `draco.dreams.Initialization` sends `Latent`s: for each canonical domain, in the computed order, first the SKELETON (the domain's
+  name with its members' names, every name coming into being in its initial form) and then one `Latent` per definition, the domain's
+  own included, whose one section is the definition's whole drake surface (`draco.Drake.emit`), so the Editor reads draco's own
+  definitions as an acting user would write them — 182 messages over the eighteen domains where it sent 18 `Create`s; `run` takes a
+  `Latent` consumer and `complete` counts the messages. A definition the Editor holds from a `Latent` is the parsed form, not rooted.
+  The Editor, the explicit user verbs and the Held/Unheld rules are unchanged. InitializationTest +1; 1393 tests / 101 suites.
 - The Dreams-package scaffolding of December 19 is retired: `draco.dreams.Command` and its `Create`, `Read`, `Update` and `Delete`,
   `Answer`, `Accepted` and `Denied`, `Held`, and the five rules `CreateTaken`, `ReadUnknown`, `UpdateUnknown`, `DeleteUnknown` and
   `UpdateMalformed` — fourteen definitions nothing in the live path read, every capability of theirs having moved onto `user.Request`,

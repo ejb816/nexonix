@@ -1,0 +1,85 @@
+Initialization sends Latents: for each canonical domain its skeleton, then one whole-surface Latent per definition
+
+OWNING ISSUE: GitHub #12, the dreams thread; nothing on the tracker was touched. Not GitHub #11 work (#11 is open and PAUSED since
+2026-12-01).
+
+WHY. The second half of step (4) of the Editor's rewiring on the `Latent` reading, after ceab043 (the Dreams-package scaffolding
+retired; Dev's gate 1392 green on 2026-12-25, committed and pushed by Dev, 04b0c1e..ceab043). The live path still ran on the explicit
+verbs: Initialization sent `user.Create` with whole definitions and the Editor's four Held/Unheld rules judged those verbs, and a
+`Latent` carries names and drake text, so the question put to Dev first was how the eighteen canonical domains' specifics reach the
+Editor as sections. MEASURED before recommending: Initialization's ORDER needs definitions (`owns`, `parents`, `ready` read each
+domain's members and their named parents), so the client holds definitions whatever it sends; a WHOLE SURFACE IS ONE SECTION —
+`Drake.update` reads every keyword-headed section of the text it is given, the header included, and probed on compiled classes for
+TypeName, Uniqueness, Editor, Dictionary, Format and Base, `Drake.update(initial, [Drake.emit(td)])`, with `initial` the name and
+its domain line, has no refusals and equals `Drake.parse(Drake.emit(td))` exactly, the only difference from the LOADED definition
+being the loader's rooting; and the SKELETON MUST COME FIRST — `Request.updating` keeps the held members, a domain's own surface lists
+its members in `types`, and a listed name not yet held is a placeholder the Completeness rule denies, where a name declared by the
+skeleton is in its initial form, complete (Dev's Source-and-Target point of 2026-12-19). Recommended: Initialization keeps taking the
+canonical domains as definitions, supplied and never loaded, orders them as today, and for each domain in that order sends two kinds
+of `Latent` — the skeleton (the domain's name with its members' names), then one `Latent` per definition, the domain's own included,
+whose one section is the definition's whole drake surface through the engine's `draco.Drake.emit`, the binding CLI already uses; the
+explicit verbs and the Held/Unheld rules stay in this increment and retire in the next, once the live path runs on `Latent` alone.
+REJECTED: Initialization taking drake text instead of definitions (the parser inside the client to compute the order, persistence on
+the client where step (5) gives it to the User actor); a `Latent` carrying definitions (not Dev's `Latent`). Dev accepted "Accept,
+build it".
+
+WHAT IS BUILT. `draco.dreams.Initialization` (one trio, mods): the elements gain `fix messages [Latent]`, bound once in the factory
+body as `ordered.flatMap(\l -> latents(l))` (lazy, so the test's polling of `complete` does not re-emit the corpus); three dyns —
+`skeleton(latent)` is `Latent(latent.definition.typeName, latent.members.map(\m -> m.typeName))`, `specifics(latent)` is one
+`Latent(td.typeName, [], [draco.Drake.emit(td)])` for the domain's own definition and then each member, `latents(latent)` the
+specifics with the skeleton prepended; `run` takes `(Latent -> ())` and sends `messages`; `complete` is `responses.size ==
+messages.size`. `domains`, `owns`, `parents`, `ready`, `order` and `ordered` are unchanged and still typed by the user `Create`, the
+carrier of a definition with its members until the verbs retire. The record gains `draco dreams user Latent`; `draco.Drake.emit` is
+spelled in full as a host binding (HostBindings' engine list), not recorded, and is not host syntax (HostTextTest's seam count is
+unchanged at 21). JSON `DrakeCLI parse` of the surface — every value a full tree, the empty list literal and the lambda inside the
+list literal included — and Scala `GeneratorCLI generate` on the compiled engine (no engine change), the generated file gaining
+`import draco.dreams.user.Latent`, the three methods, `messages` and the one lazy binding; stable on regeneration; `DrakeCLI check`
+drift 0 over main and mods. Over DRACO's eighteen canonical domains the client sends 182 messages: 18 skeletons and 164 surfaces (the
+18 domain definitions and 146 members), where it sent 18 `Create`s. THE EDITOR IS UNTOUCHED: a `Latent` flows through it because its
+message type is `Request`, each message judged by LatentMalformed and draco's five rules; the endogenous run accepts all 182, and the
+ontology it builds defines the client itself as before.
+
+THE ROOTING, decided while building and stated here as promised: a definition the Editor holds from a `Latent` is NOT rooted.
+`Drake.update` of a surface gives the parsed form, and `Request.updating` applies it as it is, where `TypeLoader.rooted` appends the
+universal root to a loaded definition carrying no named parent. The initial form a skeleton creates is unrooted already
+(`Request.initial`, 2026-12-19), so holding the parsed form is the consistent choice; rooting is the loader's convention for a file
+read from the classpath, which is why no definition in the corpus spells `DracoType`. CONSEQUENCE: the held ontology's `derivations`
+carry no root edges, so a domain depends on Draco only through a NAMED parent; InitializationTest's pin that Base depends on Draco
+alone still holds (Cardinal derives Primal by name), and `ordered` is unchanged because the client orders the SUPPLIED definitions,
+which DomainBuilder loads rooted.
+
+TESTS. InitializationTest +1 — "the messages: for each domain in order, its skeleton and then one whole-surface Latent per
+definition": the count is one skeleton plus one surface per definition over the supplied domains; Draco's skeleton is first with its
+members' names and no section; for each ordered domain the skeleton leads and declares the members by name, then the domain's own
+surface, then one per member, each with no members and the one section equal to `Drake.emit(td)`; the client declares itself. The
+endogenous run's completion message counts `messages`, `run` is called with the Latent-typed send, the JSON round-trip asserts
+`messages` is not carried (an element outside the factory's parameters), and the class doc says what the client now sends. The
+deadline in the endogenous run is 300 seconds; the seven tests run in about five seconds on the overlay. No corpus type added, no
+suite added.
+
+EVIDENCE. Focused: InitializationTest 7 of 7, green on its first run after one test-compile correction (the eta-expansion of a
+by-name method, written as a lambda); then sixteen suites — EditorTest, RequestTest, DreamsTest, LatentTest, GenerationTest,
+ResolutionRecordTest, HostTextTest, DrakeGenTest, DrakeParseTest, TypeLeafTest, the five gendrake and draketarget corpus suites, the
+two genscala ones — 755 green. Direct run of every discovered suite on compiled classes with current main, mods and test resources
+on the loader roots, the class directory first on the classpath (`target/scala-2.13/dv-classes`, `dv-test`, the overlay of ceab043's
+run with the regenerated companion and the restated test compiled in): 1393 tests / 102 suites including discovery, zero failed,
+canceled, ignored, pending or aborted, green on its first full run. HEADLINES that move, by the client's eleven added lines: Element
+1363 elements (1679 lines), Expression 831 values (628 trees, 203 leaves), Slot 1339 slots (108 arrows), TypeForm 2563 forms (601
+trees, 1962 leaves), type leaves 1962, host text 21 of 4019 in the 11 named seams; every other headline identical to the direct run of
+ceab043: parse scope 139 + 74 with 0 held back, surface losses 0 across 213 types, 139 aspect sections, GenDrake 137 of 137, 25 rule
+sections, 15 actor sections, Uses 105, 4 codec sections, Definition 213 from 575 sections, 36 formals, Refusal 0 refused, example gate
+48 / 0, scenario 23 clean, the forest 1 of 2, GenDrake runs green, the PON pair 42 and 7 as suspended, the rete finding categorical.
+The tree afterwards holds the intended changes only: the Initialization trio, InitializationTest, the documents, and the fold of
+ceab043 into DRACO.md, the handoff and the resume prompt. Dev's first gate on 2026-12-27: 1392 passed and 1 failed,
+`domains.terrestrial.TerrestrialChainTest`, an example actor test this increment does not touch, on its fixed 300 ms wait; every
+headline identical to the direct run. The fixed waits of the six example actor tests are bounded in a commit of their own ahead of
+this one (record `git-record-2026-12-27-1109`), and one rerun of the gate covers both. Dev's gate on 2026-12-28, one run over both changes: 1393 tests, zero failed, canceled, ignored or pending, every headline identical to the direct run, green on its first run, TerrestrialChainTest again the first suite of the forked process and passing; the baseline is 1393 / 101.
+
+NOT CHANGED. The user `Create`, `Read`, `Update` and `Delete`; the Editor's registration and the four Held/Unheld rules; `Latent`,
+`Request` and its globals; `Drake.update` and `Drake.refusals`; the engine; nothing on the tracker. NEXT on this thread, none
+accepted: the explicit verbs and the four Held/Unheld rules retired, Initialization's carrier of a definition with its members no
+longer the user `Create`; then (5) the target's Problem rules as caller-supplied pairs, the User actor owning persistence. The journal
+is current through chapter 172; uncovered is what follows source line 4505 of session `a235244f-…` and this session (`e921d899-…`),
+to be offered with the first documentation commit.
+
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>

@@ -48,6 +48,14 @@
       ]
     },
     {
+      "name": "Latent",
+      "namePackage": [
+        "draco",
+        "dreams",
+        "user"
+      ]
+    },
+    {
       "name": "Response",
       "namePackage": [
         "draco",
@@ -64,6 +72,15 @@
         "valueType": {
           "[]": [
             "Create"
+          ]
+        }
+      },
+      {
+        "kind": "Fixed",
+        "name": "messages",
+        "valueType": {
+          "[]": [
+            "Latent"
           ]
         }
       },
@@ -478,6 +495,157 @@
       },
       {
         "kind": "Dynamic",
+        "name": "skeleton",
+        "valueType": "Latent",
+        "parameters": [
+          {
+            "kind": "Parameter",
+            "name": "latent",
+            "valueType": "Create"
+          }
+        ],
+        "body": [
+          {
+            "kind": "Fixed",
+            "name": "value",
+            "valueType": "Latent",
+            "value": {
+              "()": [
+                "Latent",
+                "latent.definition.typeName",
+                {
+                  "()": [
+                    "latent.members.map",
+                    {
+                      "\\": [
+                        "m",
+                        "m.typeName"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "kind": "Dynamic",
+        "name": "specifics",
+        "valueType": {
+          "[]": [
+            "Latent"
+          ]
+        },
+        "parameters": [
+          {
+            "kind": "Parameter",
+            "name": "latent",
+            "valueType": "Create"
+          }
+        ],
+        "body": [
+          {
+            "kind": "Fixed",
+            "name": "value",
+            "valueType": {
+              "[]": [
+                "Latent"
+              ]
+            },
+            "value": {
+              "()": [
+                {
+                  ".": [
+                    {
+                      "()": [
+                        "latent.members.prepended",
+                        "latent.definition"
+                      ]
+                    },
+                    "map"
+                  ]
+                },
+                {
+                  "\\": [
+                    "td",
+                    {
+                      "()": [
+                        "Latent",
+                        "td.typeName",
+                        {
+                          "[]": [
+                          ]
+                        },
+                        {
+                          "[]": [
+                            {
+                              "()": [
+                                "draco.Drake.emit",
+                                "td"
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "kind": "Dynamic",
+        "name": "latents",
+        "valueType": {
+          "[]": [
+            "Latent"
+          ]
+        },
+        "parameters": [
+          {
+            "kind": "Parameter",
+            "name": "latent",
+            "valueType": "Create"
+          }
+        ],
+        "body": [
+          {
+            "kind": "Fixed",
+            "name": "value",
+            "valueType": {
+              "[]": [
+                "Latent"
+              ]
+            },
+            "value": {
+              "()": [
+                {
+                  ".": [
+                    {
+                      "()": [
+                        "specifics",
+                        "latent"
+                      ]
+                    },
+                    "prepended"
+                  ]
+                },
+                {
+                  "()": [
+                    "skeleton",
+                    "latent"
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "kind": "Dynamic",
         "name": "editorType",
         "valueType": "ActorType",
         "value": {
@@ -502,7 +670,7 @@
             "name": "editor",
             "valueType": {
               "->": [
-                "Create",
+                "Latent",
                 {
                   "(,)": [
                   ]
@@ -521,7 +689,7 @@
             },
             "value": {
               "()": [
-                "ordered.foreach",
+                "messages.foreach",
                 "editor"
               ]
             }
@@ -535,7 +703,7 @@
         "value": {
           "==": [
             "responses.size",
-            "domains.size"
+            "messages.size"
           ]
         }
       },
@@ -589,6 +757,31 @@
             ]
           },
           "value": "_domains"
+        },
+        {
+          "kind": "Fixed",
+          "name": "messages",
+          "valueType": {
+            "[]": [
+              "Latent"
+            ]
+          },
+          "value": {
+            "()": [
+              "ordered.flatMap",
+              {
+                "\\": [
+                  "l",
+                  {
+                    "()": [
+                      "latents",
+                      "l"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
         },
         {
           "kind": "Fixed",

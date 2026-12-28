@@ -2,6 +2,7 @@ package draco.dreams
 
 import draco.dreams.editor.Editor
 import draco.dreams.user.Create
+import draco.dreams.user.Latent
 import draco.dreams.user.Response
 
 import draco._
@@ -11,6 +12,7 @@ import scala.collection.mutable
 
 trait Initialization extends DracoType {
   val domains: Seq[Create]
+  val messages: Seq[Latent]
   val initial: draco.DomainOntology
   val responses: mutable.Buffer[Response]
   var ontology: draco.DomainOntology
@@ -38,12 +40,24 @@ trait Initialization extends DracoType {
     (if (wave.isEmpty) draco.drake.Present[Unit](()) else draco.drake.Absent[Unit]()).ifThenElse(placed ++ remaining, order(placed ++ wave, rest))
   }
   def ordered: Seq[Create] = order(Seq.empty, domains)
-  def editorType: draco.ActorType = Editor.actorType(initial, note, keep)
-  def run(_editor: => Create => Unit): Unit = {
-    lazy val editor: Create => Unit = _editor
-    ordered.foreach(editor)
+  def skeleton(_latent: => Create): Latent = {
+    lazy val latent: Create = _latent
+    Latent(latent.definition.typeName, latent.members.map(m => m.typeName))
   }
-  def complete: Boolean = responses.size == domains.size
+  def specifics(_latent: => Create): Seq[Latent] = {
+    lazy val latent: Create = _latent
+    latent.members.prepended(latent.definition).map(td => Latent(td.typeName, Seq.empty, Seq(draco.Drake.emit(td))))
+  }
+  def latents(_latent: => Create): Seq[Latent] = {
+    lazy val latent: Create = _latent
+    specifics(latent).prepended(skeleton(latent))
+  }
+  def editorType: draco.ActorType = Editor.actorType(initial, note, keep)
+  def run(_editor: => Latent => Unit): Unit = {
+    lazy val editor: Latent => Unit = _editor
+    messages.foreach(editor)
+  }
+  def complete: Boolean = responses.size == messages.size
   def accepted: Boolean = complete && responses.forall(r => r.accepted)
 }
 
@@ -68,6 +82,7 @@ object Initialization extends App with DracoType {
     _domains: => Seq[Create] = Seq.empty
   ) : Initialization = new Initialization {
     override lazy val domains: Seq[Create] = _domains
+    override lazy val messages: Seq[Latent] = ordered.flatMap(l => latents(l))
     override lazy val initial: draco.DomainOntology = draco.DomainOntology()
     override lazy val responses: mutable.Buffer[Response] = scala.collection.mutable.ArrayBuffer()
     override var ontology: draco.DomainOntology = initial
