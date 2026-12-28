@@ -1,0 +1,260 @@
+{
+  "typeName": {
+    "name": "ProblemRuleUnowned",
+    "namePackage": [
+      "draco",
+      "dreams",
+      "editor"
+    ]
+  },
+  "uses": [
+    {
+      "name": "DomainOntology",
+      "namePackage": [
+        "draco"
+      ]
+    },
+    {
+      "name": "Problem",
+      "namePackage": [
+        "draco"
+      ]
+    },
+    {
+      "name": "RuleType",
+      "namePackage": [
+        "draco"
+      ]
+    },
+    {
+      "name": "TypeDefinition",
+      "namePackage": [
+        "draco"
+      ]
+    },
+    {
+      "name": "TypeName",
+      "namePackage": [
+        "draco"
+      ]
+    },
+    {
+      "name": "Request",
+      "namePackage": [
+        "draco",
+        "dreams",
+        "user"
+      ]
+    }
+  ],
+  "domainAspect": {
+    "typeName": {
+      "name": "Editor",
+      "namePackage": [
+        "draco",
+        "dreams",
+        "editor"
+      ]
+    }
+  },
+  "ruleAspect": {
+    "pattern": {
+      "kind": "Pattern",
+      "variables": [
+        {
+          "kind": "Variable",
+          "name": "o",
+          "valueType": "DomainOntology"
+        }
+      ]
+    },
+    "action": {
+      "kind": "Action",
+      "body": [
+        {
+          "kind": "Fixed",
+          "name": "supplied",
+          "valueType": {
+            "[]": [
+              {
+                "(,)": [
+                  "TypeDefinition",
+                  "RuleType"
+                ]
+              }
+            ]
+          },
+          "value": {
+            "()": [
+              {
+                ".": [
+                  {
+                    "()": [
+                      "ctx.getRuntime"
+                    ]
+                  },
+                  "get"
+                ]
+              },
+              "\"problemRules\""
+            ]
+          },
+          "now": true
+        },
+        {
+          "kind": "Fixed",
+          "name": "owned",
+          "valueType": {
+            "->": [
+              "TypeName",
+              "Boolean"
+            ]
+          },
+          "value": {
+            "\\": [
+              "name",
+              {
+                "()": [
+                  {
+                    ".": [
+                      {
+                        "()": [
+                          "Request.definitionOf",
+                          "o",
+                          "name"
+                        ]
+                      },
+                      "fold"
+                    ]
+                  },
+                  "false",
+                  {
+                    "\\": [
+                      "td",
+                      {
+                        "()": [
+                          "td.ruleAspect.fold",
+                          "false",
+                          {
+                            "\\": [
+                              "aspect",
+                              "true"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "kind": "Fixed",
+          "name": "names",
+          "valueType": {
+            "[]": [
+              "TypeName"
+            ]
+          },
+          "value": {
+            "()": [
+              "supplied.map",
+              {
+                "\\": [
+                  "r",
+                  "r._1.typeName"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "kind": "Fixed",
+          "name": "unowned",
+          "valueType": {
+            "[]": [
+              "TypeName"
+            ]
+          },
+          "value": {
+            "()": [
+              {
+                ".": [
+                  {
+                    "()": [
+                      "guard",
+                      {
+                        "&&": [
+                          "supplied.nonEmpty",
+                          {
+                            ".": [
+                              {
+                                "()": [
+                                  "Accepted",
+                                  "o"
+                                ]
+                              },
+                              "bridged"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "ifThenElse"
+                ]
+              },
+              {
+                "()": [
+                  "names.filterNot",
+                  {
+                    "\\": [
+                      "name",
+                      {
+                        "()": [
+                          "owned",
+                          "name"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "[]": [
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "kind": "Monadic",
+          "value": {
+            "()": [
+              "unowned.foreach",
+              {
+                "\\": [
+                  "name",
+                  {
+                    "()": [
+                      "ctx.insert",
+                      {
+                        "()": [
+                          "Problem",
+                          "name",
+                          "\"supplied Problem rule is not a rule the ontology holds\""
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

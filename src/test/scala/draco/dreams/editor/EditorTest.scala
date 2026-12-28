@@ -58,7 +58,9 @@ import scala.jdk.CollectionConverters._
   * THE BRIDGE (Dev, 2026-12-18/19; built 2026-12-28): a target ontology is judged by draco's rules until it holds a
   * definition deriving `draco.dreams.user.Bridge`; from the next message on, the Problem rules its caller supplied to the
   * Editor's factory as definition-and-executable pairs judge INSTEAD. A held bridge with no pairs supplied does not switch.
-  * The pairs are not yet matched against the ontology.
+  * OWNERSHIP (2026-12-28): `ProblemRuleUnowned` denies a message whose resulting ontology holds a bridge while a supplied
+  * pair's definition is not held in it as a rule, by name and package — so rules first, the bridge last, and a supplied
+  * rule cannot be dereferenced after the bridge. Before a bridge the pairs are not checked.
   *
   * Staged definitions are outside the main-corpus discovery gates, so the trio
   * checks live here. */
@@ -70,6 +72,7 @@ class EditorTest extends AnyFunSuite {
     ("Generated", () => GenerationResponse.typeDefinition),
     ("GenerateRequested", () => GenerateRequested.typeDefinition),
     ("LatentMalformed", () => LatentMalformed.typeDefinition),
+    ("ProblemRuleUnowned", () => ProblemRuleUnowned.typeDefinition),
     ("TransformBinding", () => TransformBinding.typeDefinition),
     ("Editor", () => Editor.typeDefinition)
   )
@@ -95,11 +98,11 @@ class EditorTest extends AnyFunSuite {
     }
   }
 
-  test("Editor is a domain of six members — the held fact, the two responses, the binding and its two rules — and a thin actor over User's Request family") {
+  test("Editor is a domain of seven members — the held fact, the two responses, the binding and its three rules — and a thin actor over User's Request family") {
     val td = Editor.typeDefinition
     assert(td.domainAspect.typeName == td.typeName)
-    assert(Editor.elementTypeNames == Seq("Accepted", "Actual", "Generated", "GenerateRequested", "LatentMalformed", "TransformBinding"))
-    assert(Editor.domainType.typeDictionary.size == 6)
+    assert(Editor.elementTypeNames == Seq("Accepted", "Actual", "Generated", "GenerateRequested", "LatentMalformed", "ProblemRuleUnowned", "TransformBinding"))
+    assert(Editor.domainType.typeDictionary.size == 7)
     assert(td.actorAspect.fold(false, _ => true))
     assert(td.actorAspect.fold(ActorAspect.Null, identity).messageType == TypeName("Request", Seq("draco", "dreams", "user")))
     // Since 2026-10-15 the actor is the membrane and the knowledge is RULES: no case branches,
@@ -109,11 +112,14 @@ class EditorTest extends AnyFunSuite {
     assert(td.dracoAspect.globalElements.isEmpty, "no judgment in the actor: the rules judge")
     val registered = td.actorAspect.fold(ActorAspect.Null, identity).start.body.map(e => TypeForm.text(e.valueType) + " " + e.value.noSpaces).filter(_.contains("ruleType.pattern"))
     // Since 2026-12-28 the start block builds TWO knowledges: draco's rules with the Editor's two, and `own`, the caller's
-    // supplied Problem rules (registered by one foreach, not counted here) with CollectProblems and the Editor's two.
-    assert(registered.size == 11, s"eight registrations build draco's knowledge and three the target's own; got ${registered.size}")
-    assert(registered.count(_.contains("own")) == 3 && td.dracoAspect.factory.parameters.map(_.name) == Seq("initial", "actual", "ontology", "transforms", "problemRules"))
+    // supplied Problem rules (registered by one foreach, not counted here) with CollectProblems and the Editor's three.
+    assert(registered.size == 13, s"nine registrations build draco's knowledge and four the target's own; got ${registered.size}")
+    assert(registered.count(_.contains("\"own\"")) == 4 && td.dracoAspect.factory.parameters.map(_.name) == Seq("initial", "actual", "ontology", "transforms", "problemRules"))
     assert(registered.exists(_.contains("Uniqueness")), "Uniqueness stays registered, though no Latent can make two domains own one name")
-    Seq(GenerateRequested, LatentMalformed).foreach(r => assert(r.typeDefinition.ruleAspect.fold(false, _ => true)))
+    Seq(GenerateRequested, LatentMalformed, ProblemRuleUnowned).foreach(r => assert(r.typeDefinition.ruleAspect.fold(false, _ => true)))
+    // Since 2026-12-28 ProblemRuleUnowned reads the provisional ontology, the one DomainOntology fact of a session, in both knowledges.
+    assert(ProblemRuleUnowned.typeDefinition.ruleAspect.fold(Seq.empty[String], _.pattern.variables.map(e => TypeForm.text(e.valueType))) == Seq("DomainOntology"))
+    assert(registered.count(_.contains("ProblemRuleUnowned")) == 2)
     // Since 2026-12-24 LatentMalformed joins a Latent with the held fact: a section the parser refuses is a Problem per reason.
     assert(LatentMalformed.typeDefinition.ruleAspect.fold(Seq.empty[String], _.pattern.variables.map(e => TypeForm.text(e.valueType))) == Seq("Latent", "Accepted"))
     assert(Accepted.typeDefinition.ruleAspect.fold(true, _ => false) && Accepted.typeDefinition.dracoAspect.elements.map(_.name) == Seq("ontology", "bridged"))
@@ -373,55 +379,92 @@ class EditorTest extends AnyFunSuite {
 
   private val rulesDomain = TypeName("Rules", Seq("acme", "rules"))
   private val switch = TypeName("Switch", rulesDomain.namePackage)
+  private val forbidsName = TypeName("Forbids", rulesDomain.namePackage)
   private val forbidden = TypeName("Forbidden", rulesDomain.namePackage)
-  /** A target's own Problem rule as its caller supplies it: the definition paired with an executable. It forbids one
-    * name. Hand-built, as GenerationTest builds a transform's rule; the definition is not matched against the ontology
-    * in this increment. */
-  private def forbids: (TypeDefinition, RuleType) = (
-    TypeDefinition(TypeName("Forbids", rulesDomain.namePackage), _domainAspect = DomainAspect(rulesDomain)),
+  private val allowed = TypeName("Allowed", rulesDomain.namePackage)
+  /** A target's own Problem rule as its caller supplies it: a definition paired with an executable; `forbids` refuses one
+    * name. Hand-built, as GenerationTest builds a transform's rule. The pair is matched with the ontology by the
+    * definition's name and package and by the held definition carrying a rule section, not by content. */
+  private def supplied(name: TypeName, refuses: String): (TypeDefinition, RuleType) = (
+    TypeDefinition(name, _domainAspect = DomainAspect(rulesDomain)),
     Rule[AnyRef](knowledge => {
-      knowledge.builder().newRule("acme.rules.Forbids").forEach("$m", classOf[TypeDefinition])
+      knowledge.builder().newRule(name.namePath).forEach("$m", classOf[TypeDefinition])
         .execute((ctx: org.evrete.api.RhsContext) => {
           val m = ctx.get[TypeDefinition]("$m")
-          if (m.typeName.name == "Forbidden") ctx.insert(Problem(m.typeName, "Forbidden is not allowed in this ontology"))
+          if (m.typeName.name == refuses) ctx.insert(Problem(m.typeName, s"$refuses is not allowed in this ontology"))
         }).build()
       ()
     }, _ => ()))
-  private val bridge = Latent(switch, _sections = Seq("type Switch from draco dreams user Bridge",
-    "rule\n  pattern\n    variables\n      var m draco.TypeDefinition\n  action\n    mon ctx.getRuntime()"))
+  private def forbids: (TypeDefinition, RuleType) = supplied(forbidsName, "Forbidden")
+  private val ruleSection = "rule\n  pattern\n    variables\n      var m draco.TypeDefinition\n  action\n    mon ctx.getRuntime()"
+  private val bridge = Latent(switch, _sections = Seq("type Switch from draco dreams user Bridge", ruleSection))
   private val bridgeSteps = Seq(
-    Latent(rulesDomain, Seq(switch, forbidden)),                     // 0: draco's rules; the target's own rule is not in effect
-    listing(rulesDomain, "Switch", "Forbidden", "Ghost"),            // 1: Completeness, draco's rule, names Ghost
-    Latent(rulesDomain, Seq(switch)),                                // 2: Forbidden dereferenced
-    bridge,                                                          // 3: the bridge itself is judged by draco's rules
-    listing(rulesDomain, "Switch", "Ghost"),                         // 4: after the bridge
-    Latent(forbidden),                                               // 5: after the bridge
-    Latent(TypeName("Allowed", rulesDomain.namePackage)))            // 6
+    Latent(rulesDomain, Seq(switch, forbidsName, forbidden)),        // 0: draco's rules; the target's own rule is not in effect
+    listing(rulesDomain, "Switch", "Forbids", "Forbidden", "Ghost"), // 1: Completeness, draco's rule, names Ghost
+    Latent(rulesDomain, Seq(switch, forbidsName)),                   // 2: Forbidden dereferenced
+    bridge,                                                          // 3: Forbids is held, but not yet as a rule
+    Latent(forbidsName, _sections = Seq(ruleSection)),               // 4: the supplied rule's definition becomes a rule
+    bridge,                                                          // 5: the bridge itself is judged by draco's rules
+    listing(rulesDomain, "Switch", "Forbids", "Ghost"),              // 6: after the bridge
+    Latent(forbidden),                                               // 7: after the bridge
+    Latent(allowed),                                                 // 8
+    Latent(rulesDomain, Seq(switch, allowed)))                       // 9: would dereference the supplied rule
   private def target: DomainOntology = DomainBuilder.ontology(DomainBuilder.define("Draco", Seq("draco")), DomainBuilder.define("User", Seq("draco", "dreams", "user")))
+  private def said(actual: Actual): Seq[(String, String)] = actual.problems.map(p => (p.subject.name, p.message))
+  private val unownedMessage = "supplied Problem rule is not a rule the ontology holds"
 
   test("the bridge: draco's rules judge a target until its ontology holds a definition deriving Bridge; then the supplied Problem rules judge instead") {
     val delivered = deliveries(target, bridgeSteps, "editorBridged", Seq(forbids))
     val actuals = delivered.actuals
-    assert(actuals.map(_.accepted) == Seq(true, false, true, true, true, false, true),
-      s"got ${actuals.map(a => a.problems.map(p => s"${p.subject.name}: ${p.message}"))}")
+    assert(actuals.map(_.accepted) == Seq(true, false, true, false, true, true, true, false, true, false), s"got ${actuals.map(said)}")
     assert(subjects(actuals(1)) == Set("Ghost"), "before the bridge Completeness speaks, and the target's own rule does not: Forbidden was accepted in step 0")
-    assert(DracoAspect.parents(actuals(3).definition.dracoAspect) == Seq(Bridge.typeDefinition.typeName) && actuals(3).definition.ruleAspect.fold(false, _ => true),
+    assert(DracoAspect.parents(actuals(5).definition.dracoAspect) == Seq(Bridge.typeDefinition.typeName) && actuals(5).definition.ruleAspect.fold(false, _ => true),
       "the bridge is a rule definition deriving the mark, accepted under draco's rules")
-    assert(actuals(4).members.map(_.typeName.name) == Seq("Switch", "Ghost"), "switch is REPLACE: after the bridge Completeness no longer fires, and the listing it refused is accepted")
-    assert(actuals(5).problems.map(p => (p.subject.name, p.message)) == Seq(("Forbidden", "Forbidden is not allowed in this ontology")),
-      "after the bridge the supplied rule judges, collected by the Editor's own CollectProblems")
+    assert(actuals(6).members.map(_.typeName.name) == Seq("Switch", "Forbids", "Ghost"), "switch is REPLACE: after the bridge Completeness no longer fires, and the listing it refused is accepted")
+    assert(said(actuals(7)) == Seq(("Forbidden", "Forbidden is not allowed in this ontology")), "after the bridge the supplied rule judges, collected by the Editor's own CollectProblems")
     assert(!Accepted(target).bridged && Accepted(delivered.ontologies.last).bridged, "the mark is read from the derivation edges the held ontology projects")
-    assert(!delivered.ontologies.last.defines(forbidden) && delivered.ontologies.last.defines(TypeName("Allowed", rulesDomain.namePackage)))
+    assert(!delivered.ontologies.last.defines(forbidden) && delivered.ontologies.last.defines(allowed))
+  }
+
+  test("ownership: the bridge is denied until every supplied Problem rule is held as a rule, and a supplied rule cannot be dereferenced after it") {
+    val delivered = deliveries(target, bridgeSteps, "editorBridgeOwned", Seq(forbids))
+    val actuals = delivered.actuals
+    assert(actuals(0).accepted && actuals(2).accepted, "before a bridge the supplied pairs are not checked: Forbids is held in its initial form, no rule")
+    assert(said(actuals(3)) == Seq(("Forbids", unownedMessage)), "rules first, the bridge last: Forbids is a name the ontology holds, not yet a rule")
+    assert(actuals(4).definition.ruleAspect.fold(false, _ => true) && actuals(5).accepted, "once the definition carries a rule section the same bridge is accepted")
+    assert(said(actuals(9)) == Seq(("Forbids", unownedMessage)) && delivered.ontologies.last.defines(forbidsName),
+      "after the bridge a skeleton that no longer lists the supplied rule is denied, and the rule stays held")
+    // A pair the ontology does not define at all: the bridge is denied naming it, whatever else is held.
+    val stranger = supplied(TypeName("Stranger", rulesDomain.namePackage), "Nothing")
+    val both = deliveries(target, bridgeSteps.take(6), "editorBridgeStranger", Seq(forbids, stranger)).actuals
+    assert(said(both(3)).toSet == Set(("Forbids", unownedMessage), ("Stranger", unownedMessage)) && said(both(5)) == Seq(("Stranger", unownedMessage)), s"got ${both.map(said)}")
+    // An Editor minted over an ontology already bridged, with a pair that ontology does not hold: a caller's error, named on each answer.
+    val minted = deliveries(delivered.ontologies.last, Seq(Latent(TypeName("Later", rulesDomain.namePackage))), "editorBridgeMinted", Seq(forbids, stranger)).actuals
+    assert(said(minted.head) == Seq(("Stranger", unownedMessage)))
   }
 
   test("a held bridge with no Problem rules supplied does not switch; a target that does not hold the mark's domain cannot declare a bridge") {
     val unsupplied = deliveries(target, bridgeSteps, "editorBridgeUnsupplied").actuals
-    assert(unsupplied.map(_.accepted) == Seq(true, false, true, true, false, true, true),
-      s"got ${unsupplied.map(a => a.problems.map(p => s"${p.subject.name}: ${p.message}"))}")
-    assert(subjects(unsupplied(4)) == Set("Ghost"), "draco's rules still judge: no executable was handed over to switch to")
+    assert(unsupplied.map(_.accepted) == Seq(true, false, true, true, true, true, false, true, true, true), s"got ${unsupplied.map(said)}")
+    assert(subjects(unsupplied(6)) == Set("Ghost"), "draco's rules still judge: no executable was handed over to switch to, and nothing is checked for ownership")
     val Seq(declared, refused) = edit(reference, Seq(Latent(rulesDomain, Seq(switch)), bridge), "editorBridgeUnresolved")
     assert(declared.accepted && !refused.accepted && subjects(refused) == Set("Switch"),
       s"DerivationResolvable: the ontology does not define draco.dreams.user.Bridge; got ${refused.problems.map(_.message)}")
+  }
+
+  test("ProblemRuleUnowned is an Editor-domain rule: it fires over the one ontology of a bare session and the supplied pairs, no actor needed") {
+    val knowledge = Rule.knowledgeService.newKnowledge("ProblemRuleUnownedTest")
+    Seq(ProblemRuleUnowned.ruleType, CollectProblems.ruleType).foreach(_.pattern(knowledge))
+    def fire(ontology: DomainOntology, pairs: Seq[(TypeDefinition, RuleType)]): Seq[Problem] = {
+      val problems = scala.collection.mutable.ArrayBuffer[Problem]()
+      val session = knowledge.newStatefulSession(org.evrete.api.ActivationMode.CONTINUOUS)
+      try { session.set("problems", problems); session.set("problemRules", pairs); session.insert(Seq(ontology): _*); session.fire() } finally session.close()
+      problems.toSeq
+    }
+    val bridged = deliveries(target, bridgeSteps.take(6), "editorBridgeForRule", Seq(forbids)).ontologies.last
+    assert(fire(target, Seq(forbids)).isEmpty, "no bridge held: the pairs are dormant")
+    assert(fire(bridged, Seq.empty).isEmpty && fire(bridged, Seq(forbids)).isEmpty, "a bridge held: no pairs, or every pair a rule the ontology holds")
+    assert(fire(bridged, Seq(forbids, supplied(TypeName("Stranger", rulesDomain.namePackage), "Nothing"))).map(p => (p.subject.namePath, p.message)) == Seq(("acme.rules.Stranger", unownedMessage)))
   }
 
   test("LatentMalformed is an Editor-domain rule: it fires over a Latent and the Accepted fact in a bare session, no actor needed") {

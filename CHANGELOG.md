@@ -18,6 +18,10 @@ the block below.
 
 ## [Unreleased]
 
+- Ownership of the supplied Problem rules: the Editor's new rule `draco.dreams.editor.ProblemRuleUnowned` denies a message whose
+  resulting ontology holds a bridge while a supplied pair's definition is not held in it as a rule, by name and package. A target
+  declares its rules first and its bridge last, and a supplied rule cannot be dereferenced after the bridge. Existing callers are
+  unchanged. One mods definition more; 1368 tests / 101 suites.
 - The bridge: `draco.dreams.user.Bridge` is an abstract mark, and the Editor's factory takes a target ontology's own Problem rules as
   definition-and-executable pairs (`problemRules`, none by default). A target is judged by draco's rules until its accepted ontology
   holds a definition deriving the mark; from the next message on the supplied rules judge instead. A held bridge with no pairs

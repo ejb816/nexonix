@@ -188,6 +188,7 @@
       "Generated",
       "GenerateRequested",
       "LatentMalformed",
+      "ProblemRuleUnowned",
       "TransformBinding"
     ]
   },
@@ -383,6 +384,16 @@
               "session.set",
               "\"transforms\"",
               "transforms"
+            ]
+          }
+        },
+        {
+          "kind": "Monadic",
+          "value": {
+            "()": [
+              "session.set",
+              "\"problemRules\"",
+              "problemRules"
             ]
           }
         },
@@ -650,6 +661,15 @@
           }
         },
         {
+          "kind": "Monadic",
+          "value": {
+            "()": [
+              "ProblemRuleUnowned.ruleType.pattern",
+              "rules"
+            ]
+          }
+        },
+        {
           "kind": "Fixed",
           "name": "own",
           "valueType": "Knowledge",
@@ -702,6 +722,15 @@
           "value": {
             "()": [
               "LatentMalformed.ruleType.pattern",
+              "own"
+            ]
+          }
+        },
+        {
+          "kind": "Monadic",
+          "value": {
+            "()": [
+              "ProblemRuleUnowned.ruleType.pattern",
               "own"
             ]
           }

@@ -268,7 +268,24 @@ until the target hands over.
   the next message.
 - A held bridge with no pairs supplied does not switch.
 
-Not built yet: matching the supplied pairs against the rule definitions the ontology holds.
-Until then a supplied pair fires after the bridge whether or not the ontology holds its
-definition. Every existing caller is unchanged: no corpus definition derives the mark, and
+Every existing caller is unchanged: no corpus definition derives the mark, and
 `Initialization` supplies no pairs.
+
+### Ownership of the supplied pairs (2026-12-28)
+
+`draco.dreams.editor.ProblemRuleUnowned` is the Editor's third rule, registered in both
+knowledges. It joins the one `DomainOntology` of a session — the ontology the message would
+produce — and reads the supplied pairs from the session. When pairs were supplied and that
+ontology holds a bridge, it inserts one Problem for each pair whose definition the ontology
+does not hold as a rule, naming the definition.
+
+- Owned means: the ontology defines the pair's definition by name and package, and the held
+  definition carries a rule section. Content is not compared.
+- The bridge is denied until every supplied rule is held as a rule: rules first, bridge last.
+- After the bridge, a skeleton that no longer lists a supplied rule is denied.
+- Before a bridge nothing is checked; the pairs are dormant.
+- A rule the ontology holds with no supplied pair is not a Problem: supplying a pair is what
+  makes a rule a Problem rule.
+- An Editor minted over an ontology already bridged, with a pair that ontology does not hold,
+  denies its messages and names the pair. That is the caller's error; mint with pairs the
+  ontology holds.

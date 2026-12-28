@@ -1,0 +1,20 @@
+type ProblemRuleUnowned
+uses [
+  draco DomainOntology
+  draco Problem
+  draco RuleType
+  draco TypeDefinition
+  draco TypeName
+  draco dreams user Request
+]
+domain draco dreams editor Editor
+rule
+  pattern
+    variables
+      var o DomainOntology
+  action
+    now fix supplied [(TypeDefinition, RuleType)] ctx.getRuntime().get("problemRules")
+    fix owned (TypeName -> Boolean) \name -> Request.definitionOf(o, name).fold(false, \td -> td.ruleAspect.fold(false, \aspect -> true))
+    fix names [TypeName] supplied.map(\r -> r._1.typeName)
+    fix unowned [TypeName] guard(supplied.nonEmpty && Accepted(o).bridged).ifThenElse(names.filterNot(\name -> owned(name)), [])
+    mon unowned.foreach(\name -> ctx.insert(Problem(name, "supplied Problem rule is not a rule the ontology holds")))

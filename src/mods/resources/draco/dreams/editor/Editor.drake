@@ -30,6 +30,7 @@ domain draco dreams editor Editor
     Generated
     GenerateRequested
     LatentMalformed
+    ProblemRuleUnowned
     TransformBinding
   ]
 actor
@@ -44,11 +45,13 @@ actor
     mon CollectProblems.ruleType.pattern(rules)
     mon GenerateRequested.ruleType.pattern(rules)
     mon LatentMalformed.ruleType.pattern(rules)
+    mon ProblemRuleUnowned.ruleType.pattern(rules)
     fix own Knowledge Rule.knowledgeService.newKnowledge("EditorOwn")
     mon problemRules.foreach(\r -> r._2.pattern(own))
     mon CollectProblems.ruleType.pattern(own)
     mon GenerateRequested.ruleType.pattern(own)
     mon LatentMalformed.ruleType.pattern(own)
+    mon ProblemRuleUnowned.ruleType.pattern(own)
     mut accepted DomainOntology initial
     fix accept (DomainOntology -> ()) \next -> accepted = next
   message
@@ -65,6 +68,7 @@ actor
     fix session StatefulSession regime.newStatefulSession(org.evrete.api.ActivationMode.CONTINUOUS)
     mon session.set("problems", problems)
     mon session.set("transforms", transforms)
+    mon session.set("problemRules", problemRules)
     mon session.set("responses", responses)
     mon session.insert(Seq(msg): _*)
     mon session.insert(Seq(held): _*)

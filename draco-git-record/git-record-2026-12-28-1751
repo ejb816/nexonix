@@ -1,0 +1,67 @@
+Ownership of the supplied Problem rules: the bridge is denied until every supplied rule is held as a rule, and a supplied rule cannot be dereferenced after it
+
+OWNING ISSUE: GitHub #12, the dreams thread, open; nothing on the tracker was touched. Not GitHub #11 work (#11 is open and PAUSED
+since 2026-12-01).
+
+WHY. The second increment of step (5) of the Editor's rewiring, after 738cbd3 (the bridge; Dev's gate 1361 green, committed and
+pushed by Dev on 2026-12-28, a32b8db..738cbd3, 21 files). The bridge left one thing flagged: the Problem rules a caller supplies to
+the Editor as pairs were not matched against the ontology, so after the bridge a supplied pair fired whether or not the ontology
+held its definition. The discussion of December 18 had said a supplied pair the ontology does not own is "a Problem at minting,
+naming the definition"; that cannot hold as said, an ontology that starts empty owning none of its rules when the Editor is minted.
+The point was WHEN the check is judged.
+
+MEASURED before recommending. Generate's binding is matched by content (`TransformBinding.matches` compares encoded definitions); an
+Editor rule's condition reads facts only, so supplied data is read in its action from the session, as `GenerateRequested` reads
+`transforms`; the one `DomainOntology` fact of a session is the PROVISIONAL ontology, the one the message would produce;
+`Request.definitionOf` gives a held definition by name as a Presence; `ProblemRuleUnowned` was free as a simple name. Not probed
+before the recommendation, and said so. Dev accepted "Accept, build it" with three readings: owned is by name and package with the
+held definition carrying a rule section, not a comparison of content; before a bridge nothing is checked; there is no reverse check
+(a rule held with no supplied pair is not a Problem, supplying a pair being what makes a rule a Problem rule).
+
+WHAT IS BUILT.
+- `draco.dreams.editor.ProblemRuleUnowned`, one new trio, a rule: `var o DomainOntology`; its action reads the supplied pairs from
+  the session (`problemRules`) and, when pairs were supplied and `Accepted(o).bridged`, inserts one Problem per pair whose
+  definition `Request.definitionOf(o, name)` does not give as a definition carrying a rule section — subject the pair's
+  definition's name, message "supplied Problem rule is not a rule the ontology holds".
+- `draco.dreams.editor.Editor` lists it (seven members), registers it in BOTH knowledges (nine registrations on draco's, four on
+  `own`) and puts the pairs on the session, `session.set("problemRules", problemRules)`. Nothing else in the actor changed.
+JSON is `DrakeCLI parse` of each surface, every value a full tree; Scala is `GeneratorCLI generate` in the §6 order (the rule
+compiled before the Editor), both stable on regeneration; `DrakeCLI check` reads drift 0 over mods. No engine change. HostTextTest's
+seams unchanged. The rule generated and compiled as first authored.
+
+THE BEHAVIOUR. Because the rule judges the provisional ontology, one rule gives both effects: the message that would introduce the
+bridge is denied, naming each supplied pair not yet held as a rule — a target declares its rules first and its bridge last; and
+after the bridge a re-declared skeleton that no longer lists a supplied rule is denied naming it. Before a bridge the pairs are
+dormant. With no pairs supplied nothing is checked. A CONSEQUENCE, stated at the recommendation: an Editor minted over an ontology
+already bridged, with a pair that ontology does not hold, denies its messages naming the pair — the caller's error.
+
+UNCHANGED FOR EVERY EXISTING CALLER: no corpus definition derives the mark and the pairs default to none. Initialization's client
+sends 184 `Latent`s, the rule being one more definition of `Editor`.
+
+TESTS. EditorTest +4: the new trio's two gates; "ownership" (the bridge denied naming Forbids while it is held in its initial
+form, accepted once the definition carries a rule section; a skeleton dropping the supplied rule after the bridge denied, the rule
+still held; a pair the ontology does not define at all named on the bridge; an Editor minted over a bridged ontology with such a
+pair naming it); and the rule in a bare session (no bridge, no pairs, every pair held: quiet; a stranger named). The bridge test of
+738cbd3 is restated: its supplied rule is declared in the target and given a rule section before the bridge, ten steps for seven.
+Pins: seven members, thirteen registrations, the rule's one variable, DreamsTest's count of the Editor's members.
+ONE FAILURE in the first focused run, the test's own: a pin counting registrations on the knowledge named `own` by substring also
+matched the rule's name, ProblemRuleUnowned; restated to match the quoted name. Nothing of the tree's.
+
+EVIDENCE. Direct run of every discovered suite on compiled classes with current main, mods and test resources on the loader roots,
+the class directory first on the classpath: 1368 tests / 102 suites including discovery, zero failed, canceled, ignored, pending or
+aborted, green on its first full run, the figure the recommendation estimated. Per-suite difference from the run of 738cbd3's tree:
+DrakeGenTest 206 to 207, DrakeParseTest 427 to 429, EditorTest 32 to 36; every other suite identical. HEADLINES, one mods
+definition more: parse scope 139 + 68, surface losses 0 across 207 types, 22 rule sections, Uses 98, Definition 207 from 553
+sections, Element 1319 (1602 lines), Expression 825 (627 trees, 198 leaves), Slot 1295 (109 arrows), TypeForm 2505 (600 trees, 1905
+leaves), type leaves 1905, host text 21 of 4031 in the 11 named seams; 15 actor sections and every main-corpus headline unchanged
+(139 aspect sections, GenDrake 137 of 137, example gate 48 / 0, scenario 23 clean, PON 42 and 7 as suspended, the rete finding
+categorical). The tree afterwards held the intended changes only. Dev's first full gate on 2026-12-28: 1368 tests, zero failed, canceled, ignored or pending, 101 suites, every headline identical to the direct run, green on its first run; the baseline is 1368 / 101.
+
+THE DOCUMENTS. CHANGELOG, README, the dreams README (a subsection on ownership), DRACO.md (§1, §3's note, §5, a dated paragraph),
+the handoff and the resume prompt carry the increment; the fold of 738cbd3 rides in this commit.
+
+NEXT, none accepted: the User actor owning persistence, the last piece of step (5) as ordered on December 23. Open and
+unrecommended: whether a supplied pair should also be matched by content, as Generate's binding is. The journal is current through
+chapter 180; uncovered is what follows source line 5351 of session `e921d899-…`, two increments and a journal update's worth.
+
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>

@@ -16,7 +16,7 @@ object Editor extends App with DracoType {
   override lazy val typeDefinition: TypeDefinition = TypeLoader.loadType(TypeName ("Editor", _namePackage = Seq ("draco", "dreams", "editor")))
   lazy val dracoType: Type[Editor] = Type[Editor] (typeDefinition)
 
-  lazy val elementTypeNames: Seq[String] = Seq ("Accepted", "Actual", "Generated", "GenerateRequested", "LatentMalformed", "TransformBinding")
+  lazy val elementTypeNames: Seq[String] = Seq ("Accepted", "Actual", "Generated", "GenerateRequested", "LatentMalformed", "ProblemRuleUnowned", "TransformBinding")
 
   lazy val domainType: Domain[Editor] = Domain[Editor] (typeDefinition)
 
@@ -24,6 +24,7 @@ object Editor extends App with DracoType {
     val k = Rule.knowledgeService.newKnowledge("Editor")
     GenerateRequested.ruleType.pattern(k)
     LatentMalformed.ruleType.pattern(k)
+    ProblemRuleUnowned.ruleType.pattern(k)
     k
   }
 
@@ -44,11 +45,13 @@ object Editor extends App with DracoType {
     draco.CollectProblems.ruleType.pattern(rules)
     GenerateRequested.ruleType.pattern(rules)
     LatentMalformed.ruleType.pattern(rules)
+    ProblemRuleUnowned.ruleType.pattern(rules)
     lazy val own: Knowledge = draco.Rule.knowledgeService.newKnowledge("EditorOwn")
     problemRules.foreach(r => r._2.pattern(own))
     draco.CollectProblems.ruleType.pattern(own)
     GenerateRequested.ruleType.pattern(own)
     LatentMalformed.ruleType.pattern(own)
+    ProblemRuleUnowned.ruleType.pattern(own)
     var accepted: draco.DomainOntology = initial
     lazy val accept: draco.DomainOntology => Unit = next => accepted = next
 
@@ -66,6 +69,7 @@ object Editor extends App with DracoType {
       lazy val session: StatefulSession = regime.newStatefulSession(org.evrete.api.ActivationMode.CONTINUOUS)
       session.set("problems", problems)
       session.set("transforms", transforms)
+      session.set("problemRules", problemRules)
       session.set("responses", responses)
       session.insert(Seq(msg): _*)
       session.insert(Seq(held): _*)
