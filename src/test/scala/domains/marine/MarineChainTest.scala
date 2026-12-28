@@ -40,7 +40,7 @@ class MarineChainTest extends AnyFunSuite {
 
     val system = ActorSystem(guardian, "marineCreation")
     system ! intent("NX5500", 183)   // 183 m -> 100 fathoms
-    Thread.sleep(300)
+    domains.BoundedWait.until(MarineSink.recorded.exists(_.contains("NX5500")))
     system.terminate()
 
     val recorded = MarineSink.recorded

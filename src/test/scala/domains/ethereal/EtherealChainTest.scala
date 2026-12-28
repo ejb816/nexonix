@@ -40,7 +40,7 @@ class EtherealChainTest extends AnyFunSuite {
 
     val system = ActorSystem(guardian, "etherealCreation")
     system ! intent("NX5500", 100)   // 100 nautical miles -> 185 km
-    Thread.sleep(300)
+    domains.BoundedWait.until(EtherealSink.recorded.exists(_.contains("NX5500")))
     system.terminate()
 
     val recorded = EtherealSink.recorded

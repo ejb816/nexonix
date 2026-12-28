@@ -50,9 +50,12 @@ class AerialActorTest extends AnyFunSuite {
 
   test("Consumer actor accumulates a PositionReport and reaps it to the sink at PostStop") {
     AerialSink.clear()
-    val system = ActorSystem(Consumer.actorType().asInstanceOf[Actor[draco.format.dracon.Dracon]], "aerialConsumer")
+    // the sink fills only on stop, so the wait is for the Consumer to have processed the report
+    val received = new java.util.concurrent.atomic.AtomicInteger()
+    val consumer = domains.BoundedWait.counting(Consumer.actorType().asInstanceOf[Actor[draco.format.dracon.Dracon]], received)
+    val system = ActorSystem(consumer, "aerialConsumer")
     system ! report("NX2087", 28000)
-    Thread.sleep(200)
+    domains.BoundedWait.until(received.get == 1)
     system.terminate()
     Await.result(system.whenTerminated, 3.seconds)
     assert(AerialSink.recorded.exists(_.contains("NX2087")))

@@ -40,7 +40,7 @@ class TerrestrialChainTest extends AnyFunSuite {
 
     val system = ActorSystem(guardian, "terrestrialCreation")
     system ! intent("NX5500", 900)   // 900 ft -> 274 m
-    Thread.sleep(300)
+    domains.BoundedWait.until(TerrestrialSink.recorded.exists(_.contains("NX5500")))
     system.terminate()
 
     val recorded = TerrestrialSink.recorded

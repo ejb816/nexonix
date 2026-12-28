@@ -1,0 +1,52 @@
+The six example actor tests wait on what they assert instead of sleeping a fixed time
+
+No owning issue; surfaced in conversation after a failed gate, none filed. Test support only: nothing under src/main or src/mods, no
+definition, no generated Scala, no engine change.
+
+WHY. Dev's gate on 2026-12-27 for the Initialization increment (record `git-record-2026-12-25-2117`) passed 1392 tests and failed one,
+`domains.terrestrial.TerrestrialChainTest`: `recorded.exists(_.contains("NX5500")) was false (TerrestrialChainTest.scala:47)`, every
+headline identical to the direct run. The test starts an actor system, sends one `MarchIntent`, sleeps a fixed 300 ms and then asserts
+that the sink holds the report. That increment changes nothing under `domains`. The suite was the FIRST to run in the freshly forked
+test process, where the logging backend and the actor runtime start cold. MEASURED on compiled classes with a probe that polls instead
+of sleeping: the report reaches the sink 82 to 88 ms after the send on an idle machine, 126 to 170 ms with 24 busy processes on 16
+cores; the suite passed five times of five run alone and in the full direct run; the first actor test of a run takes about 230 ms, the
+later ones about 20. A miss past 300 ms was NOT reproduced: the race is the mechanism shown, the fixed wait having a margin of two to
+three times over an asynchronous chain (the actor system's start, Evrete's runtime compilation of the conditions for two knowledges,
+the rule firing, the send to the Consumer). Six example tests had the shape: TerrestrialChainTest, MarineChainTest, EtherealChainTest,
+AerialAssemblyTest, WorldAssemblyTest (300 ms each) and AerialActorTest (200 ms). Dev accepted "Accept, build it" on replacing the
+fixed wait in the six with a bounded one, as its own commit, the one gate rerun verifying it and the Initialization increment.
+
+WHAT IS BUILT. `src/test/scala/domains/BoundedWait.scala`, a test helper: `until(done, seconds = 10)` polls every 5 ms until the
+condition holds or the deadline passes and answers whether it holds; when the deadline passes the test's own assertions fail as they
+did before. Four tests wait on the sink they assert: TerrestrialChainTest, MarineChainTest and EtherealChainTest until the sink holds
+an entry naming `NX5500`, WorldAssemblyTest until the Terrestrial sink is not empty.
+
+ONE DEVIATION FROM THE ACCEPTED WORDING, found while building. The accepted form was "wait until the sink holds the entry". The two
+aerial tests cannot: the aerial `Consumer` accumulates in a buffer of its own and writes the sink only on its stop signal (its
+definition's `signal` block), so nothing is visible at the sink before the system terminates, and terminating before the message is
+processed drops it. For those two the helper has `counting(behavior, received)`, the behavior wrapped in an interceptor that counts
+each message AFTER the behavior has handled it, signals passing through untouched; AerialActorTest waits until its Consumer has
+processed one message, AerialAssemblyTest until the Consumer the spawner constructs has processed two. The wrapper is in the test's
+own construction of the actor; the generated Consumer and the assembly are unchanged. Reported to Dev with the gate.
+
+LEFT ALONE, as said at the recommendation: `draco.DracoActorTest` (a fixed 1000 ms before it terminates a Draco actor that has been
+sent every fact of the foundation; its effect is the problems buffer, readable only after the actor has processed every message, the
+same shape as the aerial pair) and `draco.NaturalActorTest` (100 ms, asserting nothing). Neither failed; DracoActorTest's wait is the
+same kind of race with a larger margin, an observation, not recommended here.
+
+EVIDENCE. The seven test files compiled into the overlay. The six suites, 12 tests: three runs on an idle machine green, about 0.6
+seconds a run where the fixed waits alone took 1.7; four runs with 48 busy processes on 16 cores green, under two seconds a run. Direct
+run of every discovered suite on compiled classes with current main, mods and test resources on the loader roots, the class directory
+first on the classpath: 1393 tests / 102 suites including discovery, zero failed, canceled, ignored, pending or aborted, green on its
+first run; every headline identical to the direct run of the Initialization increment. No test added or removed; the baseline stays
+1393 / 101. Dev's gate on 2026-12-28, one run over both changes: 1393 tests, zero failed, canceled, ignored or pending, every headline identical to the direct run, green on its first run, TerrestrialChainTest again the first suite of the forked process and passing.
+
+THE DOCUMENTS. CHANGELOG.md, DRACO.md, the handoff and the resume prompt are shared with the Initialization increment, uncommitted in
+the same tree, and a path-scoped commit cannot split a file: this commit carries the helper, the six tests and this record, and the
+documents' lines about it ride in the Initialization commit that follows it at once (the precedent of e11cd12).
+
+A SLIP WHILE MEASURING, recorded because it touched Dev's machine: the 24 load processes of the saturated measurement were not stopped
+by the first stop command (a malformed argument) and ran for about five minutes before they were stopped by process id; the second
+load run stopped its 48 on the first attempt and confirmed none remained.
+
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>

@@ -30,9 +30,12 @@ class AerialAssemblyTest extends AnyFunSuite {
     _entry = Creator.typeDefinition.typeName
   )
 
+  // What the Consumer has processed: its sink fills only on stop, so the run test waits on this count.
+  private val consumed = new java.util.concurrent.atomic.AtomicInteger()
+
   private val constructors: Map[String, AssemblySpawner.Constructor] = Map(
     Consumer.typeDefinition.typeName.namePath ->
-      ((_: Seq[ActorRef[Any]]) => Consumer.actorType().asInstanceOf[Behavior[Any]]),
+      ((_: Seq[ActorRef[Any]]) => domains.BoundedWait.counting(Consumer.actorType().asInstanceOf[Behavior[Any]], consumed)),
     Creator.typeDefinition.typeName.namePath ->
       ((refs: Seq[ActorRef[Any]]) =>
         Creator.actorType(refs.head.asInstanceOf[ActorRef[draco.format.dracon.Dracon]] ! _).asInstanceOf[Behavior[Any]])
@@ -62,6 +65,7 @@ class AerialAssemblyTest extends AnyFunSuite {
 
   test("the spawner runs the assembly and the stateful Consumer reaps at PostStop") {
     AerialSink.clear()
+    consumed.set(0)
 
     val guardian: Behavior[draco.format.dracon.Dracon] = Behaviors.setup { ctx =>
       val entry: ActorRef[draco.format.dracon.Dracon] =
@@ -75,7 +79,7 @@ class AerialAssemblyTest extends AnyFunSuite {
     val system = ActorSystem(guardian, "aerialAssembly")
     system ! intent("NX5500", 390)   // FL390 -> 39000 ft
     system ! intent("NX6600", 350)   // FL350 -> 35000 ft
-    Thread.sleep(300)
+    domains.BoundedWait.until(consumed.get == 2)
     system.terminate()
     Await.result(system.whenTerminated, 3.seconds)
 

@@ -132,7 +132,7 @@ class WorldAssemblyTest extends AnyFunSuite {
 
     val system = ActorSystem(guardian, "worldAssembly")
     system ! positionReport("NX5500", latitude = 51.5, longitude = -0.12, altitudeFeet = 35000)
-    Thread.sleep(300)
+    domains.BoundedWait.until(domains.terrestrial.TerrestrialSink.recorded.nonEmpty)
     system.terminate()
 
     val recorded = domains.terrestrial.TerrestrialSink.recorded
