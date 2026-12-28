@@ -134,9 +134,13 @@ report-only baselines and zero pending mods actors in the file-only Drake report
 `draco.dreams.Initialization` is Dreams' first member: draco acting as its own first
 User. It lives in Dreams because it must name both User (its requests) and Editor (the
 actor it drives), which neither of those may do without re-creating the cycle the
-abstract Response removed. It takes the canonical domains as Latents — supplied, never
-loaded: the consuming project owns persistence; `InitializationTest` supplies them from
-the resource tree through DomainBuilder — and ORDERS them from the definitions (Dev: "the
+abstract Response removed. It takes the canonical DEFINITIONS as one flat list (since
+2026-12-28; the old candidate `Latent`, then a `Create` per domain, carried them before) —
+supplied, never loaded: the consuming project owns persistence; `InitializationTest`
+supplies them from the resource tree through DomainBuilder. It reads the grouping from the
+definitions themselves (`domains`: the definitions that self-declare; `members(domain)`:
+the supplied definitions whose domain pointer names it; a definition whose domain is not
+supplied is not sent) and ORDERS the domains from the definitions (Dev: "the
 computed dependency order from an empty ontology"): `owns`, `parents` (named parents
 outside the Latent), `ready` (every parent some supplied domain owns is already placed)
 and `order`, a recursive dyn placing a wave at a time, the supplied order kept within a
@@ -144,7 +148,8 @@ wave, a parent nobody supplied treated as no constraint (the Editor refuses it),
 remainder appended unchanged when no wave forms so a cycle cannot hang it. Every loaded
 definition is rooted at DracoType, so Draco alone is the first wave. `editorType` mints
 the Editor over `DomainOntology()` with the client's own consumers, `note` and `keep`;
-`run(editor)` sends the ordered Latents; `mut ontology` holds the last delivery, and
+`run(editor)` sends `messages` — since 2026-12-25 `Latent`s in Dev's meaning, per ordered
+domain its skeleton and then one whole-surface `Latent` per definition; `mut ontology` holds the last delivery, and
 `complete`/`accepted` read the state. Nothing is hand-listed: a new corpus domain never
 means editing the client. Its first run refused Format, XML, JSON and Value: `Format(F)`
 self-declares bare, as its members point at it, so `SelfDeclaration` now compares name and

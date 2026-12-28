@@ -1,59 +1,66 @@
 type Initialization
   elements
-    fix domains [Create]
+    fix definitions [TypeDefinition]
+    fix domains [TypeDefinition]
     fix messages [Latent]
     fix initial DomainOntology
     fix responses [Response]+
     mut ontology DomainOntology
     fix note (Response -> ())
     fix keep (DomainOntology -> ())
+    dyn members [TypeDefinition] [
+      parameters
+        par domain TypeDefinition
+      body
+        fix value [TypeDefinition] definitions.filter(\td -> td.domainAspect.typeName.namePath == domain.typeName.namePath && td.typeName.namePath != domain.typeName.namePath)
+    ]
     dyn owns Boolean [
       parameters
-        par latent Create
+        par domain TypeDefinition
         par typeName TypeName
       body
-        fix value Boolean latent.definition.typeName.namePath == typeName.namePath || latent.members.exists(\m -> m.typeName.namePath == typeName.namePath)
+        fix value Boolean domain.typeName.namePath == typeName.namePath || members(domain).exists(\m -> m.typeName.namePath == typeName.namePath)
     ]
     dyn parents [TypeName] [
       parameters
-        par latent Create
+        par domain TypeDefinition
       body
-        fix value [TypeName] latent.members.prepended(latent.definition).flatMap(\td -> DracoAspect.parents(td.dracoAspect)).filter(\p -> !owns(latent, p))
+        fix value [TypeName] members(domain).prepended(domain).flatMap(\td -> DracoAspect.parents(td.dracoAspect)).filter(\p -> !owns(domain, p))
     ]
     dyn ready Boolean [
       parameters
-        par latent Create
-        par placed [Create]
+        par domain TypeDefinition
+        par placed [TypeDefinition]
       body
-        fix value Boolean parents(latent).filter(\p -> domains.exists(\l -> owns(l, p))).forall(\p -> placed.exists(\l -> owns(l, p)))
+        fix value Boolean parents(domain).filter(\p -> domains.exists(\l -> owns(l, p))).forall(\p -> placed.exists(\l -> owns(l, p)))
     ]
-    dyn order [Create] [
+    dyn order [TypeDefinition] [
       parameters
-        par placed [Create]
-        par remaining [Create]
+        par placed [TypeDefinition]
+        par remaining [TypeDefinition]
       body
-        fix wave [Create] remaining.filter(\l -> ready(l, placed))
-        fix rest [Create] remaining.filterNot(\l -> ready(l, placed))
-        fix value [Create] guard(wave.isEmpty).ifThenElse(placed ++ remaining, order(placed ++ wave, rest))
+        fix wave [TypeDefinition] remaining.filter(\l -> ready(l, placed))
+        fix rest [TypeDefinition] remaining.filterNot(\l -> ready(l, placed))
+        fix value [TypeDefinition] guard(wave.isEmpty).ifThenElse(placed ++ remaining, order(placed ++ wave, rest))
     ]
-    dyn ordered [Create] order([], domains)
+    dyn ordered [TypeDefinition] order([], domains)
     dyn skeleton Latent [
       parameters
-        par latent Create
+        par domain TypeDefinition
       body
-        fix value Latent Latent(latent.definition.typeName, latent.members.map(\m -> m.typeName))
+        fix value Latent Latent(domain.typeName, members(domain).map(\m -> m.typeName))
     ]
     dyn specifics [Latent] [
       parameters
-        par latent Create
+        par domain TypeDefinition
       body
-        fix value [Latent] latent.members.prepended(latent.definition).map(\td -> Latent(td.typeName, [], [draco.Drake.emit(td)]))
+        fix value [Latent] members(domain).prepended(domain).map(\td -> Latent(td.typeName, [], [draco.Drake.emit(td)]))
     ]
     dyn latents [Latent] [
       parameters
-        par latent Create
+        par domain TypeDefinition
       body
-        fix value [Latent] specifics(latent).prepended(skeleton(latent))
+        fix value [Latent] specifics(domain).prepended(skeleton(domain))
     ]
     dyn editorType ActorType Editor.actorType(initial, note, keep)
     dyn run () [
@@ -66,9 +73,10 @@ type Initialization
     dyn accepted Boolean complete && responses.forall(\r -> r.accepted)
   factory
     parameters
-      par domains [Create] []
+      par definitions [TypeDefinition] []
     body
-      fix domains [Create] _domains
+      fix definitions [TypeDefinition] _definitions
+      fix domains [TypeDefinition] definitions.filter(\td -> td.domainAspect.typeName.namePath == td.typeName.namePath)
       fix messages [Latent] ordered.flatMap(\l -> latents(l))
       fix initial DomainOntology DomainOntology()
       fix responses [Response]+ empty()
@@ -79,9 +87,9 @@ uses [
   draco ActorType
   draco DomainOntology
   draco DracoAspect
+  draco TypeDefinition
   draco TypeName
   draco dreams editor Editor
-  draco dreams user Create
   draco dreams user Latent
   draco dreams user Response
 ]

@@ -8,7 +8,7 @@ December 19 retired with the spellings it forced, is built with a direct run of 
 committed and pushed by Dev as ceab043 (04b0c1e..ceab043, 82 files); the fifth, Initialization sending `Latent`s — a skeleton per canonical
 domain, then one whole-surface `Latent` per definition — is built with a direct run of 1393 green; Dev's first gate on December 27 passed 1392 and failed one example actor test outside the
 increment on a fixed wait, which is bounded since in a commit of its own (record `git-record-2026-12-27-1109`); Dev's gate over both
-is 1393 green on December 28, and both are committed and pushed by Dev: 83696c4 (the bounded wait) and ce83a34 (Initialization), ceab043..ce83a34. The journal is current through chapter 178 (see the current checkpoint). The
+is 1393 green on December 28, and both are committed and pushed by Dev: 83696c4 (the bounded wait) and ce83a34 (Initialization), ceab043..ce83a34. The journal is current through chapter 178, committed and pushed by Dev as aa1c22a (ce83a34..aa1c22a, 15 files). A sixth increment is built on top of it, uncommitted, with a direct run of 1394 green and Dev's gate 1394 green on December 28, the commit handed over: Initialization takes the canonical definitions flat and reads the domains from them, the user `Create` out of the client (record `git-record-2026-12-28-1021`; see the current checkpoint). The
 checkpoint that follows this paragraph's section was prepared the day before by the previous session and is kept as written:
 
 **Prepared December 23, 2026 by Claude Code, at Dev's direction, for a NEW CLAUDE CODE SESSION.** The current checkpoint
@@ -80,13 +80,49 @@ and November 4 checkpoints below, which stay as written as the history of this h
 kept as written. Git records, commits and journal chapters retain their historical evidence. No
 destination session has been launched or messaged, and no private agent memory is required.
 
-## Current checkpoint — Initialization sends `Latent`s, the second half of step (4) of the Editor's rewiring (Claude Code, December 25–27, 2026; direct run 1393 / 102; first gate 1392 and 1 failed outside the increment, the fixed waits bounded; Dev's gate 1393 green on December 28; committed as 83696c4 and ce83a34, pushed; the journal current through chapter 178)
+## Current checkpoint — Initialization takes the canonical definitions flat, the sixth increment of the Editor's rewiring (Claude Code, December 28, 2026; direct run 1394 / 102; Dev's gate 1394 green on December 28; commit handed over)
+
+Branch `dev` at aa1c22a (journal chapters 173–178; committed and pushed by Dev on December 28, ce83a34..aa1c22a, 15 files); `main` at
+ccbe7ac. The tree holds this increment uncommitted: the `draco.dreams.Initialization` trio re-authored, re-parsed and regenerated,
+`src/test/scala/draco/dreams/InitializationTest.scala` restated, CHANGELOG.md, README.md, the dreams README, DRACO.md, this file,
+DEVELOPMENT_RESUME_PROMPT.md, the record `git-record-2026-12-28-1021`, and the fold of aa1c22a. Baseline before it: 1393 tests / 101
+suites (Dev's earlier gate of December 28); after it: 1394 / 101 (Dev's gate of December 28 on this tree). 22 issues open; the owning issue is GitHub #12; the tracker
+untouched.
+
+- **Measured first.** In the definitions the explicit verbs are read by `Initialization` (its carrier), the Editor (the four rules)
+  and `User` (its member list); in the tests by EditorTest (53 sites), GenerationTest (4), InitializationTest (2) and DreamsTest's
+  pins. The definitions already say what the carrier said: of the 164 canonical definitions exactly 18 self-declare, every member
+  points at its own domain, and grouping by that pointer reproduces each domain's members in the supplied order, 18 of 18.
+- **Accepted by Dev ("Accept, build it").** Initialization takes `definitions [TypeDefinition]`, supplied and never loaded, and reads
+  the grouping from them; the verbs retire in the next increment.
+- **Built.** `fix domains` (the self-declaring definitions, bound once), `dyn members(domain)` (the definitions whose domain pointer
+  names it), the ordering and message dyns typed by the domain's own definition; the same 182 `Latent`s in the same order; the codec
+  carries `definitions` alone; a definition whose domain is not supplied is not sent. Stable, drift 0, no engine change.
+- **Tests.** InitializationTest restated and +1 (the grouping and the unsent orphan); eight tests in under five seconds.
+- **Evidence.** Direct run 1394 / 102 including discovery, green on its first full run; per-suite diff InitializationTest 7 to 8
+  alone; Element 1368 (1687 lines), Expression 833, Slot 1344, TypeForm 2572, type leaves 1967, host text 21 of 4037; every other headline identical.
+- **Dev's gate, December 28: 1394 green.** Zero failed, canceled, ignored or pending, every headline identical to the direct run,
+  green on its first run. ONE path-scoped commit of eleven files is handed over, the record staged first, then a push; its hash is
+  folded in with the next change.
+- **Next on this thread, none accepted.** The retirement itself: `Create`, `Read`, `Update`, `Delete` and `CreateHeld`, `ReadUnheld`,
+  `UpdateUnheld`, `DeleteUnheld` deleted (eight trios), the Editor registering eight rules and listing six members, `User` listing
+  `Generate`, `Latent`, `Request`, `Response`; EditorTest (the Read, Delete and intent tests) and GenerationTest (which seeds through
+  `Create`, `Update` and `Read`) restated over `Latent`; DreamsTest's pins. Then (5) the target's Problem rules as caller-supplied
+  pairs, the User actor owning persistence.
+- **Journal coverage.** Current through chapter 178 (aa1c22a). Uncovered: what follows source line 3648 of session
+  `e921d899-2623-430e-a702-5e41ae5b0953` — Dev's paste of 83696c4 and ce83a34, the journal update, and this increment.
+- **Standing.** #11 paused; PON suspended; activation and .dcon deferred; the service's message domains are CUI and are never
+  described here; the dependency is the thin jar built in a clone (at the tag for a release), not a release artifact; no definition
+  outside the Scala domains spells a `scala.` name (six remain, open); a person and an AI model use the same dreams service; no form
+  of domain removal is raised.
+
+## Previous checkpoint — Initialization sends `Latent`s, the second half of step (4) of the Editor's rewiring (Claude Code, December 25–27, 2026; direct run 1393 / 102; first gate 1392 and 1 failed outside the increment, the fixed waits bounded; Dev's gate 1393 green on December 28; committed as 83696c4 and ce83a34, pushed; the journal current through chapter 178)
 
 Branch `dev` at ce83a34 (Initialization sending `Latent`s, 10 files), on 83696c4 (the bounded wait of the six example actor tests,
-8 files), both committed and pushed by Dev on December 28 after the gate of 1393 green, ceab043..ce83a34; `main` at ccbe7ac. The tree
-holds ONE documentation change uncommitted, the journal update: chapters 173–178, their extract and audit under
-`draco-dev-journal/sources/`, the introduction, DRACO.md, README.md, CHANGELOG.md, this file, DEVELOPMENT_RESUME_PROMPT.md and the
-record `git-record-2026-12-28-1010`. Baseline: 1393 tests / 101 suites (Dev's gate of December 28 on the tree of ce83a34). 22 issues
+8 files), both committed and pushed by Dev on December 28 after the gate of 1393 green, ceab043..ce83a34; on top of them aa1c22a,
+the journal update (chapters 173–178, their extract and audit, the introduction and the shared documents, record
+`git-record-2026-12-28-1010`), committed and pushed by Dev the same day, ce83a34..aa1c22a, 15 files; `main` at ccbe7ac. The tree
+holds only the fold of aa1c22a into DRACO.md, this file and the resume prompt, which rides with the next commit. Baseline: 1393 tests / 101 suites (Dev's gate of December 28 on the tree of ce83a34). 22 issues
 open; the owning issue is GitHub #12; the tracker untouched.
 
 - **The question, and its measurement.** A `Latent` carries names and drake text, so how do the eighteen canonical domains' specifics
@@ -133,7 +169,7 @@ open; the owning issue is GitHub #12; the tracker untouched.
   retired, Initialization's carrier of a definition with its members no longer the user `Create` (a core shape to choose: the
   `DomainType` has no codec, so the client's JSON round-trip is part of the question). Then (5) the target's Problem rules as
   caller-supplied pairs, the User actor owning persistence.
-- **Journal coverage.** Current through chapter 178 (record `git-record-2026-12-28-1010`, commit pending): chapters 173–178 from three
+- **Journal coverage.** Current through chapter 178 (record `git-record-2026-12-28-1010`, committed by Dev as aa1c22a, pushed): chapters 173–178 from three
   original session records — `a235244f-…` from source line 4505 (repeated) to its end, the continuation record `64e67897-…` (the
   handoff exchange) and this session, `e921d899-2623-430e-a702-5e41ae5b0953`, through source line 3648 (Dev's "Journal first" of
   December 28). Uncovered: what follows that line — Dev's paste of the two commits and the journal update itself.

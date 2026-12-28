@@ -1,0 +1,72 @@
+Initialization takes the canonical definitions as one flat list and reads the domains from them; the user Create leaves the client
+
+OWNING ISSUE: GitHub #12, the dreams thread, open; nothing on the tracker was touched. Not GitHub #11 work (#11 is open and PAUSED
+since 2026-12-01).
+
+WHY. The next point of the Editor's rewiring on the `Latent` reading, after ce83a34 (Initialization sending `Latent`s) and aa1c22a
+(journal chapters 173–178; committed and pushed by Dev on 2026-12-28, ce83a34..aa1c22a, 15 files). What is left of step (4) is the
+retirement of the explicit user verbs `Create`, `Read`, `Update` and `Delete` and of the Editor's four Held/Unheld rules. MEASURED
+against the tree before recommending: in the definitions the verbs are read by three things only — `Initialization`, which typed its
+supplied domains and its ordering by the user `Create`; the Editor, which registers and lists the four rules; and `User`, which lists
+the four verbs — and in the tests by EditorTest (53 sites), GenerationTest (4), InitializationTest (2) and DreamsTest's pins. For
+Initialization `Create` was only a CARRIER, one domain's definition with its members' definitions; nothing has been sent as a `Create`
+since ce83a34. And the definitions already say what the carrier said — probed on the compiled classes over the eighteen canonical
+domains: of the 164 definitions exactly 18 self-declare, and they are the 18 domains; every one of the 146 members points at its own
+domain; grouping the flat list by that pointer reproduces each domain's members in the supplied order, 18 of 18; and each domain's
+listed `types`, completed with its package, equal the supplied members in order, 18 of 18. So the point was again two pieces, and the
+first was recommended alone. Dev accepted "Accept, build it".
+
+WHAT IS BUILT. One trio, `draco.dreams.Initialization`, authored in drake.
+- The factory takes `par definitions [TypeDefinition] []`, supplied and never loaded, in place of `par domains [Create] []`.
+- `fix domains [TypeDefinition]`, bound once in the factory: the supplied definitions that self-declare
+  (`td.domainAspect.typeName.namePath == td.typeName.namePath`), in the order supplied.
+- `dyn members(domain)`: the supplied definitions whose domain pointer names the domain, other than the domain's own definition, in
+  the order supplied.
+- `owns`, `parents`, `ready`, `order`, `ordered`, `skeleton`, `specifics` and `latents` are typed by the domain's own definition and
+  read its members through `members(domain)`; their logic is unchanged.
+- The record drops `draco dreams user Create` and gains `draco TypeDefinition`.
+WHAT IT SENDS DOES NOT CHANGE: the same 182 `Latent`s in the same order (per ordered domain its skeleton, then one whole-surface
+`Latent` per definition), every one accepted by the Editor as it stands. JSON is `DrakeCLI parse` of the surface, every value a full
+tree but the one pre-existing assignment in `keep`; Scala is `GeneratorCLI generate` of the JSON, stable on regeneration, the
+differences from the committed file confined to the carrier's type and the new members; `DrakeCLI check` reads drift 0 over main and
+mods. No engine change. The client's codec carries `definitions`, the one thing supplied; `domains`, `messages` and the state are
+derived and not carried.
+
+ONE BEHAVIOUR, flagged in the recommendation and built as stated: a supplied definition whose domain is not among the supplied
+belongs to no group and is not sent; nothing is raised. The new test pins it.
+
+NOT CHANGED: the user `Create`, `Read`, `Update` and `Delete`, the four Held/Unheld rules, the Editor, `User`. After this increment
+only the Editor's four rules and `User`'s member list name the explicit verbs in the definitions.
+
+REJECTED: `[DomainType]` as the carrier (it has no codec, so the client would lose its own codec and its JSON round-trip); a new
+carrier type in Dreams (a definition that only repeats what the definitions already state); this together with the retirement (a
+shape change and the restatement of EditorTest and GenerationTest under one gate).
+
+TESTS. InitializationTest restated over flat definitions and +1: "the domains are read from the definitions" — one domain per
+self-declaring definition in the order supplied, each domain's members equal to its dictionary's members in order, every supplied
+definition a domain or one domain's member, and a definition whose domain is not supplied left unsent (Base's definitions and an
+orphan: Base's skeleton and one surface per Base definition). The order, cycle, messages and endogenous-run tests are restated on the
+domain's own definition; the JSON round-trip asserts `definitions` is carried and `domains`, `messages` and the state are not. The
+eight tests take under five seconds, as the seven did: the wider scan in `members` costs nothing measurable.
+
+EVIDENCE. Direct run of every discovered suite on compiled classes with current main, mods and test resources on the loader roots,
+the class directory first on the classpath, the regenerated client and the restated test compiled into the overlay: 1394 tests / 102
+suites including discovery, zero failed, canceled, ignored, pending or aborted, green on its first full run. The per-suite difference
+from the run of ce83a34's tree is InitializationTest 7 to 8 alone. HEADLINES that move, by the client's eight added lines: Element
+1368 elements (1687 lines), Expression 833 values (630 trees, 203 leaves), Slot 1344, TypeForm 2572 (605 trees, 1967 leaves), type
+leaves 1967, host text 21 of 4037; every other headline identical (139 aspect sections, GenDrake 137 of 137, Definition 213 from 575,
+25 rule sections, 15 actor sections, Uses 105, 4 codec sections, 36 formals, surface losses 0 across 213 types, parse scope 139 + 74,
+example gate 48 / 0, scenario 23 clean, PON 42 and 7 as suspended, the rete finding categorical). The tree afterwards held the
+intended changes only. Dev's first full gate on 2026-12-28: 1394 tests, zero failed, canceled, ignored or pending, every headline identical to the direct run, green on its first run; the baseline is
+1394 / 101.
+
+THE DOCUMENTS. CHANGELOG, README (the client's paragraph and the rewiring's sixth increment), the dreams README, DRACO.md (§1, §5, a
+dated paragraph), the handoff and the resume prompt carry the increment; the fold of aa1c22a into DRACO.md, the handoff and the
+resume prompt rides in this commit.
+
+NEXT, none accepted: the retirement itself — the four verbs and the four rules deleted, the Editor registering eight rules, `User`
+listing `Generate`, `Latent`, `Request` and `Response`, EditorTest and GenerationTest restated over `Latent`; then the target's
+Problem rules as caller-supplied pairs and the User actor owning persistence. The journal is current through chapter 178; uncovered
+is what follows source line 3648 of session `e921d899-…`.
+
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>

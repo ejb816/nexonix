@@ -18,6 +18,11 @@ the block below.
 
 ## [Unreleased]
 
+- `draco.dreams.Initialization` takes the canonical definitions as one flat list, `definitions [TypeDefinition]`, in place of a user
+  `Create` per domain, and reads the grouping from the definitions themselves: `domains` are the supplied definitions that
+  self-declare, `members(domain)` the supplied definitions whose domain pointer names it; a definition whose domain is not supplied
+  is not sent. What it sends is unchanged, the same 182 `Latent`s in the same order, and its codec carries `definitions`. The user
+  verbs, the Held/Unheld rules and the Editor are unchanged. InitializationTest +1; 1394 tests / 101 suites.
 - Journal chapters 173–178: the handoff of December 23 and the Editor's rewiring on the `Latent` reading in five gated increments
   (beca13b, cf1fb73, 04b0c1e, ceab043, ce83a34, with 83696c4), from three original session records with a hashed extract and audit;
   the documentation markers advance to chapter 178. One operating rule added to DRACO.md: a new file is staged before a path-scoped

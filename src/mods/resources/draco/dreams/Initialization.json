@@ -26,6 +26,12 @@
       ]
     },
     {
+      "name": "TypeDefinition",
+      "namePackage": [
+        "draco"
+      ]
+    },
+    {
       "name": "TypeName",
       "namePackage": [
         "draco"
@@ -37,14 +43,6 @@
         "draco",
         "dreams",
         "editor"
-      ]
-    },
-    {
-      "name": "Create",
-      "namePackage": [
-        "draco",
-        "dreams",
-        "user"
       ]
     },
     {
@@ -68,10 +66,19 @@
     "elements": [
       {
         "kind": "Fixed",
+        "name": "definitions",
+        "valueType": {
+          "[]": [
+            "TypeDefinition"
+          ]
+        }
+      },
+      {
+        "kind": "Fixed",
         "name": "domains",
         "valueType": {
           "[]": [
-            "Create"
+            "TypeDefinition"
           ]
         }
       },
@@ -131,13 +138,66 @@
       },
       {
         "kind": "Dynamic",
+        "name": "members",
+        "valueType": {
+          "[]": [
+            "TypeDefinition"
+          ]
+        },
+        "parameters": [
+          {
+            "kind": "Parameter",
+            "name": "domain",
+            "valueType": "TypeDefinition"
+          }
+        ],
+        "body": [
+          {
+            "kind": "Fixed",
+            "name": "value",
+            "valueType": {
+              "[]": [
+                "TypeDefinition"
+              ]
+            },
+            "value": {
+              "()": [
+                "definitions.filter",
+                {
+                  "\\": [
+                    "td",
+                    {
+                      "&&": [
+                        {
+                          "==": [
+                            "td.domainAspect.typeName.namePath",
+                            "domain.typeName.namePath"
+                          ]
+                        },
+                        {
+                          "!=": [
+                            "td.typeName.namePath",
+                            "domain.typeName.namePath"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "kind": "Dynamic",
         "name": "owns",
         "valueType": "Boolean",
         "parameters": [
           {
             "kind": "Parameter",
-            "name": "latent",
-            "valueType": "Create"
+            "name": "domain",
+            "valueType": "TypeDefinition"
           },
           {
             "kind": "Parameter",
@@ -154,13 +214,23 @@
               "||": [
                 {
                   "==": [
-                    "latent.definition.typeName.namePath",
+                    "domain.typeName.namePath",
                     "typeName.namePath"
                   ]
                 },
                 {
                   "()": [
-                    "latent.members.exists",
+                    {
+                      ".": [
+                        {
+                          "()": [
+                            "members",
+                            "domain"
+                          ]
+                        },
+                        "exists"
+                      ]
+                    },
                     {
                       "\\": [
                         "m",
@@ -190,8 +260,8 @@
         "parameters": [
           {
             "kind": "Parameter",
-            "name": "latent",
-            "valueType": "Create"
+            "name": "domain",
+            "valueType": "TypeDefinition"
           }
         ],
         "body": [
@@ -213,8 +283,18 @@
                           ".": [
                             {
                               "()": [
-                                "latent.members.prepended",
-                                "latent.definition"
+                                {
+                                  ".": [
+                                    {
+                                      "()": [
+                                        "members",
+                                        "domain"
+                                      ]
+                                    },
+                                    "prepended"
+                                  ]
+                                },
+                                "domain"
                               ]
                             },
                             "flatMap"
@@ -242,7 +322,7 @@
                     {
                       "()": [
                         "!owns",
-                        "latent",
+                        "domain",
                         "p"
                       ]
                     }
@@ -260,15 +340,15 @@
         "parameters": [
           {
             "kind": "Parameter",
-            "name": "latent",
-            "valueType": "Create"
+            "name": "domain",
+            "valueType": "TypeDefinition"
           },
           {
             "kind": "Parameter",
             "name": "placed",
             "valueType": {
               "[]": [
-                "Create"
+                "TypeDefinition"
               ]
             }
           }
@@ -289,7 +369,7 @@
                             {
                               "()": [
                                 "parents",
-                                "latent"
+                                "domain"
                               ]
                             },
                             "filter"
@@ -354,7 +434,7 @@
         "name": "order",
         "valueType": {
           "[]": [
-            "Create"
+            "TypeDefinition"
           ]
         },
         "parameters": [
@@ -363,7 +443,7 @@
             "name": "placed",
             "valueType": {
               "[]": [
-                "Create"
+                "TypeDefinition"
               ]
             }
           },
@@ -372,7 +452,7 @@
             "name": "remaining",
             "valueType": {
               "[]": [
-                "Create"
+                "TypeDefinition"
               ]
             }
           }
@@ -383,7 +463,7 @@
             "name": "wave",
             "valueType": {
               "[]": [
-                "Create"
+                "TypeDefinition"
               ]
             },
             "value": {
@@ -409,7 +489,7 @@
             "name": "rest",
             "valueType": {
               "[]": [
-                "Create"
+                "TypeDefinition"
               ]
             },
             "value": {
@@ -435,7 +515,7 @@
             "name": "value",
             "valueType": {
               "[]": [
-                "Create"
+                "TypeDefinition"
               ]
             },
             "value": {
@@ -479,7 +559,7 @@
         "name": "ordered",
         "valueType": {
           "[]": [
-            "Create"
+            "TypeDefinition"
           ]
         },
         "value": {
@@ -500,8 +580,8 @@
         "parameters": [
           {
             "kind": "Parameter",
-            "name": "latent",
-            "valueType": "Create"
+            "name": "domain",
+            "valueType": "TypeDefinition"
           }
         ],
         "body": [
@@ -512,10 +592,20 @@
             "value": {
               "()": [
                 "Latent",
-                "latent.definition.typeName",
+                "domain.typeName",
                 {
                   "()": [
-                    "latent.members.map",
+                    {
+                      ".": [
+                        {
+                          "()": [
+                            "members",
+                            "domain"
+                          ]
+                        },
+                        "map"
+                      ]
+                    },
                     {
                       "\\": [
                         "m",
@@ -540,8 +630,8 @@
         "parameters": [
           {
             "kind": "Parameter",
-            "name": "latent",
-            "valueType": "Create"
+            "name": "domain",
+            "valueType": "TypeDefinition"
           }
         ],
         "body": [
@@ -559,8 +649,18 @@
                   ".": [
                     {
                       "()": [
-                        "latent.members.prepended",
-                        "latent.definition"
+                        {
+                          ".": [
+                            {
+                              "()": [
+                                "members",
+                                "domain"
+                              ]
+                            },
+                            "prepended"
+                          ]
+                        },
+                        "domain"
                       ]
                     },
                     "map"
@@ -607,8 +707,8 @@
         "parameters": [
           {
             "kind": "Parameter",
-            "name": "latent",
-            "valueType": "Create"
+            "name": "domain",
+            "valueType": "TypeDefinition"
           }
         ],
         "body": [
@@ -627,7 +727,7 @@
                     {
                       "()": [
                         "specifics",
-                        "latent"
+                        "domain"
                       ]
                     },
                     "prepended"
@@ -636,7 +736,7 @@
                 {
                   "()": [
                     "skeleton",
-                    "latent"
+                    "domain"
                   ]
                 }
               ]
@@ -735,10 +835,10 @@
       "parameters": [
         {
           "kind": "Parameter",
-          "name": "domains",
+          "name": "definitions",
           "valueType": {
             "[]": [
-              "Create"
+              "TypeDefinition"
             ]
           },
           "value": {
@@ -750,13 +850,38 @@
       "body": [
         {
           "kind": "Fixed",
+          "name": "definitions",
+          "valueType": {
+            "[]": [
+              "TypeDefinition"
+            ]
+          },
+          "value": "_definitions"
+        },
+        {
+          "kind": "Fixed",
           "name": "domains",
           "valueType": {
             "[]": [
-              "Create"
+              "TypeDefinition"
             ]
           },
-          "value": "_domains"
+          "value": {
+            "()": [
+              "definitions.filter",
+              {
+                "\\": [
+                  "td",
+                  {
+                    "==": [
+                      "td.domainAspect.typeName.namePath",
+                      "td.typeName.namePath"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
         },
         {
           "kind": "Fixed",

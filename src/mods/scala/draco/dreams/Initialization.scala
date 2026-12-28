@@ -1,7 +1,6 @@
 package draco.dreams
 
 import draco.dreams.editor.Editor
-import draco.dreams.user.Create
 import draco.dreams.user.Latent
 import draco.dreams.user.Response
 
@@ -11,46 +10,51 @@ import io.circe.syntax.EncoderOps
 import scala.collection.mutable
 
 trait Initialization extends DracoType {
-  val domains: Seq[Create]
+  val definitions: Seq[draco.TypeDefinition]
+  val domains: Seq[draco.TypeDefinition]
   val messages: Seq[Latent]
   val initial: draco.DomainOntology
   val responses: mutable.Buffer[Response]
   var ontology: draco.DomainOntology
   val note: Response => Unit
   val keep: draco.DomainOntology => Unit
-  def owns(_latent: => Create, _typeName: => draco.TypeName): Boolean = {
-    lazy val latent: Create = _latent
+  def members(_domain: => draco.TypeDefinition): Seq[draco.TypeDefinition] = {
+    lazy val domain: draco.TypeDefinition = _domain
+    definitions.filter(td => td.domainAspect.typeName.namePath == domain.typeName.namePath && td.typeName.namePath != domain.typeName.namePath)
+  }
+  def owns(_domain: => draco.TypeDefinition, _typeName: => draco.TypeName): Boolean = {
+    lazy val domain: draco.TypeDefinition = _domain
     lazy val typeName: draco.TypeName = _typeName
-    latent.definition.typeName.namePath == typeName.namePath || latent.members.exists(m => m.typeName.namePath == typeName.namePath)
+    domain.typeName.namePath == typeName.namePath || members(domain).exists(m => m.typeName.namePath == typeName.namePath)
   }
-  def parents(_latent: => Create): Seq[draco.TypeName] = {
-    lazy val latent: Create = _latent
-    latent.members.prepended(latent.definition).flatMap(td => draco.DracoAspect.parents(td.dracoAspect)).filter(p => !owns(latent, p))
+  def parents(_domain: => draco.TypeDefinition): Seq[draco.TypeName] = {
+    lazy val domain: draco.TypeDefinition = _domain
+    members(domain).prepended(domain).flatMap(td => draco.DracoAspect.parents(td.dracoAspect)).filter(p => !owns(domain, p))
   }
-  def ready(_latent: => Create, _placed: => Seq[Create]): Boolean = {
-    lazy val latent: Create = _latent
-    lazy val placed: Seq[Create] = _placed
-    parents(latent).filter(p => domains.exists(l => owns(l, p))).forall(p => placed.exists(l => owns(l, p)))
+  def ready(_domain: => draco.TypeDefinition, _placed: => Seq[draco.TypeDefinition]): Boolean = {
+    lazy val domain: draco.TypeDefinition = _domain
+    lazy val placed: Seq[draco.TypeDefinition] = _placed
+    parents(domain).filter(p => domains.exists(l => owns(l, p))).forall(p => placed.exists(l => owns(l, p)))
   }
-  def order(_placed: => Seq[Create], _remaining: => Seq[Create]): Seq[Create] = {
-    lazy val placed: Seq[Create] = _placed
-    lazy val remaining: Seq[Create] = _remaining
-    lazy val wave: Seq[Create] = remaining.filter(l => ready(l, placed))
-    lazy val rest: Seq[Create] = remaining.filterNot(l => ready(l, placed))
+  def order(_placed: => Seq[draco.TypeDefinition], _remaining: => Seq[draco.TypeDefinition]): Seq[draco.TypeDefinition] = {
+    lazy val placed: Seq[draco.TypeDefinition] = _placed
+    lazy val remaining: Seq[draco.TypeDefinition] = _remaining
+    lazy val wave: Seq[draco.TypeDefinition] = remaining.filter(l => ready(l, placed))
+    lazy val rest: Seq[draco.TypeDefinition] = remaining.filterNot(l => ready(l, placed))
     (if (wave.isEmpty) draco.drake.Present[Unit](()) else draco.drake.Absent[Unit]()).ifThenElse(placed ++ remaining, order(placed ++ wave, rest))
   }
-  def ordered: Seq[Create] = order(Seq.empty, domains)
-  def skeleton(_latent: => Create): Latent = {
-    lazy val latent: Create = _latent
-    Latent(latent.definition.typeName, latent.members.map(m => m.typeName))
+  def ordered: Seq[draco.TypeDefinition] = order(Seq.empty, domains)
+  def skeleton(_domain: => draco.TypeDefinition): Latent = {
+    lazy val domain: draco.TypeDefinition = _domain
+    Latent(domain.typeName, members(domain).map(m => m.typeName))
   }
-  def specifics(_latent: => Create): Seq[Latent] = {
-    lazy val latent: Create = _latent
-    latent.members.prepended(latent.definition).map(td => Latent(td.typeName, Seq.empty, Seq(draco.Drake.emit(td))))
+  def specifics(_domain: => draco.TypeDefinition): Seq[Latent] = {
+    lazy val domain: draco.TypeDefinition = _domain
+    members(domain).prepended(domain).map(td => Latent(td.typeName, Seq.empty, Seq(draco.Drake.emit(td))))
   }
-  def latents(_latent: => Create): Seq[Latent] = {
-    lazy val latent: Create = _latent
-    specifics(latent).prepended(skeleton(latent))
+  def latents(_domain: => draco.TypeDefinition): Seq[Latent] = {
+    lazy val domain: draco.TypeDefinition = _domain
+    specifics(domain).prepended(skeleton(domain))
   }
   def editorType: draco.ActorType = Editor.actorType(initial, note, keep)
   def run(_editor: => Latent => Unit): Unit = {
@@ -68,20 +72,21 @@ object Initialization extends App with DracoType {
 
   implicit lazy val encoder: Encoder[Initialization] = Encoder.instance { x =>
     val fields = Seq(
-      if (x.domains.nonEmpty) Some("domains" -> x.domains.asJson) else None
+      if (x.definitions.nonEmpty) Some("definitions" -> x.definitions.asJson) else None
     ).flatten
     Json.obj(fields: _*)
   }
   implicit lazy val decoder: Decoder[Initialization] = Decoder.instance { cursor =>
     for {
-      _domains <- cursor.downField("domains").as[Option[Seq[Create]]].map(_.getOrElse(Seq.empty))
-    } yield Initialization (_domains)
+      _definitions <- cursor.downField("definitions").as[Option[Seq[draco.TypeDefinition]]].map(_.getOrElse(Seq.empty))
+    } yield Initialization (_definitions)
   }
 
   def apply (
-    _domains: => Seq[Create] = Seq.empty
+    _definitions: => Seq[draco.TypeDefinition] = Seq.empty
   ) : Initialization = new Initialization {
-    override lazy val domains: Seq[Create] = _domains
+    override lazy val definitions: Seq[draco.TypeDefinition] = _definitions
+    override lazy val domains: Seq[draco.TypeDefinition] = definitions.filter(td => td.domainAspect.typeName.namePath == td.typeName.namePath)
     override lazy val messages: Seq[Latent] = ordered.flatMap(l => latents(l))
     override lazy val initial: draco.DomainOntology = draco.DomainOntology()
     override lazy val responses: mutable.Buffer[Response] = scala.collection.mutable.ArrayBuffer()
