@@ -17,7 +17,7 @@ same day, its question answered and accepted: Initialization keeps its definitio
 and then one whole-surface `Latent` per definition through `draco.Drake.emit` (182 messages, the Editor untouched, held definitions the parsed
 form and unrooted); direct run 1393 / 102 green (record `git-record-2026-12-25-2117`); Dev's first gate on December 27 passed 1392 and failed one
 example actor test outside the increment on a fixed 300 ms wait, so the six example actor tests now wait on what they assert
-(`domains.BoundedWait`, test tree only, record `git-record-2026-12-27-1109`, direct run 1393 / 102 green), and Dev's gate over both is 1393 green on December 28, every headline identical to the direct run; the two commits are handed over (the bounded wait first). The next point, not accepted, is the
+(`domains.BoundedWait`, test tree only, record `git-record-2026-12-27-1109`, direct run 1393 / 102 green), and Dev's gate over both is 1393 green on December 28, every headline identical to the direct run; both are committed and pushed by Dev (83696c4 the bounded wait, ce83a34 Initialization; ceab043..ce83a34). The journal is current through chapter 178 (record `git-record-2026-12-28-1010`), written from the three original session records. The next point, not accepted, is the
 retirement of the explicit user verbs and the four Held/Unheld rules, Initialization's carrier no longer the user `Create`.
 The prompt below is kept as written:
 

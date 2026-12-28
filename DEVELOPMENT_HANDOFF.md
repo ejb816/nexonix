@@ -1,6 +1,6 @@
 # Development Handoff
 
-**Refreshed December 25, 2026 by Claude Code in the session that RECEIVED the handoff below, after its fifth increment:** the
+**Refreshed December 28, 2026 by Claude Code in the session that RECEIVED the handoff below, after its fifth increment and the journal update:** the
 first point (the application globals on `Request`) is committed and pushed by Dev as beca13b after a gate of 1462 green; the second,
 `Latent` re-shaped to Dev's meaning, as cf1fb73 after a gate of 1468 green; the third, the parser's refusal as data on a `Latent` and
 the Editor's rule `LatentMalformed`, as 04b0c1e after a gate of 1473 green on December 25; the fourth, the Dreams-package scaffolding of
@@ -8,7 +8,7 @@ December 19 retired with the spellings it forced, is built with a direct run of 
 committed and pushed by Dev as ceab043 (04b0c1e..ceab043, 82 files); the fifth, Initialization sending `Latent`s — a skeleton per canonical
 domain, then one whole-surface `Latent` per definition — is built with a direct run of 1393 green; Dev's first gate on December 27 passed 1392 and failed one example actor test outside the
 increment on a fixed wait, which is bounded since in a commit of its own (record `git-record-2026-12-27-1109`); Dev's gate over both
-is 1393 green on December 28, the two commits handed over (see the current checkpoint). The
+is 1393 green on December 28, and both are committed and pushed by Dev: 83696c4 (the bounded wait) and ce83a34 (Initialization), ceab043..ce83a34. The journal is current through chapter 178 (see the current checkpoint). The
 checkpoint that follows this paragraph's section was prepared the day before by the previous session and is kept as written:
 
 **Prepared December 23, 2026 by Claude Code, at Dev's direction, for a NEW CLAUDE CODE SESSION.** The current checkpoint
@@ -80,15 +80,13 @@ and November 4 checkpoints below, which stay as written as the history of this h
 kept as written. Git records, commits and journal chapters retain their historical evidence. No
 destination session has been launched or messaged, and no private agent memory is required.
 
-## Current checkpoint — Initialization sends `Latent`s, the second half of step (4) of the Editor's rewiring (Claude Code, December 25–27, 2026; direct run 1393 / 102; first gate 1392 and 1 failed outside the increment, the fixed waits bounded; Dev's gate 1393 green on December 28; the two commits handed over)
+## Current checkpoint — Initialization sends `Latent`s, the second half of step (4) of the Editor's rewiring (Claude Code, December 25–27, 2026; direct run 1393 / 102; first gate 1392 and 1 failed outside the increment, the fixed waits bounded; Dev's gate 1393 green on December 28; committed as 83696c4 and ce83a34, pushed; the journal current through chapter 178)
 
-Branch `dev` at ceab043 (the scaffolding retired; Dev's gate 1392 green on December 25, committed and pushed by Dev, 04b0c1e..ceab043,
-82 files); `main` at ccbe7ac. The tree holds this increment uncommitted: the `draco.dreams.Initialization` trio re-authored, re-parsed
-and regenerated, `src/test/scala/draco/dreams/InitializationTest.scala` restated, CHANGELOG.md, README.md, DRACO.md, this file,
-DEVELOPMENT_RESUME_PROMPT.md, the record `git-record-2026-12-25-2117`, and the fold of ceab043 into DRACO.md, this file and the resume
-prompt. With it, uncommitted in the same tree and committed AHEAD of it: the bounded wait of the six example actor tests
-(`src/test/scala/domains/BoundedWait.scala`, the six tests, the record `git-record-2026-12-27-1109`). Baseline before both: 1392 tests /
-101 suites (Dev's gate of December 25 on ceab043); after both: 1393 / 101 (Dev's gate of December 28). 22 issues
+Branch `dev` at ce83a34 (Initialization sending `Latent`s, 10 files), on 83696c4 (the bounded wait of the six example actor tests,
+8 files), both committed and pushed by Dev on December 28 after the gate of 1393 green, ceab043..ce83a34; `main` at ccbe7ac. The tree
+holds ONE documentation change uncommitted, the journal update: chapters 173–178, their extract and audit under
+`draco-dev-journal/sources/`, the introduction, DRACO.md, README.md, CHANGELOG.md, this file, DEVELOPMENT_RESUME_PROMPT.md and the
+record `git-record-2026-12-28-1010`. Baseline: 1393 tests / 101 suites (Dev's gate of December 28 on the tree of ce83a34). 22 issues
 open; the owning issue is GitHub #12; the tracker untouched.
 
 - **The question, and its measurement.** A `Latent` carries names and drake text, so how do the eighteen canonical domains' specifics
@@ -129,15 +127,16 @@ open; the owning issue is GitHub #12; the tracker untouched.
   green idle and under load; direct run 1393 / 102 green, every headline identical; no test added.
 - **Dev's gate, the rerun, December 28: 1393 green.** One run over both changes, zero failed, canceled, ignored or pending, every
   headline identical to the direct run, green on its first run; TerrestrialChainTest was again the first suite of the forked process
-  and passed. TWO path-scoped commits are handed over: the bounded wait first (its record, the helper, the six tests, 8 files), then
-  Initialization with every shared document (10 files); then one push. Their hashes are folded in with the next change.
+  and passed. TWO path-scoped commits followed, committed and pushed by Dev the same day: 83696c4, the bounded wait (its record, the
+  helper, the six tests, 8 files), then ce83a34, Initialization with every shared document (10 files); ceab043..ce83a34.
 - **Next on this thread, none accepted.** The explicit user verbs `Create`, `Read`, `Update`, `Delete` and the four Held/Unheld rules
   retired, Initialization's carrier of a definition with its members no longer the user `Create` (a core shape to choose: the
   `DomainType` has no codec, so the client's JSON round-trip is part of the question). Then (5) the target's Problem rules as
   caller-supplied pairs, the User actor owning persistence.
-- **Journal coverage.** Current through chapter 172. Uncovered: what follows source line 4505 of session `a235244f-…` and this
-  session, `e921d899-2623-430e-a702-5e41ae5b0953` (the receipt and five increments); offered to Dev with the first documentation
-  commit.
+- **Journal coverage.** Current through chapter 178 (record `git-record-2026-12-28-1010`, commit pending): chapters 173–178 from three
+  original session records — `a235244f-…` from source line 4505 (repeated) to its end, the continuation record `64e67897-…` (the
+  handoff exchange) and this session, `e921d899-2623-430e-a702-5e41ae5b0953`, through source line 3648 (Dev's "Journal first" of
+  December 28). Uncovered: what follows that line — Dev's paste of the two commits and the journal update itself.
 - **Standing.** #11 paused; PON suspended; activation and .dcon deferred; the service's message domains are CUI and are never
   described here; the dependency is the thin jar built in a clone (at the tag for a release), not a release artifact; no definition
   outside the Scala domains spells a `scala.` name (six remain, open); a person and an AI model use the same dreams service.

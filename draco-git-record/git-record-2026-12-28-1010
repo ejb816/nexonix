@@ -1,0 +1,84 @@
+Journal chapters 173–178: the handoff of December 23 and the Editor's rewiring from three original session records; 83696c4 and ce83a34 folded in
+
+Documentation only. No engine, definition, generated Scala, test or build change; no sbt run; no tracker action. The owning issue
+of the dreams thread is GitHub #12, untouched. The baseline stays 1393 tests / 101 suites, Dev's gate of 2026-12-28 on the tree
+that became 83696c4 and ce83a34.
+
+WHY NOW. Dev's gate of December 28 passed 1393 over the Initialization increment and the bounded wait together, and the two
+commits handed over landed: 83696c4 (the bounded wait, 8 files) and ce83a34 (Initialization sending Latents with the shared
+documents, 10 files), pushed as ceab043..ce83a34. The journal was current through chapter 172 (268664e, 2026-12-23) and seven
+commits behind: 1d4b133, beca13b, cf1fb73, 04b0c1e, ceab043, 83696c4, ce83a34, with the close of the previous session and the
+whole of this one unjournaled, this session compacted five times in the range. Recommended before the next rewiring point (the
+retirement of the explicit verbs and the four Held/Unheld rules); Dev answered "Journal first".
+
+WHAT THIS COMMIT CARRIES.
+
+1. Chapters 173–178, from the ORIGINAL session records under `~/.claude/projects/…/`, never from a compacted context:
+   - 173 (December 23): the journal update committed as 268664e; the rewiring's order in five gated steps and its first point
+     recommended (the nine application globals from the scaffolding `Command` onto `draco.dreams.user.Request`); Dev's question,
+     typed in place of an answer — "When should we hand-off to a new work-session? Can the context in this work-session support
+     continuing without disadvantage over a new one?" — sent once, interrupted after seventeen seconds, and sent again in a
+     continuation record; the answer (correctness safe either way, judgment from compacted summaries the disadvantage, a verified
+     boundary at the start of a thread the moment); "Hand off now, I accept your recommendation."; the handoff prepared with the
+     new session's prompt and committed as 1d4b133.
+   - 174 (December 23–24): the new session receives the handoff, verifies the first point against the tree and restates it;
+     accepted; the globals moved verbatim into `Request.drake`, with one correction to the accepted wording forced by
+     ResolutionRecordTest (the sites read `Request.…` bare and recorded, not in full); direct run and Dev's gate 1462; the first
+     commit block refused by git, an untracked record under a pathspec; beca13b; step (2) measured and put.
+   - 175 (December 24): `Latent` a concrete request in Dev's meaning, reading the held ontology by the five accepted cases;
+     `Create` and `Update` deriving `Request` directly; two facts the build showed (the lazy application; Evrete's skipped
+     insert); LatentTest the 104th suite; gate 1468; cf1fb73; step (3) measured and put.
+   - 176 (December 24–25): the parser's refusal as data on a `Latent` and `editor.LatentMalformed`, the Editor's twelfth rule
+     and tenth member; the first full run failing one pin, the second green; a permission grant delivered by the app answered;
+     gate 1473; 04b0c1e; step (4) measured as two pieces, the first recommended.
+   - 177 (December 25): the Dreams-package scaffolding of December 19 retired, fourteen trios and three suites, the forced
+     spellings reverted, ProposalTest restated as `user.RequestTest`; the run 1392, two below the prediction, with the reason;
+     gate 1392; the commit without a pathspec, 82 files; ceab043; the second half's question put first, with its three
+     measurements and the recommendation (a skeleton, then one whole-surface `Latent` per definition).
+   - 178 (December 25–28): Initialization sending 182 `Latent`s, the rooting decided (a held definition is the parsed form);
+     direct run 1393; Dev's gate of December 27 failing one example actor test outside the increment on a fixed 300 ms wait;
+     the race read from measurement, a slip owned (load processes left running five minutes), the bounded wait recommended and
+     accepted; the deviation for the two aerial tests reported; Dev's gate of December 28, 1393 green; the two commits handed
+     over; the journal recommended; "Journal first" the open turn.
+2. One bounded extract and one audit under `draco-dev-journal/sources/` (`claude-2026-12-23-to-28-three-sessions-rewiring`):
+   49 records — 25 Dev-side (12 assertive, 13 responsive) and 24 final replies; 23 completed exchanges, one interrupted turn
+   (record 5), one reply to an automated event (record 30), one open turn (record 49). THREE source records: `a235244f-…`
+   (closed, 4929 lines, selection from line 4505, the previous extract's open turn repeated as record 1 with uuid and hash
+   equal); `64e67897-…`, a continuation record of it (closed, 342 lines, its first eighty lines carrying the earlier session's
+   records under the same uuids, its first new record Dev's question sent again); `e921d899-…`, this session (open; frozen
+   prefix through line 3648, SHA-256 fe4d7ad2…75173, the file at 3920 lines). Excluded with their line numbers in the audit: 51
+   intermediate progress texts, four task notifications, the permission grant, a local `/model` command, the interruption
+   record, the carried copies, five compaction summaries. Five compaction boundaries, each on the receipt of a paste, with
+   originals on both sides and no summary quoted; the five replies written from a compacted context say so in their notes.
+   Every record re-read from its source line and matched on uuid, timestamp and text hash (49 of 49); every quoted text checked
+   verbatim against its chapter by script (36 of 36; the thirteen pastes summarized as delegated-action notes with their
+   figures). The pasted handoff prompt equals the reply that gave it character for character. Two links whose destination
+   ceab043 deleted are given as their text alone; one figure wrong as written in a reply (a "before" TypeForm count, chapter
+   177) is reproduced with a note. Nothing in the range describes the CUI message domains; the extract names the subject only as
+   the standing constraint.
+3. The introduction: 178 chapters through December 28; a December 28 integrity checkpoint; the Dreams bullet extended; six
+   index entries.
+4. DRACO.md: the markers at chapter 178; §5's reconciliation date and README line; the two commit hashes folded into §1 and §5
+   with the push range; a §5 entry for this update; a dated paragraph at the end. ONE OPERATING RULE added to §1's commit
+   paragraph, the durable lesson of chapter 174: a new file must be staged before a path-scoped commit, since a pathspec matches
+   only files git already knows and a block run from a terminal has nothing staged by the IDE.
+5. README.md: the coverage sentence and the marker. DEVELOPMENT_HANDOFF.md: the opening paragraph and the current checkpoint
+   carry the two commits, the tree's state and the journal's new coverage. DEVELOPMENT_RESUME_PROMPT.md: the same in its
+   opening paragraph. CHANGELOG.md: one entry.
+
+WHAT THE ORIGINALS HOLD THAT NO SUMMARY DID. Dev's hand-off question was sent twice, the first sending carrying a doubled
+"over" and interrupted with no reply; the handoff exchange is in the continuation record, not in the session the handoff's own
+documents named. Dev pasted the handoff commit's output into the handed-off session the next morning, after the new session's
+first reply had already found the commit in place. Of Dev's six acceptances in the rewiring thread five are buttons and one is
+typed, no box having been shown before it.
+
+CHECKS. The verification script above; the chapter and audit links resolve; `check_links.sh` reports CLAUDE.md and AGENTS.md as
+tracked links to DRACO.md; `git diff --check` clean. No sbt gate is asked for.
+
+NOT COVERED. What follows source line 3648 of session `e921d899-…`: Dev's paste of the two commits and this update.
+
+NEXT, none accepted: the explicit verbs `Create`, `Read`, `Update` and `Delete` and the four Held/Unheld rules retired,
+Initialization's carrier of a definition with its members no longer the user `Create`; then the target's Problem rules as
+caller-supplied pairs and the User actor owning persistence.
+
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>

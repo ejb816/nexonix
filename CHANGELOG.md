@@ -18,6 +18,10 @@ the block below.
 
 ## [Unreleased]
 
+- Journal chapters 173–178: the handoff of December 23 and the Editor's rewiring on the `Latent` reading in five gated increments
+  (beca13b, cf1fb73, 04b0c1e, ceab043, ce83a34, with 83696c4), from three original session records with a hashed extract and audit;
+  the documentation markers advance to chapter 178. One operating rule added to DRACO.md: a new file is staged before a path-scoped
+  commit. Documentation only.
 - The six example actor tests (the Terrestrial, Marine and Ethereal chains, the Aerial and World assemblies, the Aerial actor) wait
   until what they assert has happened, or a ten-second deadline, instead of sleeping a fixed 200 or 300 ms: `domains.BoundedWait` in
   the test tree, the two aerial tests counting what their Consumer has processed since its sink fills only on stop. Test support only;
