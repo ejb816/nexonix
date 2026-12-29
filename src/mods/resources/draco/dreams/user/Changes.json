@@ -1,0 +1,310 @@
+{
+  "typeName": {
+    "name": "Changes",
+    "namePackage": [
+      "draco",
+      "dreams",
+      "user"
+    ]
+  },
+  "uses": [
+    {
+      "name": "DomainOntology",
+      "namePackage": [
+        "draco"
+      ]
+    },
+    {
+      "name": "TypeDefinition",
+      "namePackage": [
+        "draco"
+      ]
+    },
+    {
+      "name": "TypeName",
+      "namePackage": [
+        "draco"
+      ]
+    }
+  ],
+  "dracoAspect": {
+    "elements": [
+      {
+        "kind": "Fixed",
+        "name": "before",
+        "valueType": "DomainOntology"
+      },
+      {
+        "kind": "Fixed",
+        "name": "after",
+        "valueType": "DomainOntology"
+      },
+      {
+        "kind": "Fixed",
+        "name": "written",
+        "valueType": {
+          "[]": [
+            "TypeDefinition"
+          ]
+        }
+      },
+      {
+        "kind": "Fixed",
+        "name": "dereferenced",
+        "valueType": {
+          "[]": [
+            "TypeName"
+          ]
+        }
+      }
+    ],
+    "factory": {
+      "kind": "Factory",
+      "valueType": "Changes",
+      "parameters": [
+        {
+          "kind": "Parameter",
+          "name": "before",
+          "valueType": "DomainOntology"
+        },
+        {
+          "kind": "Parameter",
+          "name": "after",
+          "valueType": "DomainOntology"
+        }
+      ],
+      "body": [
+        {
+          "kind": "Fixed",
+          "name": "before",
+          "valueType": "DomainOntology",
+          "value": "_before"
+        },
+        {
+          "kind": "Fixed",
+          "name": "after",
+          "valueType": "DomainOntology",
+          "value": "_after"
+        },
+        {
+          "kind": "Fixed",
+          "name": "written",
+          "valueType": {
+            "[]": [
+              "TypeDefinition"
+            ]
+          },
+          "value": {
+            "()": [
+              {
+                ".": [
+                  {
+                    "()": [
+                      "definitions",
+                      "after"
+                    ]
+                  },
+                  "filter"
+                ]
+              },
+              {
+                "\\": [
+                  "td",
+                  {
+                    "()": [
+                      "changed",
+                      "before",
+                      "td"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "kind": "Fixed",
+          "name": "dereferenced",
+          "valueType": {
+            "[]": [
+              "TypeName"
+            ]
+          },
+          "value": {
+            "()": [
+              {
+                ".": [
+                  {
+                    "()": [
+                      {
+                        ".": [
+                          {
+                            "()": [
+                              "before.domainDictionary.domains.flatMap",
+                              {
+                                "\\": [
+                                  "d",
+                                  "d.typeDictionary.elementTypes"
+                                ]
+                              }
+                            ]
+                          },
+                          "map"
+                        ]
+                      },
+                      {
+                        "\\": [
+                          "td",
+                          "td.typeName"
+                        ]
+                      }
+                    ]
+                  },
+                  "filter"
+                ]
+              },
+              {
+                "\\": [
+                  "name",
+                  {
+                    "()": [
+                      "!after.defines",
+                      "name"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "globalElements": [
+      {
+        "kind": "Dynamic",
+        "name": "definitions",
+        "valueType": {
+          "[]": [
+            "TypeDefinition"
+          ]
+        },
+        "parameters": [
+          {
+            "kind": "Parameter",
+            "name": "ontology",
+            "valueType": "DomainOntology"
+          }
+        ],
+        "body": [
+          {
+            "kind": "Fixed",
+            "name": "value",
+            "valueType": {
+              "[]": [
+                "TypeDefinition"
+              ]
+            },
+            "value": {
+              "()": [
+                "ontology.domainDictionary.domains.flatMap",
+                {
+                  "\\": [
+                    "d",
+                    {
+                      "()": [
+                        "d.typeDictionary.elementTypes.prepended",
+                        "d.typeDefinition"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "kind": "Dynamic",
+        "name": "changed",
+        "valueType": "Boolean",
+        "parameters": [
+          {
+            "kind": "Parameter",
+            "name": "held",
+            "valueType": "DomainOntology"
+          },
+          {
+            "kind": "Parameter",
+            "name": "definition",
+            "valueType": "TypeDefinition"
+          }
+        ],
+        "body": [
+          {
+            "kind": "Fixed",
+            "name": "value",
+            "valueType": "Boolean",
+            "value": {
+              "()": [
+                {
+                  ".": [
+                    {
+                      "()": [
+                        "Request.definitionOf",
+                        "held",
+                        "definition.typeName"
+                      ]
+                    },
+                    "fold"
+                  ]
+                },
+                "true",
+                {
+                  "\\": [
+                    "earlier",
+                    {
+                      "&&": [
+                        {
+                          "!=": [
+                            "earlier",
+                            "definition"
+                          ]
+                        },
+                        {
+                          "!=": [
+                            {
+                              "()": [
+                                "draco.Drake.emit",
+                                "earlier"
+                              ]
+                            },
+                            {
+                              "()": [
+                                "draco.Drake.emit",
+                                "definition"
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "domainAspect": {
+    "typeName": {
+      "name": "User",
+      "namePackage": [
+        "draco",
+        "dreams",
+        "user"
+      ]
+    }
+  }
+}

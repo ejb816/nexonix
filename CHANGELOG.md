@@ -18,6 +18,10 @@ the block below.
 
 ## [Unreleased]
 
+- `draco.dreams.user.Changes`: built from two ontologies, it gives `written`, the definitions the later one holds that the earlier
+  does not or holds with a different drake surface, and `dereferenced`, the members the earlier one holds that the later no longer
+  defines. It is the judgment the User actor's persistence will act on, as data; it names no file and nothing reads it yet. `User`
+  lists six members. One mods definition more; 1379 tests / 102 suites.
 - Journal chapters 181–182: the bridge and the ownership of the supplied Problem rules, from the session's original record with a
   hashed extract and audit; the documentation markers advance to chapter 182. Two derived counts of the messages Initialization's
   client sends (183, 184) are corrected to the counted 175 and 176.

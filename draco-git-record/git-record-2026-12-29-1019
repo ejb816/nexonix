@@ -1,0 +1,81 @@
+Changes: what the difference between two ontologies asks of an archive — the definitions to write and the members to dereference, as data
+
+OWNING ISSUE: GitHub #12, the dreams thread, open; nothing on the tracker was touched. Not GitHub #11 work (#11 is open and PAUSED
+since 2026-12-01).
+
+WHY. The first increment of the last piece of step (5) of the Editor's rewiring, the User actor owning persistence, after a5df9cd
+(journal chapters 181–182; committed and pushed by Dev on 2026-12-28, bd12a87..a5df9cd, 11 files). Dev, December 19: the User actor
+is "responsible for the persistence of all the type definition data for the target ontology"; the Editor holds and judges and writes
+nothing. The first question was what the User actor persists FROM.
+
+MEASURED before recommending. `User` is a domain with no actor section. `Response` carries `problems` alone; the definitions sit on
+`editor.Actual`, which `User` may not name (the dependency runs Editor to User only). PROBED through the Editor with six `Latent`s
+over Draco and a new domain, each answer compared with the ontology delivered after it:
+- a new member by name alone: the Actual carries that member; the delivered ontology shows its domain's definition changed too (the
+  `types` list gained the name);
+- a section on a member: the Actual and the difference agree;
+- a held name alone (a read): no ontology is delivered;
+- the same section again: an ontology is delivered and differs in nothing;
+- a skeleton that drops a member: the Actual carries the domain and what remains, and names nothing that left.
+So the answer alone is not enough to keep an archive right, and the difference between two successive delivered ontologies is.
+`draco.ContentSink` (core) already writes content at a root and a path; nothing dot-prefixes a file. `Changes` was free as a simple
+name. Dev accepted "Accept, build it" on one definition, with no actor and no file in this increment.
+
+WHAT IS BUILT.
+- `draco.dreams.user.Changes`, one new trio. A factory of `before` and `after`, two `DomainOntology` values, binding
+  `written [TypeDefinition]` — `definitions(after).filter(\td -> changed(before, td))` — and `dereferenced [TypeName]`, every member
+  of a domain of `before` that `after` no longer `defines`.
+- Two globals: `definitions(ontology)`, each domain's own definition and then its members, in the order composed; and
+  `changed(held, definition)`, true when `Request.definitionOf(held, definition.typeName)` is absent, or gives a definition that is
+  not the same one and whose surface through `draco.Drake.emit` differs. Equality first, so a definition an accepted change did not
+  touch is not rendered.
+- `draco.dreams.user.User` lists it: six members (Bridge, Changes, Generate, Latent, Request, Response).
+JSON is `DrakeCLI parse` of each surface, every value a full tree; Scala is `GeneratorCLI generate` in the §6 order (Changes compiled
+before `User` was regenerated), both stable on regeneration; `DrakeCLI check` reads drift 0 over mods and main. No engine change. No
+codec, an ontology having none. HostTextTest's seams unchanged. Generated and compiled as first authored.
+
+TWO READINGS made while building, neither in the accepted wording, both reported to Dev with the gate.
+- `dereferenced` reads MEMBERS ONLY. The recommendation said a domain never appears there because a domain never leaves the ontology;
+  read from members, that holds by construction and not by circumstance (Dev, 2026-12-23: a domain always references itself and is
+  never dereferenced automatically). Compared with an ontology that lacks a domain, the domain's members are reported and its own
+  name is not.
+- A name a domain lists that nothing declared is held as a name-only placeholder, and `Changes` treats it as a definition like any
+  other: written when it appears (its surface is the one line `type Ghost`), dereferenced when the list drops it. Under draco's
+  rules Completeness denies such a list, so it reaches an archive only under a target's own rules.
+
+NOT BUILT, each a point of its own: the User actor's message side (one actor taking the acting user's `Latent`, the Editor's answers
+and the Editor's ontology deliveries); the archive capability the consuming project supplies; UserCLI.
+
+UNCHANGED FOR EVERY CALLER: nothing reads `Changes`. Initialization's client sends 177 `Latent`s, COUNTED on compiled classes
+(eighteen skeletons, 159 definitions), the new definition being one more of `User`.
+
+TESTS. `ChangesTest` (6) is the 102nd suite: the trio; the shape, a member of User naming no host class, the by-name arguments each
+read once; the six `Latent`s of the measurement read one against the other through `proposal` (a skeleton writes the domain and its
+member; a member arriving writes itself AND its domain; a section writes the one definition; a read and a repeat write nothing; a
+re-declared skeleton writes the domain and dereferences the dropped member); whole ontologies (everything from nothing in composed
+order, nothing from itself, a domain never dereferenced); `changed` by surface (the same definition, an equal one, a different one,
+one not held) and the placeholder; and through the Editor — five answers that each report one type, four deliveries, and their four
+`Changes` applied in order to an empty archive reproducing what the Editor holds of the domain. DreamsTest +2 (the trio's two gates)
+and its pins restated for six members.
+ONE FAILURE in the first focused run (39 of 40), the test's own: it asserted no parent on the LOADED definition, which the loader
+roots at DracoType; restated on the authored definition. Nothing of the tree's.
+A HARNESS SLIP before it: a classpath written `$CP:target/...` in zsh, where `:t` is a modifier; written `${CP}:target/...`.
+
+EVIDENCE. Direct run of every discovered suite on compiled classes with current main, mods and test resources on the loader roots,
+the class directory first on the classpath: 1379 tests / 103 suites including discovery, zero failed, canceled, ignored, pending or
+aborted, green on its first full run. The recommendation had estimated about 1377; DreamsTest's two trio gates were not in the
+estimate. Per-suite difference from the run of bd12a87's tree: ChangesTest 0 to 6, DrakeGenTest 207 to 208, DrakeParseTest 429 to
+431, DreamsTest 18 to 20; every other suite identical. HEADLINES, one mods definition more: parse scope 139 + 69, surface losses 0
+across 208 types, Uses 99, Definition 208 from 556 sections, Element 1336 (1625 lines), Expression 831 (631 trees, 200 leaves), Slot
+1313 (109 arrows), TypeForm 2529 (606 trees, 1923 leaves), type leaves 1923, host text 21 of 4066 in the 11 named seams; 22 rule
+sections, 15 actor sections, 4 codec sections, Formal 36 and every main-corpus headline unchanged (139 aspect sections, GenDrake 137
+of 137, example gate 48 / 0, scenario 23 clean, PON 42 and 7 as suspended, the rete finding categorical). The tree afterwards held
+the intended changes only. Dev's first full gate on 2026-12-29: 1379 tests, zero failed, canceled, ignored or pending, 102 suites, every headline identical to the direct run, green on its first run; the baseline is 1379 / 102.
+
+THE DOCUMENTS. CHANGELOG, README, the dreams README (a section on Changes), DRACO.md (§1, §3's note, §5, a dated paragraph), the
+handoff and the resume prompt carry the increment; the fold of a5df9cd rides in this commit.
+
+NEXT, none accepted and nothing measured: the User actor's message side. The journal is current through chapter 182; uncovered is
+what follows source line 6391 of session `e921d899-…`.
+
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>

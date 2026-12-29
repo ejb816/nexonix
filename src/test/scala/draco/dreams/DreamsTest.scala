@@ -2,7 +2,7 @@ package draco.dreams
 
 import draco._
 import draco.dreams.editor.{Actual, Editor}
-import draco.dreams.user.{Bridge, Generate, Latent, Request, Response, User}
+import draco.dreams.user.{Bridge, Changes, Generate, Latent, Request, Response, User}
 import io.circe.syntax._
 import org.scalatest.funsuite.AnyFunSuite
 
@@ -28,6 +28,7 @@ class DreamsTest extends AnyFunSuite {
     ("Dreams", Seq("draco", "dreams"), () => Dreams.typeDefinition),
     ("User", userPkg, () => User.typeDefinition),
     ("Bridge", userPkg, () => Bridge.typeDefinition),
+    ("Changes", userPkg, () => Changes.typeDefinition),
     ("Generate", userPkg, () => Generate.typeDefinition),
     ("Latent", userPkg, () => Latent.typeDefinition),
     ("Request", userPkg, () => Request.typeDefinition),
@@ -70,14 +71,16 @@ class DreamsTest extends AnyFunSuite {
       Set(td.typeName, TypeName("Initialization", Seq("draco", "dreams"))))
   }
 
-  test("User is the request domain: Request the head, Latent and Generate the requests, Response, and the Bridge mark") {
+  test("User is the request domain: Request the head, Latent and Generate the requests, Response, the Bridge mark, and Changes") {
     val td = User.typeDefinition
     assert(td.typeName == TypeName("User", userPkg))
     assert(td.domainAspect.typeName == td.typeName)
-    assert(User.elementTypeNames == Seq("Bridge", "Generate", "Latent", "Request", "Response"))
-    assert(User.domainType.typeDictionary.size == 5)
+    assert(User.elementTypeNames == Seq("Bridge", "Changes", "Generate", "Latent", "Request", "Response"))
+    assert(User.domainType.typeDictionary.size == 6)
     assert(td.ruleAspect.fold(true, _ => false) && td.actorAspect.fold(true, _ => false) && CodecAspect.isEmpty(td.codecAspect))
-    Seq(Bridge, Generate, Latent, Request, Response).foreach(m => assert(m.typeDefinition.domainAspect.typeName == td.typeName))
+    Seq(Bridge, Changes, Generate, Latent, Request, Response).foreach(m => assert(m.typeDefinition.domainAspect.typeName == td.typeName))
+    // Changes (2026-12-28) is what the difference between two ontologies asks of an archive: no request, no parent, a factory of two ontologies.
+    assert(DracoAspect.parents(definitionAt("draco/dreams/user/Changes").dracoAspect).isEmpty && Changes.typeDefinition.dracoAspect.factory.parameters.map(_.name) == Seq("before", "after"))
     // Bridge (2026-12-28) is the abstract mark a target's bridge rule derives: nothing but its name and domain line.
     assert(DracoAspect.isEmpty(definitionAt("draco/dreams/user/Bridge").dracoAspect) && Bridge.typeDefinition.ruleAspect.fold(true, _ => false))
     // Request is the abstract head of the family (2026-10-13): no elements, no factory.
@@ -98,7 +101,7 @@ class DreamsTest extends AnyFunSuite {
     assert(loaded.typeDictionary.elementTypes.forall(m => !TypeDefinition.isStub(m)))
     assert(DomainBuilder.validate(loaded).isEmpty)
     assert(DomainBuilder.generate("User", userPkg).keySet ==
-      Set(td.typeName, Bridge.typeDefinition.typeName, Generate.typeDefinition.typeName, Latent.typeDefinition.typeName, Request.typeDefinition.typeName, Response.typeDefinition.typeName))
+      Set(td.typeName, Bridge.typeDefinition.typeName, Changes.typeDefinition.typeName, Generate.typeDefinition.typeName, Latent.typeDefinition.typeName, Request.typeDefinition.typeName, Response.typeDefinition.typeName))
   }
 
   test("Response is the abstract reply: elements without a factory, accepted iff no problems; Actual is one") {
@@ -127,7 +130,7 @@ class DreamsTest extends AnyFunSuite {
     assert(ontology.domainDictionary.get(dreams.typeDefinition.typeName).exists(_.typeDictionary.size == 1))
     assert(!core.typeDictionary.contains(dreams.typeDefinition.typeName))
     assert(!service.typeDictionary.contains(dreams.typeDefinition.typeName))
-    assert(ontology.domainDictionary.get(user.typeDefinition.typeName).exists(_.typeDictionary.size == 5))
+    assert(ontology.domainDictionary.get(user.typeDefinition.typeName).exists(_.typeDictionary.size == 6))
     assert(ontology.domainDictionary.get(editor.typeDefinition.typeName).exists(_.typeDictionary.size == 7))
     assert(ontology.domainDictionary.get(core.typeDefinition.typeName).exists(_.typeDictionary.nonEmpty))
     assert(ontology.domainDictionary.get(service.typeDefinition.typeName).exists(_.typeDictionary.size == 2))

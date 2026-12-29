@@ -8,7 +8,7 @@ December 19 retired with the spellings it forced, is built with a direct run of 
 committed and pushed by Dev as ceab043 (04b0c1e..ceab043, 82 files); the fifth, Initialization sending `Latent`s — a skeleton per canonical
 domain, then one whole-surface `Latent` per definition — is built with a direct run of 1393 green; Dev's first gate on December 27 passed 1392 and failed one example actor test outside the
 increment on a fixed wait, which is bounded since in a commit of its own (record `git-record-2026-12-27-1109`); Dev's gate over both
-is 1393 green on December 28, and both are committed and pushed by Dev: 83696c4 (the bounded wait) and ce83a34 (Initialization), ceab043..ce83a34. The journal is current through chapter 178, committed and pushed by Dev as aa1c22a (ce83a34..aa1c22a, 15 files). A sixth increment followed, with a direct run of 1394 green and Dev's gate 1394 green on December 28, committed and pushed by Dev as 962cd34 (aa1c22a..962cd34, 11 files): Initialization takes the canonical definitions flat and reads the domains from them, the user `Create` out of the client (record `git-record-2026-12-28-1021`). A seventh followed, with a direct run of 1354 green and Dev's gate 1354 green on December 28, committed and pushed by Dev as 795c597 (962cd34..795c597, 43 files), closing step (4): the explicit user verbs and the four Held/Unheld rules are retired, a request a `Latent` or a `Generate` (record `git-record-2026-12-28-1101`; see the current checkpoint). The journal is current through chapter 180, committed and pushed by Dev as a32b8db (795c597..a32b8db, 11 files; record `git-record-2026-12-28-1210`). Step (5) has begun: the bridge is built on top of it, committed by Dev as 738cbd3 and pushed, after a direct run of 1361 green and Dev's gate 1361 green (record `git-record-2026-12-28-1228`). Ownership of the supplied pairs followed, committed by Dev as bd12a87 and pushed, after a direct run of 1368 green and Dev's gate 1368 green (record `git-record-2026-12-28-1751`; see the current checkpoint). The
+is 1393 green on December 28, and both are committed and pushed by Dev: 83696c4 (the bounded wait) and ce83a34 (Initialization), ceab043..ce83a34. The journal is current through chapter 178, committed and pushed by Dev as aa1c22a (ce83a34..aa1c22a, 15 files). A sixth increment followed, with a direct run of 1394 green and Dev's gate 1394 green on December 28, committed and pushed by Dev as 962cd34 (aa1c22a..962cd34, 11 files): Initialization takes the canonical definitions flat and reads the domains from them, the user `Create` out of the client (record `git-record-2026-12-28-1021`). A seventh followed, with a direct run of 1354 green and Dev's gate 1354 green on December 28, committed and pushed by Dev as 795c597 (962cd34..795c597, 43 files), closing step (4): the explicit user verbs and the four Held/Unheld rules are retired, a request a `Latent` or a `Generate` (record `git-record-2026-12-28-1101`; see the current checkpoint). The journal is current through chapter 180, committed and pushed by Dev as a32b8db (795c597..a32b8db, 11 files; record `git-record-2026-12-28-1210`). Step (5) has begun: the bridge is built on top of it, committed by Dev as 738cbd3 and pushed, after a direct run of 1361 green and Dev's gate 1361 green (record `git-record-2026-12-28-1228`). Ownership of the supplied pairs followed, committed by Dev as bd12a87 and pushed, after a direct run of 1368 green and Dev's gate 1368 green (record `git-record-2026-12-28-1751`). The journal is current through chapter 182 (a5df9cd). On December 29 the last piece of step (5), the User actor owning persistence, began with `draco.dreams.user.Changes` — the definitions to write and the members to dereference, from two ontologies, no actor and no file — built with a direct run of 1379 green and Dev's gate 1379 green (record `git-record-2026-12-29-1019`; see the current checkpoint). The
 checkpoint that follows this paragraph's section was prepared the day before by the previous session and is kept as written:
 
 **Prepared December 23, 2026 by Claude Code, at Dev's direction, for a NEW CLAUDE CODE SESSION.** The current checkpoint
@@ -80,7 +80,44 @@ and November 4 checkpoints below, which stay as written as the history of this h
 kept as written. Git records, commits and journal chapters retain their historical evidence. No
 destination session has been launched or messaged, and no private agent memory is required.
 
-## Current checkpoint — ownership of the supplied Problem rules, the second increment of step (5) (Claude Code, December 28, 2026; direct run 1368 / 102; Dev's gate 1368 green)
+## Current checkpoint — `Changes`, the first increment of the User actor's persistence, the last piece of step (5) (Claude Code, December 29, 2026; direct run 1379 / 103; Dev's gate 1379 green)
+
+Branch `dev` at a5df9cd, pushed (bd12a87..a5df9cd, 11 files); `main` at ccbe7ac. UNCOMMITTED in the tree, one increment: the new
+`draco.dreams.user.Changes` trio, the `User` trio (one member more), `ChangesTest` (new) and DreamsTest, CHANGELOG.md, README.md, the
+dreams README, DRACO.md, this file, DEVELOPMENT_RESUME_PROMPT.md, the record `git-record-2026-12-29-1019`, and the fold of a5df9cd.
+Baseline: 1379 tests / 102 suites, Dev's gate of December 29 over this tree (before it 1368 / 101). 22 issues open; the owning issue is GitHub #12;
+the tracker untouched.
+
+- **Measured first** (the previous checkpoint's "Measured for the User actor's first point" bullet), then **accepted by Dev
+  ("Accept, build it")**: one definition, no actor, no file.
+- **Built.** `user.Changes(before, after)`: `written [TypeDefinition]`, every definition of `after` (each domain's own, then its
+  members, in the order composed) that `before` does not hold or holds with a different drake surface (`changed`, a global, through
+  `Request.definitionOf` and `draco.Drake.emit`); `dereferenced [TypeName]`, every member of `before` that `after` no longer defines.
+  `User` lists six members. Stable, drift 0, no engine change, no codec. Nothing reads it; Initialization sends 177 messages, counted.
+- **Two readings made while building, reported to Dev, not in the accepted wording.** `dereferenced` reads MEMBERS ONLY, so a domain
+  is never dereferenced by construction; a listed name nothing declared (a name-only placeholder) is a definition like any other,
+  written when it appears and dereferenced when the list drops it.
+- **Tests.** ChangesTest (6), the 102nd suite; DreamsTest +2 and its pins for six members. One failure in the first focused run was
+  the test's own (no parent asserted on the loaded, rooted definition).
+- **Evidence.** Direct run 1379 / 103 including discovery, green on its first full run; per-suite diff ChangesTest 0 to 6,
+  DrakeGenTest 207 to 208, DrakeParseTest 429 to 431, DreamsTest 18 to 20; parse scope 139 + 69, surface losses 0 across 208 types,
+  22 rule sections, Uses 99, Definition 208 from 556 sections, Element 1336 (1625 lines), Expression 831, Slot 1313, TypeForm 2529,
+  type leaves 1923, host text 21 of 4066; every other headline identical. Comparison files for the next run:
+  `full-run-12.log` and `h12.txt` in the session scratchpad (not durable).
+- **Dev's gate, December 29.** 1379 tests, zero failed, canceled, ignored or pending, 102 suites, every headline identical to the
+  direct run (31 lines compared), green on its first run. The commit block (five new files to `git add` first, the record among
+  them) and the push block, `git push origin dev`, were handed over; check `git log --oneline -3` for whether they ran.
+- **Next on this thread, none accepted, nothing measured.** The User actor's message side: one actor that takes the acting user's
+  `Latent`, the Editor's answers and the Editor's ontology deliveries. After it: the archive capability supplied by the consuming
+  project (`draco.ContentSink` writes; nothing dot-prefixes a file), and UserCLI.
+- **Journal coverage.** Current through chapter 182 (a5df9cd). Uncovered: what follows source line 6391 of session `e921d899-…` —
+  the journal update, the a5df9cd paste, the User actor's measurement and recommendation, this increment.
+- **Standing.** #11 paused; PON suspended; activation and .dcon deferred; the service's message domains are CUI and are never
+  described here; the dependency is the thin jar built in a clone (at the tag for a release), not a release artifact; no definition
+  outside the Scala domains spells a `scala.` name (six remain, open); a person and an AI model use the same dreams service; no form
+  of domain removal is raised.
+
+## Previous checkpoint — ownership of the supplied Problem rules, the second increment of step (5) (Claude Code, December 28, 2026; direct run 1368 / 102; Dev's gate 1368 green)
 
 Branch `dev` at bd12a87, pushed (738cbd3..bd12a87, 15 files); `main` at ccbe7ac. The tree holds only the fold of that hash. The increment: the new
 `draco.dreams.editor.ProblemRuleUnowned` trio, the `Editor` trio re-authored, re-parsed and regenerated, EditorTest and DreamsTest,
@@ -104,7 +141,17 @@ CHANGELOG.md, README.md, the dreams README, DRACO.md, this file, DEVELOPMENT_RES
 - **Next on this thread, none accepted, nothing measured.** The User actor owning persistence (Dev, December 19: the User actor is
   "responsible for the persistence of all the type definition data for the target ontology"; UserCLI and the actor's message side
   were left for discussion while building). Open and unrecommended: matching a supplied pair by content.
-- **Journal coverage.** Current through chapter 182 (record `git-record-2026-12-28-1826`, uncommitted at this writing): chapters 181–182 from this
+- **Measured for the User actor's first point, December 28, after a5df9cd; recommended, NOT accepted.** `User` is a domain with no
+  actor section; `Response` carries `problems` alone and the definitions sit on `editor.Actual`, which User may not name. PROBED
+  through the Editor with six `Latent`s: the Actual of a new member carries that member alone, while the delivered ontology shows
+  its domain's definition changed too (the `types` list); the Actual of a skeleton that drops a member names nothing that left,
+  while the delivered ontology shows it gone; a read delivers nothing; a section sent again re-delivers and differs in nothing.
+  So what must be persisted is the difference between two successive delivered ontologies, not the answer. `draco.ContentSink`
+  (core) already writes content at a root and a logical path; nothing dot-prefixes a file. `Changes` is free as a simple name.
+  The recommendation: `draco.dreams.user.Changes(before, after)`, a definition giving `written [TypeDefinition]` (in `after`, new or
+  with a different drake surface) and `dereferenced [TypeName]` (in `before`, not in `after`); no actor, no file touched yet. The
+  actor's message side, the archive capability and UserCLI are the points after it.
+- **Journal coverage.** Current through chapter 182 (record `git-record-2026-12-28-1826`, committed by Dev as a5df9cd on 2026-12-28, pushed, bd12a87..a5df9cd, 11 files): chapters 181–182 from this
   session's original record, source lines 5351 (repeated) to 6391, with one extract and audit
   (`claude-2026-12-28-bridge-and-ownership`). Dev chose the journal before the User actor and persistence ("Journal first").
   Uncovered: what follows line 6391, the journal update itself.

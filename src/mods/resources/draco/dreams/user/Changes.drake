@@ -1,0 +1,35 @@
+type Changes
+  elements
+    fix before DomainOntology
+    fix after DomainOntology
+    fix written [TypeDefinition]
+    fix dereferenced [TypeName]
+  factory
+    parameters
+      par before DomainOntology
+      par after DomainOntology
+    body
+      fix before DomainOntology _before
+      fix after DomainOntology _after
+      fix written [TypeDefinition] definitions(after).filter(\td -> changed(before, td))
+      fix dereferenced [TypeName] before.domainDictionary.domains.flatMap(\d -> d.typeDictionary.elementTypes).map(\td -> td.typeName).filter(\name -> !after.defines(name))
+  globals
+    dyn definitions [TypeDefinition] [
+      parameters
+        par ontology DomainOntology
+      body
+        fix value [TypeDefinition] ontology.domainDictionary.domains.flatMap(\d -> d.typeDictionary.elementTypes.prepended(d.typeDefinition))
+    ]
+    dyn changed Boolean [
+      parameters
+        par held DomainOntology
+        par definition TypeDefinition
+      body
+        fix value Boolean Request.definitionOf(held, definition.typeName).fold(true, \earlier -> earlier != definition && draco.Drake.emit(earlier) != draco.Drake.emit(definition))
+    ]
+uses [
+  draco DomainOntology
+  draco TypeDefinition
+  draco TypeName
+]
+domain draco dreams user User

@@ -289,3 +289,32 @@ does not hold as a rule, naming the definition.
 - An Editor minted over an ontology already bridged, with a pair that ontology does not hold,
   denies its messages and names the pair. That is the caller's error; mint with pairs the
   ontology holds.
+
+## Changes: what two ontologies ask of an archive (2026-12-29)
+
+The User actor is to own the persistence of a target ontology's definitions (Dev,
+2026-12-19). `draco.dreams.user.Changes` is the first piece of that: the judgment the actor
+will act on, as data. It names no file and no actor uses it yet.
+
+`Changes(before, after)` takes two ontologies and gives:
+
+- `written [TypeDefinition]`: every definition of `after` — each domain's own definition,
+  then its members, in the order composed — that `before` does not hold, or holds with a
+  different drake surface.
+- `dereferenced [TypeName]`: every member of `before` that `after` no longer defines.
+
+Why two ontologies and not the Editor's answer. The `Actual` reports on the one type a
+`Latent` named. A member coming into being changes two definitions, its own and its
+domain's (the `types` list gains the name), and the answer carries the first alone. A
+re-declared skeleton that drops a member names nothing that left. The ontology the Editor
+delivers after an accepted change holds both, so the difference between two successive
+deliveries is what an archive needs.
+
+- A read delivers no ontology, so there is nothing to compare.
+- A section sent again delivers an equal ontology; compared by surface, nothing is written.
+- A domain is never dereferenced: `dereferenced` reads members only.
+- A name a domain lists that nothing declared is held as a name-only placeholder, and is
+  reported like any other definition.
+
+Not built: the User actor's message side (it will take the Editor's ontology delivery as
+well as its answers), the archive capability the consuming project supplies, and UserCLI.
