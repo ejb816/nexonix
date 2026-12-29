@@ -8,7 +8,7 @@ December 19 retired with the spellings it forced, is built with a direct run of 
 committed and pushed by Dev as ceab043 (04b0c1e..ceab043, 82 files); the fifth, Initialization sending `Latent`s — a skeleton per canonical
 domain, then one whole-surface `Latent` per definition — is built with a direct run of 1393 green; Dev's first gate on December 27 passed 1392 and failed one example actor test outside the
 increment on a fixed wait, which is bounded since in a commit of its own (record `git-record-2026-12-27-1109`); Dev's gate over both
-is 1393 green on December 28, and both are committed and pushed by Dev: 83696c4 (the bounded wait) and ce83a34 (Initialization), ceab043..ce83a34. The journal is current through chapter 178, committed and pushed by Dev as aa1c22a (ce83a34..aa1c22a, 15 files). A sixth increment followed, with a direct run of 1394 green and Dev's gate 1394 green on December 28, committed and pushed by Dev as 962cd34 (aa1c22a..962cd34, 11 files): Initialization takes the canonical definitions flat and reads the domains from them, the user `Create` out of the client (record `git-record-2026-12-28-1021`). A seventh followed, with a direct run of 1354 green and Dev's gate 1354 green on December 28, committed and pushed by Dev as 795c597 (962cd34..795c597, 43 files), closing step (4): the explicit user verbs and the four Held/Unheld rules are retired, a request a `Latent` or a `Generate` (record `git-record-2026-12-28-1101`; see the current checkpoint). The journal is current through chapter 180, committed and pushed by Dev as a32b8db (795c597..a32b8db, 11 files; record `git-record-2026-12-28-1210`). Step (5) has begun: the bridge is built on top of it, committed by Dev as 738cbd3 and pushed, after a direct run of 1361 green and Dev's gate 1361 green (record `git-record-2026-12-28-1228`). Ownership of the supplied pairs is built on top of it, uncommitted, with a direct run of 1368 green and Dev's gate 1368 green (record `git-record-2026-12-28-1751`; see the current checkpoint). The
+is 1393 green on December 28, and both are committed and pushed by Dev: 83696c4 (the bounded wait) and ce83a34 (Initialization), ceab043..ce83a34. The journal is current through chapter 178, committed and pushed by Dev as aa1c22a (ce83a34..aa1c22a, 15 files). A sixth increment followed, with a direct run of 1394 green and Dev's gate 1394 green on December 28, committed and pushed by Dev as 962cd34 (aa1c22a..962cd34, 11 files): Initialization takes the canonical definitions flat and reads the domains from them, the user `Create` out of the client (record `git-record-2026-12-28-1021`). A seventh followed, with a direct run of 1354 green and Dev's gate 1354 green on December 28, committed and pushed by Dev as 795c597 (962cd34..795c597, 43 files), closing step (4): the explicit user verbs and the four Held/Unheld rules are retired, a request a `Latent` or a `Generate` (record `git-record-2026-12-28-1101`; see the current checkpoint). The journal is current through chapter 180, committed and pushed by Dev as a32b8db (795c597..a32b8db, 11 files; record `git-record-2026-12-28-1210`). Step (5) has begun: the bridge is built on top of it, committed by Dev as 738cbd3 and pushed, after a direct run of 1361 green and Dev's gate 1361 green (record `git-record-2026-12-28-1228`). Ownership of the supplied pairs followed, committed by Dev as bd12a87 and pushed, after a direct run of 1368 green and Dev's gate 1368 green (record `git-record-2026-12-28-1751`; see the current checkpoint). The
 checkpoint that follows this paragraph's section was prepared the day before by the previous session and is kept as written:
 
 **Prepared December 23, 2026 by Claude Code, at Dev's direction, for a NEW CLAUDE CODE SESSION.** The current checkpoint
@@ -82,7 +82,7 @@ destination session has been launched or messaged, and no private agent memory i
 
 ## Current checkpoint — ownership of the supplied Problem rules, the second increment of step (5) (Claude Code, December 28, 2026; direct run 1368 / 102; Dev's gate 1368 green)
 
-Branch `dev` at 738cbd3, pushed (the bridge); `main` at ccbe7ac. The tree holds this increment uncommitted: the new
+Branch `dev` at bd12a87, pushed (738cbd3..bd12a87, 15 files); `main` at ccbe7ac. The tree holds only the fold of that hash. The increment: the new
 `draco.dreams.editor.ProblemRuleUnowned` trio, the `Editor` trio re-authored, re-parsed and regenerated, EditorTest and DreamsTest,
 CHANGELOG.md, README.md, the dreams README, DRACO.md, this file, DEVELOPMENT_RESUME_PROMPT.md, the record
 `git-record-2026-12-28-1751`, and the fold of 738cbd3. Baseline: 1368 tests / 101 suites, Dev's gate of December 28 over this tree (before it 1361 / 101). 22 issues open; the owning issue is GitHub #12; the tracker untouched.
@@ -91,7 +91,8 @@ CHANGELOG.md, README.md, the dreams README, DRACO.md, this file, DEVELOPMENT_RES
   section, not by content; before a bridge nothing is checked; no reverse check.
 - **Built.** `editor.ProblemRuleUnowned`: `var o DomainOntology`, the provisional; when pairs were supplied and it holds a bridge,
   one Problem per pair whose definition it does not hold as a rule. The Editor lists it, registers it in both knowledges and puts
-  the pairs on the session. Stable, drift 0, no engine change; existing callers unchanged (Initialization sends 184 messages).
+  the pairs on the session. Stable, drift 0, no engine change; existing callers unchanged (Initialization sends 176 messages, counted on compiled classes; the 184 written here and in the
+  record was derived and wrong).
 - **Effects.** The bridge's own message is denied until every supplied rule is a rule the ontology holds; after the bridge a
   skeleton dropping a supplied rule is denied. An Editor minted over a bridged ontology with a pair it does not hold denies its
   messages naming the pair — the caller's error.
@@ -99,13 +100,17 @@ CHANGELOG.md, README.md, the dreams README, DRACO.md, this file, DEVELOPMENT_RES
 - **Evidence.** Direct run 1368 / 102 including discovery, green on its first full run; per-suite diff DrakeGenTest 206 to 207,
   DrakeParseTest 427 to 429, EditorTest 32 to 36; parse scope 139 + 68, surface losses 0 across 207 types, 22 rule sections, Uses 98, Definition 207 from 553 sections, Element 1319 (1602 lines), Expression 825, Slot 1295, TypeForm 2505, type leaves 1905, host text 21 of 4031; every other headline identical.
 - **Dev's gate, December 28.** 1368 tests, zero failed, canceled, ignored or pending, 101 suites, every headline identical to the
-  direct run, green on its first run. Remaining: ONE path-scoped commit, the new files staged first, and a push — Dev's.
+  direct run, green on its first run. Committed by Dev as bd12a87 and pushed the same day.
 - **Next on this thread, none accepted, nothing measured.** The User actor owning persistence (Dev, December 19: the User actor is
   "responsible for the persistence of all the type definition data for the target ontology"; UserCLI and the actor's message side
   were left for discussion while building). Open and unrecommended: matching a supplied pair by content.
-- **Journal coverage.** Current through chapter 180 (a32b8db). Uncovered: what follows source line 5351 of session
-  `e921d899-2623-430e-a702-5e41ae5b0953` — the journal update, the bridge (738cbd3) and this increment. A journal update is due at
-  this boundary or the next.
+- **Journal coverage.** Current through chapter 182 (record `git-record-2026-12-28-1826`, uncommitted at this writing): chapters 181–182 from this
+  session's original record, source lines 5351 (repeated) to 6391, with one extract and audit
+  (`claude-2026-12-28-bridge-and-ownership`). Dev chose the journal before the User actor and persistence ("Journal first").
+  Uncovered: what follows line 6391, the journal update itself.
+- **A correction the journal update found.** The number of `Latent`s Initialization's client sends was written as 183 and 184 in
+  the replies and records of the two increments; both were derived and wrong. Counted on compiled classes: 176 now (eighteen
+  domains, 158 definitions), 175 after the bridge, 174 after the retirement. A derived figure is counted before it is written.
 - **Standing.** #11 paused; PON suspended; activation and .dcon deferred; the service's message domains are CUI and are never
   described here; the dependency is the thin jar built in a clone (at the tag for a release), not a release artifact; no definition
   outside the Scala domains spells a `scala.` name (six remain, open); a person and an AI model use the same dreams service; no form
@@ -125,7 +130,8 @@ DreamsTest, CHANGELOG.md, README.md, the dreams README, DRACO.md, this file, DEV
 - **Built.** `user.Bridge`, the abstract mark; `Accepted.bridged`, read from the derivation edges; the Editor's fifth factory
   parameter `problemRules [(TypeDefinition, RuleType)] []`, a second knowledge `own` (the pairs, `CollectProblems`,
   `GenerateRequested`, `LatentMalformed`) and the session opened on `guard(bridged).ifThenElse(own, rules)`. Stable, drift 0, no
-  engine change; every existing caller unchanged (Initialization sends 183 messages, one more definition in `User`).
+  engine change; every existing caller unchanged (Initialization sends 175 messages, one more definition in `User`; the 183 written here and in the
+  record was derived and wrong).
 - **Tests.** EditorTest +2, DreamsTest +2, pins restated.
 - **Evidence.** Direct run 1361 / 102 including discovery, green on its first full run; per-suite diff DrakeGenTest 205 to 206,
   DrakeParseTest 425 to 427, DreamsTest 16 to 18, EditorTest 30 to 32; parse scope 139 + 67, surface losses 0 across 206 types, Definition 206 from 549 sections, Element 1310 (1593 lines), Expression 817, Slot 1290, TypeForm 2493, type leaves 1898, host text 21 of 3991; every other headline identical.

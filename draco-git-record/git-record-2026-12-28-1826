@@ -1,0 +1,49 @@
+Journal chapters 181–182: the bridge and the ownership of the supplied Problem rules from the session's original record; bd12a87 folded in, two message counts corrected
+
+OWNING ISSUE: GitHub #12 for the work the chapters cover, open; nothing on the tracker was touched. Documentation only.
+
+WHY. After bd12a87 (ownership of the supplied Problem rules; Dev's gate 1368 green, 101 suites, every headline identical to the
+direct run; committed and pushed by Dev on 2026-12-28, 738cbd3..bd12a87, 15 files) two of step (5)'s three pieces were in place and
+the next subject, the User actor owning persistence, is new. The journal, two increments behind, was recommended before it and Dev
+answered "Journal first".
+
+WHAT IS WRITTEN. Chapters 181–182, from the ORIGINAL record of session `e921d899-2623-430e-a702-5e41ae5b0953`, source lines 5351
+(the open turn of chapter 180, repeated as record 1) to 6391 (Dev's "Journal first" of the evening, the open turn):
+- 181, records 1–9: the journal update for chapters 179–180 committed as a32b8db; the bridge measured against what is built,
+  recommended with three readings, accepted, built, gated at 1361 and committed as 738cbd3.
+- 182, records 10–17: the ownership check brought as a question of when it is judged, accepted, built as
+  `draco.dreams.editor.ProblemRuleUnowned`, gated at 1368 and committed as bd12a87; the journal recommended; "Journal first".
+One extract and audit under `draco-dev-journal/sources/` (`claude-2026-12-28-bridge-and-ownership`): 17 records, 9 Dev-side (4
+assertive, 5 responsive) and 8 final replies, 8 completed exchanges and one open turn; four intermediate progress texts, two
+background task notifications and one compaction summary excluded. Prefix SHA-256 through line 6391:
+`35638dc4bd942be7412aa19d10799f492f46d7264f3af109a85c9f7dcc723e2b`; the first 5351 lines still hash to the value the previous audit
+recorded. One compaction boundary in the range (line 5898, automatic, inside the bridge's build), original records on both sides,
+no summary quoted.
+
+VERIFIED BY SCRIPT. 17 of 17 records re-read from their source lines and matched on uuid, timestamp and text hash; 12 quoted texts
+verbatim in their chapters, 5 pastes summarized with their figures confirmed against the pastes; record 1 equals the previous
+extract's record 17; no bad link, `check_links.sh` clean, `git diff --check` clean; the extract searched for the target service's
+message domains — one statement that the constraint was kept, nothing describing them.
+
+WHAT THE ORIGINALS SHOW. All four of Dev's messages in the range are button replies; nothing typed. All five pastes answer a
+next-step question with the output itself, four of them in place of the single button "I've pasted it". About four hours pass
+between the reply reporting the bridge and Dev's gate; the record does not say why.
+
+A CORRECTION FOUND WHILE PREPARING THIS UPDATE. The replies and the records of 738cbd3 and bd12a87 say Initialization's client sends
+183 and then 184 `Latent`s. Both figures were derived from the 182 measured at 962cd34 and never counted; the retirement of 795c597
+had taken eight definitions out of the canonical domains. Counted on compiled classes (a probe constructing the client over
+`DomainBuilder.canonical`): eighteen domains, 158 definitions, 176 messages now — 174 after the retirement, 175 after the bridge.
+The two replies are reproduced as written with a note each; the committed records stay as they are; DRACO.md's two dated
+paragraphs and the handoff's two checkpoints are corrected in place, marked.
+
+THE DOCUMENTS. The introduction (182 chapters, a checkpoint paragraph, the Dreams entry, two index entries); DRACO.md (the
+`draco-docs-synced-through` marker and the §5 statements at chapter 182, a §5 entry, a dated paragraph, the fold of bd12a87, the two
+corrections); README (the coverage sentence, the marker); CHANGELOG; the handoff and the resume prompt. Each chapter's Status was
+read against DRACO.md and README, whose dated paragraphs already carry both increments.
+
+No build, source, definition or test change; no sbt; no tracker action. The baseline stays 1368 tests / 101 suites. Uncovered is
+what follows source line 6391: this update.
+
+NEXT, none accepted and nothing measured: the User actor owning persistence, the last piece of step (5).
+
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>

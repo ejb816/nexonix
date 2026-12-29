@@ -18,6 +18,9 @@ the block below.
 
 ## [Unreleased]
 
+- Journal chapters 181–182: the bridge and the ownership of the supplied Problem rules, from the session's original record with a
+  hashed extract and audit; the documentation markers advance to chapter 182. Two derived counts of the messages Initialization's
+  client sends (183, 184) are corrected to the counted 175 and 176.
 - Ownership of the supplied Problem rules: the Editor's new rule `draco.dreams.editor.ProblemRuleUnowned` denies a message whose
   resulting ontology holds a bridge while a supplied pair's definition is not held in it as a rule, by name and package. A target
   declares its rules first and its bridge last, and a supplied rule cannot be dereferenced after the bridge. Existing callers are
