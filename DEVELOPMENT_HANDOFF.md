@@ -8,7 +8,7 @@ December 19 retired with the spellings it forced, is built with a direct run of 
 committed and pushed by Dev as ceab043 (04b0c1e..ceab043, 82 files); the fifth, Initialization sending `Latent`s — a skeleton per canonical
 domain, then one whole-surface `Latent` per definition — is built with a direct run of 1393 green; Dev's first gate on December 27 passed 1392 and failed one example actor test outside the
 increment on a fixed wait, which is bounded since in a commit of its own (record `git-record-2026-12-27-1109`); Dev's gate over both
-is 1393 green on December 28, and both are committed and pushed by Dev: 83696c4 (the bounded wait) and ce83a34 (Initialization), ceab043..ce83a34. The journal is current through chapter 178, committed and pushed by Dev as aa1c22a (ce83a34..aa1c22a, 15 files). A sixth increment followed, with a direct run of 1394 green and Dev's gate 1394 green on December 28, committed and pushed by Dev as 962cd34 (aa1c22a..962cd34, 11 files): Initialization takes the canonical definitions flat and reads the domains from them, the user `Create` out of the client (record `git-record-2026-12-28-1021`). A seventh followed, with a direct run of 1354 green and Dev's gate 1354 green on December 28, committed and pushed by Dev as 795c597 (962cd34..795c597, 43 files), closing step (4): the explicit user verbs and the four Held/Unheld rules are retired, a request a `Latent` or a `Generate` (record `git-record-2026-12-28-1101`; see the current checkpoint). The journal is current through chapter 180, committed and pushed by Dev as a32b8db (795c597..a32b8db, 11 files; record `git-record-2026-12-28-1210`). Step (5) has begun: the bridge is built on top of it, committed by Dev as 738cbd3 and pushed, after a direct run of 1361 green and Dev's gate 1361 green (record `git-record-2026-12-28-1228`). Ownership of the supplied pairs followed, committed by Dev as bd12a87 and pushed, after a direct run of 1368 green and Dev's gate 1368 green (record `git-record-2026-12-28-1751`). The journal is current through chapter 182 (a5df9cd). On December 29 the last piece of step (5), the User actor owning persistence, began with `draco.dreams.user.Changes` — the definitions to write and the members to dereference, from two ontologies, no actor and no file — built with a direct run of 1379 green and Dev's gate 1379 green (record `git-record-2026-12-29-1019`; see the current checkpoint). The
+is 1393 green on December 28, and both are committed and pushed by Dev: 83696c4 (the bounded wait) and ce83a34 (Initialization), ceab043..ce83a34. The journal is current through chapter 178, committed and pushed by Dev as aa1c22a (ce83a34..aa1c22a, 15 files). A sixth increment followed, with a direct run of 1394 green and Dev's gate 1394 green on December 28, committed and pushed by Dev as 962cd34 (aa1c22a..962cd34, 11 files): Initialization takes the canonical definitions flat and reads the domains from them, the user `Create` out of the client (record `git-record-2026-12-28-1021`). A seventh followed, with a direct run of 1354 green and Dev's gate 1354 green on December 28, committed and pushed by Dev as 795c597 (962cd34..795c597, 43 files), closing step (4): the explicit user verbs and the four Held/Unheld rules are retired, a request a `Latent` or a `Generate` (record `git-record-2026-12-28-1101`; see the current checkpoint). The journal is current through chapter 180, committed and pushed by Dev as a32b8db (795c597..a32b8db, 11 files; record `git-record-2026-12-28-1210`). Step (5) has begun: the bridge is built on top of it, committed by Dev as 738cbd3 and pushed, after a direct run of 1361 green and Dev's gate 1361 green (record `git-record-2026-12-28-1228`). Ownership of the supplied pairs followed, committed by Dev as bd12a87 and pushed, after a direct run of 1368 green and Dev's gate 1368 green (record `git-record-2026-12-28-1751`). The journal is current through chapter 182 (a5df9cd). On December 29 the last piece of step (5), the User actor owning persistence, began with `draco.dreams.user.Changes` — the definitions to write and the members to dereference, from two ontologies, no actor and no file — built with a direct run of 1379 green and Dev's gate 1379 green, committed by Dev as 093404f and pushed (record `git-record-2026-12-29-1019`; see the current checkpoint). The
 checkpoint that follows this paragraph's section was prepared the day before by the previous session and is kept as written:
 
 **Prepared December 23, 2026 by Claude Code, at Dev's direction, for a NEW CLAUDE CODE SESSION.** The current checkpoint
@@ -80,9 +80,50 @@ and November 4 checkpoints below, which stay as written as the history of this h
 kept as written. Git records, commits and journal chapters retain their historical evidence. No
 destination session has been launched or messaged, and no private agent memory is required.
 
-## Current checkpoint — `Changes`, the first increment of the User actor's persistence, the last piece of step (5) (Claude Code, December 29, 2026; direct run 1379 / 103; Dev's gate 1379 green)
+## Current checkpoint — the drake REPL's domain anchor; GitHub #11 resumed for the parser (Claude Code, December 31, 2026; direct run 1388 / 104; Dev's gate 1388 green, 103 suites; commit pending)
 
-Branch `dev` at a5df9cd, pushed (bd12a87..a5df9cd, 11 files); `main` at ccbe7ac. UNCOMMITTED in the tree, one increment: the new
+- **Branch and HEAD.** `dev` at 093404f, in sync with `origin/dev` when this was written. UNCOMMITTED, one increment: the trio
+  `draco.drakerepl.DrakeREPL` (three files and a README under `src/mods`), `DrakeREPLTest`, the record
+  `git-record-2026-12-31-1428`, CHANGELOG, README, DRACO.md, this file and the resume prompt. Check `git status -sb` and
+  `git log --oneline -3` first: Dev's gate passed on December 31 and the commit block was handed over; the commit may or may not
+  be there.
+- **Owning issue.** GitHub #11, open, RESUMED by Dev on December 30 for the drake parser; the tracker is untouched. The User
+  actor's message side (GitHub #12) waits on this thread.
+- **What changed the thread.** The discussion of December 29–31 is in the bullets of the previous checkpoint below, from "Dev
+  opened a discussion instead of accepting" on, with Dev's messages verbatim; the record and DRACO.md's last dated paragraph carry
+  it too. In short: drake TEXT reaches the User actor, which makes the `Latent`; the parser is hand-written and #11 is resumed so
+  that it becomes definitions; UserCLI is NOT a domain; the acting user's interface is a drake read-eval-print loop that operates
+  as a domain with rules — read a line against a draft, eval by the loop's own rules with no held ontology touched, print canonical
+  drake or JSON, submit a separate command outside the loop.
+- **Built.** `type DrakeREPL from draco REPL(draco.drake.Drake)`, `domain draco drakerepl DrakeREPL`: empty, self-declaring,
+  staged under `src/mods/{resources,scala}/draco/drakerepl`, not listed by Draco, not in `DomainBuilder.canonical`. JSON parsed,
+  Scala generated, stable, `DrakeCLI check` drift 0. No engine change. `src/mods/resources/draco/drakerepl/README.md` holds Dev's
+  words and the settled and unsettled points.
+- **Tests.** `draco.drakerepl.DrakeREPLTest` (6), the 103rd suite. The mods walks add three gates.
+- **Evidence.** Direct run 1388 / 104 including discovery, green on its first full run; per-suite diff DrakeREPLTest 0 to 6,
+  DrakeGenTest 208 to 209, DrakeParseTest 431 to 433; parse scope 139 + 70, surface losses 0 across 209 types, Definition 209 from
+  558 sections, TypeForm 2532 (606 trees, 1926 leaves), type leaves 1926; every other headline identical to the run of 093404f's
+  tree. Dev's first full gate on December 31: 1388 tests, zero failed, canceled, ignored or pending, 103 suites, all 26 headline
+  lines identical to the direct run, green on its first run; the baseline is 1388 / 103. Comparison files, not durable:
+  `full-run-13.log` and `d13.txt` in the session scratchpad.
+- **Next on this thread, none accepted.** One point per reply, in this order: the loop's facts and rules (the draft, a line, what
+  fires); where the drake readers live (the agent's lean, never put to Dev as a recommendation: a main-tree transform domain
+  mirroring `gendrake`, the REPL reading through it); whether a character-level lexer can be authored in drake without host text,
+  which is NOT probed and should be before the first reader is recommended. The parser's five layers and their sizes are in the
+  record. Two weak spots of the hand-written parser are recorded there and in the anchor's README.
+- **My reading of the resumption, stated to Dev and not corrected.** It is for the parser. The Scala generator's remainder
+  (`genscala.FormalSpellingOf`, preserved unaccepted) is not brought unless Dev says so.
+- **Journal coverage.** Current through chapter 182 (a5df9cd). Uncovered: what follows source line 6391 of session `e921d899-…` —
+  the journal update, 093404f, the message side's measurement, the discussion of December 29–31 with five typed messages of
+  Dev's, and this increment. Offer the journal at the next boundary.
+- **Standing.** #11 resumed for the parser; PON suspended; activation and .dcon deferred; the service's message domains are CUI
+  and are never described here; the dependency is the thin jar built in a clone (at the tag for a release), not a release
+  artifact; no definition outside the Scala domains spells a `scala.` name (six remain, open); a person and an AI model use the
+  same dreams service; no form of domain removal is raised.
+
+## Previous checkpoint — `Changes`, the first increment of the User actor's persistence, the last piece of step (5) (Claude Code, December 29, 2026; direct run 1379 / 103; Dev's gate 1379 green)
+
+Branch `dev` at 093404f, pushed (a5df9cd..093404f, 15 files); `main` at ccbe7ac. The tree holds only the fold of that hash. The increment: the new
 `draco.dreams.user.Changes` trio, the `User` trio (one member more), `ChangesTest` (new) and DreamsTest, CHANGELOG.md, README.md, the
 dreams README, DRACO.md, this file, DEVELOPMENT_RESUME_PROMPT.md, the record `git-record-2026-12-29-1019`, and the fold of a5df9cd.
 Baseline: 1379 tests / 102 suites, Dev's gate of December 29 over this tree (before it 1368 / 101). 22 issues open; the owning issue is GitHub #12;
@@ -105,14 +146,82 @@ the tracker untouched.
   type leaves 1923, host text 21 of 4066; every other headline identical. Comparison files for the next run:
   `full-run-12.log` and `h12.txt` in the session scratchpad (not durable).
 - **Dev's gate, December 29.** 1379 tests, zero failed, canceled, ignored or pending, 102 suites, every headline identical to the
-  direct run (31 lines compared), green on its first run. The commit block (five new files to `git add` first, the record among
-  them) and the push block, `git push origin dev`, were handed over; check `git log --oneline -3` for whether they ran.
-- **Next on this thread, none accepted, nothing measured.** The User actor's message side: one actor that takes the acting user's
+  direct run (31 lines compared), green on its first run. Committed by Dev as 093404f and pushed the same day.
+- **Next on this thread, none accepted.** The User actor's message side: one actor that takes the acting user's
   `Latent`, the Editor's answers and the Editor's ontology deliveries. After it: the archive capability supplied by the consuming
   project (`draco.ContentSink` writes; nothing dot-prefixes a file), and UserCLI.
+- **Measured for the message side, December 29, after 093404f; recommended, NOT accepted.** An actor has ONE message type, and an
+  assembly binding requires a consumer's type to equal the target's message type by identity (`AssemblyValidator`). The three
+  things the User actor receives share no parent: `Request` and `Response` are rooted separately and `DomainOntology` is core. The
+  corpus's pattern for a message family is the DOMAIN TYPE as head (`Aerial from World`, `Position from Aerial`,
+  `messageType World`); `Editor` is the precedent for a domain definition that is itself the actor. `AssemblySpawner` cannot spawn
+  a pair whose consumers point at each other (its ordering recurses on a cycle and it resolves refs at construction), so the
+  Editor and User pair is wired by the caller. `Delivery`, `Delivered`, `Exchange` are free as simple names. PROBED on a scratch
+  copy of the class directory, nothing in the tree: `Request from User`, `Response from User`, a new `Delivery from User` carrying
+  `ontology`, and `User` with a factory `ActorType` (`initial`, `editor (Request -> ())`, `answer (Response -> ())`,
+  `archive (Changes -> ())`), `messageType User`, `mut held`, three case branches — parse, generate and compile as first authored;
+  hand-wired with the Editor (its two consumers sending to the User actor, the ontology wrapped in `Delivery`), five `Latent`s
+  sent to the User actor give five answers and four `Changes`, the figures of ChangesTest, each answer arriving BEFORE its changes
+  (the Editor sends the answer first). The delivery branch binds `held` strictly before `Changes`, whose arguments are by-name.
+  The recommendation: build exactly that. Rejected: a new abstract head above `Request` and `Response` (a name nothing else
+  needs); the universal root as message type (untyped, and no target without a universal root can project it).
+- **Dev opened a discussion instead of accepting, December 29; the recommendation above is NOT accepted and its request branch
+  is withdrawn.** Dev, typed: "I am expecting that the interface between the User actor and the acting user to be UserCLI. The
+  acting user writes drake syntax and the UserCLI incrementally parses it with its rules. The UserCLI responds to the acting user
+  text input with canonically formatted drake which can be switched with its canonically formatted json with a UserCLI command.
+  Once the acting user is satisfied with the input text, the UserCLI command to submit the text to the User actor which will
+  convert the text to a Latent request to send to the Editor actor. Let's discuss this to see where it fits in with the direction
+  of your recommendations." What it changes: drake TEXT reaches the User actor and the User actor makes the `Latent`, so the User
+  actor never receives a `Request` and `Request` need not derive `User`; the response and delivery branches stand as probed.
+  Measured against the compiled parser (scratch probe, nothing in the tree): `emit(parse(text))` is the canonical drake and the
+  encoder the canonical JSON, both existing; sloppy one-line text canonicalizes; `type Celsius` alone parses to an unqualified
+  name; `Drake.update` / `Drake.refusals` apply sections to a draft. Two weak spots for interactive use, observed, not fixed: an
+  unfinished member line swallows the section after it (`fix degrees` then `domain acme weather Weather` reads the domain line as
+  the member's type and value, silently), and one refusal message is a raw index error ("2 is out of bounds (min 0, max 1)" for
+  `elements fix`). Text to `Latent` exists once in the tree, Initialization's `latents` (a skeleton when the definition lists
+  members, then one whole-surface `Latent`). One point was put to Dev: whether UserCLI's "rules" are rule
+  definitions in `User` whose actions call the existing parser. Nothing is built.
+- **Dev RESUMED GitHub #11 for the parser, December 30.** Dev asked "Is the drake parser itself generated from type
+  definitions?" (answered: no — about 850 hand-written lines of `Drake.scala`, reading only `draketarget.Fixity`,
+  `draketarget.Keyword` and `draco.FormalsRefusalOf`; the emit side is all definitions), then, typed: "Let's resume #11, and
+  propose UserCLI as a domain with contained type definitions that, in aggregate, implement the parser for the input of the drake
+  "command" lines of text from the acting user of the UserCLI." Measured for the proposal: the parser is five layers — tokens
+  (lexer, cursor, reserved words, about 110 lines), values (expressions, lambda, fixity resolution, calls, paths, about 275),
+  type forms and references (about 150), members and blocks (about 110), the definition and its sections with `update` and
+  `refusals` (about 190); `gendrake.GenDrake` is the mirror, a transform domain with `source draco TypeDefinition` and
+  `target draco draketarget DrakeTarget`; `draco.drake.Drake` derives `draco.Source`; one package holds one domain
+  (`Request.owner` finds a domain by package), so a UserCLI DOMAIN needs its own package; `UserCLI`, `Token`, `Reading`,
+  `TokensOf`, `MemberOf`, `SectionOf`, `ValueOf` are free as simple names, `TypeFormOf` and `DefinitionOf` are gendrake's.
+  PROPOSED to Dev, NOT accepted, nothing probed or built: the domain `draco.dreams.usercli.UserCLI`, mods-staged beside `editor`
+  and `user`, its members readers (each a function from tokens to what it read and the tokens left) crossing layer by layer
+  under the corpus gates, then a rule and the UserCLI actor; the engine's `Drake.parse` delegating to them as `Drake.emit`
+  delegates to gendrake. My reading, put to Dev: the resumption is for the parser; the Scala generator's remainder is not
+  brought. Not known: whether a character-level lexer can be authored without host text.
+- **Dev withdrew UserCLI as a domain, December 31; the proposal above is NOT accepted.** Dev, typed: "I think I'm wrong about
+  UserCLI as a domain. I think what I'm trying to specify is a drake read-eval-print-loop that operates as domain with rules."
+  Measured: `draco.REPL(L)` exists, a bare parameterized type listed by Draco (`type REPL(L)`, `domain draco Draco`), no elements,
+  referenced by nothing but Draco's list and one generation test. Consequence stated to Dev: the readers are then the drake
+  language's own and the REPL reads through them, so where they live is a later point. One reading was put to Dev: read = a line
+  parsed against the draft, eval = the REPL's own rules firing over the draft, print = canonical drake or JSON, and submit a
+  command outside the loop that hands the text to the User actor. Nothing is built.
+- **Dev confirmed that reading, December 31 ("Yes, that reading").** Eval is the REPL's own rules judging the draft, inside the
+  loop, touching no held ontology; submit is a separate command that hands the text to the User actor. The next point, put to
+  Dev and NOT accepted: the REPL's identity. Measured: `GenDrake from draco Generator(draco.draketarget.DrakeTarget)` in its own
+  package is the precedent for a domain deriving a parameterized Draco type applied; `draco.drake.Drake` derives `draco.Source`;
+  journal chapter 17 calls `REPL[L]` a "language-parameterized evaluator"; `DrakeREPL`, `Draft`, `Line`, `Entry` are free as
+  simple names. Proposed: the domain `draco.drakerepl.DrakeREPL from draco REPL(draco.drake.Drake)`, a draco domain and not a
+  dreams one, UserCLI staying the interface in `User` that uses it. Left for later points: main or staged, its facts and
+  rules, where the readers live.
+- **Dev accepted the identity, December 31 ("Accept that identity").** The first increment is recommended and NOT accepted: the
+  empty anchor `draco.drakerepl.DrakeREPL`, staged under `src/mods/{resources,scala}/draco/drakerepl` as Service's anchor was
+  (2026-09-30), not listed by Draco and not in `DomainBuilder.canonical`, with one small suite. PROBED on a scratch directory,
+  nothing in the tree: the two-line surface parses (the derivation `draco.REPL` with the one actual `draco.drake.Drake`),
+  generates `trait DrakeREPL extends REPL[draco.drake.Drake]` with an empty member list and a `domainType`, compiles, and
+  `DrakeCLI check` reads drift 0. The alternative named to Dev: main, joining the canonical domains as the nineteenth.
 - **Journal coverage.** Current through chapter 182 (a5df9cd). Uncovered: what follows source line 6391 of session `e921d899-…` —
-  the journal update, the a5df9cd paste, the User actor's measurement and recommendation, this increment.
-- **Standing.** #11 paused; PON suspended; activation and .dcon deferred; the service's message domains are CUI and are never
+  the journal update, the a5df9cd paste, the User actor's measurement and recommendation, this increment (093404f), the
+  message side's measurement.
+- **Standing.** #11 RESUMED by Dev on December 30 for the drake parser (the Scala generator's remainder not brought); PON suspended; activation and .dcon deferred; the service's message domains are CUI and are never
   described here; the dependency is the thin jar built in a clone (at the tag for a release), not a release artifact; no definition
   outside the Scala domains spells a `scala.` name (six remain, open); a person and an AI model use the same dreams service; no form
   of domain removal is raised.

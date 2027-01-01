@@ -1,0 +1,93 @@
+The drake REPL's domain anchor: draco.drakerepl.DrakeREPL, an empty domain staged in mods that derives REPL applied to the drake language; GitHub #11 resumed for the parser
+
+OWNING ISSUE: GitHub #11 (the generator as definitions; open), RESUMED by Dev on 2026-12-30 for the drake parser after the pause of
+2026-12-01. Nothing on the tracker was touched. The User actor's message side under GitHub #12 waits on this thread.
+
+WHY. After 093404f (`draco.dreams.user.Changes`; committed and pushed by Dev on 2026-12-29, a5df9cd..093404f, 15 files) the User
+actor's message side was measured, probed on a scratch copy and recommended: `User` the actor with `messageType User`, `Request` and
+`Response` deriving it, a new `Delivery` carrying a delivered ontology. Dev did not accept it and opened a discussion instead.
+Dev's words, typed, in order:
+- December 29: "I am expecting that the interface between the User actor and the acting user to be UserCLI. The acting user writes
+  drake syntax and the UserCLI incrementally parses it with its rules. The UserCLI responds to the acting user text input with
+  canonically formatted drake which can be switched with its canonically formatted json with a UserCLI command. Once the acting
+  user is satisfied with the input text, the UserCLI command to submit the text to the User actor which will convert the text to a
+  Latent request to send to the Editor actor. Let's discuss this to see where it fits in with the direction of your
+  recommendations."
+- December 30: "Is the drake parser itself generated from type definitions?"
+- December 30: "Let's resume #11, and propose UserCLI as a domain with contained type definitions that, in aggregate, implement the
+  parser for the input of the drake "command" lines of text from the acting user of the UserCLI."
+- December 31: "I think I'm wrong about UserCLI as a domain. I think what I'm trying to specify is a drake read-eval-print-loop
+  that operates as domain with rules."
+- December 31, three button answers: "Yes, that reading", "Accept that identity", "Accept, build it".
+
+WHAT THE DISCUSSION SETTLED, each on Dev's word.
+- Drake TEXT reaches the User actor and the User actor makes the `Latent`. So the User actor never receives a `Request`, and the
+  recommendation's request branch and `Request from User` are WITHDRAWN; its response and delivery branches stand as probed and are
+  not built.
+- The drake parser is NOT generated from definitions: about 850 hand-written lines of `src/mods/scala/draco/Drake.scala`, reading
+  only `draketarget.Fixity`, `draketarget.Keyword` and `draco.FormalsRefusalOf`; the emit side is all definitions. #11 is resumed so
+  that it becomes definitions. My reading, stated to Dev and not corrected: the resumption is for the parser; the Scala generator's
+  remainder (`genscala.FormalSpellingOf`, preserved unaccepted) is not brought.
+- UserCLI as a DOMAIN holding the parser's readers was proposed at Dev's request (`draco.dreams.usercli.UserCLI`) and WITHDRAWN by
+  Dev the next day for a drake read-eval-print loop that operates as a domain with rules.
+- The loop, read back and confirmed: READ, a line of drake text parsed against the draft so far; EVAL, the REPL's own rules judging
+  the draft, inside the loop, touching no held ontology; PRINT, the draft as canonical drake, or as canonical JSON on a command;
+  SUBMIT, a separate command outside the loop that hands the text to the User actor, after which the Editor's rules judge it.
+- The identity, accepted: `draco.drakerepl.DrakeREPL` deriving `draco.REPL(L)` applied to `draco.drake.Drake`, in the direction
+  `GenDrake` derives `Generator(draco.draketarget.DrakeTarget)`; a draco domain and not a dreams one; `UserCLI` stays a type in
+  `draco.dreams.user`, the interface between the acting user and the User actor, and uses the REPL.
+
+MEASURED along the way.
+- The hand-written parser is five layers, each reading the one below: tokens (the lexer, the cursor, the reserved words; about 110
+  lines), values (expressions, the lambda, fixity resolution, calls, paths; about 275), type forms and references (about 150),
+  members and blocks (about 110), the definition and its sections with `update` and `refusals` (about 190).
+- PROBED on the compiled parser, nothing in the tree: `emit(parse(text))` is the canonical drake and the encoder the canonical
+  JSON; a sloppy one-line text canonicalizes; `type Celsius` alone parses to an unqualified name; `Drake.update` and
+  `Drake.refusals` apply sections to a draft. TWO WEAK SPOTS for interactive use, observed and not fixed: an unfinished member line
+  swallows the section after it (`fix degrees` followed by `domain acme weather Weather` reads the domain line as the member's type
+  and value, with no refusal), and one refusal is a raw index error (`elements fix` gives "2 is out of bounds (min 0, max 1)").
+- `draco.REPL(L)` exists since the alpha (journal chapter 17: a "language-parameterized evaluator"): a bare type listed by Draco,
+  no elements, referenced by nothing else. `draco.drake.Drake` derives `draco.Source`. One package holds one domain
+  (`Request.owner` finds a domain by package). `DrakeREPL` was free as a simple name.
+- The anchor PROBED on a scratch directory before it was recommended: parsed, generated, compiled, `DrakeCLI check` drift 0.
+
+WHAT IS BUILT. One trio, staged under `src/mods` as Service's anchor (2026-09-30) and the Dreams skeleton (2026-10-07) began:
+  type DrakeREPL from draco REPL(draco.drake.Drake)
+  domain draco drakerepl DrakeREPL
+its JSON `DrakeCLI parse` of it, its Scala `GeneratorCLI generate` of the JSON (`trait DrakeREPL extends REPL[draco.drake.Drake]`,
+an empty member list, a `domainType`), stable on regeneration, scoped and unscoped generation identical; `DrakeCLI check` reads
+drift 0 over mods and main. No members, no rules, no actor. Draco's member list and `DomainBuilder.canonical` are NOT touched: the
+eighteen canonical domains and every main-corpus headline stay where they were. No engine change. A README beside the definition
+(`src/mods/resources/draco/drakerepl/README.md`) carries Dev's words and what is and is not settled.
+REJECTED for now: `src/main` as the nineteenth canonical domain from the start — it would move Initialization's counts and the
+canonical-scope tests while the REPL's members are still changing.
+
+TESTS. `draco.drakerepl.DrakeREPLTest` (6), the 103rd suite: the surface and JSON as mutual projections; the Scala generated,
+scoped and unscoped alike; the compiled companion loading a self-declaring domain whose one named parent is `draco.REPL` with the
+one actual argument `draco.drake.Drake`, no members and no role; the anchor staged (not listed by Draco, not canonical, eighteen
+canonical domains); composed with the canonical domains it validates, depends on Draco alone and `ProblemsOf` judges the nineteen
+quiet, while alone its parent is unresolved and the judgment names it; `DomainBuilder.generate` without a stub fallback. Three
+compile errors in the suite as first written, all the test's own (a value named `identity` shadowing the host's, a Dracon passed
+where a JSON node was read, `Problem.subject` written `typeName`); 6 of 6 on its first run. The mods walks add three gates on their
+own: DrakeGenTest 208 to 209, DrakeParseTest 431 to 433.
+
+EVIDENCE. Direct run of every discovered suite on compiled classes with current main, mods and test resources on the loader roots,
+the class directory first on the classpath: 1388 tests / 104 suites including discovery, zero failed, canceled, ignored, pending or
+aborted, green on its first full run. Per-suite difference from the run of 093404f's tree: DrakeREPLTest 0 to 6, DrakeGenTest 208
+to 209, DrakeParseTest 431 to 433; every other suite identical. HEADLINES, one mods definition more: parse scope 139 + 70, surface
+losses 0 across 209 types, Definition 209 from 558 sections, TypeForm 2532 (606 trees, 1926 leaves), type leaves 1926; unchanged:
+Uses 99, Element 1336 (1625 lines), Expression 831 (631 trees, 200 leaves), Slot 1313 (109 arrows), Formal 36, 22 rule sections, 15
+actor sections, 4 codec sections, host text 21 of 4066 in the 11 named seams, and every main-corpus headline (139 aspect sections,
+GenDrake 137 of 137, example gate 48 / 0, scenario 23 clean, PON 42 and 7 as suspended, the rete finding categorical). The tree
+afterwards held the intended changes only. Dev's first full gate on 2026-12-31: 1388 tests, zero
+failed, canceled, ignored or pending, 103 suites, every headline identical to the direct run (26 lines compared), green on its
+first run; the baseline is 1388 tests / 103 suites.
+
+THE DOCUMENTS. CHANGELOG, README (a work-in-progress bullet), the anchor's README, DRACO.md (§1, §3, §5, a dated paragraph), the
+handoff and the resume prompt carry the increment and the discussion; the fold of 093404f rides in this commit.
+
+NEXT, none accepted: the REPL's facts and rules (the draft, a line, what fires); where the drake readers live; whether a
+character-level lexer can be authored without host text, not probed. The journal is current through chapter 182; uncovered is what
+follows source line 6391 of session `e921d899-…`: the journal update, 093404f and this discussion and increment.
+
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>

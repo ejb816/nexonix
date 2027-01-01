@@ -1,0 +1,31 @@
+{
+  "typeName": {
+    "name": "DrakeREPL",
+    "namePackage": [
+      "draco",
+      "drakerepl"
+    ]
+  },
+  "dracoAspect": {
+    "derivation": [
+      {
+        "name": "REPL",
+        "namePackage": [
+          "draco"
+        ],
+        "typeParameters": [
+          "draco.drake.Drake"
+        ]
+      }
+    ]
+  },
+  "domainAspect": {
+    "typeName": {
+      "name": "DrakeREPL",
+      "namePackage": [
+        "draco",
+        "drakerepl"
+      ]
+    }
+  }
+}

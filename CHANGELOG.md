@@ -18,6 +18,10 @@ the block below.
 
 ## [Unreleased]
 
+- `draco.drakerepl.DrakeREPL`: the domain anchor of a drake read-eval-print loop, an empty self-declaring domain staged under
+  `src/mods` that derives the existing `draco.REPL(L)` applied to the drake language (`type DrakeREPL from draco
+  REPL(draco.drake.Drake)`). No members, rules or actor yet; Draco does not list it and it is not a canonical domain. GitHub #11 is
+  resumed for the drake parser.
 - `draco.dreams.user.Changes`: built from two ontologies, it gives `written`, the definitions the later one holds that the earlier
   does not or holds with a different drake surface, and `dereferenced`, the members the earlier one holds that the later no longer
   defines. It is the judgment the User actor's persistence will act on, as data; it names no file and nothing reads it yet. `User`
