@@ -26,6 +26,9 @@
         "draco",
         "drakerepl"
       ]
-    }
+    },
+    "elementTypeNames": [
+      "Draft"
+    ]
   }
 }

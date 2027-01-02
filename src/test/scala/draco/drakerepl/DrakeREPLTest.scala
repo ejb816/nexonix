@@ -7,8 +7,9 @@ import org.scalatest.funsuite.AnyFunSuite
 import java.nio.charset.StandardCharsets.UTF_8
 import java.nio.file.{Files, Paths}
 
-/** The drake read-eval-print loop's domain anchor (Dev, 2026-12-31): an empty, self-declaring domain
-  * staged in mods, deriving the existing `draco.REPL(L)` applied to the drake language. The main-corpus
+/** The drake read-eval-print loop's domain anchor (Dev, 2026-12-31): a self-declaring domain staged in
+  * mods, deriving the existing `draco.REPL(L)` applied to the drake language. It was empty until
+  * 2027-01-01, when `Draft`, the loop's first fact, became its first member (DraftTest). The main-corpus
   * gates do not discover draco definitions in src/mods; the mods walks of DrakeGenTest and DrakeParseTest
   * pin its surface, and this suite pins the rest. */
 class DrakeREPLTest extends AnyFunSuite {
@@ -27,7 +28,7 @@ class DrakeREPLTest extends AnyFunSuite {
     assert(parsed.asJson == definition.asJson)
     assert(Drake.emit(definition) == source)
     assert(Drake.emit(parsed) == source)
-    assert(source == "type DrakeREPL from draco REPL(draco.drake.Drake)\ndomain draco drakerepl DrakeREPL\n")
+    assert(source == "type DrakeREPL from draco REPL(draco.drake.Drake)\ndomain draco drakerepl DrakeREPL\n  types [\n    Draft\n  ]\n")
   }
 
   test("DrakeREPL Scala is generated from its staged definition, scoped and unscoped alike") {
@@ -38,13 +39,13 @@ class DrakeREPLTest extends AnyFunSuite {
     assert(committed.contains("trait DrakeREPL extends REPL[draco.drake.Drake]"))
   }
 
-  test("the compiled companion loads the self-declaring domain: REPL applied to the drake language, no members, no role") {
+  test("the compiled companion loads the self-declaring domain: REPL applied to the drake language, one member, no role") {
     val td = DrakeREPL.typeDefinition
     assert(td.typeName == anchorName)
     assert(td.domainAspect.typeName == anchorName)
     assert(DrakeREPL.domainType.typeDefinition.typeName == anchorName)
-    assert(DrakeREPL.elementTypeNames.isEmpty)
-    assert(DrakeREPL.domainType.typeDictionary.size == 0)
+    assert(DrakeREPL.elementTypeNames == Seq("Draft"))
+    assert(DrakeREPL.domainType.typeDictionary.size == 1)
     assert(!TypeDefinition.isStub(td))
     assert(td.actorAspect.fold(true, _ => false))
     assert(td.ruleAspect.fold(true, _ => false))
@@ -83,7 +84,7 @@ class DrakeREPLTest extends AnyFunSuite {
 
   test("DomainBuilder generates the real DrakeREPL domain without a stub fallback") {
     val generated = DomainBuilder.generate("DrakeREPL", Seq("draco", "drakerepl"))
-    assert(generated.keySet == Set(anchorName))
+    assert(generated.keySet == Set(anchorName, TypeName("Draft", Seq("draco", "drakerepl"))))
     assert(generated(anchorName) == DracoGenerator.generate(definition, CanonicalScope.scope))
     assert(!generated(anchorName).contains("stub skeleton"))
   }

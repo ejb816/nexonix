@@ -18,6 +18,10 @@ the block below.
 
 ## [Unreleased]
 
+- `draco.drakerepl.Draft`: the drake read-eval-print loop's first member and first fact, the drake text the acting user has had
+  read so far, as typed (`fix text Text`, empty by default), one definition per draft; no reading is carried. `DrakeREPL` lists
+  it. A member of this staged domain needs the domain declared in the scope that reads it; the canonical scope alone does not know
+  `draco.drakerepl.DrakeREPL`.
 - `draco.drakerepl.DrakeREPL`: the domain anchor of a drake read-eval-print loop, an empty self-declaring domain staged under
   `src/mods` that derives the existing `draco.REPL(L)` applied to the drake language (`type DrakeREPL from draco
   REPL(draco.drake.Drake)`). No members, rules or actor yet; Draco does not list it and it is not a canonical domain. GitHub #11 is

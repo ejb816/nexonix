@@ -1,0 +1,48 @@
+{
+  "typeName": {
+    "name": "Draft",
+    "namePackage": [
+      "draco",
+      "drakerepl"
+    ]
+  },
+  "uses": [
+    {
+      "name": "Text",
+      "namePackage": [
+        "draco",
+        "drake"
+      ]
+    }
+  ],
+  "dracoAspect": {
+    "elements": [
+      {
+        "kind": "Fixed",
+        "name": "text",
+        "valueType": "Text"
+      }
+    ],
+    "factory": {
+      "kind": "Factory",
+      "valueType": "Draft",
+      "parameters": [
+        {
+          "kind": "Parameter",
+          "name": "text",
+          "valueType": "Text",
+          "value": "\"\""
+        }
+      ]
+    }
+  },
+  "domainAspect": {
+    "typeName": {
+      "name": "DrakeREPL",
+      "namePackage": [
+        "draco",
+        "drakerepl"
+      ]
+    }
+  }
+}

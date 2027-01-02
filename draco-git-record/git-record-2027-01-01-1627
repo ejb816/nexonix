@@ -1,0 +1,80 @@
+Draft: the drake REPL's first fact is the drake text as typed, one definition per draft, its reading derived and never carried
+
+OWNING ISSUE: GitHub #11 (the generator as definitions; open), resumed by Dev on 2026-12-30 for the drake parser. Nothing on the
+tracker was touched. The User actor's message side under GitHub #12 waits on this thread.
+
+WHY. After d216968 (the drake REPL's domain anchor `draco.drakerepl.DrakeREPL`; Dev's gate 1388 green on 2026-12-31, 103 suites,
+every headline identical to the direct run; committed and pushed by Dev on 2027-01-01, 093404f..d216968, 11 files) the next point
+was the loop's facts and rules: what the draft is, what a line is, what fires. The first was brought alone, the other two depending
+on it. Recommended: the draft is TEXT — one element, the drake the acting user has had read so far, AS TYPED and not in canonical
+form, one definition per draft; its reading (the definition, the canonical drake, the JSON) derived from the text and never carried;
+a line read by rereading the whole text with the line appended; submit handing over the text, as Dev said on 2026-12-29 ("the
+UserCLI command to submit the text to the User actor"). Dev, by button: "Accept, build it".
+
+MEASURED before recommending, a scratch probe on the compiled parser, nothing in the tree: every authored surface of main and mods
+fed one line at a time. On the tree of d216968, 209 surfaces and 3265 line-prefixes: 2108 read (1764 written back exactly, 344 with
+a last block keyword that has nothing under it yet — `elements`, `parameters`, `body` — read as empty and not written back), NONE
+misread, 1157 refused, of which 1153 end with a bracket still open and 4 end on the bare word `codec`. So rereading the whole text
+works line by line today, and an unfinished line can be told apart from a wrong one, which is the next point. `Draft` was free as a
+simple name across the corpus. Counted again on this tree, with Draft's own surface in it: 210 surfaces, 3278 prefixes, 1771 exact,
+346 shortened, 1161 refused (1157 with a bracket open, 4 on bare `codec`), 0 misread.
+
+REJECTED. A draft that holds a definition, each line applied through `Drake.update`: two paths, the header having to go through
+`parse`, and nowhere to keep the lines of an open bracket. A draft whose text is replaced by its canonical form after each line: a
+bare `elements` would be lost and the member line typed after it refused — the 344 above are exactly that case.
+
+WHAT IS BUILT. One new trio and one changed, both staged under `src/mods/{resources,scala}/draco/drakerepl`:
+- `draco.drakerepl.Draft`: `fix text Text`, a factory `par text Text ""`, the record `draco drake Text`, the domain line
+  `domain draco drakerepl DrakeREPL`. No reading is carried and nothing is derived yet: the derived readings come with the next two
+  points, where the parser's refusals have to become data. The generated companion carries a codec (an empty draft is `{}`).
+- `draco.drakerepl.DrakeREPL` lists its first member, `types [ Draft ]`; its companion's `elementTypeNames` is `Seq ("Draft")`.
+JSON is `DrakeCLI parse` of each surface and Scala `GeneratorCLI generate` of each JSON, in the §6 order (Draft compiled into the
+overlay before DrakeREPL was regenerated), both stable on regeneration; `DrakeCLI check` reads surface drift 0, json drift 0 over
+mods and over main. Draco's member list, `DomainBuilder.canonical` and the engine are untouched. Generated and compiled as first
+authored.
+
+ONE FINDING while building, test-side only. `Draft` is the first member of a staged domain that is NOT canonical: under the
+canonical scope alone its domain pointer is refused, "Unknown type 'draco.drakerepl.DrakeREPL' in the supplied ontology and
+bindings" (the anchor itself generates there, a self-declaration not being looked up). That is the staged domain working as stated —
+compose it explicitly — and no definition or engine line changed for it: `draco.drakerepl.DrakeREPLScope` (test tree, beside
+`CanonicalScope` and `ExampleScope`) declares the canonical domains and the anchor, and ResolutionRecordTest's whole-corpus fixpoint
+test takes that scope for `draco/drakerepl`, as it takes the example caller's for `domains`. Unscoped generation equals scoped
+generation under the declared scope and equals the committed file.
+
+TESTS. `draco.drakerepl.DraftTest` (6), the 104th suite: the trio's two gates (drake/JSON mutual projections; Scala generated under
+the caller's scope and under none, the definition its own compact form, the canonical scope alone refusing by name); the shape (one
+element, one defaulted parameter, a member of DrakeREPL, nothing carried, the domain loading it without a stub, validating, judged
+quiet with the eighteen canonical domains); the value (empty at the start, the text kept as typed to the byte, the by-name argument
+read once and only when read, JSON both ways); the reason for "as typed" (a bare `elements` is read as empty and not written back;
+the member line reads against the text and is refused against the print); and the measurement as an assertion — every authored
+surface read one line at a time, no prefix misread, every refused prefix one with a bracket open or the bare `codec`, every surface
+reading whole. DrakeREPLTest restated for one member (the source, the companion's member list and dictionary, the generate map).
+ResolutionRecordTest: the scope line above, no test added. The mods walks add three gates (DrakeGenTest 1, DrakeParseTest 2).
+Two corrections before the focused run passed, both the test's own: an accessor (`TypeForm.text(e.valueType.json)`), and the
+assertion that the canonical scope generates a member, which it does not — the finding above.
+
+EVIDENCE. Direct run of every discovered suite on compiled classes with current main, mods and test resources on the loader roots,
+the class directory first on the classpath: 1397 tests / 105 suites including discovery, zero failed, canceled, ignored, pending or
+aborted, green on its first full run (1 minute 59 seconds). Per-suite diff against the run of d216968's tree: DraftTest 0 to 6,
+DrakeGenTest 209 to 210, DrakeParseTest 433 to 435; every other suite identical. Headlines that move, by the one new mods definition
+and the anchor's `types` section: parse scope 139 draco + 71 mods, 0 held back; surface losses 0 across 210 types; Uses 100 records;
+Definition 210 surfaces from 561 sections; Element 1338 elements (1627 lines); Expression 832 values (631 trees, 201 leaves; Scala
+the same, 3 with a bracket); Slot 1316 slots (109 arrows); TypeForm 2535 (606 trees, 1929 leaves), drake and Scala; type leaves 1929
+in 210 definitions; host text 21 leaves of 4067 in the 11 named seams, 0 outside. Unchanged but for the definition count they are
+read over: 22 rule sections, 15 actor sections, 4 codec sections, Formal 36 (33 lists, 7 bounded), Refusal 0 refused (4 carrying a
+payload); and every main-corpus headline (139 aspect sections, GenDrake 137 of 137, example gate 48 / 0, scenario 23 clean, forest 1
+of 2, PON 42 and 7 as suspended, the rete finding categorical). The tree afterwards held the intended changes only. Dev's first full gate on 2027-01-01: 1397 tests, zero failed, canceled, ignored or pending, 104 suites, every headline identical to the direct run (26 lines compared), green on its first run;
+the baseline is 1397 tests / 104 suites.
+
+THE DOCUMENTS. CHANGELOG, README (the drake REPL bullet), the anchor's README (the draft settled, the measurement), DRACO.md (§1, §3,
+§5, a dated paragraph), the handoff and the resume prompt. The fold of d216968 into DRACO.md, the handoff and the resume prompt rides
+in this commit.
+
+NEXT on this thread, none accepted: what a LINE is (the measurement says an unfinished line — a bracket open, a bare `codec` — is
+distinguishable from a wrong one; a block keyword with nothing under it yet reads as empty); then what fires; then where the drake
+readers live. Observed and not fixed: the two weak spots of the hand-written parser recorded on 2026-12-31 (an unfinished member line
+swallowing the section after it; one refusal that is a raw index error) — neither is met by a corpus prefix, every corpus line being
+complete. The journal is current through chapter 182; uncovered is what follows source line 6391 of session `e921d899-…`: the
+journal update, 093404f, d216968, the discussion of December 29 to January 1 and this increment.
+
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>

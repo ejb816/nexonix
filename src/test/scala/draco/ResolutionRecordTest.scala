@@ -92,7 +92,8 @@ class ResolutionRecordTest extends AnyFunSuite {
     // form — a claim their records measured and nothing asserted as a whole until 2026-11-01. Asserted here, the day
     // Percept and Waypoint spelled `domains.sentient.Distance` in full (5f0e023) this test would have failed on both,
     // the anchor-parameter inconsistency ed57aa9 closed. The scope is the one the definition's caller supplies: the
-    // canonical identity ontology for draco, the example caller's for domains.
+    // canonical identity ontology for draco, the example caller's for domains, and since 2027-01-01 the drake REPL
+    // caller's for draco/drakerepl, a staged domain that is not canonical and whose members point at it.
     val example = new NameResolution(DomainBuilder.identities(domains.ExampleScope.declarations), domains.ExampleScope.bindings)
     val roots = Seq("src/main/resources", "src/mods/resources")
     val definitions = roots.flatMap { root =>
@@ -103,7 +104,10 @@ class ResolutionRecordTest extends AnyFunSuite {
     assert(definitions.size >= 183, s"the corpus holds ${definitions.size} definitions; 183 on 2026-11-01")
     definitions.foreach { case (root, stem) =>
       val td = parser.parse(Files.readString(Paths.get(s"$root/$stem.json"))).toOption.get.as[TypeDefinition].toOption.get
-      val scope = if (stem.startsWith("domains")) example else CanonicalScope.scope
+      val scope =
+        if (stem.startsWith("domains")) example
+        else if (stem.startsWith("draco/drakerepl")) draco.drakerepl.DrakeREPLScope.scope
+        else CanonicalScope.scope
       val compact = scope.compact(td)
       assert(TypeDefinition.encoder(compact) == TypeDefinition.encoder(td), s"$stem is not its own compact form")
       assert(TypeDefinition.encoder(scope.resolve(compact)) == TypeDefinition.encoder(scope.resolve(td)), s"$stem's compact form does not read back")

@@ -1,0 +1,10 @@
+type Draft
+  elements
+    fix text Text
+  factory
+    parameters
+      par text Text ""
+uses [
+  draco drake Text
+]
+domain draco drakerepl DrakeREPL

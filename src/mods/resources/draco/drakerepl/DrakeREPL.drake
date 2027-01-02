@@ -1,2 +1,5 @@
 type DrakeREPL from draco REPL(draco.drake.Drake)
 domain draco drakerepl DrakeREPL
+  types [
+    Draft
+  ]

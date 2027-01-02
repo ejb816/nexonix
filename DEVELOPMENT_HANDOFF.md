@@ -80,13 +80,52 @@ and November 4 checkpoints below, which stay as written as the history of this h
 kept as written. Git records, commits and journal chapters retain their historical evidence. No
 destination session has been launched or messaged, and no private agent memory is required.
 
-## Current checkpoint — the drake REPL's domain anchor; GitHub #11 resumed for the parser (Claude Code, December 31, 2026; direct run 1388 / 104; Dev's gate 1388 green, 103 suites; commit pending)
+## Current checkpoint — `Draft`, the drake REPL's first fact (Claude Code, January 1, 2027; direct run 1397 / 105; Dev's gate 1397 green, 104 suites; commit pending)
 
-- **Branch and HEAD.** `dev` at 093404f, in sync with `origin/dev` when this was written. UNCOMMITTED, one increment: the trio
-  `draco.drakerepl.DrakeREPL` (three files and a README under `src/mods`), `DrakeREPLTest`, the record
-  `git-record-2026-12-31-1428`, CHANGELOG, README, DRACO.md, this file and the resume prompt. Check `git status -sb` and
-  `git log --oneline -3` first: Dev's gate passed on December 31 and the commit block was handed over; the commit may or may not
-  be there.
+- **Branch and HEAD.** `dev` at d216968, in sync with `origin/dev` when this was written. UNCOMMITTED, one increment: the trio
+  `draco.drakerepl.Draft`, `DrakeREPL`'s trio listing it, `DraftTest`, `DrakeREPLScope`, `DrakeREPLTest` and
+  `ResolutionRecordTest` restated, the record `git-record-2027-01-01-1627`, CHANGELOG, README, the anchor's README, DRACO.md, this file and
+  the resume prompt. Dev's gate passed on January 1 and the commit block was handed over; check `git status -sb` and
+  `git log --oneline -3` first for whether the commit is there.
+- **Owning issue.** GitHub #11, open, resumed by Dev on December 30 for the drake parser; the tracker is untouched. The User
+  actor's message side (GitHub #12) waits on this thread.
+- **Accepted by Dev ("Accept, build it", a button, January 1).** The draft is TEXT: the drake the acting user has had read so far,
+  as typed and not canonical, one definition per draft; its reading (the definition, the canonical drake, the JSON) derived and
+  never carried; a line read by rereading the whole text with the line appended; submit handing over the text.
+- **Built.** `type Draft` with `fix text Text` and a factory `par text Text ""`, staged under
+  `src/mods/{resources,scala}/draco/drakerepl`; `DrakeREPL` lists it. Nothing is derived yet. JSON parsed, Scala generated in the §6
+  order, stable, `DrakeCLI check` drift 0. Draco's list, `DomainBuilder.canonical` and the engine untouched.
+- **A finding, test-side.** `Draft` is the first member of a staged domain that is not canonical: the canonical scope alone refuses
+  its domain pointer ("Unknown type 'draco.drakerepl.DrakeREPL'"). `draco.drakerepl.DrakeREPLScope` in the test tree declares the
+  canonical domains and the anchor; ResolutionRecordTest's fixpoint takes it for `draco/drakerepl`. Every later member's tests take
+  it too; a member naming a sibling bare will need it to resolve.
+- **Tests.** `draco.drakerepl.DraftTest` (6), the 104th suite, including the measurement as an assertion: every authored surface
+  read one line at a time, no prefix misread, every refused prefix one with a bracket open or the bare `codec` (210 surfaces, 3278
+  prefixes: 1771 exact, 346 shortened, 1161 refused, counted on this tree). The mods walks add three gates.
+- **Evidence.** Direct run 1397 / 105 including discovery, green on its first full run; per-suite diff DraftTest 0 to 6,
+  DrakeGenTest 209 to 210, DrakeParseTest 433 to 435; parse scope 139 + 71, surface losses 0 across 210 types, Uses 100,
+  Definition 210 from 561 sections, Element 1338 (1627 lines), Expression 832 (631 trees, 201 leaves), Slot 1316, TypeForm 2535
+  (606 trees, 1929 leaves), type leaves 1929, host text 21 of 4067; every other headline identical to the run of d216968's tree.
+  Dev's first full gate on January 1: 1397 tests, zero failed, canceled, ignored or pending, 104 suites, all 26 headline lines
+  identical to the direct run, green on its first run; the baseline is 1397 / 104.
+  Comparison files, not durable: `full-run-14.log` and `direct14.txt` in the session scratchpad.
+- **Next on this thread, none accepted.** One point per reply, in this order: what a LINE is (the measurement says an unfinished
+  line — a bracket open, a bare `codec` — is distinguishable from a wrong one, and a block keyword with nothing under it reads as
+  empty); what fires; where the drake readers live (the agent's lean, never put to Dev as a recommendation: a main-tree transform
+  domain mirroring `gendrake`, the REPL reading through it); whether a character-level lexer can be authored in drake without host
+  text, NOT probed. The derived readings need the parser's whole-text refusal as DATA, which the engine offers only for sections
+  against a held definition (`Drake.refusals`); that is part of the next points.
+- **Journal.** Current through chapter 182. Uncovered: everything after source line 6391 of session `e921d899-…` — the journal
+  update, 093404f, the message-side measurement, the discussion of December 29 to January 1 (five typed messages of Dev's), d216968
+  and this increment. Offered twice; Dev has chosen the build each time.
+- **Standing.** PON suspended; activation and .dcon deferred; the CUI and thin-jar rules unchanged; raise no form of domain removal;
+  #11 resumed for the PARSER only (the Scala generator's remainder, `genscala.FormalSpellingOf`, is not brought unless Dev says so).
+
+## Previous checkpoint — the drake REPL's domain anchor; GitHub #11 resumed for the parser (Claude Code, December 31, 2026; direct run 1388 / 104; Dev's gate 1388 green, 103 suites; committed as d216968, pushed)
+
+- **Branch and HEAD.** `dev` at d216968, in sync with `origin/dev` when this was written (Dev committed and pushed the increment
+  on January 1, 2027, 093404f..d216968, 11 files). The tree may hold this fold of that commit into DRACO.md, this file and the
+  resume prompt, uncommitted, riding in the next commit. Check `git status -sb` and `git log --oneline -3` first.
 - **Owning issue.** GitHub #11, open, RESUMED by Dev on December 30 for the drake parser; the tracker is untouched. The User
   actor's message side (GitHub #12) waits on this thread.
 - **What changed the thread.** The discussion of December 29–31 is in the bullets of the previous checkpoint below, from "Dev
@@ -111,6 +150,17 @@ destination session has been launched or messaged, and no private agent memory i
   mirroring `gendrake`, the REPL reading through it); whether a character-level lexer can be authored in drake without host text,
   which is NOT probed and should be before the first reader is recommended. The parser's five layers and their sizes are in the
   record. Two weak spots of the hand-written parser are recorded there and in the anchor's README.
+- **Recommended on January 1, 2027 and ACCEPTED the same day (built; see the current checkpoint): the loop's first fact, the draft, is TEXT.** `draco.drakerepl.Draft`, one
+  element `text`, the drake the acting user has had read so far, AS TYPED and not in canonical form, one definition per draft; its
+  reading (the definition, the canonical drake, the JSON) is derived, never carried; a line is read by rereading the whole text with
+  the line appended; submit hands over the text. `Draft` is free as a simple name. MEASURED on the compiled parser, a scratch probe,
+  nothing in the tree: every authored surface of main and mods fed one line at a time, 209 surfaces, 3265 line-prefixes — 2108
+  read (1764 written back exactly, 344 with a last block keyword that has nothing under it yet read as empty and not written
+  back), NONE misread, 1157 refused, of which 1153 end with a bracket still open and 4 end on the bare word `codec`. So an
+  unfinished line and a wrong one can be told apart, which is the next point (what a line is). Rejected: a draft that holds a
+  definition and applies each line through `Drake.update` (two paths, the header through `parse`; nowhere to keep the lines of an
+  open bracket); a draft whose text is replaced by its canonical form after each line (a bare `elements` would be lost and the
+  member line after it refused).
 - **My reading of the resumption, stated to Dev and not corrected.** It is for the parser. The Scala generator's remainder
   (`genscala.FormalSpellingOf`, preserved unaccepted) is not brought unless Dev says so.
 - **Journal coverage.** Current through chapter 182 (a5df9cd). Uncovered: what follows source line 6391 of session `e921d899-…` —
